@@ -1,0 +1,97 @@
+{
+  "status": "SAT",
+  "seconds": 0.13076899998122826,
+  "budget_seconds": 60,
+  "budget_fraction": 0.002179483333020471,
+  "ended_by": "completed",
+  "variables": 4889,
+  "clauses": 37969,
+  "cnf_sha256": "0954ee11cfa5a5f83805441f9279773c08a9c5c1ed6239d19d6c33627a3b7a29",
+  "solver_children_maxrss": 12402688,
+  "model_checked": true,
+  "processing": {
+    "hinge": {
+      "wrong_signs": 0,
+      "signs_match": true,
+      "geometry": {
+        "corner_triples_distinct": true,
+        "all_pairs_adjacent": true,
+        "V_E_F_chi": [
+          24,
+          36,
+          8,
+          -4
+        ],
+        "points_distinct": true,
+        "simple_faces": 8,
+        "nonsimple_faces": [],
+        "edges_consistent": true,
+        "bad_pairs": [],
+        "EMBEDDED": true
+      },
+      "planes": [
+        [
+          -37082641,
+          372965349,
+          771648821,
+          513870534
+        ],
+        [
+          -324596876,
+          -719760759,
+          551730440,
+          -268638054
+        ],
+        [
+          -649751786,
+          -533505745,
+          122941980,
+          -527349061
+        ],
+        [
+          -52730016,
+          158521427,
+          -955216114,
+          -244199104
+        ],
+        [
+          -804196240,
+          -258675332,
+          -118564303,
+          521805326
+        ],
+        [
+          869417803,
+          -274397584,
+          316775864,
+          -261621151
+        ],
+        [
+          188962167,
+          -649456862,
+          -524974700,
+          516621842
+        ],
+        [
+          490239809,
+          -832343728,
+          -80333223,
+          245778762
+        ]
+      ],
+      "seconds": 0.668294250004692,
+      "budget_seconds": 120,
+      "ended_by": "completed"
+    }
+  },
+  "candidate": "research/12-faced-polyhedron/experiments/E-261123-01-full-8-3-classification/results/c0/0/attempt_65666a182abd404baaa40a232e7decc8/map0/map0_plain.candidate.json",
+  "candidate_verify_rc": 0,
+  "status_note": "CANDIDATE-NEEDS-REVIEW",
+  "task": "map0_plain",
+  "map_index": 0,
+  "scope": "sub-map embedding formula (submap=True)",
+  "canonical_sha256": "85d9a1c202af4973a9869b868d5bf9d875edcfd1de0e555af632b216ed42fdf0",
+  "unit": "research/12-faced-polyhedron/experiments/E-261123-01-full-8-3-classification/results/c0/0/attempt_65666a182abd404baaa40a232e7decc8/map0",
+  "formula_sha256": "92a7d748f570d3990a7067357c50273ab014c9e2348a83146c413dcbcaf7a6d2",
+  "seed": 0
+}
