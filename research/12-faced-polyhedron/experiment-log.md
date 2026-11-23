@@ -1171,3 +1171,6 @@ face-label breaking on the known negatives (E-261123-02); nine-face credence 0.3
 2026-11-23 — E-261123-01 concluded (week item 1): the full cubic (8, 3) census (42122 admissible classes) and its plain
 pass, only Roest-Vigh's and Mizhaev's maps SAT, everything else UNSAT-SOLVER; step 0 registered two truncated-solid
 nine-face fixtures. `experiments/E-261123-01-full-8-3-classification/CONCLUSION.md`, STATUS 3bo.
+2026-11-23 — E-261123-02 concluded (week item 2): P3 with guarded face-label breaking, 0 of 16 (8, 30) cubes decided at
+225 s, parked (the vertex-word key failed the (7, 21) control and was repaired to the multiplicity key); both nine-face
+gates closed, O5. `experiments/E-261123-02-p3-guarded-label-breaking/CONCLUSION.md`, STATUS 3bp.

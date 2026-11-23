@@ -2,7 +2,9 @@
 id: E-261123-02
 title: P3 with guarded face-label symmetry breaking - refutation rungs on the known negatives (8, 30) and (9, 39)
 date: 2026-11-23
-status: running
+status: done
+concluded: 2026-11-23
+verdict: UNDERPOWERED@1.0 core-h (parked)
 direction: [DR19]
 origin: [E-261116-07, I-261123-01]
 tests: []
@@ -30,8 +32,12 @@ priced (8, 36) unaided-recovery test, and only after that a (9, 45) price; any U
 * Cross-review 2026-11-23 check C: two labellings of Roest-Vigh's map share a cube and survive each other's chirotope
   block, so discovery and "nothing else" tests need a whole-map-class blocker with controls.
 
+## Results
+
+Stage A passed after one repair (the multiplicity + vertex key failed the unpinned (7, 21) control; the key is the
+multiplicity word). B1: 0 of 16 (8, 30) cubes decided at 225 s (1.0 core-h); B2 not run; configuration parked
+(`CONCLUSION.md`, STATUS 3bp).
+
 ## Next
 
-Pre-registered 2026-11-23 (`PLAN.md`, `p3lb.py`, `test_p3lb.py`, `run.sh`): key = multiplicity word then vertex word
-(owner's deviation from the review text). Stage A and the pilot in the session, then B1 (8, 30) and, after a clean
-B1, B2 (9, 39) as lab jobs on 8 cores.
+Both nine-face gates closed: owner decision O5. For the lead: whether the vertex-word key earns a refutation-only row.

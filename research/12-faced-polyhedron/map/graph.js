@@ -1825,16 +1825,16 @@ window.GRAPH = {
    "id": "E-261123-02",
    "kind": "experiment",
    "title": "P3 with guarded face-label symmetry breaking - refutation rungs on the known negatives (8, 30) and (9, 39)",
-   "status": "running",
+   "status": "done",
    "date": "2026-11-23",
-   "concluded": "",
+   "concluded": "2026-11-23",
    "path": "experiments/E-261123-02-p3-guarded-label-breaking/README.md",
    "direction": [
     "DR19"
    ],
-   "verdict": "",
+   "verdict": "UNDERPOWERED@1.0 core-h (parked)",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict for the direction: UNDERPOWERED@1.0 core-h (B1, 16 cubes at 225 s, one seed); configuration parked, not refuted."
   },
   {
    "id": "FD11",
@@ -4894,7 +4894,7 @@ window.GRAPH = {
    "id": "I-261123-01",
    "kind": "idea",
    "title": "Guarded face-label symmetry breaking for the census-free formula - faces by size, lex order under equal-size adjacent swaps",
-   "status": "open",
+   "status": "tried",
    "date": "2026-11-23",
    "concluded": "",
    "path": "ideas/I-261123-01-guarded-label-symmetry-breaking.md",

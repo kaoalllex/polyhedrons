@@ -2,7 +2,7 @@
 id: I-261123-01
 title: Guarded face-label symmetry breaking for the census-free formula - faces by size, lex order under equal-size adjacent swaps
 date: 2026-11-23
-status: open
+status: tried
 direction: [DR19]
 origin: [E-261116-07, E-261119-01]
 ---
@@ -36,3 +36,9 @@ E-261116-07's UNKNOWN baseline. Kill: any UNKNOWN at either rung. Blocking one c
 (`p3.py` `block`), so a discovery or "nothing else" test at (8, 36) needs a whole-map-class blocker with controls.
 
 Source: `reviews/strategy-review-2026-11-23.md` §5 N1, `-codex.md` checks B, C, `-final.md` points 3-5 (owner-approved 2026-11-23).
+
+## 2026-11-23: tried in E-261123-02 (STATUS 3bp)
+
+Multiplicity key: sound on every pinned control, 0 of 16 (8, 30) cubes decided at 225 s; parked. It keeps exactly
+|Aut(M)| labellings per map (192, 1440 on the admissible (8, 2) classes). The multiplicity + vertex key (8, 48) failed
+the unpinned (7, 21) discovery control at 1200 s and was never run on a rung.
