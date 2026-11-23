@@ -1810,16 +1810,16 @@ window.GRAPH = {
    "id": "E-261123-01",
    "kind": "experiment",
    "title": "The full cubic (8, 3) census and plain pass - formula-scope classification of the eight-face case, gate of non-equivelar (9, 4) strata",
-   "status": "running",
+   "status": "done",
    "date": "2026-11-23",
-   "concluded": "",
+   "concluded": "2026-11-23",
    "path": "experiments/E-261123-01-full-8-3-classification/README.md",
    "direction": [
     "DR19"
    ],
-   "verdict": "",
+   "verdict": "FULL-8-3-PLAIN-ONLY-KNOWN-SAT",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: UNSAT-SOLVER on 42120 of 42122 admissible classes, only the two known SAT, @10.0 core-h (complete coverage at formula scope). Not LOW-YIELD: a complete pass, every unit decided."
   },
   {
    "id": "E-261123-02",
@@ -4896,7 +4896,7 @@ window.GRAPH = {
    "id": "I-261123-02",
    "kind": "idea",
    "title": "An unaided positive control at every new element count - truncate a convex vertex of a known solid",
-   "status": "open",
+   "status": "tried",
    "date": "2026-11-23",
    "concluded": "",
    "path": "ideas/I-261123-02-truncated-solid-positive-controls.md",
@@ -4910,7 +4910,7 @@ window.GRAPH = {
    "id": "I-261123-03",
    "kind": "idea",
    "title": "A stratum transfer rule - price a non-equivelar (9, 4) stratum only for an extra-degree pattern that holds a realized (8, 3) map",
-   "status": "open",
+   "status": "tried",
    "date": "2026-11-23",
    "concluded": "",
    "path": "ideas/I-261123-03-stratum-transfer-rule.md",

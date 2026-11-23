@@ -9,14 +9,15 @@ Continue the 12-face research in `research/12-faced-polyhedron/`.
 
 Use the handover below and follow `PROTOCOL.md` §8 to choose and carry out the current stage.
 
-## Hand-over (2026-11-23, lead review approved and applied; week plan 2026-11-23, item 1 next)
+## Hand-over (2026-11-23, week item 1 done; week plan 2026-11-23, items 4 and 2 next)
 
-* Branch `lab/2026-11-23` (from `main` after the week PR of `lab/2026-11-22`). Week plan: `ROADMAP.md` "Week plan"
-  (`reviews/strategy-review-2026-11-23-final.md` §2). No run in flight.
-* Next: item 1, E-261123-01 (folder with a planned README): PLAN first (skill `experiment-start`); step 0 registers the
-  two truncated-solid controls (cut planes and links in the week plan; cross-review check A passed them as a session
-  check); then the full (8, 3) census (1806 inputs, input-slice units) and the plain pass, lab jobs <= 50 min after a
-  one-line permission. Then item 2, E-261123-02 (P3 with guarded label breaking; I-261123-01). Item 4 rides with item
-  1's conclusion; item 3 only on the owner's O4.
+* Branch `lab/2026-11-23`. Week plan: `ROADMAP.md` "Week plan" (`reviews/strategy-review-2026-11-23-final.md` §2). No run
+  in flight.
+* Done: item 1, E-261123-01 (STATUS 3bo): full cubic (8, 3) census, 42122 admissible classes; plain pass leaves only
+  the two known maps SAT, so the tree's full-coverage branch applies (no non-equivelar (9, 4) laptop run, I-261123-03
+  tried; item 3 only on the owner's O4). Step 0 fixtures in `experiments/E-261123-01-full-8-3-classification/fixtures/`.
+* Next: item 4 (ledger fixes, no compute), then item 2, E-261123-02 (P3 with guarded label breaking; I-261123-01):
+  PLAN first (skill `experiment-start`). Run `python3 overnight/move_raw.py` once no run is in flight (E-261123-01
+  chunk 1-2 `results.jsonl` / `progress.jsonl` are git-ignored, hashed in `results/c*/units.json`).
 * Review session checks (not ledger evidence): `reviews/strategy-review-2026-11-23-checks/` (K1 census split, K2 timing).
 * For the lead: none.

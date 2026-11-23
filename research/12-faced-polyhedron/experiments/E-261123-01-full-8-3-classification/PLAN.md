@@ -86,3 +86,9 @@ Pre-registration (2026-11-23), at most 80 lines; amendments at the end.
   classes, 42122 admissible; every census control passed; unit records pruned. Build: every build control passed,
   796 stage-A records matched (794 UNSAT-SOLVER, 2 SAT), 41326 new classes, chunk 0 = 2095 units. The laptop ran on
   battery (the owner watches it).
+
+**Amendment 2 (2026-11-23, after chunk 0, before chunk 1): the lean table.** Chunks 1-2 write ~48 MB of shard
+records, above the 20 MB rule, so `full83.py table` (reporting only; no unit, formula or status changes) commits
+`results/<queue>/units.tsv` (index, canonical SHA-256, status, solver seconds, formula SHA-256) and `units.json` (the
+SHA-256 of every shard `results.jsonl` and `progress.jsonl`); those files are git-ignored for chunks 1-9 and leave the
+checkout through `overnight/move_raw.py`. Unit tests unchanged (8 OK).

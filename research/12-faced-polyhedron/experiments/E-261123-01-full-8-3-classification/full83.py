@@ -14,6 +14,7 @@
   full83.py followup RESULTS...      queue_retry.json (TIMEOUT units, cap 600 s), queue_models.json (SAT units not
                                      realized, seeds 1-30)
   full83.py summary RESULTS...       coverage of every admissible class, statuses per stratum, controls -> stdout
+  full83.py table RESULTS            the lean per-unit table units.tsv and the hashes of the shard files (units.json)
 
 Census coverage: census.run on all of census.extra_graphs(8, 8) (E-261103-01, PROVED-1); formulas: the plain sub-map
 formula of tranche.submap_formula, 9 elements, the code's orientation, kissat seed 0, through run.sh (run_b.sh)."""
@@ -603,6 +604,21 @@ def summary(dirs):
     return out
 
 
+def table(d):
+    """The lean per-unit table of one queue's results (PLAN, Lean): results/<queue>/units.tsv (index, canonical
+    SHA-256, status, solver seconds, formula SHA-256) and the SHA-256 of every shard's results.jsonl and
+    progress.jsonl (units.json), so the full files may leave the checkout (overnight/move_raw.py)."""
+    d = Path(d)
+    rows = sorted(((r['map_index'], r['canonical_sha256'], r['status'], round(r['seconds'], 2), r['formula_sha256'])
+                   for r in p6.results([d]).values()), key=lambda x: (isinstance(x[0], str), str(x[0]).zfill(6)))
+    (d / 'units.tsv').write_text('index\tcanonical_sha256\tstatus\tseconds\tformula_sha256\n' + ''.join(
+        '\t'.join(map(str, row)) + '\n' for row in rows))
+    files = {str(f.relative_to(d)): pilot.sha(f) for f in sorted(d.glob('[0-9]*/*.jsonl'))}
+    pilot.dump(d / 'units.json', dict(units=len(rows), statuses=dict(Counter(r[2] for r in rows)), files=files,
+                                      units_tsv_sha256=pilot.sha(d / 'units.tsv')))
+    print(json.dumps(dict(units=len(rows), files=len(files))))
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     cmd = a[0] if a else ''
@@ -626,5 +642,7 @@ if __name__ == '__main__':
         followup(a[1:])
     elif cmd == 'summary':
         summary(a[1:])
+    elif cmd == 'table':
+        table(a[1])
     else:
         sys.exit(__doc__)

@@ -2,7 +2,7 @@
 id: I-261123-03
 title: A stratum transfer rule - price a non-equivelar (9, 4) stratum only for an extra-degree pattern that holds a realized (8, 3) map
 date: 2026-11-23
-status: open
+status: tried
 direction: [DR19]
 origin: [E-261117-04]
 ---
@@ -27,3 +27,8 @@ E-261123-01's per-stratum table (week item 1). Kill: the full (8, 3) pass leaves
 SAT; then no non-equivelar (9, 4) stratum is run on the laptop.
 
 Source: `reviews/strategy-review-2026-11-23.md` §5 N4, `-codex.md` check D, `-final.md` point 8 (owner-approved 2026-11-23).
+
+## Outcome
+
+Tried 2026-11-23: E-261123-01 left only the two known (equivelar) maps SAT (STATUS 3bo), so the kill condition
+holds: no non-equivelar (9, 4) stratum is run on the laptop.

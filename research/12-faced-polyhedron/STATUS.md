@@ -1,7 +1,7 @@
 # Status ledger (single source of truth for "where are we")
 
-As of **2026-11-23** (E-261119-01, E-261116-09, E-261119-03 and E-261119-02 concluded; owner's approval of the final lead review `reviews/strategy-review-2026-11-22-final.md`, 2026-11-22; E-261117-04 concluded; owner's approval of the final lead review `reviews/strategy-review-2026-11-23-final.md`, 2026-11-23). The latest
-registered result is E-261117-04 stage C (the plain formulas of all 1071 admissible equivelar (9, 4) classes UNSAT-SOLVER; section 3bn); results are listed newest last in section 3, chronology in
+As of **2026-11-23** (E-261119-01, E-261116-09, E-261119-03 and E-261119-02 concluded; owner's approval of the final lead review `reviews/strategy-review-2026-11-22-final.md`, 2026-11-22; E-261117-04 concluded; owner's approval of the final lead review `reviews/strategy-review-2026-11-23-final.md`, 2026-11-23; E-261123-01 concluded). The latest
+registered result is E-261123-01 (the full cubic (8, 3) census, 42122 admissible classes; every plain formula UNSAT-SOLVER except the two known maps; section 3bo); results are listed newest last in section 3, chronology in
 `experiment-log.md`, decisions in the `STRATEGY.md` log and the dated reviews. Definitions and labels: `SPEC.md`; current
 target: `STRATEGY.md`; next steps: `ROADMAP.md`. This file owns results and verdicts.
 
@@ -15,7 +15,7 @@ and orbit checks (`reviews/dialogue-2026-11-16-strategy-checks/`) are session ch
 ## 0. State in one paragraph
 
 **Focus since 2026-11-23 (`STRATEGY.md` §1, owner): one constructive target at a time on the laptop**: nine
-mutually adjacent faces (S1, genus free) first, behind two gates (lead review 2026-11-23, final): the full (8, 3) rung (E-261123-01) and P3 with guarded label breaking on the known negatives (E-261123-02); if both close, the owner chooses between parking nine faces and the C2 (9, 5) remainder. The symmetric route (C3 3+3+3, C2 4 x 2 + 1) ended at genus 4 on the laptop: every per-map uniform symmetric formula at (9, 4) UNSAT-SOLVER (section 3bf), no C3 map at (9, 5) (3bg), the C2 (9, 5) random 10 % UNSAT-SOLVER (3bm; remainder postponed by the owner). Main line since 2026-11-22: P6, the equivelar slice by plain per-map formulas (E-261117-04: the (8, 3) rung with an enrichment control, then the (9, 4) census and plain pass; the (8, 3) rung passed, only the known maps SAT, 3bk; the (9, 4) census has 1071 admissible classes, 3bl; all 1071 plain formulas UNSAT-SOLVER, 3bn; P6 ends at the equivelar slice); no constructive result yet. The week of 2026-11-19: P3-sym power ladder (E-261119-01: discovery passed, refutation undecided, section 3bd), the symmetric nine-face census (E-261119-02, sections 3be-3bh), lemmas (E-261116-09, 3bi), face-transitive genus 7 (E-261119-03, 3bj). The week of 2026-11-18: the deletion sieve E-261118-04 (OPEN-LOW, section 3az), N1b E-261118-01 (section 3ba), P3-sym
+mutually adjacent faces (S1, genus free) first, behind two gates (lead review 2026-11-23, final): the full (8, 3) rung (E-261123-01: closed, only the two known maps SAT, section 3bo) and P3 with guarded label breaking on the known negatives (E-261123-02); if both close, the owner chooses between parking nine faces and the C2 (9, 5) remainder. The symmetric route (C3 3+3+3, C2 4 x 2 + 1) ended at genus 4 on the laptop: every per-map uniform symmetric formula at (9, 4) UNSAT-SOLVER (section 3bf), no C3 map at (9, 5) (3bg), the C2 (9, 5) random 10 % UNSAT-SOLVER (3bm; remainder postponed by the owner). Main line since 2026-11-22: P6, the equivelar slice by plain per-map formulas (E-261117-04: the (8, 3) rung with an enrichment control, then the (9, 4) census and plain pass; the (8, 3) rung passed, only the known maps SAT, 3bk; the (9, 4) census has 1071 admissible classes, 3bl; all 1071 plain formulas UNSAT-SOLVER, 3bn; P6 ends at the equivelar slice); no constructive result yet. The week of 2026-11-19: P3-sym power ladder (E-261119-01: discovery passed, refutation undecided, section 3bd), the symmetric nine-face census (E-261119-02, sections 3be-3bh), lemmas (E-261116-09, 3bi), face-transitive genus 7 (E-261119-03, 3bj). The week of 2026-11-18: the deletion sieve E-261118-04 (OPEN-LOW, section 3az), N1b E-261118-01 (section 3ba), P3-sym
 E-261118-02 (rung passed, nine faces UNDERPOWERED, section 3bb). The week of 2026-11-17: N1 (Cayley census, E-261117-01; slice empty, section 3au), N2 (moved chart,
 E-261117-02; gate passed, section 3av), P3 v2 (E-261116-07; no model at eight faces in its budget, parked, section 3aw), the P4 probe (E-261117-03; works at seven faces, nine elements out of reach, section 3ax) and one C3 night (E-261110-04; no nine-face hit in 63.8 core-h, section 3ay);
 (11, 5) one plane-only price probe (E-261118-03: all 20 Aut+ = 2 maps UNSAT-SOLVER, closed for the laptop, section 3bc; E-261116-06 withdrawn); S6 parked after (10, 3) (all 20 normalised formulas
@@ -643,6 +643,19 @@ every shard. 3.43 core-h, ~23.5 min wall (lab run; a stratified first chunk of 9
 plain pipeline recovers both known (8, 3) solids and finds no SAT formula on the equivelar (9, 4) slice. Nothing about
 non-equivelar (9, 4) maps, mirror formulas, non-realizability (no checked proof) or other genera. H-261101-07 stays
 open; no credence move; the lead re-plans. `experiments/E-261117-04-equivelar-price-pilot/CONCLUSION.md`.
+
+## 3bo. E-261123-01 the full cubic (8, 3) census and plain pass (2026-11-23)
+
+**Census: 344084 classes, 42122 admissible** (all 1806 inputs of `extra_graphs(8, 8)` complete; EXACT computation,
+coverage PROVED-1; census controls pass, the (8, 2) census reproduced by the same path). **Plain pass: 42120 of 42122
+admissible classes UNSAT-SOLVER, 2 SAT = Roest-Vigh's and Mizhaev's maps, both realized unaided** (code orientation,
+9 elements, kissat seed 0, cap 60 s, max 2.81 s; 796 classes carry stage A's statuses, 3bk; 0 TIMEOUT, 0 ERROR; pinned
+and convex controls pass on all 30 shard runs). Every one of the 69 extra-edge degree sequences outside the
+equivelar 22222222 is all UNSAT-SOLVER (formula scope, planning only; observed 0 of N, no transferred rate). Step 0:
+two truncated-solid nine-face genus-3 fixtures with eight doubled pairs, EMBEDDED, plain formulas SAT unaided at 10
+elements and bridged (I-261123-02). 10.0 core-h, lab-run. Nothing about non-realizability (no checked proof),
+non-cubic objects, other genera or (9, 4); by the week tree no non-equivelar (9, 4) laptop run (I-261123-03 tried);
+a replay only on owner decision O4. `experiments/E-261123-01-full-8-3-classification/CONCLUSION.md`.
 
 ## 4. What may and may not be claimed
 

@@ -76,3 +76,6 @@ research/12-faced-polyhedron/experiments/E-261123-01-full-8-3-classification/res
 # E-261123-01 chunk 1-2 maps and queues (~20 MB): rebuilt by full83.py split 2, pinned by SHA-256 in chunks.json
 research/12-faced-polyhedron/experiments/E-261123-01-full-8-3-classification/maps/c[1-9].json
 research/12-faced-polyhedron/experiments/E-261123-01-full-8-3-classification/queue_c[1-9].json
+# E-261123-01 chunk 1-2 shard records (~48 MB): units.tsv and units.json (SHA-256 of each file) are committed instead
+research/12-faced-polyhedron/experiments/E-261123-01-full-8-3-classification/results/c[1-9]/*/results.jsonl
+research/12-faced-polyhedron/experiments/E-261123-01-full-8-3-classification/results/c[1-9]/*/progress.jsonl

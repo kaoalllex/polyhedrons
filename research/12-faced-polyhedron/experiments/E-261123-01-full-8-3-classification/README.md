@@ -2,7 +2,9 @@
 id: E-261123-01
 title: The full cubic (8, 3) census and plain pass - formula-scope classification of the eight-face case, gate of non-equivelar (9, 4) strata
 date: 2026-11-23
-status: running
+status: done
+concluded: 2026-11-23
+verdict: FULL-8-3-PLAIN-ONLY-KNOWN-SAT
 direction: [DR19]
 origin: [E-261117-04, E-261103-01, I-261123-02, I-261123-03]
 tests: []
@@ -33,7 +35,14 @@ NUMERICAL). Step 0 registers the two truncated-solid controls at 10 elements (I-
 * Formulas: the stage-A path of E-261117-04 (`p6.py build`, `run.sh`), every admissible class decided or matched to a
   stage-A record by canonical code; K2 (`k2_plain_sample_8_3.py`) measured 0.30 s mean on 240 sampled maps.
 
+## Results
+
+Full cubic (8, 3) census: 344084 classes, 42122 admissible (EXACT computation, coverage PROVED-1). Plain pass: only
+Roest-Vigh's and Mizhaev's maps SAT (both realized), every other admissible class UNSAT-SOLVER (formula scope,
+planning only). Step 0 registered the two truncated-solid fixtures (`fixtures/`). Numbers: `CONCLUSION.md`, STATUS
+3bo.
+
 ## Next
 
-`PLAN.md` committed (pre-registration); step 0, the census pilot and the census are lab jobs after a one-line owner
-permission.
+None from this experiment: the week tree's full-coverage branch (no non-equivelar (9, 4) laptop run; a replay only on
+owner decision O4).
