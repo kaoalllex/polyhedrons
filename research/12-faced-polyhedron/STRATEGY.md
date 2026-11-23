@@ -7,6 +7,10 @@ orders the work under this strategy; `STATUS.md` owns the numbers; `SPEC.md` own
 
 * **Focus (owner, 2026-11-12): one constructive target at a time, each at least as significant as the 2026
   eight-face objects (owner's filter).**
+  * **Parked (owner, 2026-11-23, decision O5): both gates below closed (E-261123-01, STATUS 3bo; E-261123-02, 3bp),
+    so nine faces is parked and the project consolidates; the next target and the consolidation plan come from the
+    next lead review. Parked, not refuted; the C2 (9, 5) remainder stays deferred.** Until then the text below records
+    the nine-face focus as it stood.
   * **First (owner, 2026-11-16b, confirmed 2026-11-17, -18, -19, -22 and -23): S1, nine mutually adjacent faces with
     the genus free.** The symmetric route ends at genus 4 on the laptop (2026-11-22), and P6 ends at the equivelar
     slice: all 1071 admissible equivelar (9, 4) plain formulas are UNSAT-SOLVER (E-261117-04). Two gates decide whether
@@ -155,3 +159,6 @@ orders the work under this strategy; `STATUS.md` owns the numbers; `SPEC.md` own
 * 2026-11-23 (owner's approval of `reviews/strategy-review-2026-11-23-final.md`, cycle step 3): nine faces stay first
   behind two gates (the full (8, 3) rung; P3 with guarded label breaking on the known negatives); P6 ends at the
   equivelar slice; nine-face credence 0.35 -> 0.28. Stance, S0 parking and the side track unchanged.
+* 2026-11-23 (owner, decision O5, after E-261123-02): both nine-face gates closed (only the two known (8, 3) maps SAT;
+  no (8, 30) cube decided by P3 with guarded label breaking), so nine faces is parked and the project consolidates;
+  the C2 (9, 5) remainder stays deferred. The next lead review sets the consolidation plan and the next target.

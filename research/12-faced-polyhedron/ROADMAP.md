@@ -5,7 +5,8 @@ mutually adjacent faces (S1, genus free) first. The symmetric route (C3 3+3+3, C
 laptop (E-261119-02; the C2 (9, 5) remainder postponed by the owner, parity with the paper), and P6 ends at the
 equivelar slice (E-261117-04: all 1071 admissible equivelar (9, 4) plain formulas UNSAT-SOLVER). Two gates decide
 whether nine faces keeps a laptop route: the full (8, 3) rung (E-261123-01) and P3 with guarded label breaking on the
-known negatives (E-261123-02); both closed (STATUS 3bo, 3bp), owner decision O5. No nine-plane sampling night without a measured rate one rung below
+known negatives (E-261123-02); both closed (STATUS 3bo, 3bp); owner decision O5 (2026-11-23): nine faces parked,
+consolidation next (planned by the lead review). No nine-plane sampling night without a measured rate one rung below
 (E-261110-04: no hit, STATUS 3ay). Mirror families only by plain formulas. (11, 5): closed for the laptop
 (E-261118-03). S6 parked after (10, 3), its replay deferred with the note (E-261116-08). (10, 4): all 1117 admissible
 maps UNSAT-SOLVER, replay parked (I-261116-02). The S0 price probe is withdrawn. The significance filter excludes
@@ -159,7 +160,7 @@ records an aggregate elapsed budget and the stop reason. Success is only `--all-
    review 2026-11-22 point 13); E-261117-04 `tests:` emptied; a nine-face hypothesis file (credence 0.28) takes the
    nine-face links. Lab: Sonnet, medium / Codex gpt-6.1-sol, medium.
 
-Owner decision O5 (no lab item): if both gates close, park nine faces and consolidate, or run the C2 (9, 5) remainder
+Owner decision O5 (no lab item; **decided 2026-11-23: park nine faces and consolidate**): if both gates close, park nine faces and consolidate, or run the C2 (9, 5) remainder
 (~122 core-h, two nights).
 
 Deferred: the C2 (9, 5) remainder (O5) and parity (paper); plain formulas on the symmetric (9, 4) maps (on the 790

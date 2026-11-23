@@ -26,6 +26,9 @@ Weakening of the (9, 3) case is recorded in H-261101-07 (decided UNSAT-VERIFIED 
 * E-261119-03 (STATUS 3bj): no admissible face-transitive nine-face map at genus 7.
 * E-261123-01 (STATUS 3bo): the full cubic (8, 3) census leaves only the two known maps SAT; no non-equivelar (9, 4)
   laptop run follows from the gate (owner decision O4 only).
+* E-261123-02 (STATUS 3bp): P3 with guarded label breaking decided no (8, 30) cube at 225 s; parked, no nine-face
+  formula run. Both gates closed; the owner parked nine faces on 2026-11-23 (O5). Status stays open, credence
+  unchanged (the lead re-scores it).
 
 No UNSAT-SOLVER entry is a negative result (SPEC §4); credence history in `ROADMAP.md`.
 
