@@ -153,7 +153,7 @@ records an aggregate elapsed budget and the stop reason. Success is only `--all-
    formulas), with census coverage, encoding soundness, L1 and proof provenance; for degree <= 4 the claim reads only
    "admits a cubic resolution of one of the two map types". Default skipped. Lab: Sonnet, medium / Codex
    gpt-6.1-sol, medium.
-4. **Ledger fixes** (no compute, with item 1's conclusion): H-261101-07 -> weakened (genera 2-3, formula scope; final
+4. **Ledger fixes** (**done 2026-11-23**: H-261101-07 weakened, E-261117-04 `tests:` emptied, H-261123-01 created and linked from E-261119-02, -03 and E-261123-01; `trace.py` 0 errors; no compute) (no compute, with item 1's conclusion): H-261101-07 -> weakened (genera 2-3, formula scope; final
    review 2026-11-22 point 13); E-261117-04 `tests:` emptied; a nine-face hypothesis file (credence 0.28) takes the
    nine-face links. Lab: Sonnet, medium / Codex gpt-6.1-sol, medium.
 

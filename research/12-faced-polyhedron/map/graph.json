@@ -2224,7 +2224,7 @@
    "id": "H-261101-07",
    "kind": "hypothesis",
    "title": "Maximal face-neighbourly cubic polyhedra with few doubled pairs exist for genus 2-5",
-   "status": "open",
+   "status": "weakened",
    "date": "2026-11-01",
    "concluded": "",
    "path": "hypotheses/H-261101-07-maximal-face-neighbourly-exist.md",
@@ -2432,6 +2432,18 @@
    "date": "2026-11-12",
    "concluded": "",
    "path": "hypotheses/H-261112-01-ninth-plane-s1.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261123-01",
+   "kind": "hypothesis",
+   "title": "Nine mutually adjacent faces (S1, genus 4 or higher) exist as an embedded polyhedron",
+   "status": "open",
+   "date": "2026-11-23",
+   "concluded": "",
+   "path": "hypotheses/H-261123-01-nine-mutually-adjacent-faces.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -6970,11 +6982,6 @@
   },
   {
    "from": "E-261117-04",
-   "to": "H-261101-07",
-   "kind": "tests"
-  },
-  {
-   "from": "E-261117-04",
    "to": "I-261123-02",
    "kind": "origin"
   },
@@ -7032,6 +7039,21 @@
    "from": "E-261119-01",
    "to": "I-261123-01",
    "kind": "origin"
+  },
+  {
+   "from": "E-261119-02",
+   "to": "H-261123-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261119-03",
+   "to": "H-261123-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261123-01",
+   "to": "H-261123-01",
+   "kind": "tests"
   },
   {
    "from": "FD2",
@@ -7151,6 +7173,11 @@
   {
    "from": "H-261101-07",
    "to": "H-261110-03",
+   "kind": "origin"
+  },
+  {
+   "from": "H-261101-07",
+   "to": "H-261123-01",
    "kind": "origin"
   },
   {
@@ -8911,6 +8938,11 @@
   {
    "from": "owner",
    "to": "H-261103-03",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "H-261123-01",
    "kind": "origin"
   },
   {

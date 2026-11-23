@@ -7,7 +7,7 @@ concluded: 2026-11-22
 verdict: EQUIVELAR-9-4-PLAIN-ALL-UNSAT-SOLVER
 direction: [DR19]
 origin: [I-261101-15, E-261103-01]
-tests: [H-261101-07]
+tests: []
 produces: []
 preregistered: true
 ---
