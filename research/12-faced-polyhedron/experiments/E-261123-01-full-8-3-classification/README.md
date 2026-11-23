@@ -2,7 +2,7 @@
 id: E-261123-01
 title: The full cubic (8, 3) census and plain pass - formula-scope classification of the eight-face case, gate of non-equivelar (9, 4) strata
 date: 2026-11-23
-status: planned
+status: running
 direction: [DR19]
 origin: [E-261117-04, E-261103-01, I-261123-02, I-261123-03]
 tests: []
@@ -35,4 +35,5 @@ NUMERICAL). Step 0 registers the two truncated-solid controls at 10 elements (I-
 
 ## Next
 
-The PLAN (lab session, Opus high / Codex gpt-6-astra high).
+`PLAN.md` committed (pre-registration); step 0, the census pilot and the census are lab jobs after a one-line owner
+permission.
