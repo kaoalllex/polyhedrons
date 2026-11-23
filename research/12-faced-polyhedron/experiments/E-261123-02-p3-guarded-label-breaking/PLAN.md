@@ -96,3 +96,11 @@ Pre-registration (`PROTOCOL.md` §2). Week item 2 of the lead review 2026-11-23 
   stay in `combinatorial.json` as `survivors_m_v`. A second stage-A failure parks the experiment.
 * Power with the M key (EXACT, the counts above): every map keeps exactly |Aut(M)| labellings, 192 and 1440 on the
   admissible (8, 2) classes. Revised prediction P2 (all 16 (8, 30) cubes INFEASIBLE): ~20 %; P3 and P4 unchanged.
+
+### 2026-11-23: stage A passed with the M key, pilot recorded; no change
+
+* Stage A (`results/controls/`, 73 s wall on eight processes): all PASS. Check B (96, 4, 0); encoding = predicate on
+  3692 labellings; survivors (M key) record 51 4, Roest-Vigh 128, Mizhaev 32, (8, 2) classes 192 and 1440; all 12
+  pinned units as expected; L1 (7, 21) OPTIMAL in 14.0 s, GP-valid, `decode`d to K7.
+* Pilot (`results/pilot/<rung>/0/`, cubes 0 and 8 of each rung at 60 s, 0.07 core-h): all four UNKNOWN at the cap, build
+  0.3-1.1 s. Gate passed (the cap binds); B1 runs as registered.
