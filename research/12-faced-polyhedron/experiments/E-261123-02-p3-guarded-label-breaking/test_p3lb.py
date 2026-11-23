@@ -35,13 +35,14 @@ class LabelBreaking(unittest.TestCase):
         self.assertEqual(len(L), 96)
         self.assertEqual(sum(p3lb.survives(M, V, p, vertex_word=False) for p in L), 4)
         self.assertEqual(sum(p3lb.survives(M, V, p, guarded=False, vertex_word=False) for p in L), 0)
-        self.assertEqual(sum(p3lb.survives(M, V, p) for p in L), 4)
+        self.assertEqual(sum(p3lb.survives(M, V, p, vertex_word=True) for p in L), 4)
 
     def test_encoding_matches_predicate(self):
         links = record_51(); M, V = p3lb.mult(links, 8), p3lb.verts(links, 8)
         rng = random.Random(2)
         sample = list(p3lb.sorted_labellings(M)) + [rng.sample(range(8), 8) for _ in range(50)]
-        self.assertTrue(all(p3lb.encoding_agrees(M, V, p) for p in sample))
+        for vw in (False, True):
+            self.assertTrue(all(p3lb.encoding_agrees(M, V, p, vw) for p in sample))
 
     def test_canonical_survives_and_relabel(self):
         links = {i: c for i, c in enumerate(record_51())}

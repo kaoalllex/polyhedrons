@@ -78,3 +78,21 @@ Pre-registration (`PROTOCOL.md` §2). Week item 2 of the lead review 2026-11-23 
   ROADMAP row done or parked with the cause; I-261123-01 tried; the tree's next step in the week plan.
 
 ## Amendments
+
+### 2026-11-23, amendment 1: stage A failed on L1 with the M + V key; one repair, the key is the M word (owner)
+
+* Stage A, first run (`results/controls_mv_key_failed/`, 1266 s wall on eight processes, at most 0.35 core-h): every
+  check passed except L1. Check B reproduced (96, 4, 0); encoding = predicate on 2020 labellings; survivors
+  (M + V key) record 51 4, Roest-Vigh 32, Mizhaev 32, (8, 2) classes 8 and 48; all 12 pinned units as expected (four
+  canonical OPTIMAL with m, v matching and `EMBEDDED`, four failing labellings INFEASIBLE, their four pairs without
+  breaking OPTIMAL). L1 (7, 21) unpinned: UNKNOWN at its 1200 s cap.
+* Cause (session diagnostics, one seed, not ledger evidence): not an encoding bug. Szilassi's planes pinned in their
+  canonical labelling with the M + V key are OPTIMAL in 0.1 s with m and v matching; a failing labelling is INFEASIBLE,
+  OPTIMAL without breaking. Unpinned (7, 21): the M-only key OPTIMAL in 14 s, the M + V key UNKNOWN at 60 s. The K7
+  map keeps 5040 of 5040 labellings under M and 84 under M + V: the vertex word removes the solver's easy models.
+  The PLAN's line "all M = 1, so the breaking only adds its m, v links there" was wrong for the M + V key.
+* Repair (the one the PLAN allows; owner's choice, 2026-11-23): `VERTEX_WORD = False`, so the key is the review's M
+  word (same guard, proof, rungs, caps, kill rule). Stage A reruns in full into `results/controls/`; the M + V counts
+  stay in `combinatorial.json` as `survivors_m_v`. A second stage-A failure parks the experiment.
+* Power with the M key (EXACT, the counts above): every map keeps exactly |Aut(M)| labellings, 192 and 1440 on the
+  admissible (8, 2) classes. Revised prediction P2 (all 16 (8, 30) cubes INFEASIBLE): ~20 %; P3 and P4 unchanged.

@@ -1,7 +1,7 @@
 """E-261123-02: P3 (E-261116-07 `p3.py`, imported unchanged) with guarded face-label symmetry breaking (I-261123-01).
 
-Key of a labelling: the upper-triangle word of the pair-multiplicity matrix m (row-major), then the vertex word v
-over the sorted triples (lexicographic). Constraints: face sizes non-increasing in the label; for each adjacent
+Key of a labelling: the upper-triangle word of the pair-multiplicity matrix m (row-major); with vertex_word also the
+vertex word v over the sorted triples (off since amendment 1). Constraints: face sizes non-increasing in the label; for each adjacent
 position a with size_a == size_{a+1} (the guard): key <=lex the key after swapping labels a and a+1. In the formula
 m_jk = (ends on line L_jk) / 2 and v_t = end bit of the first line at P_t (every ALLOWED pattern has 0 or 3 ends).
 The pure-Python predicate `survives` is written independently of the CP-SAT encoding `breaking`.
@@ -31,6 +31,7 @@ STAGE_A = ROOT / 'experiments/E-261117-04-equivelar-price-pilot/maps/stageA.json
 CENSUS_8_2 = ROOT / 'experiments/E-261123-01-full-8-3-classification/results/census_8_2/admissible_8_2.json'
 FIXTURES_9 = ROOT / 'experiments/E-261123-01-full-8-3-classification/fixtures'
 RECORD_51 = '3a9473fb2027279ce6a470c3b22f53c9735dd28b24004d0a68e37b4c4263a211'
+VERTEX_WORD = False   # amendment 1: the M + V key failed the unpinned (7, 21) control; the key is the M word
 
 
 # ----------------------------------------------------------------------------- pure-Python side
@@ -52,7 +53,7 @@ def verts(links, F):
     return V
 
 
-def key(M, V, p, vertex_word=True):
+def key(M, V, p, vertex_word=VERTEX_WORD):
     """Key of the labelling p (new label a = old face p[a])."""
     F = len(p)
     w = [M[p[a]][p[b]] for a, b in itertools.combinations(range(F), 2)]
@@ -61,7 +62,7 @@ def key(M, V, p, vertex_word=True):
     return w
 
 
-def survives(M, V, p, guarded=True, vertex_word=True):
+def survives(M, V, p, guarded=True, vertex_word=VERTEX_WORD):
     F = len(p)
     size = [sum(M[x]) for x in p]
     if any(size[a] < size[a + 1] for a in range(F - 1)):
@@ -110,7 +111,7 @@ def lex_leq(model, xs, ys, guard):
         e = nxt
 
 
-def breaking(model, m, v, F, vertex_word=True):
+def breaking(model, m, v, F, vertex_word=VERTEX_WORD):
     """Size order and guarded adjacent-swap lex constraints on m[(a, b)] (a < b) and v[(a, b, c)] (sorted)."""
     pair = lambda a, b: m[(a, b) if a < b else (b, a)]
     size = [sum(pair(a, b) for b in range(F) if b != a) for a in range(F)]
@@ -132,7 +133,7 @@ def breaking(model, m, v, F, vertex_word=True):
         lex_leq(model, xs, ys, g)
 
 
-def add_breaking(f, vertex_word=True):
+def add_breaking(f, vertex_word=VERTEX_WORD):
     """Multiplicity and vertex variables from the end bits of a p3.Formula, then `breaking`."""
     F, model = f.F, f.model
     f.m = {}
@@ -164,15 +165,15 @@ def solve(f, seconds, seed=0, workers=1):
     return out
 
 
-def encoding_agrees(M, V, p):
+def encoding_agrees(M, V, p, vertex_word=VERTEX_WORD):
     """CP-SAT feasibility of `breaking` with m, v fixed to the labelling p (constants)."""
     F = len(p)
     model = cp_model.CpModel()
     m = {(a, b): model.NewConstant(M[p[a]][p[b]]) for a, b in itertools.combinations(range(F), 2)}
     v = {t: model.NewConstant(int(tuple(sorted(p[i] for i in t)) in V)) for t in itertools.combinations(range(F), 3)}
-    breaking(model, m, v, F)
+    breaking(model, m, v, F, vertex_word)
     solver = cp_model.CpSolver(); solver.parameters.num_workers = 1
-    return (solver.Solve(model) in (cp_model.OPTIMAL, cp_model.FEASIBLE)) == survives(M, V, p)
+    return (solver.Solve(model) in (cp_model.OPTIMAL, cp_model.FEASIBLE)) == survives(M, V, p, vertex_word=vertex_word)
 
 
 # ----------------------------------------------------------------------------- controls
@@ -195,6 +196,7 @@ def combinatorial(seed=2611230201, n_random=200):
         surv = [p for p in L if survives(M, V, p)]
         row = dict(name=name, F=F, sizes=[sum(r) for r in M], size_sorted=len(L), survivors=len(surv),
                    survivors_m_only=sum(survives(M, V, p, vertex_word=False) for p in L),
+                   survivors_m_v=sum(survives(M, V, p, vertex_word=True) for p in L),
                    survivors_m_only_unguarded=sum(survives(M, V, p, guarded=False, vertex_word=False) for p in L))
         sample = surv + [rng.sample(range(F), F) for _ in range(n_random)] + rng.sample(L, min(n_random, len(L)))
         row['encoding_checked'] = len(sample)
