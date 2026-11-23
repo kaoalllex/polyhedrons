@@ -2,7 +2,7 @@
 id: E-261123-02
 title: P3 with guarded face-label symmetry breaking - refutation rungs on the known negatives (8, 30) and (9, 39)
 date: 2026-11-23
-status: planned
+status: running
 direction: [DR19]
 origin: [E-261116-07, I-261123-01]
 tests: []
@@ -32,4 +32,6 @@ priced (8, 36) unaided-recovery test, and only after that a (9, 45) price; any U
 
 ## Next
 
-The PLAN (lab session, Opus high / Codex gpt-6-astra high), after week item 1 or between its runs.
+Pre-registered 2026-11-23 (`PLAN.md`, `p3lb.py`, `test_p3lb.py`, `run.sh`): key = multiplicity word then vertex word
+(owner's deviation from the review text). Stage A and the pilot in the session, then B1 (8, 30) and, after a clean
+B1, B2 (9, 39) as lab jobs on 8 cores.
