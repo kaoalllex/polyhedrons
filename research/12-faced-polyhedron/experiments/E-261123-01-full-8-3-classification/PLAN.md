@@ -90,5 +90,5 @@ Pre-registration (2026-11-23), at most 80 lines; amendments at the end.
 **Amendment 2 (2026-11-23, after chunk 0, before chunk 1): the lean table.** Chunks 1-2 write ~48 MB of shard
 records, above the 20 MB rule, so `full83.py table` (reporting only; no unit, formula or status changes) commits
 `results/<queue>/units.tsv` (index, canonical SHA-256, status, solver seconds, formula SHA-256) and `units.json` (the
-SHA-256 of every shard `results.jsonl` and `progress.jsonl`); those files are git-ignored for chunks 1-9 and leave the
-checkout through `overnight/move_raw.py`. Unit tests unchanged (8 OK).
+SHA-256 of every shard `results.jsonl` and `progress.jsonl`); those files are git-ignored for chunks 1-9 and stay in
+the checkout as the only full copy (`overnight/move_raw.py` moves only `attempt_*/` output). Unit tests unchanged (8 OK).

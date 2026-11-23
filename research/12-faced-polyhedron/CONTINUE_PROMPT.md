@@ -17,7 +17,7 @@ Use the handover below and follow `PROTOCOL.md` §8 to choose and carry out the 
   the two known maps SAT, so the tree's full-coverage branch applies (no non-equivelar (9, 4) laptop run, I-261123-03
   tried; item 3 only on the owner's O4). Step 0 fixtures in `experiments/E-261123-01-full-8-3-classification/fixtures/`.
 * Next: item 4 (ledger fixes, no compute), then item 2, E-261123-02 (P3 with guarded label breaking; I-261123-01):
-  PLAN first (skill `experiment-start`). Run `python3 overnight/move_raw.py` once no run is in flight (E-261123-01
-  chunk 1-2 `results.jsonl` / `progress.jsonl` are git-ignored, hashed in `results/c*/units.json`).
+  PLAN first (skill `experiment-start`). E-261123-01 chunk 1-2 `results.jsonl` / `progress.jsonl` (~48 MB) and
+  `results/census_8_3/admissible_8_3.json` (35 MB) are git-ignored, hashed in `units.json` / `census.json`; keep them.
 * Review session checks (not ledger evidence): `reviews/strategy-review-2026-11-23-checks/` (K1 census split, K2 timing).
 * For the lead: none.
