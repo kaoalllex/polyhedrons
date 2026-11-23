@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-11-23T06:50:32.224343+00:00",
+  "commit": "f41cdbcabe83131ec835b6d52132ecdbe3f101b4",
+  "branch": "lab/2026-11-23",
+  "dirty": true,
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "cpu_count": 14,
+  "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "workers": 1,
+  "n": 8,
+  "genus": 3,
+  "seconds": 600.0,
+  "stride": 1,
+  "offset": 0,
+  "sources": {
+    "enum_multi.c": "be85cb9718507a830c0548a9be72943f6349052f9f12cd93ba542a28cf2ebd65",
+    "census.py": "e32506f5fa372024ee0321ece9e691be05f02eee0973db976778065bebf6500f",
+    "strategy-review-2026-11-03-flipwalk.py": "776929dd795c25811b46996f55151051b92c96586e70cf10f90b42a62d548c27"
+  },
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "exit_status": 0,
+  "finished_utc": "2026-11-23T06:51:59.254271+00:00",
+  "wall_seconds": 87.0296634999977,
+  "core_hours": 0.024174906527777137,
+  "files": {
+    "progress.txt": "8360e559e07d9830a41c08b94fda1ec4c883066fd425f6268c428b4abb98bd1f",
+    "maps_8_3.json": "7dd4cb202e0ce9c26ee227f4d1dd1652eb7c323db3d13c46a3a9437132faafd8",
+    "pip-freeze.txt": "a91461cd51d397f75bfe3bcb6a64469488feb9b4c3f1bd8f57882342b6abcac1",
+    "enum_multi": "d1cf8a78f2f3369adb8024a9311509c190c77f27fac694cc4eacf3dc2aa10d34",
+    "graphs.txt": "6ab2557ea6b60c2abd043acc276c5a093f3919df6016971874103fbc26608371",
+    "raw.jsonl": "c4e8725f1801941b4cc424908ebd49d6ab916c158b16ee57c789b27e4a687ec0"
+  }
+}

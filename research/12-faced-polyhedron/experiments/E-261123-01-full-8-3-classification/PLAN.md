@@ -75,3 +75,14 @@ Pre-registration (2026-11-23), at most 80 lines; amendments at the end.
   per-stratum table and the realized objects; the row to done or blocked; week item 4 rides with the conclusion.
 
 ## Amendments
+
+**Amendment 1 (2026-11-23, after step 0 and the census; no formula compute yet): pilot record.**
+* Step 0 passed (`results/step0/summary.json`): both fixtures bare PASS, (26, 39, 9, -4), pairs 23 / 8 / 5, 0 pinned
+  violations, unpinned SAT (0.07 s, 0.13 s) with a checked model; the hinge bridge recovered both (bare PASS,
+  `--all-pairs` rc 1 by design). The (8, 2) census by the same path reproduced E-261103-01 record for record.
+* Deviation (owner, 2026-11-23: "run the pilot at maximum"): the census dispatcher (9 workers) started while slice s00
+  ran alone, before s00's gate was read. The gate held: s00 complete in 74 s, projection ~1.2 core-h and ~8 min wall.
+* Census: 1806 of 1806 inputs complete in their slices (no retry), 4810 core-s, 9.6 min wall on 10 cores; 344084
+  classes, 42122 admissible; every census control passed; unit records pruned. Build: every build control passed,
+  796 stage-A records matched (794 UNSAT-SOLVER, 2 SAT), 41326 new classes, chunk 0 = 2095 units. The laptop ran on
+  battery (the owner watches it).

@@ -1,0 +1,109 @@
+{
+  "roest_vigh": {
+    "fixture": "experiments/E-261123-01-full-8-3-classification/fixtures/roest_vigh_9.json",
+    "fixture_sha256": "7e739a0f0e0a506bdcf72ef45ae2f107088d8102e6316c26a2c2ed760febfa7c",
+    "built": {
+      "EMBEDDED": true,
+      "PASS": true,
+      "V_E_F_chi": [
+        26,
+        39,
+        9,
+        -4
+      ],
+      "all_pairs_adjacent": false
+    },
+    "pairs": {
+      "single": 23,
+      "double": 8,
+      "absent": 5
+    },
+    "pinned_violations": 0,
+    "solve": {
+      "status": "SAT",
+      "seconds": 0.07477441700757481,
+      "budget_seconds": 60,
+      "budget_fraction": 0.0012462402834595803,
+      "ended_by": "completed",
+      "variables": 7603,
+      "clauses": 77862,
+      "cnf_sha256": "346d39cb5bcba34c3d756eff4a70073637512cdfc52e2e09c5eb5efd427a6251",
+      "solver_children_maxrss": 19595264,
+      "model_checked": true
+    },
+    "bridge": {
+      "stages": {
+        "hinge": true
+      },
+      "candidate": "research/12-faced-polyhedron/experiments/E-261123-01-full-8-3-classification/results/step0/roest_vigh.candidate.json",
+      "all_pairs_rc": 1,
+      "bridged": {
+        "EMBEDDED": true,
+        "PASS": true,
+        "V_E_F_chi": [
+          26,
+          39,
+          9,
+          -4
+        ],
+        "all_pairs_adjacent": false
+      }
+    },
+    "control_pass": true,
+    "bridge_recovered": true
+  },
+  "mizhaev": {
+    "fixture": "experiments/E-261123-01-full-8-3-classification/fixtures/mizhaev_9.json",
+    "fixture_sha256": "67232658ce19c611fe99f231752f02ea3de76cff924de5114123d6a04e4f9d96",
+    "built": {
+      "EMBEDDED": true,
+      "PASS": true,
+      "V_E_F_chi": [
+        26,
+        39,
+        9,
+        -4
+      ],
+      "all_pairs_adjacent": false
+    },
+    "pairs": {
+      "single": 23,
+      "double": 8,
+      "absent": 5
+    },
+    "pinned_violations": 0,
+    "solve": {
+      "status": "SAT",
+      "seconds": 0.1314992920088116,
+      "budget_seconds": 60,
+      "budget_fraction": 0.0021916548668135267,
+      "ended_by": "completed",
+      "variables": 7612,
+      "clauses": 77898,
+      "cnf_sha256": "00c29213b79f93f2b9b712d52a68ccabf844568a6b646519498c1fab332115fe",
+      "solver_children_maxrss": 77709312,
+      "model_checked": true
+    },
+    "bridge": {
+      "stages": {
+        "hinge": true
+      },
+      "candidate": "research/12-faced-polyhedron/experiments/E-261123-01-full-8-3-classification/results/step0/mizhaev.candidate.json",
+      "all_pairs_rc": 1,
+      "bridged": {
+        "EMBEDDED": true,
+        "PASS": true,
+        "V_E_F_chi": [
+          26,
+          39,
+          9,
+          -4
+        ],
+        "all_pairs_adjacent": false
+      }
+    },
+    "control_pass": true,
+    "bridge_recovered": true
+  },
+  "step0_pass": true
+}
