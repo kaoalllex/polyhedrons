@@ -1837,6 +1837,22 @@ window.GRAPH = {
    "conclusion": "Verdict for the direction: UNDERPOWERED@1.0 core-h (B1, 16 cubes at 225 s, one seed); configuration parked, not refuted."
   },
   {
+   "id": "E-261202-01",
+   "kind": "experiment",
+   "title": "S1 at (8, 4) on the C4 and free Klein-four map slices by plain formulas, and the known arrangements at E >= 42",
+   "status": "running",
+   "date": "2026-12-02",
+   "concluded": "",
+   "path": "experiments/E-261202-01-8-4-symmetric-slices/README.md",
+   "direction": [
+    "DR19",
+    "DR12"
+   ],
+   "verdict": "",
+   "preregistered": "true",
+   "conclusion": ""
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
@@ -6819,6 +6835,11 @@ window.GRAPH = {
   },
   {
    "from": "E-261113-03",
+   "to": "E-261202-01",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261113-03",
    "to": "H-261112-01",
    "kind": "tests"
   },
@@ -7114,7 +7135,17 @@ window.GRAPH = {
   },
   {
    "from": "E-261123-01",
+   "to": "E-261202-01",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261123-01",
    "to": "H-261123-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261202-01",
+   "to": "H-261202-01",
    "kind": "tests"
   },
   {
@@ -8518,6 +8549,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261202-02",
+   "to": "E-261202-01",
+   "kind": "origin"
+  },
+  {
    "from": "L:abs1996",
    "to": "E-261029-01",
    "kind": "origin"
@@ -8665,6 +8701,11 @@ window.GRAPH = {
   {
    "from": "L:mizhaev2026",
    "to": "I-261110-01",
+   "kind": "origin"
+  },
+  {
+   "from": "L:mizhaev2026b",
+   "to": "E-261202-01",
    "kind": "origin"
   },
   {
