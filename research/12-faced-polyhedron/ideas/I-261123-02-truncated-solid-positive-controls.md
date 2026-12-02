@@ -2,7 +2,7 @@
 id: I-261123-02
 title: An unaided positive control at every new element count - truncate a convex vertex of a known solid
 date: 2026-11-23
-status: open
+status: tried
 direction: [DR19]
 origin: [I-261101-20, E-261117-04]
 ---
@@ -29,3 +29,7 @@ Done as a session check in the cross-review of 2026-11-23 (check A): Roest-Vigh 
 model, both bridged to embedded files. Not ledger evidence until E-261123-01 step 0 registers them as fixtures.
 
 Source: `reviews/strategy-review-2026-11-23.md` §5 N2, `-codex.md` check A, `-final.md` points 1-2 (owner-approved 2026-11-23).
+
+## Outcome
+
+Tried 2026-11-23: E-261123-01 step 0 registered both fixtures (STATUS 3bo); they serve later nine-face runs.

@@ -1,7 +1,7 @@
 # Status ledger (single source of truth for "where are we")
 
-As of **2026-11-23** (E-261119-01, E-261116-09, E-261119-03 and E-261119-02 concluded; owner's approval of the final lead review `reviews/strategy-review-2026-11-22-final.md`, 2026-11-22; E-261117-04 concluded; owner's approval of the final lead review `reviews/strategy-review-2026-11-23-final.md`, 2026-11-23). The latest
-registered result is E-261117-04 stage C (the plain formulas of all 1071 admissible equivelar (9, 4) classes UNSAT-SOLVER; section 3bn); results are listed newest last in section 3, chronology in
+As of **2026-12-02** (E-261119-01, E-261116-09, E-261119-03 and E-261119-02 concluded; owner's approval of the final lead review `reviews/strategy-review-2026-11-22-final.md`, 2026-11-22; E-261117-04 concluded; owner's approval of the final lead review `reviews/strategy-review-2026-11-23-final.md`, 2026-11-23; E-261123-01 and E-261123-02 concluded; owner decision O5: nine faces parked; owner's approval of the final lead review `reviews/strategy-review-2026-12-02-final.md`, 2026-12-02: next target (8, 4)). The latest
+registered result is E-261123-02 (P3 with guarded label breaking: 0 of 16 (8, 30) cubes decided at 225 s, parked; section 3bp); results are listed newest last in section 3, chronology in
 `experiment-log.md`, decisions in the `STRATEGY.md` log and the dated reviews. Definitions and labels: `SPEC.md`; current
 target: `STRATEGY.md`; next steps: `ROADMAP.md`. This file owns results and verdicts.
 
@@ -14,8 +14,8 @@ and orbit checks (`reviews/dialogue-2026-11-16-strategy-checks/`) are session ch
 
 ## 0. State in one paragraph
 
-**Focus since 2026-11-23 (`STRATEGY.md` §1, owner): one constructive target at a time on the laptop**: nine
-mutually adjacent faces (S1, genus free) first, behind two gates (lead review 2026-11-23, final): the full (8, 3) rung (E-261123-01) and P3 with guarded label breaking on the known negatives (E-261123-02); if both close, the owner chooses between parking nine faces and the C2 (9, 5) remainder. The symmetric route (C3 3+3+3, C2 4 x 2 + 1) ended at genus 4 on the laptop: every per-map uniform symmetric formula at (9, 4) UNSAT-SOLVER (section 3bf), no C3 map at (9, 5) (3bg), the C2 (9, 5) random 10 % UNSAT-SOLVER (3bm; remainder postponed by the owner). Main line since 2026-11-22: P6, the equivelar slice by plain per-map formulas (E-261117-04: the (8, 3) rung with an enrichment control, then the (9, 4) census and plain pass; the (8, 3) rung passed, only the known maps SAT, 3bk; the (9, 4) census has 1071 admissible classes, 3bl; all 1071 plain formulas UNSAT-SOLVER, 3bn; P6 ends at the equivelar slice); no constructive result yet. The week of 2026-11-19: P3-sym power ladder (E-261119-01: discovery passed, refutation undecided, section 3bd), the symmetric nine-face census (E-261119-02, sections 3be-3bh), lemmas (E-261116-09, 3bi), face-transitive genus 7 (E-261119-03, 3bj). The week of 2026-11-18: the deletion sieve E-261118-04 (OPEN-LOW, section 3az), N1b E-261118-01 (section 3ba), P3-sym
+**Focus since 2026-12-02 (`STRATEGY.md` §1, owner): S1 at eight faces and genus 4, (8, 4)**, outside Mizhaev's Theorem 1 (section 6), by the complete C4 and free Klein-four map slices and the two known arrangements (week item 1, E-261202-01, planned); a negative parks it on these slices and the project pauses. **From 2026-11-16 until O5 (2026-11-23) the focus was** nine
+mutually adjacent faces (S1, genus free), behind two gates (lead review 2026-11-23, final): the full (8, 3) rung (E-261123-01: closed, only the two known maps SAT, section 3bo) and P3 with guarded label breaking on the known negatives (E-261123-02: parked, no (8, 30) cube decided, section 3bp); both gates are closed and the owner parked nine faces to consolidate (O5, 2026-11-23); the lead review of 2026-12-02 planned it. The symmetric route (C3 3+3+3, C2 4 x 2 + 1) ended at genus 4 on the laptop: every per-map uniform symmetric formula at (9, 4) UNSAT-SOLVER (section 3bf), no C3 map at (9, 5) (3bg), the C2 (9, 5) random 10 % UNSAT-SOLVER (3bm; remainder postponed by the owner). Main line since 2026-11-22: P6, the equivelar slice by plain per-map formulas (E-261117-04: the (8, 3) rung with an enrichment control, then the (9, 4) census and plain pass; the (8, 3) rung passed, only the known maps SAT, 3bk; the (9, 4) census has 1071 admissible classes, 3bl; all 1071 plain formulas UNSAT-SOLVER, 3bn; P6 ends at the equivelar slice); no constructive result yet. The week of 2026-11-19: P3-sym power ladder (E-261119-01: discovery passed, refutation undecided, section 3bd), the symmetric nine-face census (E-261119-02, sections 3be-3bh), lemmas (E-261116-09, 3bi), face-transitive genus 7 (E-261119-03, 3bj). The week of 2026-11-18: the deletion sieve E-261118-04 (OPEN-LOW, section 3az), N1b E-261118-01 (section 3ba), P3-sym
 E-261118-02 (rung passed, nine faces UNDERPOWERED, section 3bb). The week of 2026-11-17: N1 (Cayley census, E-261117-01; slice empty, section 3au), N2 (moved chart,
 E-261117-02; gate passed, section 3av), P3 v2 (E-261116-07; no model at eight faces in its budget, parked, section 3aw), the P4 probe (E-261117-03; works at seven faces, nine elements out of reach, section 3ax) and one C3 night (E-261110-04; no nine-face hit in 63.8 core-h, section 3ay);
 (11, 5) one plane-only price probe (E-261118-03: all 20 Aut+ = 2 maps UNSAT-SOLVER, closed for the laptop, section 3bc; E-261116-06 withdrawn); S6 parked after (10, 3) (all 20 normalised formulas
@@ -644,6 +644,31 @@ plain pipeline recovers both known (8, 3) solids and finds no SAT formula on the
 non-equivelar (9, 4) maps, mirror formulas, non-realizability (no checked proof) or other genera. H-261101-07 stays
 open; no credence move; the lead re-plans. `experiments/E-261117-04-equivelar-price-pilot/CONCLUSION.md`.
 
+## 3bo. E-261123-01 the full cubic (8, 3) census and plain pass (2026-11-23)
+
+**Census: 344084 classes, 42122 admissible** (all 1806 inputs of `extra_graphs(8, 8)` complete; EXACT computation,
+coverage PROVED-1; census controls pass, the (8, 2) census reproduced by the same path). **Plain pass: 42120 of 42122
+admissible classes UNSAT-SOLVER, 2 SAT = Roest-Vigh's and Mizhaev's maps, both realized unaided** (code orientation,
+9 elements, kissat seed 0, cap 60 s, max 2.81 s; 796 classes carry stage A's statuses, 3bk; 0 TIMEOUT, 0 ERROR; pinned
+and convex controls pass on all 30 shard runs). Each of the 68 extra-edge degree sequences outside the
+equivelar 22222222 (69 in all) is all UNSAT-SOLVER (formula scope, planning only; observed 0 of N, no transferred rate). Step 0:
+two truncated-solid nine-face genus-3 fixtures with eight doubled pairs, EMBEDDED, plain formulas SAT unaided at 10
+elements and bridged (I-261123-02). 10.0 core-h, lab-run. Nothing about non-realizability (no checked proof),
+non-cubic objects, other genera or (9, 4); by the week tree no non-equivelar (9, 4) laptop run (I-261123-03 tried);
+a replay only on owner decision O4. `experiments/E-261123-01-full-8-3-classification/CONCLUSION.md`.
+
+## 3bp. E-261123-02 P3 with guarded face-label breaking, refutation rung (2026-11-23)
+
+**UNDERPOWERED@1.0 core-h, parked: 0 of 16 (8, 30) cube formulas decided at 225 s** (one seed, one worker; all
+UNKNOWN at the cap, as without breaking in 3aw); (9, 39) not run by the tree. The breaking (faces by size, the
+multiplicity word lex-<= under adjacent equal-size swaps; sound and covering over the 16 cubes, PROVED-1) passed
+every stage-A control after one repair: the first key, multiplicity then vertex word (owner's deviation), failed the
+unpinned (7, 21) control (UNKNOWN at 1200 s; 14 s with the multiplicity key). EXACT: the multiplicity key keeps
+192 and 1440 labellings on the two admissible (8, 2) classes (8 and 48 with the vertex word); 128 = |Aut(M)| on
+Roest-Vigh's map but 32 = 2 |Aut(M)| on Mizhaev's, two locally minimal words (erratum 2026-12-02, lead review check K2:
+"exactly |Aut(M)| per map" was wrong; soundness and coverage unaffected). Nothing about UNSAT at (8, 30), (9, 39), discovery or (9, 45); the vertex-word key was never run on a rung.
+Both nine-face gates closed: owner decision O5. `experiments/E-261123-02-p3-guarded-label-breaking/CONCLUSION.md`.
+
 ## 4. What may and may not be claimed
 
 May: the CERTIFIED and EXACT rows above, with their caveats; "genus-3 exact constructions on 12 faces for
@@ -683,6 +708,8 @@ the 59 duals numerically and their OM-level "empty set" result is the vertex ver
 case open. Both known 8-face face-neighbourly polyhedra have exactly 4 convex vertices (I-261101-20).
 
 Literature check for S5 (ROADMAP item 2, web search only, 2026-11-08; no compute): arXiv, journal and web searches for (8, 2), (9, 3), (10, 4) found no published or claimed polyhedron and no non-existence result; the only face-neighbourly objects in print remain the tetrahedron, Szilassi and the two (8, 3) objects (Mizhaev, Roest-Vigh). CLAIMED, scope: absence in the sources searched (`literature/review-2026-11-03.md`, `literature/README.md`); MathOverflow not reached by the search tool; the four originals (Altshuler-Brehm 1986 and 1992, ABS 1994, Bokowski-Schewe 2002) were attempted on 2026-11-08 (`literature/primary-reads-2026-11-08.md`): no full text obtainable, none decides or constrains (8, 2), (9, 3), (10, 4); the 1986 genus-2 theorem is a vertex statement for maps without multiple edges.
+
+Literature, 2026-12-02 (lead review 2026-12-02, PDF read; `literature/README.md` `mizhaev2026b`): Mizhaev, arXiv:2611.28066, Theorem 1 classifies closed orientable embedded cubic face-neighbourly surfaces with F in {8, 9} and g <= 3 (simple planar faces, several edges per pair allowed, up to reversal): only V2 and Roest-Vigh's type; Table 1 counts 2, 42 122, 203 for (8, 2), (8, 3), (9, 3) equal ours (sections 3c, 3d, 3bo). CLAIMED, DRAT-checked certificates in his archive, not run here. It supersedes the 2026-11-08 "no non-existence result" for (8, 2) and (9, 3) and pre-empts the side-track note. Genus 4 is outside it; an extended web search found no eight-face face-neighbourly polyhedron of genus 4 (CLAIMED absence in the sources searched).
 
 For the focus target the picture differs (2026-11-03): the combinatorics is small (section 3c) and the exact route is
 affordable map by map, so progress is measured by maps decided (UNSAT-VERIFIED, realized, or certified non-realizable), not

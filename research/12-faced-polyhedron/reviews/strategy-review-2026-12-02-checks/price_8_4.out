@@ -1,0 +1,10 @@
+# ~/.venvs/polyhedra/bin/python -I price_8_4.py <root> C4_classes_8_4.json 8 60 <scratch>   (2026-12-02, 8 processes, 7.5 s wall)
+{"tag": "class 84, faces 11/10", "status": "UNSAT-SOLVER", "vars": 5499, "clauses": 40261, "build_s": 0.03, "solve_s": 0.19}
+{"tag": "class 101, faces 11/10", "status": "UNSAT-SOLVER", "vars": 5473, "clauses": 40157, "build_s": 0.04, "solve_s": 0.3}
+{"tag": "class 82, faces 11/10", "status": "UNSAT-SOLVER", "vars": 5499, "clauses": 40261, "build_s": 0.04, "solve_s": 0.13}
+{"tag": "class 98, faces 11/10", "status": "UNSAT-SOLVER", "vars": 5490, "clauses": 40225, "build_s": 0.04, "solve_s": 0.25}
+{"tag": "class 15, faces 12/9", "status": "UNSAT-SOLVER", "vars": 5439, "clauses": 40049, "build_s": 0.04, "solve_s": 0.09}
+{"tag": "class 58, faces 12/9", "status": "UNSAT-SOLVER", "vars": 5484, "clauses": 40201, "build_s": 0.03, "solve_s": 0.2}
+{"tag": "class 29, faces 12/9", "status": "UNSAT-SOLVER", "vars": 5484, "clauses": 40201, "build_s": 0.04, "solve_s": 0.26}
+{"tag": "class 41, faces 12/9", "status": "UNSAT-SOLVER", "vars": 5484, "clauses": 40201, "build_s": 0.04, "solve_s": 0.26}
+{"pool": 112, "n": 8, "cap_s": 60, "statuses": {"UNSAT-SOLVER": 8}, "wall_s": 1.5, "solve_mean": 0.21, "solve_max": 0.3, "build_mean": 0.036}

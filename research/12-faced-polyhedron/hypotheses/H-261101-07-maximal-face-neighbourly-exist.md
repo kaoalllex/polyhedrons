@@ -2,7 +2,7 @@
 id: H-261101-07
 title: Maximal face-neighbourly cubic polyhedra with few doubled pairs exist for genus 2-5
 date: 2026-11-01
-status: open
+status: weakened
 origin: [L:mizhaev2026, L:roestvigh2026]
 ---
 
@@ -142,3 +142,11 @@ E-261119-02 and E-261119-03 are removed; the hypothesis is still open at genus 4
 E-261117-04 stage C (STATUS 3bn): the plain sub-map formula of every admissible equivelar (9, 4) class (1071) is
 UNSAT-SOLVER (planning only, no proof). No object on the equivelar slice at genus 4; non-equivelar (9, 4) maps not
 run. Status stays open, credence unchanged (the lead re-plans).
+
+## 2026-11-23 ledger fix (weekly lead review, final, point 13 of 2026-11-22; week item 4)
+
+Status open -> weakened, scoped: at genera 2 and 3 at formula scope (the maximal (8, 2) and (9, 3) cases are decided
+UNSAT-VERIFIED, STATUS 3d, 3i, conditional PROVED-1; at (8, 3) the full classification leaves only Roest-Vigh's and
+Mizhaev's maps with a SAT plain formula, UNSAT-SOLVER on the other 42120 admissible classes, STATUS 3bo). Genus 4-5
+stay open and are tracked by H-261123-01. The `tests:` link of E-261117-04 is emptied (those of E-261119-02 and E-261119-03 were removed on 2026-11-22); the
+nine-face experiments link to H-261123-01.

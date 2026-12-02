@@ -1,0 +1,38 @@
+---
+id: H-261123-01
+title: Nine mutually adjacent faces (S1, genus 4 or higher) exist as an embedded polyhedron
+date: 2026-11-23
+status: open
+origin: [H-261101-07, owner]
+---
+
+## Statement
+
+CONJECTURE (credence 0.28, `ROADMAP.md` credence table, lead review 2026-11-23): an embedded polyhedron with nine
+mutually adjacent faces (SPEC S1, 36 pairs, genus free, so genus >= 4 beyond the decided (9, 3)) exists.
+
+## Rival
+
+No such object exists, or none exists on the families the laptop can decide.
+
+## Evidence so far
+
+Weakening of the (9, 3) case is recorded in H-261101-07 (decided UNSAT-VERIFIED at formula scope, STATUS 3i).
+
+* E-261117-04 stage C (STATUS 3bn): all 1071 admissible equivelar (9, 4) classes have an UNSAT-SOLVER plain formula;
+  its `tests:` link is empty by the plan, so the evidence is cited here. Non-equivelar (9, 4) and genus >= 5 untouched.
+* E-261119-02 (STATUS 3bf, 3bg, 3bh, 3bm): the symmetric route (C3 3+3+3, C2 4 x 2 + 1) ends at genus 4: all (9, 4)
+  symmetric formulas UNSAT-SOLVER, C3 (9, 5) has no map, the random 10 % of the C2 (9, 5) list (97830) UNSAT-SOLVER.
+* E-261119-03 (STATUS 3bj): no admissible face-transitive nine-face map at genus 7.
+* E-261123-01 (STATUS 3bo): the full cubic (8, 3) census leaves only the two known maps SAT; no non-equivelar (9, 4)
+  laptop run follows from the gate (owner decision O4 only).
+* E-261123-02 (STATUS 3bp): P3 with guarded label breaking decided no (8, 30) cube at 225 s; parked, no nine-face
+  formula run. Both gates closed; the owner parked nine faces on 2026-11-23 (O5). Status stays open, credence
+  unchanged (the lead re-scores it).
+
+No UNSAT-SOLVER entry is a negative result (SPEC §4); credence history in `ROADMAP.md`.
+
+## What would move it
+
+An `--all-pairs` PASS with nine faces (then `candidate-check`) proves it. Checked replays of the formula-scope UNSATs
+with census coverage would weaken it for those slices.

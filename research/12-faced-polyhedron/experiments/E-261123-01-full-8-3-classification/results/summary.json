@@ -1,0 +1,263 @@
+{
+ "admissible": 42122,
+ "covered": 42122,
+ "statuses": {
+  "UNSAT-SOLVER": 42120,
+  "SAT": 2
+ },
+ "sat": [
+  {
+   "sha": "85d9a1c202af",
+   "degree_sequence": "22222222",
+   "source": "stage A",
+   "status": "SAT"
+  },
+  {
+   "sha": "ba4306b8e461",
+   "degree_sequence": "22222222",
+   "source": "stage A",
+   "status": "SAT"
+  }
+ ],
+ "known": {
+  "roest_vigh": {
+   "status": "SAT",
+   "realized": true,
+   "V_E_F_chi": [
+    24,
+    36,
+    8,
+    -4
+   ]
+  },
+  "mizhaev": {
+   "status": "SAT",
+   "realized": true,
+   "V_E_F_chi": [
+    24,
+    36,
+    8,
+    -4
+   ]
+  }
+ },
+ "consistency": {
+  "UNSAT-SOLVER->UNSAT-SOLVER": 20
+ },
+ "controls_pass": true,
+ "controls": 60,
+ "strata": {
+  "22222222": {
+   "UNSAT-SOLVER": 49,
+   "SAT": 2
+  },
+  "32222221": {
+   "UNSAT-SOLVER": 255
+  },
+  "33222211": {
+   "UNSAT-SOLVER": 2120
+  },
+  "33222220": {
+   "UNSAT-SOLVER": 511
+  },
+  "33322111": {
+   "UNSAT-SOLVER": 1814
+  },
+  "33322210": {
+   "UNSAT-SOLVER": 2297
+  },
+  "33331111": {
+   "UNSAT-SOLVER": 276
+  },
+  "33332110": {
+   "UNSAT-SOLVER": 1094
+  },
+  "33332200": {
+   "UNSAT-SOLVER": 471
+  },
+  "33333100": {
+   "UNSAT-SOLVER": 42
+  },
+  "42222211": {
+   "UNSAT-SOLVER": 704
+  },
+  "42222220": {
+   "UNSAT-SOLVER": 136
+  },
+  "43222111": {
+   "UNSAT-SOLVER": 3321
+  },
+  "43222210": {
+   "UNSAT-SOLVER": 2785
+  },
+  "43321111": {
+   "UNSAT-SOLVER": 1552
+  },
+  "43322110": {
+   "UNSAT-SOLVER": 5174
+  },
+  "43322200": {
+   "UNSAT-SOLVER": 864
+  },
+  "43331110": {
+   "UNSAT-SOLVER": 807
+  },
+  "43332100": {
+   "UNSAT-SOLVER": 1205
+  },
+  "43333000": {
+   "UNSAT-SOLVER": 30
+  },
+  "44221111": {
+   "UNSAT-SOLVER": 716
+  },
+  "44222110": {
+   "UNSAT-SOLVER": 1329
+  },
+  "44222200": {
+   "UNSAT-SOLVER": 238
+  },
+  "44311111": {
+   "UNSAT-SOLVER": 105
+  },
+  "44321110": {
+   "UNSAT-SOLVER": 1427
+  },
+  "44322100": {
+   "UNSAT-SOLVER": 1275
+  },
+  "44331100": {
+   "UNSAT-SOLVER": 519
+  },
+  "44332000": {
+   "UNSAT-SOLVER": 126
+  },
+  "44411110": {
+   "UNSAT-SOLVER": 14
+  },
+  "44421100": {
+   "UNSAT-SOLVER": 85
+  },
+  "44422000": {
+   "UNSAT-SOLVER": 24
+  },
+  "52222111": {
+   "UNSAT-SOLVER": 693
+  },
+  "52222210": {
+   "UNSAT-SOLVER": 319
+  },
+  "53221111": {
+   "UNSAT-SOLVER": 1212
+  },
+  "53222110": {
+   "UNSAT-SOLVER": 2136
+  },
+  "53222200": {
+   "UNSAT-SOLVER": 227
+  },
+  "53311111": {
+   "UNSAT-SOLVER": 112
+  },
+  "53321110": {
+   "UNSAT-SOLVER": 1166
+  },
+  "53322100": {
+   "UNSAT-SOLVER": 821
+  },
+  "53331100": {
+   "UNSAT-SOLVER": 150
+  },
+  "53332000": {
+   "UNSAT-SOLVER": 49
+  },
+  "54211111": {
+   "UNSAT-SOLVER": 171
+  },
+  "54221110": {
+   "UNSAT-SOLVER": 769
+  },
+  "54222100": {
+   "UNSAT-SOLVER": 360
+  },
+  "54311110": {
+   "UNSAT-SOLVER": 102
+  },
+  "54321100": {
+   "UNSAT-SOLVER": 313
+  },
+  "54322000": {
+   "UNSAT-SOLVER": 86
+  },
+  "55111111": {
+   "UNSAT-SOLVER": 10
+  },
+  "55211110": {
+   "UNSAT-SOLVER": 20
+  },
+  "55221100": {
+   "UNSAT-SOLVER": 29
+  },
+  "62221111": {
+   "UNSAT-SOLVER": 299
+  },
+  "62222110": {
+   "UNSAT-SOLVER": 283
+  },
+  "62222200": {
+   "UNSAT-SOLVER": 28
+  },
+  "63211111": {
+   "UNSAT-SOLVER": 166
+  },
+  "63221110": {
+   "UNSAT-SOLVER": 581
+  },
+  "63222100": {
+   "UNSAT-SOLVER": 163
+  },
+  "63311110": {
+   "UNSAT-SOLVER": 51
+  },
+  "63321100": {
+   "UNSAT-SOLVER": 101
+  },
+  "64111111": {
+   "UNSAT-SOLVER": 9
+  },
+  "64211110": {
+   "UNSAT-SOLVER": 62
+  },
+  "64221100": {
+   "UNSAT-SOLVER": 26
+  },
+  "72211111": {
+   "UNSAT-SOLVER": 57
+  },
+  "72221110": {
+   "UNSAT-SOLVER": 88
+  },
+  "72222100": {
+   "UNSAT-SOLVER": 8
+  },
+  "73111111": {
+   "UNSAT-SOLVER": 10
+  },
+  "73211110": {
+   "UNSAT-SOLVER": 54
+  },
+  "73221100": {
+   "UNSAT-SOLVER": 12
+  },
+  "82111111": {
+   "UNSAT-SOLVER": 6
+  },
+  "82211110": {
+   "UNSAT-SOLVER": 6
+  }
+ },
+ "solver_seconds": {
+  "total": 18176.4,
+  "max": 2.8
+ }
+}

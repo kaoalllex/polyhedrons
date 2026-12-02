@@ -1168,3 +1168,9 @@ with the draft and `-codex.md`): P6 ends at the equivelar slice; nine faces stay
 census and plain pass with the truncated-solid 10-element controls as step 0 (E-261123-01) and P3 with guarded
 face-label breaking on the known negatives (E-261123-02); nine-face credence 0.35 -> 0.28. Session checks only
 (~1.15 core-h review, cross-review checks A-F). Ideas I-261123-01 to -03. New week branch `lab/2026-11-23`.
+2026-11-23 — E-261123-01 concluded (week item 1): the full cubic (8, 3) census (42122 admissible classes) and its plain
+pass, only Roest-Vigh's and Mizhaev's maps SAT, everything else UNSAT-SOLVER; step 0 registered two truncated-solid
+nine-face fixtures. `experiments/E-261123-01-full-8-3-classification/CONCLUSION.md`, STATUS 3bo.
+2026-11-23 — E-261123-02 concluded (week item 2): P3 with guarded face-label breaking, 0 of 16 (8, 30) cubes decided at
+225 s, parked (the vertex-word key failed the (7, 21) control and was repaired to the multiplicity key); both nine-face
+gates closed, O5. `experiments/E-261123-02-p3-guarded-label-breaking/CONCLUSION.md`, STATUS 3bp.

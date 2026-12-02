@@ -1,0 +1,73 @@
+{
+  "n": 8,
+  "genus": 2,
+  "inputs": 3,
+  "complete": true,
+  "inputs_incomplete": [],
+  "classes": 2,
+  "admissible": 2,
+  "codes_sha256": "52fd727975e1b95e64debef2c6f843030209da3bf890847f0b82dfd456f4408b",
+  "admissible_codes_sha256": "52fd727975e1b95e64debef2c6f843030209da3bf890847f0b82dfd456f4408b",
+  "core_s": 4.1,
+  "admissible_aut_plus": {
+    "2": 1,
+    "6": 1
+  },
+  "strata": {
+    "22000000": {
+      "classes": 1,
+      "admissible": 1
+    },
+    "11110000": {
+      "classes": 1,
+      "admissible": 1
+    }
+  },
+  "admissible_by_degree_sequence_and_aut": [
+    [
+      "22000000",
+      6,
+      1
+    ],
+    [
+      "11110000",
+      2,
+      1
+    ]
+  ],
+  "controls": {
+    "no_unit_error": true,
+    "no_record_mismatch": true,
+    "every_class_from_its_input": true,
+    "census_complete": true,
+    "e261103_01_census_reproduced": true
+  },
+  "admissible_file_sha256": "e46cbca39bfb52ad58626b28f1c07a495622a54a0cc50dbbaffc2e394801c609",
+  "admissible_file_bytes": 1518,
+  "units": [
+    {
+      "unit": "s00",
+      "state": "complete",
+      "inputs": 1,
+      "inputs_complete": 1,
+      "classes": 1,
+      "seconds": 0.000121
+    },
+    {
+      "unit": "s01",
+      "state": "complete",
+      "inputs": 1,
+      "inputs_complete": 1,
+      "classes": 0,
+      "seconds": 0.000122
+    },
+    {
+      "unit": "s02",
+      "state": "complete",
+      "inputs": 1,
+      "inputs_complete": 1,
+      "classes": 1,
+      "seconds": 0.000845
+    }
+  ]
+}

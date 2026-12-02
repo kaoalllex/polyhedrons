@@ -1,0 +1,1465 @@
+{
+  "n": 8,
+  "genus": 3,
+  "inputs": 1806,
+  "complete": true,
+  "inputs_incomplete": [],
+  "classes": 344084,
+  "admissible": 42122,
+  "codes_sha256": "ceaaee282090dde2c2561d41429078f40c5c01dd9f4b67933d478c1015ceefbe",
+  "admissible_codes_sha256": "7b3ad757f292d64cb30e0fec6d739b1f140b75c99720aee366779fc52c0d840a",
+  "core_s": 4810.2,
+  "admissible_aut_plus": {
+    "1": 41281,
+    "2": 793,
+    "3": 5,
+    "4": 32,
+    "6": 5,
+    "8": 5,
+    "24": 1
+  },
+  "strata": {
+    "43322110": {
+      "classes": 34640,
+      "admissible": 5174
+    },
+    "43222111": {
+      "classes": 16953,
+      "admissible": 3321
+    },
+    "43222210": {
+      "classes": 15433,
+      "admissible": 2785
+    },
+    "33322210": {
+      "classes": 12786,
+      "admissible": 2297
+    },
+    "53222110": {
+      "classes": 15556,
+      "admissible": 2136
+    },
+    "33222211": {
+      "classes": 10269,
+      "admissible": 2120
+    },
+    "33322111": {
+      "classes": 10103,
+      "admissible": 1814
+    },
+    "43321111": {
+      "classes": 9692,
+      "admissible": 1552
+    },
+    "44321110": {
+      "classes": 13837,
+      "admissible": 1427
+    },
+    "44222110": {
+      "classes": 9385,
+      "admissible": 1329
+    },
+    "44322100": {
+      "classes": 12886,
+      "admissible": 1275
+    },
+    "53221111": {
+      "classes": 6974,
+      "admissible": 1212
+    },
+    "43332100": {
+      "classes": 10967,
+      "admissible": 1205
+    },
+    "53321110": {
+      "classes": 11339,
+      "admissible": 1166
+    },
+    "33332110": {
+      "classes": 7248,
+      "admissible": 1094
+    },
+    "43322200": {
+      "classes": 7138,
+      "admissible": 864
+    },
+    "53322100": {
+      "classes": 10647,
+      "admissible": 821
+    },
+    "43331110": {
+      "classes": 6165,
+      "admissible": 807
+    },
+    "54221110": {
+      "classes": 8385,
+      "admissible": 769
+    },
+    "44221111": {
+      "classes": 3970,
+      "admissible": 716
+    },
+    "42222211": {
+      "classes": 3500,
+      "admissible": 704
+    },
+    "52222111": {
+      "classes": 3255,
+      "admissible": 693
+    },
+    "63221110": {
+      "classes": 5998,
+      "admissible": 581
+    },
+    "44331100": {
+      "classes": 5589,
+      "admissible": 519
+    },
+    "33222220": {
+      "classes": 2531,
+      "admissible": 511
+    },
+    "33332200": {
+      "classes": 2350,
+      "admissible": 471
+    },
+    "54222100": {
+      "classes": 5212,
+      "admissible": 360
+    },
+    "52222210": {
+      "classes": 2015,
+      "admissible": 319
+    },
+    "54321100": {
+      "classes": 12287,
+      "admissible": 313
+    },
+    "62221111": {
+      "classes": 1540,
+      "admissible": 299
+    },
+    "62222110": {
+      "classes": 2258,
+      "admissible": 283
+    },
+    "33331111": {
+      "classes": 1169,
+      "admissible": 276
+    },
+    "32222221": {
+      "classes": 1506,
+      "admissible": 255
+    },
+    "44222200": {
+      "classes": 1490,
+      "admissible": 238
+    },
+    "53222200": {
+      "classes": 2364,
+      "admissible": 227
+    },
+    "54211111": {
+      "classes": 1273,
+      "admissible": 171
+    },
+    "63211111": {
+      "classes": 1121,
+      "admissible": 166
+    },
+    "63222100": {
+      "classes": 3372,
+      "admissible": 163
+    },
+    "53331100": {
+      "classes": 2597,
+      "admissible": 150
+    },
+    "42222220": {
+      "classes": 660,
+      "admissible": 136
+    },
+    "44332000": {
+      "classes": 1918,
+      "admissible": 126
+    },
+    "53311111": {
+      "classes": 971,
+      "admissible": 112
+    },
+    "44311111": {
+      "classes": 1158,
+      "admissible": 105
+    },
+    "54311110": {
+      "classes": 3283,
+      "admissible": 102
+    },
+    "63321100": {
+      "classes": 3612,
+      "admissible": 101
+    },
+    "72221110": {
+      "classes": 1000,
+      "admissible": 88
+    },
+    "54322000": {
+      "classes": 2453,
+      "admissible": 86
+    },
+    "44421100": {
+      "classes": 2683,
+      "admissible": 85
+    },
+    "64211110": {
+      "classes": 1281,
+      "admissible": 62
+    },
+    "72211111": {
+      "classes": 318,
+      "admissible": 57
+    },
+    "73211110": {
+      "classes": 877,
+      "admissible": 54
+    },
+    "63311110": {
+      "classes": 1183,
+      "admissible": 51
+    },
+    "22222222": {
+      "classes": 97,
+      "admissible": 51
+    },
+    "53332000": {
+      "classes": 1110,
+      "admissible": 49
+    },
+    "33333100": {
+      "classes": 546,
+      "admissible": 42
+    },
+    "43333000": {
+      "classes": 383,
+      "admissible": 30
+    },
+    "55221100": {
+      "classes": 1655,
+      "admissible": 29
+    },
+    "62222200": {
+      "classes": 269,
+      "admissible": 28
+    },
+    "64221100": {
+      "classes": 2355,
+      "admissible": 26
+    },
+    "44422000": {
+      "classes": 581,
+      "admissible": 24
+    },
+    "55211110": {
+      "classes": 678,
+      "admissible": 20
+    },
+    "44411110": {
+      "classes": 623,
+      "admissible": 14
+    },
+    "73221100": {
+      "classes": 1104,
+      "admissible": 12
+    },
+    "73111111": {
+      "classes": 58,
+      "admissible": 10
+    },
+    "55111111": {
+      "classes": 45,
+      "admissible": 10
+    },
+    "64111111": {
+      "classes": 63,
+      "admissible": 9
+    },
+    "72222100": {
+      "classes": 289,
+      "admissible": 8
+    },
+    "82111111": {
+      "classes": 31,
+      "admissible": 6
+    },
+    "82211110": {
+      "classes": 148,
+      "admissible": 6
+    },
+    "66211000": {
+      "classes": 32,
+      "admissible": 0
+    },
+    "65410000": {
+      "classes": 85,
+      "admissible": 0
+    },
+    "63322000": {
+      "classes": 739,
+      "admissible": 0
+    },
+    "54430000": {
+      "classes": 145,
+      "admissible": 0
+    },
+    "54331000": {
+      "classes": 1937,
+      "admissible": 0
+    },
+    "54421000": {
+      "classes": 1471,
+      "admissible": 0
+    },
+    "66111100": {
+      "classes": 7,
+      "admissible": 0
+    },
+    "83221000": {
+      "classes": 32,
+      "admissible": 0
+    },
+    "74320000": {
+      "classes": 35,
+      "admissible": 0
+    },
+    "74221000": {
+      "classes": 118,
+      "admissible": 0
+    },
+    "44431000": {
+      "classes": 928,
+      "admissible": 0
+    },
+    "73330000": {
+      "classes": 18,
+      "admissible": 0
+    },
+    "65320000": {
+      "classes": 105,
+      "admissible": 0
+    },
+    "55420000": {
+      "classes": 128,
+      "admissible": 0
+    },
+    "64321000": {
+      "classes": 1609,
+      "admissible": 0
+    },
+    "55411000": {
+      "classes": 503,
+      "admissible": 0
+    },
+    "83211100": {
+      "classes": 45,
+      "admissible": 0
+    },
+    "74311000": {
+      "classes": 143,
+      "admissible": 0
+    },
+    "55330000": {
+      "classes": 124,
+      "admissible": 0
+    },
+    "83111110": {
+      "classes": 30,
+      "admissible": 0
+    },
+    "55321000": {
+      "classes": 1323,
+      "admissible": 0
+    },
+    "64311100": {
+      "classes": 1527,
+      "admissible": 0
+    },
+    "74211100": {
+      "classes": 231,
+      "admissible": 0
+    },
+    "73321000": {
+      "classes": 261,
+      "admissible": 0
+    },
+    "74111110": {
+      "classes": 30,
+      "admissible": 0
+    },
+    "73311100": {
+      "classes": 335,
+      "admissible": 0
+    },
+    "73222000": {
+      "classes": 125,
+      "admissible": 0
+    },
+    "55311100": {
+      "classes": 742,
+      "admissible": 0
+    },
+    "44440000": {
+      "classes": 36,
+      "admissible": 0
+    },
+    "65311000": {
+      "classes": 253,
+      "admissible": 0
+    },
+    "54411100": {
+      "classes": 1338,
+      "admissible": 0
+    },
+    "65221000": {
+      "classes": 330,
+      "admissible": 0
+    },
+    "65211100": {
+      "classes": 360,
+      "admissible": 0
+    },
+    "64420000": {
+      "classes": 157,
+      "admissible": 0
+    },
+    "64411000": {
+      "classes": 303,
+      "admissible": 0
+    },
+    "64222000": {
+      "classes": 408,
+      "admissible": 0
+    },
+    "65111110": {
+      "classes": 24,
+      "admissible": 0
+    },
+    "55222000": {
+      "classes": 196,
+      "admissible": 0
+    },
+    "64330000": {
+      "classes": 93,
+      "admissible": 0
+    },
+    "82221100": {
+      "classes": 96,
+      "admissible": 0
+    },
+    "63331000": {
+      "classes": 251,
+      "admissible": 0
+    },
+    "75310000": {
+      "classes": 24,
+      "admissible": 0
+    },
+    "66400000": {
+      "classes": 8,
+      "admissible": 0
+    },
+    "55510000": {
+      "classes": 46,
+      "admissible": 0
+    },
+    "66310000": {
+      "classes": 16,
+      "admissible": 0
+    },
+    "84111100": {
+      "classes": 8,
+      "admissible": 0
+    },
+    "75211000": {
+      "classes": 48,
+      "admissible": 0
+    },
+    "74410000": {
+      "classes": 13,
+      "admissible": 0
+    },
+    "75111100": {
+      "classes": 8,
+      "admissible": 0
+    },
+    "66220000": {
+      "classes": 23,
+      "admissible": 0
+    },
+    "65500000": {
+      "classes": 5,
+      "admissible": 0
+    }
+  },
+  "admissible_by_degree_sequence_and_aut": [
+    [
+      "43322110",
+      1,
+      5174
+    ],
+    [
+      "43222111",
+      1,
+      3321
+    ],
+    [
+      "43222210",
+      1,
+      2785
+    ],
+    [
+      "33322210",
+      1,
+      2297
+    ],
+    [
+      "53222110",
+      1,
+      2136
+    ],
+    [
+      "33222211",
+      1,
+      1836
+    ],
+    [
+      "33322111",
+      1,
+      1804
+    ],
+    [
+      "43321111",
+      1,
+      1552
+    ],
+    [
+      "44321110",
+      1,
+      1427
+    ],
+    [
+      "44222110",
+      1,
+      1329
+    ],
+    [
+      "44322100",
+      1,
+      1272
+    ],
+    [
+      "53221111",
+      1,
+      1212
+    ],
+    [
+      "43332100",
+      1,
+      1205
+    ],
+    [
+      "53321110",
+      1,
+      1166
+    ],
+    [
+      "33332110",
+      1,
+      1094
+    ],
+    [
+      "43322200",
+      1,
+      864
+    ],
+    [
+      "53322100",
+      1,
+      821
+    ],
+    [
+      "43331110",
+      1,
+      807
+    ],
+    [
+      "54221110",
+      1,
+      769
+    ],
+    [
+      "42222211",
+      1,
+      704
+    ],
+    [
+      "52222111",
+      1,
+      685
+    ],
+    [
+      "44221111",
+      1,
+      603
+    ],
+    [
+      "63221110",
+      1,
+      581
+    ],
+    [
+      "33222220",
+      1,
+      511
+    ],
+    [
+      "44331100",
+      1,
+      445
+    ],
+    [
+      "33332200",
+      1,
+      373
+    ],
+    [
+      "54222100",
+      1,
+      360
+    ],
+    [
+      "52222210",
+      1,
+      319
+    ],
+    [
+      "54321100",
+      1,
+      313
+    ],
+    [
+      "62221111",
+      1,
+      299
+    ],
+    [
+      "62222110",
+      1,
+      283
+    ],
+    [
+      "33222211",
+      2,
+      280
+    ],
+    [
+      "32222221",
+      1,
+      255
+    ],
+    [
+      "53222200",
+      1,
+      227
+    ],
+    [
+      "44222200",
+      1,
+      176
+    ],
+    [
+      "54211111",
+      1,
+      171
+    ],
+    [
+      "63211111",
+      1,
+      166
+    ],
+    [
+      "63222100",
+      1,
+      163
+    ],
+    [
+      "33331111",
+      1,
+      159
+    ],
+    [
+      "53331100",
+      1,
+      150
+    ],
+    [
+      "42222220",
+      1,
+      136
+    ],
+    [
+      "44332000",
+      1,
+      126
+    ],
+    [
+      "44221111",
+      2,
+      113
+    ],
+    [
+      "53311111",
+      1,
+      108
+    ],
+    [
+      "33331111",
+      2,
+      103
+    ],
+    [
+      "44311111",
+      1,
+      103
+    ],
+    [
+      "54311110",
+      1,
+      102
+    ],
+    [
+      "63321100",
+      1,
+      101
+    ],
+    [
+      "33332200",
+      2,
+      98
+    ],
+    [
+      "72221110",
+      1,
+      88
+    ],
+    [
+      "54322000",
+      1,
+      86
+    ],
+    [
+      "44421100",
+      1,
+      85
+    ],
+    [
+      "44331100",
+      2,
+      74
+    ],
+    [
+      "64211110",
+      1,
+      62
+    ],
+    [
+      "44222200",
+      2,
+      62
+    ],
+    [
+      "72211111",
+      1,
+      57
+    ],
+    [
+      "73211110",
+      1,
+      54
+    ],
+    [
+      "63311110",
+      1,
+      51
+    ],
+    [
+      "53332000",
+      1,
+      49
+    ],
+    [
+      "33333100",
+      1,
+      40
+    ],
+    [
+      "43333000",
+      1,
+      30
+    ],
+    [
+      "62222200",
+      1,
+      28
+    ],
+    [
+      "64221100",
+      1,
+      26
+    ],
+    [
+      "44422000",
+      1,
+      24
+    ],
+    [
+      "22222222",
+      2,
+      22
+    ],
+    [
+      "55211110",
+      1,
+      20
+    ],
+    [
+      "55221100",
+      1,
+      19
+    ],
+    [
+      "22222222",
+      4,
+      14
+    ],
+    [
+      "33331111",
+      4,
+      14
+    ],
+    [
+      "44411110",
+      1,
+      14
+    ],
+    [
+      "73221100",
+      1,
+      12
+    ],
+    [
+      "73111111",
+      1,
+      10
+    ],
+    [
+      "33322111",
+      2,
+      10
+    ],
+    [
+      "55221100",
+      2,
+      10
+    ],
+    [
+      "64111111",
+      1,
+      9
+    ],
+    [
+      "72222100",
+      1,
+      8
+    ],
+    [
+      "22222222",
+      1,
+      6
+    ],
+    [
+      "82211110",
+      1,
+      6
+    ],
+    [
+      "55111111",
+      2,
+      6
+    ],
+    [
+      "22222222",
+      8,
+      5
+    ],
+    [
+      "82111111",
+      1,
+      5
+    ],
+    [
+      "52222111",
+      3,
+      4
+    ],
+    [
+      "33222211",
+      4,
+      4
+    ],
+    [
+      "53311111",
+      2,
+      4
+    ],
+    [
+      "52222111",
+      2,
+      4
+    ],
+    [
+      "44322100",
+      2,
+      3
+    ],
+    [
+      "22222222",
+      6,
+      3
+    ],
+    [
+      "33333100",
+      2,
+      2
+    ],
+    [
+      "44311111",
+      2,
+      2
+    ],
+    [
+      "55111111",
+      1,
+      2
+    ],
+    [
+      "55111111",
+      6,
+      2
+    ],
+    [
+      "22222222",
+      24,
+      1
+    ],
+    [
+      "82111111",
+      3,
+      1
+    ]
+  ],
+  "controls": {
+    "no_unit_error": true,
+    "no_record_mismatch": true,
+    "every_class_from_its_input": true,
+    "census_complete": true,
+    "stage_a_equivelar_reproduced": true,
+    "known_admissible": true,
+    "face_transitive_present": true,
+    "free_c2_present_admissible": true,
+    "free_half_turn_listed": true
+  },
+  "admissible_file_sha256": "ce7c6f7b98684d0660f2b9536b09f18d45743ec81b972f0bdf5b675387096198",
+  "admissible_file_bytes": 35339536,
+  "units": [
+    {
+      "unit": "s00",
+      "state": "complete",
+      "inputs": 31,
+      "inputs_complete": 31,
+      "classes": 5730,
+      "seconds": 34.256689
+    },
+    {
+      "unit": "s01",
+      "state": "complete",
+      "inputs": 31,
+      "inputs_complete": 31,
+      "classes": 5510,
+      "seconds": 43.304525
+    },
+    {
+      "unit": "s02",
+      "state": "complete",
+      "inputs": 31,
+      "inputs_complete": 31,
+      "classes": 4318,
+      "seconds": 28.366092
+    },
+    {
+      "unit": "s03",
+      "state": "complete",
+      "inputs": 31,
+      "inputs_complete": 31,
+      "classes": 4449,
+      "seconds": 31.365718
+    },
+    {
+      "unit": "s04",
+      "state": "complete",
+      "inputs": 31,
+      "inputs_complete": 31,
+      "classes": 7901,
+      "seconds": 33.727983
+    },
+    {
+      "unit": "s05",
+      "state": "complete",
+      "inputs": 31,
+      "inputs_complete": 31,
+      "classes": 5763,
+      "seconds": 49.73014
+    },
+    {
+      "unit": "s06",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 4404,
+      "seconds": 33.028501
+    },
+    {
+      "unit": "s07",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 6585,
+      "seconds": 51.674274
+    },
+    {
+      "unit": "s08",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 5482,
+      "seconds": 39.404242
+    },
+    {
+      "unit": "s09",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 5498,
+      "seconds": 39.115162
+    },
+    {
+      "unit": "s10",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 5137,
+      "seconds": 56.792726
+    },
+    {
+      "unit": "s11",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 5786,
+      "seconds": 61.25408
+    },
+    {
+      "unit": "s12",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 4571,
+      "seconds": 37.751285
+    },
+    {
+      "unit": "s13",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 7570,
+      "seconds": 46.663552
+    },
+    {
+      "unit": "s14",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 7444,
+      "seconds": 61.137726
+    },
+    {
+      "unit": "s15",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 6827,
+      "seconds": 46.602251
+    },
+    {
+      "unit": "s16",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 5679,
+      "seconds": 40.209864
+    },
+    {
+      "unit": "s17",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 6873,
+      "seconds": 48.53405
+    },
+    {
+      "unit": "s18",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 7701,
+      "seconds": 45.323929
+    },
+    {
+      "unit": "s19",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 8497,
+      "seconds": 45.794717
+    },
+    {
+      "unit": "s20",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 6487,
+      "seconds": 42.952831
+    },
+    {
+      "unit": "s21",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 8158,
+      "seconds": 51.575286
+    },
+    {
+      "unit": "s22",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 5860,
+      "seconds": 31.756867
+    },
+    {
+      "unit": "s23",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 7543,
+      "seconds": 44.827278
+    },
+    {
+      "unit": "s24",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 4467,
+      "seconds": 36.197853
+    },
+    {
+      "unit": "s25",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 4190,
+      "seconds": 27.324653
+    },
+    {
+      "unit": "s26",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 5397,
+      "seconds": 35.071895
+    },
+    {
+      "unit": "s27",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 5221,
+      "seconds": 28.871933
+    },
+    {
+      "unit": "s28",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 5842,
+      "seconds": 32.763831
+    },
+    {
+      "unit": "s29",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 5358,
+      "seconds": 38.457997
+    },
+    {
+      "unit": "s30",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 7352,
+      "seconds": 56.163837
+    },
+    {
+      "unit": "s31",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 6804,
+      "seconds": 57.09523
+    },
+    {
+      "unit": "s32",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 4789,
+      "seconds": 38.380587
+    },
+    {
+      "unit": "s33",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 4635,
+      "seconds": 35.301841
+    },
+    {
+      "unit": "s34",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 3709,
+      "seconds": 39.534841
+    },
+    {
+      "unit": "s35",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 4637,
+      "seconds": 32.344846
+    },
+    {
+      "unit": "s36",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 5198,
+      "seconds": 36.363934
+    },
+    {
+      "unit": "s37",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 5020,
+      "seconds": 37.045029
+    },
+    {
+      "unit": "s38",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 4009,
+      "seconds": 34.780915
+    },
+    {
+      "unit": "s39",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 5521,
+      "seconds": 35.412293
+    },
+    {
+      "unit": "s40",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 4650,
+      "seconds": 30.04783
+    },
+    {
+      "unit": "s41",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 5086,
+      "seconds": 35.240466
+    },
+    {
+      "unit": "s42",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 7411,
+      "seconds": 45.622774
+    },
+    {
+      "unit": "s43",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 4976,
+      "seconds": 31.015548
+    },
+    {
+      "unit": "s44",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 5930,
+      "seconds": 27.696521
+    },
+    {
+      "unit": "s45",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 7174,
+      "seconds": 64.97117
+    },
+    {
+      "unit": "s46",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 7244,
+      "seconds": 52.564525
+    },
+    {
+      "unit": "s47",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 7869,
+      "seconds": 49.879983
+    },
+    {
+      "unit": "s48",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 5054,
+      "seconds": 46.718144
+    },
+    {
+      "unit": "s49",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 5590,
+      "seconds": 35.07185
+    },
+    {
+      "unit": "s50",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 8034,
+      "seconds": 55.135566
+    },
+    {
+      "unit": "s51",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 6484,
+      "seconds": 39.660798
+    },
+    {
+      "unit": "s52",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 5775,
+      "seconds": 42.076862
+    },
+    {
+      "unit": "s53",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 4855,
+      "seconds": 35.859305
+    },
+    {
+      "unit": "s54",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 3691,
+      "seconds": 34.030181
+    },
+    {
+      "unit": "s55",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 3884,
+      "seconds": 25.53512
+    },
+    {
+      "unit": "s56",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 4192,
+      "seconds": 27.705196
+    },
+    {
+      "unit": "s57",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 4117,
+      "seconds": 25.163388
+    },
+    {
+      "unit": "s58",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 6329,
+      "seconds": 28.754992
+    },
+    {
+      "unit": "s59",
+      "state": "complete",
+      "inputs": 30,
+      "inputs_complete": 30,
+      "classes": 3817,
+      "seconds": 21.712052
+    }
+  ]
+}

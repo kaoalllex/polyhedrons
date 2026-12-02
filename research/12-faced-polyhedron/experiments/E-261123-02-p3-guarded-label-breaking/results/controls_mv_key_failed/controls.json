@@ -1,0 +1,77 @@
+{
+ "PASS": false,
+ "checks": {
+  "check_B_record_51": {
+   "size_sorted": 96,
+   "m_only_guarded": 4,
+   "m_only_unguarded": 0,
+   "PASS": true
+  },
+  "encoding_agrees": {
+   "checked": 2020,
+   "mismatches": 0,
+   "every_map_has_survivor": true
+  },
+  "survivors": {
+   "record_51": 4,
+   "known_roest_vigh": 32,
+   "known_mizhaev": 32,
+   "census_8_2_0": 8,
+   "census_8_2_1": 48
+  },
+  "pinned": {
+   "roest_vigh_canonical": {
+    "status": "OPTIMAL",
+    "PASS": true
+   },
+   "roest_vigh_failing_sorted": {
+    "status": "INFEASIBLE",
+    "PASS": true
+   },
+   "roest_vigh_failing_sorted_no_breaking": {
+    "status": "OPTIMAL",
+    "PASS": true
+   },
+   "mizhaev_canonical": {
+    "status": "OPTIMAL",
+    "PASS": true
+   },
+   "mizhaev_failing_sorted": {
+    "status": "INFEASIBLE",
+    "PASS": true
+   },
+   "mizhaev_failing_sorted_no_breaking": {
+    "status": "OPTIMAL",
+    "PASS": true
+   },
+   "roest_vigh_9_canonical": {
+    "status": "OPTIMAL",
+    "PASS": true
+   },
+   "roest_vigh_9_unsorted": {
+    "status": "INFEASIBLE",
+    "PASS": true
+   },
+   "roest_vigh_9_unsorted_no_breaking": {
+    "status": "OPTIMAL",
+    "PASS": true
+   },
+   "mizhaev_9_canonical": {
+    "status": "OPTIMAL",
+    "PASS": true
+   },
+   "mizhaev_9_unsorted": {
+    "status": "INFEASIBLE",
+    "PASS": true
+   },
+   "mizhaev_9_unsorted_no_breaking": {
+    "status": "OPTIMAL",
+    "PASS": true
+   }
+  },
+  "L1_7_21": {
+   "status": "UNKNOWN",
+   "seconds": 1199.997
+  }
+ }
+}

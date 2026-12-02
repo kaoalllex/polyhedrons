@@ -1810,31 +1810,31 @@
    "id": "E-261123-01",
    "kind": "experiment",
    "title": "The full cubic (8, 3) census and plain pass - formula-scope classification of the eight-face case, gate of non-equivelar (9, 4) strata",
-   "status": "planned",
+   "status": "done",
    "date": "2026-11-23",
-   "concluded": "",
+   "concluded": "2026-11-23",
    "path": "experiments/E-261123-01-full-8-3-classification/README.md",
    "direction": [
     "DR19"
    ],
-   "verdict": "",
+   "verdict": "FULL-8-3-PLAIN-ONLY-KNOWN-SAT",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: UNSAT-SOLVER on 42120 of 42122 admissible classes, only the two known SAT, @10.0 core-h (complete coverage at formula scope). Not LOW-YIELD: a complete pass, every unit decided."
   },
   {
    "id": "E-261123-02",
    "kind": "experiment",
    "title": "P3 with guarded face-label symmetry breaking - refutation rungs on the known negatives (8, 30) and (9, 39)",
-   "status": "planned",
+   "status": "done",
    "date": "2026-11-23",
-   "concluded": "",
+   "concluded": "2026-11-23",
    "path": "experiments/E-261123-02-p3-guarded-label-breaking/README.md",
    "direction": [
     "DR19"
    ],
-   "verdict": "",
+   "verdict": "UNDERPOWERED@1.0 core-h (parked)",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict for the direction: UNDERPOWERED@1.0 core-h (B1, 16 cubes at 225 s, one seed); configuration parked, not refuted."
   },
   {
    "id": "FD11",
@@ -2224,7 +2224,7 @@
    "id": "H-261101-07",
    "kind": "hypothesis",
    "title": "Maximal face-neighbourly cubic polyhedra with few doubled pairs exist for genus 2-5",
-   "status": "open",
+   "status": "weakened",
    "date": "2026-11-01",
    "concluded": "",
    "path": "hypotheses/H-261101-07-maximal-face-neighbourly-exist.md",
@@ -2432,6 +2432,30 @@
    "date": "2026-11-12",
    "concluded": "",
    "path": "hypotheses/H-261112-01-ninth-plane-s1.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261123-01",
+   "kind": "hypothesis",
+   "title": "Nine mutually adjacent faces (S1, genus 4 or higher) exist as an embedded polyhedron",
+   "status": "open",
+   "date": "2026-11-23",
+   "concluded": "",
+   "path": "hypotheses/H-261123-01-nine-mutually-adjacent-faces.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261202-01",
+   "kind": "hypothesis",
+   "title": "Eight mutually adjacent faces at genus 4, (8, 4), exist as an embedded cubic polyhedron",
+   "status": "open",
+   "date": "2026-12-02",
+   "concluded": "",
+   "path": "hypotheses/H-261202-01-eight-faces-genus-four.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -4882,7 +4906,7 @@
    "id": "I-261123-01",
    "kind": "idea",
    "title": "Guarded face-label symmetry breaking for the census-free formula - faces by size, lex order under equal-size adjacent swaps",
-   "status": "open",
+   "status": "tried",
    "date": "2026-11-23",
    "concluded": "",
    "path": "ideas/I-261123-01-guarded-label-symmetry-breaking.md",
@@ -4896,7 +4920,7 @@
    "id": "I-261123-02",
    "kind": "idea",
    "title": "An unaided positive control at every new element count - truncate a convex vertex of a known solid",
-   "status": "open",
+   "status": "tried",
    "date": "2026-11-23",
    "concluded": "",
    "path": "ideas/I-261123-02-truncated-solid-positive-controls.md",
@@ -4910,12 +4934,40 @@
    "id": "I-261123-03",
    "kind": "idea",
    "title": "A stratum transfer rule - price a non-equivelar (9, 4) stratum only for an extra-degree pattern that holds a realized (8, 3) map",
-   "status": "open",
+   "status": "tried",
    "date": "2026-11-23",
    "concluded": "",
    "path": "ideas/I-261123-03-stratum-transfer-rule.md",
    "direction": [
     "DR19"
+   ],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261202-01",
+   "kind": "idea",
+   "title": "Complete symmetric map slices at (8, 4) by vertex-triple orbits and invariant matchings (C4, free Klein four)",
+   "status": "open",
+   "date": "2026-12-02",
+   "concluded": "",
+   "path": "ideas/I-261202-01-symmetric-map-slices-8-4.md",
+   "direction": [
+    "DR12"
+   ],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261202-02",
+   "kind": "idea",
+   "title": "Genus-4 all-pairs solids in the known eight-plane arrangements (solid-first at E >= 42)",
+   "status": "open",
+   "date": "2026-12-02",
+   "concluded": "",
+   "path": "ideas/I-261202-02-known-arrangements-genus-four.md",
+   "direction": [
+    "DR12"
    ],
    "verdict": "",
    "preregistered": ""
@@ -5044,6 +5096,18 @@
    "id": "L:mizhaev2026",
    "kind": "source",
    "title": "R. Mizhaev, Integer realization of an equivelar octahedron of genus 3, arXiv:2609.17700 (2026-09-15)",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "literature/README.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "L:mizhaev2026b",
+   "kind": "source",
+   "title": "R. Mizhaev, Face-neighbourly polyhedra with eight or nine faces and genus at most three, arXiv:2611.28066 (2026-11-11); ",
    "status": "",
    "date": "",
    "concluded": "",
@@ -6459,6 +6523,11 @@
    "kind": "origin"
   },
   {
+   "from": "E-261107-01",
+   "to": "I-261202-02",
+   "kind": "origin"
+  },
+  {
    "from": "E-261108-01",
    "to": "E-261110-04",
    "kind": "origin"
@@ -6754,6 +6823,11 @@
    "kind": "tests"
   },
   {
+   "from": "E-261113-03",
+   "to": "I-261202-02",
+   "kind": "origin"
+  },
+  {
    "from": "E-261113-04",
    "to": "E-261116-02",
    "kind": "origin"
@@ -6970,11 +7044,6 @@
   },
   {
    "from": "E-261117-04",
-   "to": "H-261101-07",
-   "kind": "tests"
-  },
-  {
-   "from": "E-261117-04",
    "to": "I-261123-02",
    "kind": "origin"
   },
@@ -7032,6 +7101,21 @@
    "from": "E-261119-01",
    "to": "I-261123-01",
    "kind": "origin"
+  },
+  {
+   "from": "E-261119-02",
+   "to": "H-261123-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261119-03",
+   "to": "H-261123-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261123-01",
+   "to": "H-261123-01",
+   "kind": "tests"
   },
   {
    "from": "FD2",
@@ -7151,6 +7235,11 @@
   {
    "from": "H-261101-07",
    "to": "H-261110-03",
+   "kind": "origin"
+  },
+  {
+   "from": "H-261101-07",
+   "to": "H-261123-01",
    "kind": "origin"
   },
   {
@@ -7474,6 +7563,11 @@
    "kind": "origin"
   },
   {
+   "from": "I-261030-07",
+   "to": "I-261202-01",
+   "kind": "origin"
+  },
+  {
    "from": "I-261030-10",
    "to": "E-261103-04",
    "kind": "origin"
@@ -7526,6 +7620,11 @@
   {
    "from": "I-261030-18",
    "to": "I-261117-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261030-18",
+   "to": "I-261202-01",
    "kind": "origin"
   },
   {
@@ -8520,6 +8619,11 @@
   },
   {
    "from": "L:mizhaev2026",
+   "to": "H-261202-01",
+   "kind": "origin"
+  },
+  {
+   "from": "L:mizhaev2026",
    "to": "I-261029-07",
    "kind": "origin"
   },
@@ -8561,6 +8665,16 @@
   {
    "from": "L:mizhaev2026",
    "to": "I-261110-01",
+   "kind": "origin"
+  },
+  {
+   "from": "L:mizhaev2026b",
+   "to": "H-261202-01",
+   "kind": "origin"
+  },
+  {
+   "from": "L:mizhaev2026b",
+   "to": "I-261202-01",
    "kind": "origin"
   },
   {
@@ -8651,6 +8765,11 @@
   {
    "from": "L:roestvigh2026",
    "to": "H-261103-02",
+   "kind": "origin"
+  },
+  {
+   "from": "L:roestvigh2026",
+   "to": "H-261202-01",
    "kind": "origin"
   },
   {
@@ -8911,6 +9030,16 @@
   {
    "from": "owner",
    "to": "H-261103-03",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "H-261123-01",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "H-261202-01",
    "kind": "origin"
   },
   {

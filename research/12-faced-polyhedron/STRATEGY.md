@@ -7,16 +7,19 @@ orders the work under this strategy; `STATUS.md` owns the numbers; `SPEC.md` own
 
 * **Focus (owner, 2026-11-12): one constructive target at a time, each at least as significant as the 2026
   eight-face objects (owner's filter).**
-  * **First (owner, 2026-11-16b, confirmed 2026-11-17, -18, -19, -22 and -23): S1, nine mutually adjacent faces with
-    the genus free.** The symmetric route ends at genus 4 on the laptop (2026-11-22), and P6 ends at the equivelar
-    slice: all 1071 admissible equivelar (9, 4) plain formulas are UNSAT-SOLVER (E-261117-04). Two gates decide whether
-    nine faces keeps a laptop route. First, the full (8, 3) rung (E-261123-01): a non-equivelar (9, 4) stratum runs
-    only after it realizes a map outside the equivelar slice, under a transfer rule pre-registered before its probe.
-    Second, the census-free refutation rung (E-261123-02): (8, 30) and (9, 39) INFEASIBLE on every cube, then an
-    unaided (8, 36) recovery, before any (9, 45) price. If both close, the owner chooses between parking nine faces and
-    the C2 (9, 5) remainder. P3-sym is parked; mirror families only by plain formulas (L1); no nine-plane sampling
-    night without a rung-below rate. Success is only `verify_candidate.py FILE --all-pairs` PASS with nine faces, then
-    `candidate-check`.
+  * **Current (owner, 2026-12-02, lead review 2026-12-02 final): S1 at eight faces and genus 4, (8, 4)**: eight
+    mutually adjacent planar faces, cubic, embedded, (V, E, F, chi) = (28, 42, 8, -6). It lies outside Mizhaev's
+    Theorem 1 (F in {8, 9}, g <= 3; CLAIMED) and cannot be equivelar, while every realized face-neighbourly type so far
+    is. One bounded route: the complete C4 and free Klein-four map slices (112 and 201 classes) by plain formulas and
+    the two known arrangements at E >= 42; one session, <= 0.25 core-h. If every unit is UNSAT-SOLVER or INFEASIBLE,
+    (8, 4) is parked at formula scope on these slices and the project pauses after consolidation; another family (free
+    C2, a full census) needs a lead review with a genus-3 control and a price. Success is only
+    `verify_candidate.py FILE --all-pairs` PASS with (V, E, F, chi) = (28, 42, 8, -6) (the arrangement arm: eight
+    faces, genus >= 4), then `candidate-check`.
+  * **Nine faces (S1, genus free): parked (owner, 2026-11-23, decision O5)** after both gates closed (E-261123-01,
+    STATUS 3bo; E-261123-02, 3bp); not refuted. The symmetric route ended at genus 4 and P6 at the equivelar slice;
+    P3-sym parked; mirror families only by plain formulas; no nine-plane sampling night without a rung-below rate; the
+    C2 (9, 5) remainder deferred. A return needs the owner and new evidence.
   * **S5 at (11, 5): closed for the laptop** (E-261118-03): all 20 Aut+ = 2 maps UNSAT-SOLVER under their half-turn
     (planning only); the improper slice has no uniform formula (lead review 2026-11-19, PROVED-1 sketch); the asymmetric
     sweep is priced out (>= 41 nights, E-261116-01). Success would be only `verify_candidate.py FILE --target S5` PASS.
@@ -33,7 +36,10 @@ orders the work under this strategy; `STATUS.md` owns the numbers; `SPEC.md` own
   Consolidated at low compute (multiplicity >= 3 control, second census, second encoder on six maps: all passed,
   2026-11-09). **The note is deferred** (owner, 2026-11-09): no session
   time on it unless a genuinely worthwhile result is found; if written, it says plainly that no independent (human)
-  review took place (owner, 2026-11-08).
+  review took place (owner, 2026-11-08). **Pre-empted (2026-12-02):** Mizhaev's Theorem 1 (arXiv:2611.28066;
+  DRAT-checked certificates in his archive, CLAIMED) classifies the cubic (8, 2), (8, 3) and (9, 3) cases; our counts
+  (2, 42 122, 203) and the two survivors agree. A write-up of the side track would be an independent replication,
+  cited as such.
   **A paper plan is kept** (owner, 2026-11-16): `paper/OUTLINE.md` lists the candidate contents, their evidence
   levels and what is missing; conclusions keep it current; writing the paper stays deferred.
 * **Compute: the owner's laptop only** (owner, 2026-11-10): at most 10 cores, 8-10 shards per splittable run, nights
@@ -155,3 +161,10 @@ orders the work under this strategy; `STATUS.md` owns the numbers; `SPEC.md` own
 * 2026-11-23 (owner's approval of `reviews/strategy-review-2026-11-23-final.md`, cycle step 3): nine faces stay first
   behind two gates (the full (8, 3) rung; P3 with guarded label breaking on the known negatives); P6 ends at the
   equivelar slice; nine-face credence 0.35 -> 0.28. Stance, S0 parking and the side track unchanged.
+* 2026-11-23 (owner, decision O5, after E-261123-02): both nine-face gates closed (only the two known (8, 3) maps SAT;
+  no (8, 30) cube decided by P3 with guarded label breaking), so nine faces is parked and the project consolidates;
+  the C2 (9, 5) remainder stays deferred. The next lead review sets the consolidation plan and the next target.
+* 2026-12-02 (owner's approval of `reviews/strategy-review-2026-12-02-final.md`; Codex drafted, Claude cross-reviewed):
+  consolidation (Theorem 1 recorded, the side-track note pre-empted, two counting errata); next target S1 at (8, 4) by
+  the C4 and free Klein-four slices and the known arrangements, one session, then a pause if negative; credences
+  (8, 4) 0.35 (new), (8, 2) and (9, 3) 0.01 / 0.99. Stance and S0 parking unchanged.
