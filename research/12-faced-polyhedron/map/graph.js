@@ -2449,6 +2449,18 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "H-261202-01",
+   "kind": "hypothesis",
+   "title": "Eight mutually adjacent faces at genus 4, (8, 4), exist as an embedded cubic polyhedron",
+   "status": "open",
+   "date": "2026-12-02",
+   "concluded": "",
+   "path": "hypotheses/H-261202-01-eight-faces-genus-four.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "I-261029-01",
    "kind": "idea",
    "title": "Maxwell-Cremona lifting criterion for genus g",
@@ -4933,6 +4945,34 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261202-01",
+   "kind": "idea",
+   "title": "Complete symmetric map slices at (8, 4) by vertex-triple orbits and invariant matchings (C4, free Klein four)",
+   "status": "open",
+   "date": "2026-12-02",
+   "concluded": "",
+   "path": "ideas/I-261202-01-symmetric-map-slices-8-4.md",
+   "direction": [
+    "DR12"
+   ],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261202-02",
+   "kind": "idea",
+   "title": "Genus-4 all-pairs solids in the known eight-plane arrangements (solid-first at E >= 42)",
+   "status": "open",
+   "date": "2026-12-02",
+   "concluded": "",
+   "path": "ideas/I-261202-02-known-arrangements-genus-four.md",
+   "direction": [
+    "DR12"
+   ],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -5056,6 +5096,18 @@ window.GRAPH = {
    "id": "L:mizhaev2026",
    "kind": "source",
    "title": "R. Mizhaev, Integer realization of an equivelar octahedron of genus 3, arXiv:2609.17700 (2026-09-15)",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "literature/README.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "L:mizhaev2026b",
+   "kind": "source",
+   "title": "R. Mizhaev, Face-neighbourly polyhedra with eight or nine faces and genus at most three, arXiv:2611.28066 (2026-11-11); ",
    "status": "",
    "date": "",
    "concluded": "",
@@ -6471,6 +6523,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "E-261107-01",
+   "to": "I-261202-02",
+   "kind": "origin"
+  },
+  {
    "from": "E-261108-01",
    "to": "E-261110-04",
    "kind": "origin"
@@ -6764,6 +6821,11 @@ window.GRAPH = {
    "from": "E-261113-03",
    "to": "H-261112-01",
    "kind": "tests"
+  },
+  {
+   "from": "E-261113-03",
+   "to": "I-261202-02",
+   "kind": "origin"
   },
   {
    "from": "E-261113-04",
@@ -7501,6 +7563,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261030-07",
+   "to": "I-261202-01",
+   "kind": "origin"
+  },
+  {
    "from": "I-261030-10",
    "to": "E-261103-04",
    "kind": "origin"
@@ -7553,6 +7620,11 @@ window.GRAPH = {
   {
    "from": "I-261030-18",
    "to": "I-261117-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261030-18",
+   "to": "I-261202-01",
    "kind": "origin"
   },
   {
@@ -8547,6 +8619,11 @@ window.GRAPH = {
   },
   {
    "from": "L:mizhaev2026",
+   "to": "H-261202-01",
+   "kind": "origin"
+  },
+  {
+   "from": "L:mizhaev2026",
    "to": "I-261029-07",
    "kind": "origin"
   },
@@ -8588,6 +8665,16 @@ window.GRAPH = {
   {
    "from": "L:mizhaev2026",
    "to": "I-261110-01",
+   "kind": "origin"
+  },
+  {
+   "from": "L:mizhaev2026b",
+   "to": "H-261202-01",
+   "kind": "origin"
+  },
+  {
+   "from": "L:mizhaev2026b",
+   "to": "I-261202-01",
    "kind": "origin"
   },
   {
@@ -8678,6 +8765,11 @@ window.GRAPH = {
   {
    "from": "L:roestvigh2026",
    "to": "H-261103-02",
+   "kind": "origin"
+  },
+  {
+   "from": "L:roestvigh2026",
+   "to": "H-261202-01",
    "kind": "origin"
   },
   {
@@ -8943,6 +9035,11 @@ window.GRAPH = {
   {
    "from": "owner",
    "to": "H-261123-01",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "H-261202-01",
    "kind": "origin"
   },
   {

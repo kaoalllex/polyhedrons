@@ -3,14 +3,17 @@
 This repository has two parts:
 - the public 3D viewer: `index.html`, published by GitHub Pages from `main`, so every commit on `main` is live;
 - the research: `research/12-faced-polyhedron/`. Does a 12-face Szilassi-type polyhedron exist? Current focus
-  (`STRATEGY.md`, owner-approved 2026-11-23, O5 the same day): one constructive target at a time on the owner's laptop, subject to
-  the significance filter. Nine mutually adjacent faces (SPEC S1, genus free) parked by the owner on 2026-11-23 (O5)
-  after both gates closed (E-261123-01: only the two known (8, 3) maps SAT; E-261123-02: P3 with guarded label
-  breaking decided no (8, 30) cube); consolidation next, planned by the lead review. The symmetric route ended at
-  genus 4 (the C2 (9, 5) remainder postponed, parity with the paper), P6 at the equivelar slice; no nine-plane
-  sampling night without a rung-below rate; mirror families only by plain formulas; P3-sym parked for nine faces; (11, 5) closed for the laptop; S6 parked after (10, 3) (all 20 formulas
-  UNSAT-SOLVER, replay deferred with the note); the S0 price probe withdrawn. (8, 2) and (9, 3) are decided (conditional negative); all admissible (10, 4) maps are
-  UNSAT-SOLVER (planning only, replay parked); the note is deferred; the 12-face problem is parked, not abandoned.
+  (`STRATEGY.md`, owner-approved 2026-12-02): one constructive target at a time on the owner's laptop, subject to the
+  significance filter. The target is S1 at eight faces and genus 4, (8, 4), outside Mizhaev's Theorem 1 (F in {8, 9},
+  g <= 3; CLAIMED): one bounded item, the complete C4 and free Klein-four map slices by plain formulas and the two
+  known arrangements at E >= 42; if every unit is UNSAT-SOLVER or INFEASIBLE, (8, 4) is parked on these slices and the
+  project pauses after consolidation. Nine mutually adjacent faces (SPEC S1, genus free) parked by the owner on
+  2026-11-23 (O5) after both gates closed; the symmetric route ended at genus 4 (the C2 (9, 5) remainder postponed),
+  P6 at the equivelar slice; no nine-plane sampling night without a rung-below rate; mirror families only by plain
+  formulas; P3-sym parked; (11, 5) closed for the laptop; S6 parked after (10, 3) (all 20 formulas UNSAT-SOLVER,
+  replay deferred with the note); the S0 price probe withdrawn. (8, 2) and (9, 3) are decided (conditional negative;
+  Mizhaev's Theorem 1 agrees and pre-empts the note); all admissible (10, 4) maps are UNSAT-SOLVER (planning only,
+  replay parked); the note is deferred; the 12-face problem is parked, not abandoned.
 
 ## Implementation preferences
 

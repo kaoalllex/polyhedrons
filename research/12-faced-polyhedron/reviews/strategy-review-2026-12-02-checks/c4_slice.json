@@ -1,0 +1,495 @@
+{
+ "K1_roest_vigh": {
+  "aut_plus": 8,
+  "aut_minus": 0,
+  "by_sense_and_cycle_type": [
+   [
+    1,
+    "11111111",
+    1
+   ],
+   [
+    1,
+    "2222",
+    5
+   ],
+   [
+    1,
+    "44",
+    2
+   ]
+  ],
+  "c4_44_elements": [
+   [
+    1,
+    [
+     5,
+     6,
+     7,
+     4,
+     1,
+     2,
+     3,
+     0
+    ]
+   ],
+   [
+    1,
+    [
+     7,
+     4,
+     5,
+     6,
+     3,
+     0,
+     1,
+     2
+    ]
+   ]
+  ],
+  "in_C4": true,
+  "in_V4": true
+ },
+ "K2_roest_vigh": {
+  "aut_M": 128,
+  "survivors": 128,
+  "distinct_words": 1,
+  "per_word": [
+   128
+  ]
+ },
+ "K1_mizhaev": {
+  "aut_plus": 2,
+  "aut_minus": 2,
+  "by_sense_and_cycle_type": [
+   [
+    -1,
+    "44",
+    2
+   ],
+   [
+    1,
+    "11111111",
+    1
+   ],
+   [
+    1,
+    "2222",
+    1
+   ]
+  ],
+  "c4_44_elements": [
+   [
+    -1,
+    [
+     1,
+     5,
+     4,
+     2,
+     6,
+     7,
+     3,
+     0
+    ]
+   ],
+   [
+    -1,
+    [
+     7,
+     0,
+     3,
+     6,
+     2,
+     1,
+     4,
+     5
+    ]
+   ]
+  ],
+  "in_C4": true,
+  "in_V4": false
+ },
+ "K2_mizhaev": {
+  "aut_M": 16,
+  "survivors": 32,
+  "distinct_words": 2,
+  "per_word": [
+   16,
+   16
+  ]
+ },
+ "K3_C4": {
+  "admissible": 42122,
+  "members": 38,
+  "senses": [
+   [
+    [
+     -1
+    ],
+    23
+   ],
+   [
+    [
+     -1,
+     1
+    ],
+    1
+   ],
+   [
+    [
+     1
+    ],
+    14
+   ]
+  ],
+  "sizes": [
+   [
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    24
+   ],
+   [
+    [
+     10,
+     10,
+     10,
+     10,
+     8,
+     8,
+     8,
+     8
+    ],
+    14
+   ]
+  ],
+  "known_inside": {
+   "roest_vigh": true,
+   "mizhaev": true
+  }
+ },
+ "K4_C4_genus_3": {
+  "subsets": 3003,
+  "passing": 111,
+  "bound": 2115,
+  "pair_orbits": 8,
+  "invariant_matching_choices": 1555,
+  "valid_surfaces": 520,
+  "classes": 38,
+  "senses": [
+   [
+    [
+     -1
+    ],
+    23
+   ],
+   [
+    [
+     -1,
+     1
+    ],
+    1
+   ],
+   [
+    [
+     1
+    ],
+    14
+   ]
+  ],
+  "sizes": [
+   [
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    24
+   ],
+   [
+    [
+     10,
+     10,
+     10,
+     10,
+     8,
+     8,
+     8,
+     8
+    ],
+    14
+   ]
+  ],
+  "aut": [
+   [
+    4,
+    24
+   ],
+   [
+    8,
+    11
+   ],
+   [
+    16,
+    2
+   ],
+   [
+    24,
+    1
+   ]
+  ],
+  "equal_to_K3": true,
+  "only_construction": 0,
+  "only_census": 0,
+  "known_inside": {
+   "roest_vigh": true,
+   "mizhaev": true
+  }
+ },
+ "K4_C4_genus_4": {
+  "subsets": 3432,
+  "passing": 172,
+  "bound": 19548,
+  "pair_orbits": 8,
+  "invariant_matching_choices": 16092,
+  "valid_surfaces": 1792,
+  "classes": 112,
+  "senses": [
+   [
+    [
+     -1
+    ],
+    112
+   ]
+  ],
+  "sizes": [
+   [
+    [
+     11,
+     11,
+     11,
+     11,
+     10,
+     10,
+     10,
+     10
+    ],
+    42
+   ],
+   [
+    [
+     12,
+     12,
+     12,
+     12,
+     9,
+     9,
+     9,
+     9
+    ],
+    70
+   ]
+  ],
+  "aut": [
+   [
+    4,
+    112
+   ]
+  ]
+ },
+ "K3_V4": {
+  "admissible": 42122,
+  "members": 25,
+  "senses": [
+   [
+    [
+     -1,
+     1
+    ],
+    2
+   ],
+   [
+    [
+     1
+    ],
+    23
+   ]
+  ],
+  "sizes": [
+   [
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    15
+   ],
+   [
+    [
+     10,
+     10,
+     10,
+     10,
+     8,
+     8,
+     8,
+     8
+    ],
+    10
+   ]
+  ],
+  "known_inside": {
+   "roest_vigh": true,
+   "mizhaev": false
+  }
+ },
+ "K4_V4_genus_3": {
+  "subsets": 3003,
+  "passing": 127,
+  "bound": 9591,
+  "pair_orbits": 10,
+  "invariant_matching_choices": 4647,
+  "valid_surfaces": 1088,
+  "classes": 25,
+  "senses": [
+   [
+    [
+     -1,
+     1
+    ],
+    2
+   ],
+   [
+    [
+     1
+    ],
+    23
+   ]
+  ],
+  "sizes": [
+   [
+    [
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9,
+     9
+    ],
+    15
+   ],
+   [
+    [
+     10,
+     10,
+     10,
+     10,
+     8,
+     8,
+     8,
+     8
+    ],
+    10
+   ]
+  ],
+  "aut": [
+   [
+    4,
+    16
+   ],
+   [
+    8,
+    7
+   ],
+   [
+    16,
+    1
+   ],
+   [
+    24,
+    1
+   ]
+  ],
+  "equal_to_K3": true,
+  "only_construction": 0,
+  "only_census": 0,
+  "known_inside": {
+   "roest_vigh": true,
+   "mizhaev": false
+  }
+ },
+ "K4_V4_genus_4": {
+  "subsets": 3432,
+  "passing": 212,
+  "bound": 146124,
+  "pair_orbits": 10,
+  "invariant_matching_choices": 83916,
+  "valid_surfaces": 9616,
+  "classes": 201,
+  "senses": [
+   [
+    [
+     1
+    ],
+    201
+   ]
+  ],
+  "sizes": [
+   [
+    [
+     11,
+     11,
+     11,
+     11,
+     10,
+     10,
+     10,
+     10
+    ],
+    125
+   ],
+   [
+    [
+     12,
+     12,
+     12,
+     12,
+     9,
+     9,
+     9,
+     9
+    ],
+    76
+   ]
+  ],
+  "aut": [
+   [
+    4,
+    200
+   ],
+   [
+    12,
+    1
+   ]
+  ]
+ }
+}

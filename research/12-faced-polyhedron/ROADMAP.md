@@ -1,18 +1,17 @@
 # Roadmap: the experiment queue
 
-**Focus since 2026-11-23** (`STRATEGY.md`, owner-approved `reviews/strategy-review-2026-11-23-final.md`): nine
-mutually adjacent faces (S1, genus free) first. The symmetric route (C3 3+3+3, C2 4 x 2 + 1) ends at genus 4 on the
-laptop (E-261119-02; the C2 (9, 5) remainder postponed by the owner, parity with the paper), and P6 ends at the
-equivelar slice (E-261117-04: all 1071 admissible equivelar (9, 4) plain formulas UNSAT-SOLVER). Two gates decide
-whether nine faces keeps a laptop route: the full (8, 3) rung (E-261123-01) and P3 with guarded label breaking on the
-known negatives (E-261123-02); both closed (STATUS 3bo, 3bp); owner decision O5 (2026-11-23): nine faces parked,
-consolidation next (planned by the lead review). No nine-plane sampling night without a measured rate one rung below
-(E-261110-04: no hit, STATUS 3ay). Mirror families only by plain formulas. (11, 5): closed for the laptop
-(E-261118-03). S6 parked after (10, 3), its replay deferred with the note (E-261116-08). (10, 4): all 1117 admissible
-maps UNSAT-SOLVER, replay parked (I-261116-02). The S0 price probe is withdrawn. The significance filter excludes
-(11, 3); S6 (10,2) is a control, not a headline. The note is deferred.
+**Focus since 2026-12-02** (`STRATEGY.md`, owner-approved `reviews/strategy-review-2026-12-02-final.md`): S1 at eight
+faces and genus 4, (8, 4), outside Mizhaev's Theorem 1 (F in {8, 9}, g <= 3; CLAIMED). One bounded item: the complete
+C4 and free Klein-four map slices (112 and 201 classes) by plain formulas and the two known arrangements at E >= 42;
+if every unit is UNSAT-SOLVER or INFEASIBLE, (8, 4) is parked on these slices and the project pauses after
+consolidation. Nine faces parked by the owner (O5, 2026-11-23; STATUS 3bo, 3bp). No nine-plane sampling night without
+a measured rate one rung below (E-261110-04: no hit, STATUS 3ay). Mirror families only by plain formulas. (11, 5):
+closed for the laptop (E-261118-03). S6 parked after (10, 3), its replay deferred with the note (E-261116-08).
+(10, 4): all 1117 admissible maps UNSAT-SOLVER, replay parked (I-261116-02). The S0 price probe is withdrawn. The
+significance filter excludes (11, 3); S6 (10,2) is a control, not a headline. The note is deferred and its novelty
+pre-empted by Theorem 1.
 
-As of 2026-11-23. Compute is laptop-only, no Actions or rented compute. Prefer a certified finite cell list
+As of 2026-12-02. Compute is laptop-only, no Actions or rented compute. Prefer a certified finite cell list
 when enumeration and decisions fit the budget. Sampled misses need a measured discovery-power statement;
 solver answers without checked proofs are not family negatives. Current evidence: `STATUS.md`; run rules:
 `PROTOCOL.md`.
@@ -94,89 +93,59 @@ parallelise. Every item's `PLAN.md` states what SAT / UNSAT / timeout / near-mis
   push or a merge) is built only after two manual mornings went well. Already applied as wording on 2026-11-10: no
   night report, one commit per stage, the lead review's size and owner digest, chained lab items (`PROTOCOL.md` §8b).
 
-## Week plan (owner-approved lead review 2026-11-23, final; replaces the 2026-11-22 plan)
+## Week plan (owner-approved lead review 2026-12-02, final; replaces the 2026-11-23 plan)
 
-Source: `reviews/strategy-review-2026-11-23-final.md` §2 (cycle step 3, with the draft and the Codex cross-review
-`-codex.md`), approved by the owner on 2026-11-23; branch `lab/2026-11-23`. Lab sessions take items in order and may
-chain steps needing neither a night nor an approval. Outside-tree questions go to "For the lead". At most 10 cores,
-8-10 shards per splittable run, laptop on AC under caffeinate; no proofs, every UNSAT is UNSAT-SOLVER. Each experiment
-or amendment has its `PLAN.md` and unit tests committed before compute (skill `experiment-start`). Jobs of <= 50 min
-wall the lab launches itself after a one-line permission (cores, minutes); longer ones the owner. Every manifest
-records an aggregate elapsed budget and the stop reason. Success is only `--all-pairs` PASS with the face count, then
-`candidate-check`. The previous week (2026-11-22) is done: STATUS 3bk-3bn (item 2 skipped).
+Source: `reviews/strategy-review-2026-12-02-final.md` §2 (cycle step 3 with the roles swapped: Codex's draft, Claude's
+cross-review `-claude.md` and its checks `strategy-review-2026-12-02-checks/`), approved by the owner on 2026-12-02;
+branch `lab/2026-12-02` after the end-of-week PR of `lab/2026-11-23` (owner's command). Lab sessions take items in
+order and may chain steps needing neither a night nor an approval. Outside-tree questions go to "For the lead". At
+most 10 cores, 8-10 shards per splittable run; no proofs, every UNSAT is UNSAT-SOLVER. Each experiment has its
+`PLAN.md` and unit tests committed before compute (skill `experiment-start`). Jobs of <= 50 min wall the lab launches
+itself after a one-line permission (cores, minutes). Every manifest records an aggregate elapsed budget and the stop
+reason. Success is only `verify_candidate.py FILE --all-pairs` PASS with (V, E, F, chi) = (28, 42, 8, -6) (the
+arrangement arm: eight faces, genus >= 4; `--all-pairs` checks pairs, not genus), then `candidate-check`. The previous
+week (2026-11-23) is done: STATUS 3bo, 3bp; nine faces parked (O5).
 
-1. **Full (8, 3) classification at formula scope** ([E-261123-01](experiments/E-261123-01-full-8-3-classification/),
-   PLAN first; J 0, the rung for any non-equivelar (9, 4) stratum; 2 2 2 2 2). **Done 2026-11-23** (STATUS 3bo):
-   full coverage, only the two known maps SAT; the tree's full-coverage branch applies.
-   * Step 0, register the 10-element controls (cross-review check A, a session check): Roest-Vigh's planes
-     (`code/control_rost_vigh.py`:23) cut by (7, 14, 21, -57), face-8 link (2, 6, 3); Mizhaev's (E-261107-01
-     `results/0/mizhaev_E36.output.candidate.json`) cut by (1, 2, 3, -1113), link (3, 2, 0). Bare verifier EMBEDDED,
-     (V, E, F, chi) = (26, 39, 9, -4), 8 doubled pairs, on the built and the bridged files (`--all-pairs` fails by
-     design: 31 of 36 pairs); unpinned plain formula at 10 elements SAT with a clause-checked model; bridge recovery
-     recorded separately. A plain-CNF UNSAT on a verified fixture -> encoder audit, lead; a bridge timeout -> recovery
-     diagnosis.
-   * Census: all 1806 inputs of `census.extra_graphs(8, 8)` by `census.run` in input-slice units, a completion bit per
-     input. Controls: the 97 equivelar classes of stage A record for record, the 790 free-C2 codes, the six
-     face-transitive classes (3au), the (8, 2) census by the same path. Lean: admissible records committed if <= 20 MB,
-     else SHA-256 only. Expected ~400 thousand classes, ~40-65 thousand admissible, heavy-tailed (NUMERICAL; review K1,
-     cross-review check D).
-   * Formulas: every admissible class decided or matched to a stage-A record by canonical code. Plain formula, 9
-     elements, code orientation, kissat cap 60 s, lean, 10 shards; a chunk 0 of ~2000, stratified by extra-edge degree
-     sequence, prices the rest end to end.
-   * Tree: step 0 fails -> lead. Coverage incomplete at the caps (an unfinished input, UNKNOWN after the 600 s pass, an
-     unbridged SAT) -> lead with the open IDs, counts over completed strata only. Full coverage and only the two known
-     maps SAT -> "every admissible cubic (8, 3) map other than Roest-Vigh's and Mizhaev's has an UNSAT-SOLVER plain
-     formula" (formula scope, planning; 0 of N per stratum, no transferred rate); no non-equivelar (9, 4) run on the
-     laptop; owner decision O4. A new map realized -> `candidate-check`, escalate (O4 of 2026-11-22; reopens
-     E-261112-02 Stage B); if it is non-equivelar, one transfer rule pre-registered (e.g. its extra degrees plus a
-     ninth face of extra degree 2; CONJECTURE), then a <= 10 min (9, 4) census probe, priced for the lead.
-   * Budget: census <= 4 core-h, formulas <= 12 core-h; lab jobs <= 50 min wall, otherwise an owner day run.
-   * Lab: Opus, high / Codex gpt-6-astra, high (a census path whose coverage decides the claim; a new eight-face
-     object is possible).
-2. **P3 with guarded face-label breaking, refutation rungs** (**done 2026-11-23**: parked, 0 of 16 (8, 30) cubes decided
-   at 225 s, (9, 39) not run; the M + V key failed the (7, 21) control, repaired to the M key; STATUS 3bp; both gates
-   closed, O5 applies)
-   ([E-261123-02](experiments/E-261123-02-p3-guarded-label-breaking/) from E-261116-07, whose parked rule asks for a
-   changed search measured first; explore, J 2 through the tree; 1 2 2 2 2).
-   * Breaking: faces ordered by size; the upper-triangle multiplicity word lex-<= its image under each adjacent swap
-     of two equal-size faces (unguarded swaps are unsound: stage-A record 51 has 0 of 96 surviving size-sorted
-     labellings, final review point 3). After relabelling, the sign gauge and mirror fix are reapplied, then the cube
-     is assigned. Soundness and coverage over the union of cubes PROVED-1 in the PLAN. Regressions: stage-A record 51
-     and both known solids, pinned in canonical labellings; (7, 21) finds K7.
-   * Rungs: (8, 30) and (9, 39), 16 one-worker cubes each at 225 / 450 s, builds inside the cap (<= 3.0 core-h);
-     E-261116-07's baseline (all UNKNOWN) reused, not rerun.
-   * Kill: any UNKNOWN at either rung -> this configuration parked, cause recorded. A model -> decode the map, check
-     its chirotope against that map's plain formula, then assign a cause (a bug: one repair). Both rungs INFEASIBLE ->
-     a separately priced (8, 36) unaided-recovery test (canonical dart codes), then (9, 45) priced; no
-     residual-INFEASIBLE test until a whole-map-class blocker has controls (`p3.py` blocks one signed chirotope).
-   * Budget: 1 prep session + <= 3.0 core-h. Lab: Opus, high / Codex gpt-6-astra, high (a new encoding whose soundness
-     decides every INFEASIBLE).
-3. **Conditional, owner decision O4** (only if item 1 has full coverage with the two known maps, and the owner asks):
-   price checked replays for "cubic eight-face map classes at genus 3", stage A's negatives included (<= 10 min, 200
-   formulas), with census coverage, encoding soundness, L1 and proof provenance; for degree <= 4 the claim reads only
-   "admits a cubic resolution of one of the two map types". Default skipped. Lab: Sonnet, medium / Codex
-   gpt-6.1-sol, medium.
-4. **Ledger fixes** (**done 2026-11-23**: H-261101-07 weakened, E-261117-04 `tests:` emptied, H-261123-01 created and linked from E-261119-02, -03 and E-261123-01; `trace.py` 0 errors; no compute) (no compute, with item 1's conclusion): H-261101-07 -> weakened (genera 2-3, formula scope; final
-   review 2026-11-22 point 13); E-261117-04 `tests:` emptied; a nine-face hypothesis file (credence 0.28) takes the
-   nine-face links. Lab: Sonnet, medium / Codex gpt-6.1-sol, medium.
+1. **(8, 4) symmetric slices and the known arrangements** (E-261202-01, PLAN first; explore, J 2; 2 2 2 1 2; tests
+   H-261202-01).
+   * Arm A, first test (stage A): the C4 = <(0123)(4567)> and free Klein-four families (the review's construction,
+     `reviews/strategy-review-2026-12-02-checks/c4_slice.py` K4, or a reimplementation; classes by the `census.py`
+     canonical code). At genus 3 each equals the E-261123-01 census filter (38 and 25 classes), both known maps in C4,
+     Roest-Vigh's in V4; at genus 4, 112 + 201 classes, code for code equal to `C4_classes_8_4.json` and
+     `V4_classes_8_4.json` of the review. Any mismatch -> stop, lead.
+   * Formulas: the E-261123-01 plain formula (9 elements, code orientation), kissat seed 0, cap 60 s, no proofs, 8
+     shards, the runner's pinned and convex controls; genus-3 statuses reused (C4 2 of 38 SAT, V4 1 of 25). The
+     review's price sample (8 classes, mean 0.21 s, all UNSAT-SOLVER) is rerun inside the full pass. TIMEOUT -> one
+     600 s retry, then an open ID for the lead.
+   * Arm B (I-261202-02): `code/solid_cpsat.best_solid(target_edges=42, edges_at_least=True, max_runs=3)` on
+     Roest-Vigh's and Mizhaev's planes and the four SOLID cells of E-261113-03, cap 60 s each; control:
+     `target_edges=36` returns each known solid.
+   * Tree: a SAT model -> the existing bridge -> success check -> `candidate-check`, report to the owner; a model not
+     realized -> lead with the class ID; a SOLID -> exact verifier, success check, `candidate-check`. All UNSAT-SOLVER /
+     INFEASIBLE -> (8, 4) parked at formula scope on these slices (planning, not a negative result); the project
+     pauses. No free-C2 slice, full (8, 4) census, genus 5 or nine faces without a new lead review.
+   * Budget: one session; <= 0.25 core-h (expected ~0.02); one job <= 10 min wall on 8 cores. Lab: Sonnet, medium /
+     Codex gpt-6.1-sol, medium; a SAT or SOLID conclusion: Opus, high / Codex gpt-6-astra, high (a new geometric object
+     is possible).
+2. **Consolidation remainder** (no compute; may share item 1's session): a dated erratum in E-261123-02 `CONCLUSION.md`
+   and `PLAN.md` (the M key keeps the labellings of every locally minimal word: 32 on Mizhaev's map, |Aut(M)| = 16;
+   cross-review check K2); `paper/OUTLINE.md` B1-B3 and B9 cite `L:mizhaev2026b` as prior work. Lab: Sonnet, medium /
+   Codex gpt-6.1-sol, medium.
 
-Owner decision O5 (no lab item; **decided 2026-11-23: park nine faces and consolidate**): if both gates close, park nine faces and consolidate, or run the C2 (9, 5) remainder
-(~122 core-h, two nights).
+Deferred: the free-C2 (8, 4) slice (a pruned enumerator and the genus-3 control of 790 classes first; lead decision
+after item 1), O4 replays, the vertex-word refutation run (D = 0 under O5). Parked: nine faces (O5) with its deferred
+items (the C2 (9, 5) remainder, parity, plain formulas on symmetric (9, 4) maps, C3 (9, 6), L6 at k = 5, 6). Closed for
+the laptop: (11, 5), face-transitive nine faces (genus 4, 7), C2 at genus >= 6, the equivelar (9, 4) slice (3bn),
+equivelar genus 7. None is refuted. Previous plans and their results remain in the dated reviews and STATUS.
 
-Deferred: the C2 (9, 5) remainder (O5) and parity (paper); plain formulas on the symmetric (9, 4) maps (on the 790
-free-C2 (8, 3) maps plain SAT = the two known, STATUS 3bk); C3 at (9, 6); L6 at k = 5, 6 (with O4); E-261110-01,
-E-261116-08, P4, I-261117-03, the curved-face encoder, the deletion sieve, E-261101-08, the (10, 4) replay. Parked:
-P3-sym for nine faces (3bd), I-261117-04. Closed for the laptop: (11, 5), face-transitive nine faces (genus 4, 7), C2
-at genus >= 6, the equivelar (9, 4) slice (3bn), equivelar genus 7. None is refuted. Previous plans and their results
-remain in the dated reviews and STATUS.
-
-## Queue: constructive targets on the laptop (owner-approved 2026-11-12, reordered 2026-11-23)
+## Queue: constructive targets on the laptop (owner-approved 2026-11-12, reordered 2026-12-02)
 
 A queue row is not a launch: commit its PLAN and pass its gates before compute. "J" = jump (2 reaches the target
 genus directly).
 
 | ID | State | Tests | Question | T D F G R | Budget | Stop rule |
 |---|---|---|---|---|---|---|
+| E-261202-01 | planned (week item 1; PLAN by the lab) | H-261202-01 | **Explore, J 2.** S1 at (8, 4): the complete C4 (112 classes) and free Klein-four (201) map slices by plain formulas, genus-3 census equality as stage A (38, 25); arm B the two known arrangements and E-261113-03's four SOLID cells at E >= 42 | 2 2 2 1 2 | 1 session, <= 0.25 core-h, 8 shards | stage-A mismatch, failed control, a verified (8, 4) object, or every unit decided (all negative -> parked, pause) |
 | [E-261123-01](experiments/E-261123-01-full-8-3-classification/) | done 2026-11-23 (only the two known maps SAT; STATUS 3bo) | - | **Rung, J 0.** The full cubic (8, 3) census (all 1806 extra-edge inputs) and the plain formula on every admissible class, with the 10-element truncated-solid controls as step 0: the gate of any non-equivelar (9, 4) stratum and a formula-scope classification of the eight-face case | 2 2 2 2 2 | census <= 4, formulas <= 12 core-h; lab jobs <= 50 min wall, else an owner day run | step 0 failure, failed census control, incomplete coverage at the caps (to the lead), all classes recorded or first verified candidate |
 | [E-261123-02](experiments/E-261123-02-p3-guarded-label-breaking/) | done 2026-11-23: UNDERPOWERED@1.0 core-h, 0/16 (8, 30) cubes decided, (9, 39) not run, parked (STATUS 3bp) | - | **Explore, J 2.** P3 (E-261116-07) with guarded face-label symmetry breaking on the known negatives (8, 30) and (9, 39), 16 cubes each; then a priced (8, 36) unaided recovery | 1 2 2 2 2 | 1 prep session + <= 3.0 core-h | any UNKNOWN at a negative rung (park), a model at a negative rung (one repair), both rungs INFEASIBLE (to the discovery price) |
 | [E-261117-04](experiments/E-261117-04-equivelar-price-pilot/) | done 2026-11-22 (A, STATUS 3bk: rung passed, only the known maps SAT; B, 3bl: 1071 admissible (9, 4) classes; C, 3bn: all 1071 plain formulas UNSAT-SOLVER; 6.7 core-h) | H-261101-07 | **Explore, J 2.** P6: the equivelar slice by plain per-map formulas; stage A the (8, 3) rung (seven 2-regular patterns, both known maps unaided) with the enrichment control on the 790 free-C2 (8, 3) maps; stage B the (9, 4) census (eight patterns, guards raised to 9); stage C the (9, 4) plain pass | 2 2 2 1 2 | A <= 1 core-h lab-run; B price ~4, cap 12 core-h; C price 5-31 core-h, one owner night <= 80 core-h; no (9, 4) night before A and B pass | failed control (one repair), a count or overlap mismatch, B projection > 12 core-h, C price > 1 night (completed patterns first), first verified candidate |
@@ -341,8 +310,8 @@ horizon by our tools; moved by the "scenario move" lines of the E-261103 PLANs):
 
 | Case | exists | does not exist | cannot tell | Evidence in one line |
 |---|---|---|---|---|
-| (9, 3) | 0.03 | 0.97 | 0 | E-261103-03: all 203 admissible plain formulas UNSAT-VERIFIED (EXACT); m = 3, 4 control passed, census reproduced by a second enumerator, two encoders agree on six maps (E-261109-01..03); still PROVED-1, no human review (lead review 2026-11-09 §8) |
-| (8, 2) | 0.02 | 0.98 | 0 | E-261103-03: both plain formulas UNSAT-VERIFIED; m = 3, 4 control passed and census reproduced (E-261109-01, -02); conditional PROVED-1, not reviewed (lead review 2026-11-09 §8) |
+| (9, 3) | 0.01 | 0.99 | 0 | 2026-12-02 (owner-approved final lead review; was 0.03 / 0.97): Mizhaev's Theorem 1 (arXiv:2611.28066, DRAT-checked certificates, CLAIMED) excludes it independently. E-261103-03: all 203 admissible plain formulas UNSAT-VERIFIED (EXACT); m = 3, 4 control passed, census reproduced by a second enumerator, two encoders agree on six maps (E-261109-01..03); still PROVED-1, no human review (lead review 2026-11-09 §8) |
+| (8, 2) | 0.01 | 0.99 | 0 | 2026-12-02 (owner-approved final lead review; was 0.02 / 0.98): Mizhaev's Theorem 1 (CLAIMED) excludes it independently. E-261103-03: both plain formulas UNSAT-VERIFIED; m = 3, 4 control passed and census reproduced (E-261109-01, -02); conditional PROVED-1, not reviewed (lead review 2026-11-09 §8) |
 | (10, 4) | 0.10 | 0.50 | 0.40 | 2026-11-16: all 1117 admissible maps UNSAT-SOLVER (stratum C plain, A + B normalised; STATUS 3ad, 3ao); the review's 0.03 / 0.87 / 0.10 not applied (owner did not ask). 2026-11-10 (owner-approved; was 0.15 / 0.50 / 0.35): stratum C 360/360 UNSAT-SOLVER (E-261109-06) is weak evidence against, laptop-only compute raises "cannot tell". E-261108-03: kissat decides four maps in <= 2749 s (UNSAT-SOLVER), sweep priced at about 424-475 core-h (scenario); four UNSAT-SOLVER maps are no existence evidence; proof checking of long solves does not fit 48 GB (lead review 2026-11-09 §8) |
 
 Targets of 2026-11-10 (`reviews/strategy-review-2026-11-10.md` §4, owner-approved 2026-11-10; all
@@ -350,8 +319,9 @@ CONJECTURE: planning weights of one AI session, not evidence; moved by the "scen
 
 | Case | exists | Evidence in one line |
 |---|---|---|
-| (10, 3) face-minimal, single adjacencies (S6) | 0.25 | the vertex version is realizable at genus 3 (CLAIMED); the face version has no data; nothing run |
-| nine mutually adjacent faces, genus >= 4 (S1) | 0.28 | 2026-11-23 (owner-approved final lead review, point 11; was 0.35): all 1071 admissible equivelar (9, 4) plain formulas UNSAT-SOLVER (STATUS 3bn), the slice analogous to the only realizable (8, 3) one (2 of 51); non-equivelar genus 4 and genus >= 5 untouched; none is a negative result. 2026-11-22 (owner-approved final lead review, point 11; was 0.45): the pre-registered forecast "both uniform symmetric slices UNSAT-SOLVER at genus 4 -> 0.35-0.40" fired; C3 (9, 5) has no map (EXACT); the C2 (9, 5) random 10 % and 20 plain formulas on symmetric nine-face maps UNSAT-SOLVER; none is a negative result; asymmetric maps untouched. 2026-11-18 (owner-approved lead review §7; was 0.55): zero hits in the C3 3+3+3 and C2 4 x 2 + 1 nine-plane families, the face-transitive (9, 4) slice empty (EXACT), Stage A 0 of 2004, the rung-below census only its source; none is a negative result. Eight exist at genus 3 (Mizhaev, Roest-Vigh); (9, 3) excluded at formula scope |
+| (10, 3) face-minimal, single adjacencies (S6) | 0.25 | all twenty normalised formulas UNSAT-SOLVER (E-261116-02, -05, STATUS 3ar, 3as; planning only), no embedded polar chart (3at); the vertex version is realizable at genus 3 (CLAIMED); credence unchanged, S6 parked |
+| eight mutually adjacent faces at genus 4, (8, 4) (S1) | 0.35 | 2026-12-02 (owner-approved final lead review, new): (8, 3) exists with 8 extra edges, (8, 4) has 14; against: it cannot be equivelar, every realized face-neighbourly type is, and 0 of 42 071 non-equivelar (8, 3) classes are SAT (STATUS 3bo); the C4 and free Klein-four slices (112, 201 classes) are the week's test |
+| nine mutually adjacent faces, genus >= 4 (S1) | 0.28 | parked by the owner (O5, 2026-11-23); the symmetric (9, 4) strata and the equivelar slice are tested, the non-equivelar (9, 4) remainder and genus >= 5 are untouched. 2026-11-23 (owner-approved final lead review, point 11; was 0.35): all 1071 admissible equivelar (9, 4) plain formulas UNSAT-SOLVER (STATUS 3bn), the slice analogous to the only realizable (8, 3) one (2 of 51); non-equivelar genus 4 and genus >= 5 untouched; none is a negative result. 2026-11-22 (owner-approved final lead review, point 11; was 0.45): the pre-registered forecast "both uniform symmetric slices UNSAT-SOLVER at genus 4 -> 0.35-0.40" fired; C3 (9, 5) has no map (EXACT); the C2 (9, 5) random 10 % and 20 plain formulas on symmetric nine-face maps UNSAT-SOLVER; none is a negative result; asymmetric maps untouched. 2026-11-18 (owner-approved lead review §7; was 0.55): zero hits in the C3 3+3+3 and C2 4 x 2 + 1 nine-plane families, the face-transitive (9, 4) slice empty (EXACT), Stage A 0 of 2004, the rung-below census only its source; none is a negative result. Eight exist at genus 3 (Mizhaev, Roest-Vigh); (9, 3) excluded at formula scope |
 | relaxed Szilassi-12, genus >= 7 (S1) | 0.40 | no data; the engine is calibrated at 8 planes only |
 | (10, 4) S5 | 0.10 (the row of the table above) | stratum C 360/360 UNSAT-SOLVER is weak evidence against; laptop-only compute raises "cannot tell" |
 | S0 | the S0 table above (A = 0.20) is unchanged (owner, 2026-11-10); the handoff session's weight was 0.05 | no S0 evidence since 2026-11-01 |
