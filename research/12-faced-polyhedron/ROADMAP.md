@@ -106,7 +106,8 @@ reason. Success is only `verify_candidate.py FILE --all-pairs` PASS with (V, E, 
 arrangement arm: eight faces, genus >= 4; `--all-pairs` checks pairs, not genus), then `candidate-check`. The previous
 week (2026-11-23) is done: STATUS 3bo, 3bp; nine faces parked (O5).
 
-1. **(8, 4) symmetric slices and the known arrangements** (E-261202-01, PLAN first; explore, J 2; 2 2 2 1 2; tests
+1. **(8, 4) symmetric slices and the known arrangements** (done 2026-12-02: all negative, parked on these slices, STATUS
+   3bq; E-261202-01, PLAN first; explore, J 2; 2 2 2 1 2; tests
    H-261202-01).
    * Arm A, first test (stage A): the C4 = <(0123)(4567)> and free Klein-four families (the review's construction,
      `reviews/strategy-review-2026-12-02-checks/c4_slice.py` K4, or a reimplementation; classes by the `census.py`
@@ -127,7 +128,7 @@ week (2026-11-23) is done: STATUS 3bo, 3bp; nine faces parked (O5).
    * Budget: one session; <= 0.25 core-h (expected ~0.02); one job <= 10 min wall on 8 cores. Lab: Sonnet, medium /
      Codex gpt-6.1-sol, medium; a SAT or SOLID conclusion: Opus, high / Codex gpt-6-astra, high (a new geometric object
      is possible).
-2. **Consolidation remainder** (no compute; may share item 1's session): a dated erratum in E-261123-02 `CONCLUSION.md`
+2. **Consolidation remainder** (done 2026-12-02; no compute; may share item 1's session): a dated erratum in E-261123-02 `CONCLUSION.md`
    and `PLAN.md` (the M key keeps the labellings of every locally minimal word: 32 on Mizhaev's map, |Aut(M)| = 16;
    cross-review check K2); `paper/OUTLINE.md` B1-B3 and B9 cite `L:mizhaev2026b` as prior work. Lab: Sonnet, medium /
    Codex gpt-6.1-sol, medium.

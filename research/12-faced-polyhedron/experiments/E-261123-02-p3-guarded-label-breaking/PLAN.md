@@ -104,3 +104,10 @@ Pre-registration (`PROTOCOL.md` §2). Week item 2 of the lead review 2026-11-23 
   pinned units as expected; L1 (7, 21) OPTIMAL in 14.0 s, GP-valid, `decode`d to K7.
 * Pilot (`results/pilot/<rung>/0/`, cubes 0 and 8 of each rung at 60 s, 0.07 core-h): all four UNKNOWN at the cap, build
   0.3-1.1 s. Gate passed (the cap binds); B1 runs as registered.
+
+### Erratum (2026-12-02, lead review 2026-12-02 cross-review check K2; no run, no rule change)
+
+* "Every map keeps exactly |Aut(M)| labellings" (Why, amendment on the M key) is wrong in general: the M key keeps
+  the |Aut(M)| labellings of each locally minimal word, so a map with several such words keeps a multiple. Roest-Vigh's
+  map: one word, 128 = |Aut(M)|; Mizhaev's: two words, 32 = 2 x 16. The recorded counts (192, 1440, 128, 32) stand as
+  counted; soundness and coverage of the breaking are unaffected.
