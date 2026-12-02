@@ -64,3 +64,11 @@ Pre-registration (2026-12-02), at most 80 lines; amendments at the end.
   argument), the per-family statuses and arm B; the row to done; H-261202-01's evidence line.
 
 ## Amendments
+
+**Amendment 1 (2026-12-02, after stage A, before any formula): stage A record.**
+* Code fix before any result: `slice84.py` imports `c4_slice.py` by name from the review directory (the process
+  pool could not pickle the construction's workers from a file-loaded module). No change to any rule; 7 tests OK.
+* Stage A PASS (`results/stageA/stagea.json`, 16 s wall on 8 workers): genus 3 C4 38 = 38 and V4 25 = 25 against the
+  independent filter, known maps as planned, recorded statuses 2 SAT + 36 and 1 SAT + 24 UNSAT-SOLVER; genus 4: 112
+  and 201 codes, one per construction class, code for code equal to the review's lists, each in its family only
+  (union 313, overlap 0). Records `maps/slices.json` and `queue_slices.json` written (313 units).

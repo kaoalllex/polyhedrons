@@ -15,7 +15,6 @@
 Formulas: the E-261123-01 plain sub-map formula (tranche.submap_formula, 9 elements, the code's orientation), kissat
 seed 0, no proof, through run.sh (the E-261119-02 shard runner run_b.sh, 8 shards)."""
 from collections import Counter
-import importlib.util
 import itertools
 import json
 from multiprocessing import Pool
@@ -31,9 +30,8 @@ import full83  # noqa: E402  (p6, tranche, stageb as B, symcensus as S, census o
 B, S, p6 = full83.B, full83.S, full83.p6
 census = S.census
 REVIEW = ROOT / 'reviews/strategy-review-2026-12-02-checks'
-_spec = importlib.util.spec_from_file_location('c4_slice', REVIEW / 'c4_slice.py')
-K = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(K)
+sys.path.insert(0, str(REVIEW))  # an importable name: the construction's worker functions go to a process pool
+import c4_slice as K  # noqa: E402
 
 F = 8
 GROUPS = ('C4', 'V4')

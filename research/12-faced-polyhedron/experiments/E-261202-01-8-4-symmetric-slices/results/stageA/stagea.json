@@ -1,0 +1,108 @@
+{
+ "c4_slice_sha256": "065a4d5df699be14908159119c20ff87b59c596eef8a56f6ebfbf78a45f82f59",
+ "admissible_8_3": 42122,
+ "checks": {
+  "C4_genus3_count": true,
+  "C4_genus3_equals_filter": true,
+  "C4_genus3_known": true,
+  "C4_genus3_statuses": true,
+  "C4_genus4_count": true,
+  "C4_genus4_equals_review": true,
+  "C4_one_code_per_class": true,
+  "C4_genus4_in_family": true,
+  "V4_genus3_count": true,
+  "V4_genus3_equals_filter": true,
+  "V4_genus3_known": true,
+  "V4_genus3_statuses": true,
+  "V4_genus4_count": true,
+  "V4_genus4_equals_review": true,
+  "V4_one_code_per_class": true,
+  "V4_genus4_in_family": true
+ },
+ "C4": {
+  "genus3": {
+   "subsets": 3003,
+   "passing": 111,
+   "bound": 2115,
+   "pair_orbits": 8,
+   "invariant_matching_choices": 1555,
+   "valid_surfaces": 520,
+   "classes": 38,
+   "census_codes": 38,
+   "one_code_per_class": true
+  },
+  "genus4": {
+   "subsets": 3432,
+   "passing": 172,
+   "bound": 19548,
+   "pair_orbits": 8,
+   "invariant_matching_choices": 16092,
+   "valid_surfaces": 1792,
+   "classes": 112,
+   "census_codes": 112,
+   "one_code_per_class": true
+  },
+  "filter3": 38,
+  "genus3_statuses": {
+   "UNSAT-SOLVER": 36,
+   "SAT": 2
+  },
+  "known_inside": [
+   "mizhaev",
+   "roest_vigh"
+  ],
+  "review_lists": 112,
+  "genus4_families": [
+   [
+    [
+     "C4"
+    ],
+    112
+   ]
+  ]
+ },
+ "V4": {
+  "genus3": {
+   "subsets": 3003,
+   "passing": 127,
+   "bound": 9591,
+   "pair_orbits": 10,
+   "invariant_matching_choices": 4647,
+   "valid_surfaces": 1088,
+   "classes": 25,
+   "census_codes": 25,
+   "one_code_per_class": true
+  },
+  "genus4": {
+   "subsets": 3432,
+   "passing": 212,
+   "bound": 146124,
+   "pair_orbits": 10,
+   "invariant_matching_choices": 83916,
+   "valid_surfaces": 9616,
+   "classes": 201,
+   "census_codes": 201,
+   "one_code_per_class": true
+  },
+  "filter3": 25,
+  "genus3_statuses": {
+   "SAT": 1,
+   "UNSAT-SOLVER": 24
+  },
+  "known_inside": [
+   "roest_vigh"
+  ],
+  "review_lists": 201,
+  "genus4_families": [
+   [
+    [
+     "V4"
+    ],
+    201
+   ]
+  ]
+ },
+ "genus4_union": 313,
+ "genus4_both": 0,
+ "status": "PASS"
+}
