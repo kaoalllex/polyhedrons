@@ -53,3 +53,6 @@ kill rule this configuration is parked with its cause recorded; the (9, 39) rung
 * **Rows updated**: `STATUS.md` 3bp and header, `ROADMAP.md` (row done, week item 2, parked-methods row, header),
   `experiment-log.md`, README, I-261123-01, `verify_all.py` (`test_p3lb.py` line). `paper/OUTLINE.md`: no item added,
   strengthened, weakened or removed.
+* **Erratum (2026-12-02, lead review 2026-12-02 check K2)**: "every map keeps exactly |Aut(M)| of its F! labellings"
+  holds only for a map with one locally minimal M word; the key keeps |Aut(M)| labellings per such word (Mizhaev's map:
+  two words, 32 = 2 |Aut(M)| with |Aut(M)| = 16; Roest-Vigh's: one word, 128). Counts, soundness and coverage stand.
