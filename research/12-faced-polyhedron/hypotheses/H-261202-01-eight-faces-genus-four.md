@@ -23,6 +23,9 @@ No such object exists, or none exists in the families the laptop can decide.
   holds every SAT (8, 3) class (2 of 38, STATUS 3bo).
 * Against: 84 sides on 8 faces, so never equivelar, while every realized face-neighbourly type is; 0 of 42 071
   non-equivelar admissible (8, 3) classes have a SAT plain formula (STATUS 3bo, UNSAT-SOLVER, planning only).
+* Against, 2026-12-02 (E-261202-01, STATUS 3bq): all 313 C4 (112) and free Klein-four (201) genus-4 classes have an
+  UNSAT-SOLVER plain formula, and the six known arrangements are INFEASIBLE at >= 42 edge runs (CP-SAT). Parked on
+  these slices at formula scope; free-C2, asymmetric and other families untouched.
 
 No UNSAT-SOLVER entry is a negative result (SPEC §4).
 

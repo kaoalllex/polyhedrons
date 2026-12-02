@@ -1840,17 +1840,17 @@ window.GRAPH = {
    "id": "E-261202-01",
    "kind": "experiment",
    "title": "S1 at (8, 4) on the C4 and free Klein-four map slices by plain formulas, and the known arrangements at E >= 42",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-02",
-   "concluded": "",
+   "concluded": "2026-12-02",
    "path": "experiments/E-261202-01-8-4-symmetric-slices/README.md",
    "direction": [
     "DR19",
     "DR12"
    ],
-   "verdict": "",
+   "verdict": "PARKED-ON-SLICES@0.08 core-h (313/313 UNSAT-SOLVER, arm B 6/6 INFEASIBLE)",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: (8, 4) parked at formula scope on the C4 and free Klein-four slices and the six known arrangements, @0.08 core-h (planning, not a negative result). By the week tree the project pauses after consolidation."
   },
   {
    "id": "FD11",
@@ -4978,7 +4978,7 @@ window.GRAPH = {
    "id": "I-261202-02",
    "kind": "idea",
    "title": "Genus-4 all-pairs solids in the known eight-plane arrangements (solid-first at E >= 42)",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-02",
    "concluded": "",
    "path": "ideas/I-261202-02-known-arrangements-genus-four.md",

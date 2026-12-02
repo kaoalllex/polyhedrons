@@ -2,7 +2,7 @@
 id: I-261202-02
 title: Genus-4 all-pairs solids in the known eight-plane arrangements (solid-first at E >= 42)
 date: 2026-12-02
-status: open
+status: tried
 direction: [DR12]
 origin: [E-261113-03, E-261107-01]
 ---
@@ -24,3 +24,8 @@ Arm B of E-261202-01: six arrangements, cap 60 s each; control `target_edges=36`
 INFEASIBLE (CP-SAT, no proof: planning only).
 
 Source: `reviews/strategy-review-2026-12-02-claude.md` (proposed diff, arm B), `-final.md` point 9.
+
+## Tried (2026-12-02)
+
+Arm B of E-261202-01: all six arrangements SOLID at >= 36 edge runs (control) and INFEASIBLE at >= 42 (CP-SAT,
+no certificate; planning). STATUS 3bq.

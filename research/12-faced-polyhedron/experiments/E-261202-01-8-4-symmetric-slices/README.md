@@ -2,7 +2,9 @@
 id: E-261202-01
 title: S1 at (8, 4) on the C4 and free Klein-four map slices by plain formulas, and the known arrangements at E >= 42
 date: 2026-12-02
-status: running
+status: done
+concluded: 2026-12-02
+verdict: PARKED-ON-SLICES@0.08 core-h (313/313 UNSAT-SOLVER, arm B 6/6 INFEASIBLE)
 direction: [DR19, DR12]
 origin: [E-261123-01, E-261113-03, I-261202-02, L:mizhaev2026b]
 tests: [H-261202-01]
@@ -25,7 +27,14 @@ cell selection of Roest-Vigh's, Mizhaev's or E-261113-03's four SOLID arrangemen
 * `slice84.py` (stage A, formula records and queue, retry, summary), `armb.py` (arm B), `run.sh` (one formula shard),
   `test_slice84.py` (unit tests, run before compute).
 
+## Results (2026-12-02)
+
+Stage A passed (genus 3: 38 and 25 classes equal to an independent family filter of the admissible (8, 3) list;
+genus 4: 112 + 201 classes code for code equal to the review's lists). All 313 genus-4 plain formulas UNSAT-SOLVER,
+0 SAT; arm B: all six arrangements SOLID at E >= 36 (control), INFEASIBLE at E >= 42. Controls pass on every shard.
+(8, 4) parked at formula scope on these slices (planning, not a negative result); the project pauses after
+consolidation. `CONCLUSION.md`, STATUS 3bq.
+
 ## Next
 
-Stage A (`python3 slice84.py stagea`), then the formula pass (8 shards of `run.sh`) and arm B (`armb.py --edges 36`,
-then `--edges 42`); conclusion with `experiment-conclude`.
+None by the week tree; any other (8, 4) family needs a new lead review.
