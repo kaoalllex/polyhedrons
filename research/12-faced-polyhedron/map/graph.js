@@ -1856,7 +1856,7 @@ window.GRAPH = {
    "id": "E-261209-01",
    "kind": "experiment",
    "title": "Genus reduction by connected patches on the P1/P2 arrangements",
-   "status": "planned",
+   "status": "running",
    "date": "2026-12-09",
    "concluded": "",
    "path": "experiments/E-261209-01-genus-reduction-patches/README.md",
@@ -1864,7 +1864,7 @@ window.GRAPH = {
     "DR18"
    ],
    "verdict": "",
-   "preregistered": "false",
+   "preregistered": "true",
    "conclusion": ""
   },
   {
