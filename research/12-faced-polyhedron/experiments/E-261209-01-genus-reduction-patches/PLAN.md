@@ -30,3 +30,8 @@ Pre-registration for week items 1 and 2 ([week plan](../../ROADMAP.md), [decisio
 * **STATUS / ROADMAP changes**: hit -> new EXACT S1 witness and handover to the lead; miss -> row done and parked, genus-11 witnesses recorded (CLAIMED for the 175-type scope); failure -> row stays open with the failing control.
 
 ## Amendments
+
+### 2026-12-09, stage 1 done (no plan change)
+* Sources in `literature/fransys-face-neighborly-polyhedra/` (hashes match the pins), converted by `import_p1p2.py` into `witnesses/external_s1_g11/`. Both pass `verify_candidate.py --all-pairs`, (64, 96, 12, -20); `verify_all.py --quick` ALL PASS.
+* `controls.py`: P1 (82 cells) and P2 (70 cells) accepted at 4 and 5 runs per pair, INFEASIBLE at 3 (UNSAT-SOLVER, control only). Wall under 1 s each.
+* `nesting.py`: removing 8 inside cells of P1 gives a genus-11 all-pairs solid with face sizes 13/15/20 (P2 type), 338 scans; adding 8 cells to P2 gives 14/15/19 (P1 type), 253 scans. P2-type lies inside P1-type. The README line 40 question stays open.
