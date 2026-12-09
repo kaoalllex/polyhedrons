@@ -104,4 +104,4 @@ Planning judgments (CONJECTURE), T/D/F/G/R as in ROADMAP. J=2 reaches the propos
 
 ## Owner's decisions
 
-The 2 December pause and O5 remain in force. This draft awaits the owner's corrections and the separate cross-review.
+After discussing significance with the owner, the proposed commitment is one short experiment. A verified genus-ten example would improve the upper bound. Sustained work would require a testable description of the handle change and a prediction on a second case chosen before testing. The next step is a fresh Claude cross-review of the six representatives, the scope of the published exclusions, and the control and runtime gates. Final strategy approval and job permission are pending.
