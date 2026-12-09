@@ -7,15 +7,12 @@ orders the work under this strategy; `STATUS.md` owns the numbers; `SPEC.md` own
 
 * **Focus (owner, 2026-11-12): one constructive target at a time, each at least as significant as the 2026
   eight-face objects (owner's filter).**
-  * **Current (owner, 2026-12-02, lead review 2026-12-02 final): S1 at eight faces and genus 4, (8, 4)**: eight
-    mutually adjacent planar faces, cubic, embedded, (V, E, F, chi) = (28, 42, 8, -6). It lies outside Mizhaev's
-    Theorem 1 (F in {8, 9}, g <= 3; CLAIMED) and cannot be equivelar, while every realized face-neighbourly type so far
-    is. One bounded route: the complete C4 and free Klein-four map slices (112 and 201 classes) by plain formulas and
-    the two known arrangements at E >= 42; one session, <= 0.25 core-h. If every unit is UNSAT-SOLVER or INFEASIBLE,
-    (8, 4) is parked at formula scope on these slices and the project pauses after consolidation; another family (free
-    C2, a full census) needs a lead review with a genus-3 control and a price. Success is only
-    `verify_candidate.py FILE --all-pairs` PASS with (V, E, F, chi) = (28, 42, 8, -6) (the arrangement arm: eight
-    faces, genus >= 4), then `candidate-check`.
+  * **Current (owner, 2026-12-09): S1 at twelve faces and genus at most ten.** Register the two published
+    genus-11 controls, then enumerate connected pure additions or removals of 1–4 bounded cells on the four
+    symmetric solids in the two parent arrangements. Success requires an embedded cubic surface, all 66 pairs,
+    `verify_candidate.py FILE --all-pairs` PASS at F=12 and E≤90, and candidate-check. At g=6 also check S0.
+    A controlled exhaustive miss parks this family. Sustained work requires a successful predeclared transfer
+    to a second solid. The tested (8,4) slices remain parked (STATUS 3bq).
   * **Nine faces (S1, genus free): parked (owner, 2026-11-23, decision O5)** after both gates closed (E-261123-01,
     STATUS 3bo; E-261123-02, 3bp); not refuted. The symmetric route ended at genus 4 and P6 at the equivelar slice;
     P3-sym parked; mirror families only by plain formulas; no nine-plane sampling night without a rung-below rate; the
@@ -168,3 +165,5 @@ orders the work under this strategy; `STATUS.md` owns the numbers; `SPEC.md` own
   consolidation (Theorem 1 recorded, the side-track note pre-empted, two counting errata); next target S1 at (8, 4) by
   the C4 and free Klein-four slices and the known arrangements, one session, then a pause if negative; credences
   (8, 4) 0.35 (new), (8, 2) and (9, 3) 0.01 / 0.99. Stance and S0 parking unchanged.
+
+* 2026-12-09 (owner approved `reviews/strategy-review-2026-12-09-final.md`): one bounded genus-reduction experiment on the P1/P2 arrangements. The published unequal face sizes retire the equivelarity premise. Retire the relaxed twelve-face 0.40 forecast on registration. Leave (12,10) unquantified.

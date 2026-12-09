@@ -1177,3 +1177,4 @@ gates closed, O5. `experiments/E-261123-02-p3-guarded-label-breaking/CONCLUSION.
 2026-12-02 — E-261202-01 concluded (week item 1): (8, 4) on the C4 (112) and free Klein-four (201) map slices, all 313
 plain formulas UNSAT-SOLVER, the six known arrangements INFEASIBLE at E >= 42; parked on these slices, the project
 pauses after consolidation. `experiments/E-261202-01-8-4-symmetric-slices/CONCLUSION.md`, STATUS 3bq.
+2026-12-09 — Owner approved the [final lead review](reviews/strategy-review-2026-12-09-final.md). E-261209-01 is planned: register the published genus-11 controls and test four seeds by exact local patches. Review commits 8f866e2e and 32a9ad5b.

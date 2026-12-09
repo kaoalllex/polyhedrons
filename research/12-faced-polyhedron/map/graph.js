@@ -1853,6 +1853,21 @@ window.GRAPH = {
    "conclusion": "Verdict: (8, 4) parked at formula scope on the C4 and free Klein-four slices and the six known arrangements, @0.08 core-h (planning, not a negative result). By the week tree the project pauses after consolidation."
   },
   {
+   "id": "E-261209-01",
+   "kind": "experiment",
+   "title": "Genus reduction by connected patches on the P1/P2 arrangements",
+   "status": "planned",
+   "date": "2026-12-09",
+   "concluded": "",
+   "path": "experiments/E-261209-01-genus-reduction-patches/README.md",
+   "direction": [
+    "DR18"
+   ],
+   "verdict": "",
+   "preregistered": "false",
+   "conclusion": ""
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
@@ -2472,6 +2487,18 @@ window.GRAPH = {
    "date": "2026-12-02",
    "concluded": "",
    "path": "hypotheses/H-261202-01-eight-faces-genus-four.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261209-01",
+   "kind": "hypothesis",
+   "title": "One pure connected patch reduces genus on a P1/P2 seed while retaining all 66 pairs",
+   "status": "open",
+   "date": "2026-12-09",
+   "concluded": "",
+   "path": "hypotheses/H-261209-01-four-seed-genus-reduction.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -4989,6 +5016,20 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261209-01",
+   "kind": "idea",
+   "title": "Predict genus change under a connected patch of bounded cells",
+   "status": "open",
+   "date": "2026-12-09",
+   "concluded": "",
+   "path": "ideas/I-261209-01-connected-cell-patches.md",
+   "direction": [
+    "DR18"
+   ],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -7149,6 +7190,11 @@ window.GRAPH = {
    "kind": "tests"
   },
   {
+   "from": "E-261209-01",
+   "to": "H-261209-01",
+   "kind": "tests"
+  },
+  {
    "from": "FD2",
    "to": "I-261101-18",
    "kind": "origin"
@@ -7904,6 +7950,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261101-08",
+   "to": "I-261209-01",
+   "kind": "origin"
+  },
+  {
    "from": "I-261101-09",
    "to": "E-261101-17",
    "kind": "origin"
@@ -8551,6 +8602,16 @@ window.GRAPH = {
   {
    "from": "I-261202-02",
    "to": "E-261202-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261209-01",
+   "to": "E-261209-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261209-01",
+   "to": "H-261209-01",
    "kind": "origin"
   },
   {
@@ -9321,6 +9382,11 @@ window.GRAPH = {
   {
    "from": "owner",
    "to": "I-261119-03",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "I-261209-01",
    "kind": "origin"
   }
  ],
