@@ -35,3 +35,7 @@ Pre-registration for week items 1 and 2 ([week plan](../../ROADMAP.md), [decisio
 * Sources in `literature/fransys-face-neighborly-polyhedra/` (hashes match the pins), converted by `import_p1p2.py` into `witnesses/external_s1_g11/`. Both pass `verify_candidate.py --all-pairs`, (64, 96, 12, -20); `verify_all.py --quick` ALL PASS.
 * `controls.py`: P1 (82 cells) and P2 (70 cells) accepted at 4 and 5 runs per pair, INFEASIBLE at 3 (UNSAT-SOLVER, control only). Wall under 1 s each.
 * `nesting.py`: removing 8 inside cells of P1 gives a genus-11 all-pairs solid with face sizes 13/15/20 (P2 type), 338 scans; adding 8 cells to P2 gives 14/15/19 (P1 type), 253 scans. P2-type lies inside P1-type. The README line 40 question stays open.
+
+### 2026-12-10, stage 2 done (two deviations)
+* Code: `patches.py` (enumerator, Euler prediction, `gate`, `rv`); `nesting.py` split into `solid`, `setup`, `scan` with unchanged output (both JSON files reproduced byte for byte).
+* The negative control uses the Roest-Vigh eight-face genus-3 solid (`code/control_rost_vigh.py` data), not Mizhaev's; it shows 0 genus-2 hits. The pilot ran both P1-arrangement seeds in one process, not shard 0 of the full job.

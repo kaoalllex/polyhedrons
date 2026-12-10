@@ -1856,16 +1856,16 @@
    "id": "E-261209-01",
    "kind": "experiment",
    "title": "Genus reduction by connected patches on the P1/P2 arrangements",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-09",
-   "concluded": "",
+   "concluded": "2026-12-10",
    "path": "experiments/E-261209-01-genus-reduction-patches/README.md",
    "direction": [
     "DR18"
    ],
-   "verdict": "",
+   "verdict": "MISS@0.04 core-h (four seeds, pure connected patches of at most 4 cells, controls passed)",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: complete controlled miss, MISS@0.04 core-h, four seeds, pure connected patches <= 4 cells. The four-seed pure-patch search is parked and the pause resumes."
   },
   {
    "id": "FD11",
@@ -2495,7 +2495,7 @@
    "id": "H-261209-01",
    "kind": "hypothesis",
    "title": "One pure connected patch reduces genus on a P1/P2 seed while retaining all 66 pairs",
-   "status": "open",
+   "status": "weakened",
    "date": "2026-12-09",
    "concluded": "",
    "path": "hypotheses/H-261209-01-four-seed-genus-reduction.md",
