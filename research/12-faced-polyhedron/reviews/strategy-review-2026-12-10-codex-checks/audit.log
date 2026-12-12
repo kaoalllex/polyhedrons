@@ -1,0 +1,11 @@
+evaluated 11468
+records, gated embedded, Euler disagreements 798 16 408
+lower by recount (g,all pairs) Counter({(10, False): 144, (9, False): 16, (8, False): 4})
+R-b reference wall s and core-s, R-c maximum core-s, draft total core-s
+283.93 1135.72 4800 1800
+P1 singles, pinned segments, unfrozen cells, K to partner / reverse 44 80 48 8 14
+P2 singles, pinned segments, unfrozen cells, K to partner / reverse 48 112 20 14 8
+neutral tetrahedron changes by seed and K from parent [(('P1', 2), 4), (('P1~', 6), 4), (('P2', 4), 4), (('P2~', 11), 4)]
+all (geometry passes, Euler agrees) [((False, False), 408), ((False, True), 346), ((True, True), 44)]
+lower (recount g, geometry passes, missing pairs) [((8, True, 6), 4), ((9, False, 5), 8), ((9, True, 7), 8), ((10, False, 1), 8), ((10, False, 2), 36), ((10, False, 3), 24), ((10, False, 4), 28), ((10, False, 5), 32), ((10, True, 2), 8), ((10, True, 3), 8)]
+geometric lower (seed, g, pairs, K from published) [(('P1', 8, 60, 6), 2), (('P1', 9, 59, 7), 2), (('P1', 10, 64, 3), 4), (('P1~', 9, 59, 15), 2), (('P1~', 10, 63, 11), 4), (('P2', 9, 59, 9), 2), (('P2', 10, 63, 5), 4), (('P2~', 8, 60, 17), 2), (('P2~', 9, 59, 23), 2), (('P2~', 10, 64, 17), 4)]
