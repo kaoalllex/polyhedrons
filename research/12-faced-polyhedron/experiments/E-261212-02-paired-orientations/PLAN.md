@@ -56,3 +56,7 @@ Pre-registration of both stages of the [week plan](../../ROADMAP.md#week-plan-fo
 * **STATUS / ROADMAP**: new STATUS section, DR12 and DR18 rows, ROADMAP row done, both hypotheses updated.
 
 ## Amendments
+
+1. 2026-12-12, before any compute on the inputs. The owner allows this run on battery and watches the laptop. `run.sh` logs the
+   power state per stage instead of refusing. Limits, code, inputs, gates and order are unchanged. Both versions run side by side, so
+   a power-related slowdown hits both; a sleep or a forced shutdown counts as an interruption and voids the comparison.
