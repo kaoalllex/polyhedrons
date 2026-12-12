@@ -2,7 +2,7 @@
 id: H-261101-08
 title: Some structured 12-plane arrangement carries an all-adjacent solid of genus >= 4
 date: 2026-11-01
-status: open
+status: supported
 origin: [I-261101-08, FD5]
 ---
 
@@ -18,10 +18,12 @@ The maximal adjacency on every such arrangement is 48 or less, as on random arra
 
 ## Evidence so far
 
-None either way. FD5 excludes symmetric solids only. The 8-face objects of 2026 live on symmetric two-orbit
-arrangements.
+2026-12-12. Supported in the multiple-adjacency reading. The external P1/P2 controls by
+fransys-code give all 66 pairs at genus 11 (EXACT, [registration](../STATUS.md#3br-e-261209-01-pure-connected-patches-2026-12-10)).
+Their D2 action on the planes is free (PROVED-1, [orbit check](../reviews/strategy-review-2026-12-09-checks/walls_out.json)).
+The single-adjacency question in E-261101-16 stays open.
 
 ## What would move it
 
-E-261101-16: a solid with >= 54 pairs supports it (and is an S3 witness of genus >= 4, the first); 48 on every
-arrangement of the catalogue weakens it with a power statement (number and spread of arrangements decided).
+For the separate S3 question, require single adjacencies, at least 54 pairs and genus below six.
+Multiple intervals per pair can raise genus above the S3 range.

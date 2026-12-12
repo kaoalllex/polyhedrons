@@ -7,12 +7,17 @@ orders the work under this strategy; `STATUS.md` owns the numbers; `SPEC.md` own
 
 * **Focus (owner, 2026-11-12): one constructive target at a time, each at least as significant as the 2026
   eight-face objects (owner's filter).**
-  * **Current (owner, 2026-12-09): S1 at twelve faces and genus at most ten.** Register the two published
-    genus-11 controls, then enumerate connected pure additions or removals of 1–4 bounded cells on the four
-    symmetric solids in the two parent arrangements. Success requires an embedded cubic surface, all 66 pairs,
-    `verify_candidate.py FILE --all-pairs` PASS at F=12 and E≤90, and candidate-check. At g=6 also check S0.
-    A controlled exhaustive miss parks this family. Sustained work requires a successful predeclared transfer
-    to a second solid. The tested (8,4) slices remain parked (STATUS 3bq).
+  * **Current (owner, 2026-12-12): S1 at twelve faces and genus at most ten.** The genus-11 controls
+    are registered. The four-seed pure-patch test is complete and parked (STATUS 3br). Authorize one
+    [orientation pilot](experiments/E-261212-01-inward-orientations/) on the original P1 and P2 planes.
+    Test the four surviving D2-invariant choices of inward sides on each arrangement with free chamber
+    choices. Require all 66 pairs and V≤60. The surface may break the rotations.
+    Success requires candidate-check, `verify_candidate.py FILE --all-pairs` PASS, F=12, an embedded
+    cubic surface with E≤90 and the full multiplicity table. At g=6 also require `--target S0` PASS for S0.
+    Stop after the bounded pilot. A verified hit needs a predeclared transfer to a second solid before
+    sustained work. Solver negatives apply only to completed formulas. Keep both reserves and the
+    tested (8,4) slices parked.
+
   * **Nine faces (S1, genus free): parked (owner, 2026-11-23, decision O5)** after both gates closed (E-261123-01,
     STATUS 3bo; E-261123-02, 3bp); not refuted. The symmetric route ended at genus 4 and P6 at the equivelar slice;
     P3-sym parked; mirror families only by plain formulas; no nine-plane sampling night without a rung-below rate; the
@@ -167,3 +172,8 @@ orders the work under this strategy; `STATUS.md` owns the numbers; `SPEC.md` own
   (8, 4) 0.35 (new), (8, 2) and (9, 3) 0.01 / 0.99. Stance and S0 parking unchanged.
 
 * 2026-12-09 (owner approved `reviews/strategy-review-2026-12-09-final.md`): one bounded genus-reduction experiment on the P1/P2 arrangements. The published unequal face sizes retire the equivelarity premise. Retire the relaxed twelve-face 0.40 forecast on registration. Leave (12,10) unquantified.
+
+* 2026-12-12 (owner approved the [cross-review](reviews/strategy-review-2026-12-10-codex.md),
+  [final decision](reviews/strategy-review-2026-12-10-final.md)): retain S1 at F=12, g≤10. Park pure patches.
+  Fund one ordered orientation pilot after control recovery, with separate job permission. Retire the
+  registered relaxed twelve-face forecast. Keep the current probability unquantified and S0 parked.

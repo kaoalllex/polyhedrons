@@ -1,7 +1,9 @@
 # Roadmap: the experiment queue
 
-**Focus since 2026-12-09** (owner-approved final review): S1 with twelve faces and genus at most ten.
-One local patch on one of four genus-11 solids. The tested (8,4) slices remain parked (STATUS 3bq).
+**Focus approved 2026-12-12.** S1 with twelve faces and genus at most ten. One bounded test of
+inward orientations on the two published arrangements, with free chamber choices. The four-seed
+pure patches and the tested (8,4) slices remain parked (STATUS 3br, 3bq).
+
 Nine faces parked by the owner (O5, 2026-11-23; STATUS 3bo, 3bp). No nine-plane sampling night without
 a measured rate one rung below (E-261110-04: no hit, STATUS 3ay). Mirror families only by plain formulas. (11, 5):
 closed for the laptop (E-261118-03). S6 parked after (10, 3), its replay deferred with the note (E-261116-08).
@@ -9,7 +11,7 @@ closed for the laptop (E-261118-03). S6 parked after (10, 3), its replay deferre
 significance filter excludes (11, 3); S6 (10,2) is a control, not a headline. The note is deferred and its novelty
 pre-empted by Theorem 1.
 
-As of 2026-12-09. Compute is laptop-only, no Actions or rented compute. Prefer a certified finite cell list
+As of 2026-12-12. Compute is laptop-only, no Actions or rented compute. Prefer a certified finite cell list
 when enumeration and decisions fit the budget. Sampled misses need a measured discovery-power statement;
 solver answers without checked proofs are not family negatives. Current evidence: `STATUS.md`; run rules:
 `PROTOCOL.md`.
@@ -91,31 +93,37 @@ parallelise. Every item's `PLAN.md` states what SAT / UNSAT / timeout / near-mis
   push or a merge) is built only after two manual mornings went well. Already applied as wording on 2026-11-10: no
   night report, one commit per stage, the lead review's size and owner digest, chained lab items (`PROTOCOL.md` §8b).
 
-## Week plan (owner-approved 2026-12-09)
+## Week plan (owner-approved 2026-12-12)
 
-Source: [strategy-review-2026-12-09-final.md](reviews/strategy-review-2026-12-09-final.md). E-261209-01 covers both items on `lab/2026-12-02`.
+[Final decision](reviews/strategy-review-2026-12-10-final.md) on the [cross-review](reviews/strategy-review-2026-12-10-codex.md).
+One [experiment](experiments/E-261212-01-inward-orientations/) on `lab/2026-12-12`. Item 1 is done. Begin at 2a.
 
 | Priority | Test and decision | Budget and lab |
 |---|---|---|
-| 1. Register the external controls | Credit fransys-code under CC BY 4.0, pin the commit and both byte hashes ([draft, lines 20–27](reviews/strategy-review-2026-12-09.md)), convert once and register both all-pairs PASS records (64,96,12,−20) in verify_all. Reuse unchanged lower-rung checks. Record P1/P2 planted acceptance at four runs and rejection at three, and inside-cell nesting with the README question open. A failed control stops item 2. | One prep session. Sonnet 5.5 medium / Codex gpt-6.1-sol medium. |
-| 2. Test one connected patch | On each parent use exact pilot.arrangement, classify inside cells by rational ray parity and recover the partner by the D2-invariant ±8-cell scan. From each of the four seeds enumerate every distinct facet-connected set of 1–4 bounded cells wholly added or wholly removed. Gate on all four removals and four additions per arrangement yielding embedded all-pairs genus 11 with Δg=0. On the eight-face genus-three controls require zero all-pairs genus-two hits (Mizhaev Theorem 1, CLAIMED). | One committed PLAN for both stages after approval of the row. Owner job permission, laptop, 8 shards, ≤8 cores, ≤10 min wall and ≤0.25 core-h total. Sonnet 5.5 medium / Codex gpt-6.1-sol medium. Candidate review by Opus 5.5 high / Codex gpt-6-astra high. |
+| 1. Consolidation, done | Correct the embedding interpretation, record the pure-patch miss in STATUS 3br, retire the relaxed forecast. | No computation. Sonnet 5.5 medium / Codex gpt-6.1-sol medium. |
+| 2a. Explore, controls | Prepare the ordered encoder, pre-register one PLAN and runner for both stages. Recover Szilassi and Röst–Vígh, reject Röst–Vígh V=20. Accept each planted P1/P2 at the natural five-run cap and reject at three. Recover an all-pairs V=64 solid unhinted on each arrangement and the separate V=60 partial controls. Test the upper bound as specified in the experiment README. Record the fixed-plane benchmark separately from random-plane R4. Only a full pass opens 2b. | One prep. ≤360 core-s including one fix, ≤60 s per 12-plane control. Stop on a cap or remaining failure. Opus 5.5 high / Codex gpt-6-astra high for encoder coverage. |
+| 2b. Explore, eight cases | For P1 and P2 each fix one inward mask per case, q in {0,15,240,255}. Require V≤60 and all 66 pairs. No cell symmetry, hint or K bound. Keep the original planes. Stop at a verified hit, a checker discrepancy, budget or exhaustion. | Eight single-worker shards, ≤150 s each. Opus 5.5 high / Codex gpt-6-astra high for model and scope checks. |
 
-For a valid addition C to S, predict Δg=χ(S∩C)−χ(C) by inclusion-exclusion and χ(∂S)=2χ(S). For a removal use the negative of the reverse addition, with the retained solid in the intersection. Record both Euler terms, the prediction and the independent boundary recount for every valid patch (PROVED-1, [draft, line 69](reviews/strategy-review-2026-12-09.md)).
+Commit PLAN before any pilot. Laptop on AC, `caffeinate -dimsu`, one-line owner job permission.
+Across both stages enforce ≤8 cores, ≤10 min wall and ≤1,800 core-s (0.5 core-h) including up to
+240 core-s overhead. Include startup, model building, repairs and checks. Use per-shard manifests and
+SAT/UNSAT controls (PROTOCOL §5). No DRAT. A cap leaves unfinished units UNKNOWN.
 
-A hit needs candidate-check, verify_candidate.py FILE --all-pairs PASS, F=12, all 66 multiplicities, cubic counts and E≤90. At g=6 also require --target S0 PASS for a strict result. Process one parent at a time across shards. On a first-parent hit, freeze the patch type and prediction before testing the other parent. A last-parent hit needs a fresh second case before claiming transfer.
+A hit needs candidate-check and `verification/verify_candidate.py FILE --all-pairs` PASS at F=12,
+cubic, E≤90, with all 66 multiplicities. At g=6 also check `--target S0`. Return a hit to the lead for a
+predeclared transfer. Eight UNSAT-SOLVER outcomes park only these eight formulas for planning.
+No automatic extension. Further orientations, changes to offsets and the six wall neighbours stay parked.
+No author contact is part of this plan.
 
-A failed control stops the run. A cap, missing shard or unexpected checker error leaves coverage unresolved. A complete controlled miss parks this four-seed pure-patch search and resumes the pause. Record per-seed, sign and size totals before making a family-scope statement. Eight-plane deletions remain in reserve, free-C2 (8,4), S0 and O5 remain parked ([draft, lines 55–57](reviews/strategy-review-2026-12-09.md)).
-
-Whole-arrangement CP-SAT on the six neighbours stays parked (1/1/0/1/2, J=2). Re-entry requires unhinted free-cell recovery on a parent within the unit cap (about 60 s on ≤8 cores). The scope of the published 175 exclusions remains open.
-
-## Queue: constructive targets on the laptop (owner-approved 2026-11-12, reordered 2026-12-09)
+## Queue: constructive targets on the laptop (owner-approved 2026-11-12, reordered 2026-12-12)
 
 A queue row is not a launch: commit its PLAN and pass its gates before compute. "J" = jump (2 reaches the target
 genus directly).
 
 | ID | State | Tests | Question | T D F G R | Budget | Stop rule |
 |---|---|---|---|---|---|---|
-| [E-261209-01](experiments/E-261209-01-genus-reduction-patches/) | done 2026-12-10 (MISS@0.04 core-h; STATUS section 0) | H-261209-01 | **Explore, J 2**, DR18. Register P1/P2, then test connected patches of at most four cells | 2 2 2 1 2 | 8 shards, ≤10 min wall, ≤0.25 core-h | failed control, incomplete coverage at cap, verified hit or controlled exhaustion of the four seeds |
+| [E-261212-01](experiments/E-261212-01-inward-orientations/) | planned, week items 2a–2b | H-261212-01 | **Explore, J 2**, DR12 and DR18. Can one of eight invariant inward orientations support all 66 pairs at genus ≤10? | 2 2 2 2 2 | 8 shards, ≤10 min wall, ≤0.5 core-h total | control gate, first verified hit, checker discrepancy, cap or exhaustion |
+| [E-261209-01](experiments/E-261209-01-genus-reduction-patches/) | done 2026-12-10 (MISS@0.04 core-h; STATUS 3br) | H-261209-01 | **Explore, J 2**, DR18. Register P1/P2, then test connected patches of at most four cells | 2 2 2 1 2 | 8 shards, ≤10 min wall, ≤0.25 core-h | failed control, incomplete coverage at cap, verified hit or controlled exhaustion of the four seeds |
 | [E-261202-01](experiments/E-261202-01-8-4-symmetric-slices/) | done 2026-12-02 (313/313 UNSAT-SOLVER, arm B 6/6 INFEASIBLE at E >= 42; (8, 4) parked on these slices, STATUS 3bq) | H-261202-01 | **Explore, J 2.** S1 at (8, 4): the complete C4 (112 classes) and free Klein-four (201) map slices by plain formulas, genus-3 census equality as stage A (38, 25); arm B the two known arrangements and E-261113-03's four SOLID cells at E >= 42 | 2 2 2 1 2 | 1 session, <= 0.25 core-h, 8 shards | stage-A mismatch, failed control, a verified (8, 4) object, or every unit decided (all negative -> parked, pause) |
 | [E-261123-01](experiments/E-261123-01-full-8-3-classification/) | done 2026-11-23 (only the two known maps SAT; STATUS 3bo) | - | **Rung, J 0.** The full cubic (8, 3) census (all 1806 extra-edge inputs) and the plain formula on every admissible class, with the 10-element truncated-solid controls as step 0: the gate of any non-equivelar (9, 4) stratum and a formula-scope classification of the eight-face case | 2 2 2 2 2 | census <= 4, formulas <= 12 core-h; lab jobs <= 50 min wall, else an owner day run | step 0 failure, failed census control, incomplete coverage at the caps (to the lead), all classes recorded or first verified candidate |
 | [E-261123-02](experiments/E-261123-02-p3-guarded-label-breaking/) | done 2026-11-23: UNDERPOWERED@1.0 core-h, 0/16 (8, 30) cubes decided, (9, 39) not run, parked (STATUS 3bp) | - | **Explore, J 2.** P3 (E-261116-07) with guarded face-label symmetry breaking on the known negatives (8, 30) and (9, 39), 16 cubes each; then a priced (8, 36) unaided recovery | 1 2 2 2 2 | 1 prep session + <= 3.0 core-h | any UNKNOWN at a negative rung (park), a model at a negative rung (one repair), both rungs INFEASIBLE (to the discovery price) |
@@ -293,8 +301,8 @@ CONJECTURE: planning weights of one AI session, not evidence; moved by the "scen
 | (10, 3) face-minimal, single adjacencies (S6) | 0.25 | all twenty normalised formulas UNSAT-SOLVER (E-261116-02, -05, STATUS 3ar, 3as; planning only), no embedded polar chart (3at); the vertex version is realizable at genus 3 (CLAIMED); credence unchanged, S6 parked |
 | eight mutually adjacent faces at genus 4, (8, 4) (S1) | 0.35 | 2026-12-09: held after the symmetric-slice solver pass (STATUS 3bq). P1/P2 retire the equivelarity premise. Free-C2 and asymmetric cases remain open. |
 | nine mutually adjacent faces, genus >= 4 (S1) | 0.28 | parked by the owner (O5, 2026-11-23); the symmetric (9, 4) strata and the equivelar slice are tested, the non-equivelar (9, 4) remainder and genus >= 5 are untouched. 2026-11-23 (owner-approved final lead review, point 11; was 0.35): all 1071 admissible equivelar (9, 4) plain formulas UNSAT-SOLVER (STATUS 3bn), the slice analogous to the only realizable (8, 3) one (2 of 51); non-equivelar genus 4 and genus >= 5 untouched; none is a negative result. 2026-11-22 (owner-approved final lead review, point 11; was 0.45): the pre-registered forecast "both uniform symmetric slices UNSAT-SOLVER at genus 4 -> 0.35-0.40" fired; C3 (9, 5) has no map (EXACT); the C2 (9, 5) random 10 % and 20 plain formulas on symmetric nine-face maps UNSAT-SOLVER; none is a negative result; asymmetric maps untouched. 2026-11-18 (owner-approved lead review §7; was 0.55): zero hits in the C3 3+3+3 and C2 4 x 2 + 1 nine-plane families, the face-transitive (9, 4) slice empty (EXACT), Stage A 0 of 2004, the rung-below census only its source; none is a negative result. Eight exist at genus 3 (Mizhaev, Roest-Vigh); (9, 3) excluded at formula scope |
-| relaxed Szilassi-12, genus >= 7 (S1) | 0.40 pending registration | External P1/P2 at genus 11 (CLAIMED, review-session all-pairs PASS). Retire forecast on registered replay. |
-| twelve mutually adjacent faces at genus 10 (S1) | unquantified | Two selected genus-11 parents provide controls. No calibrated genus-reduction rate. |
+| relaxed Szilassi-12, genus >= 7 (S1) | forecast retired | P1/P2 by fransys-code at genus 11 registered EXACT (STATUS 3br). |
+| twelve mutually adjacent faces at genus ≤10 (S1) | unquantified | Two selected genus-11 arrangements provide controls. No calibrated genus-reduction rate. |
 | (10, 4) S5 | 0.10 (the row of the table above) | stratum C 360/360 UNSAT-SOLVER is weak evidence against; laptop-only compute raises "cannot tell" |
 | S0 | the S0 table above (A = 0.20) is unchanged (owner, 2026-11-10); the handoff session's weight was 0.05 | no S0 evidence since 2026-11-01 |
 

@@ -1,0 +1,15 @@
+---
+id: H-261212-01
+title: An invariant inward orientation on P1 or P2 admits an all-pairs solid of genus at most ten
+date: 2026-12-12
+status: open
+origin: [I-261212-01]
+---
+
+CONJECTURE. At least one of the eight specified arrangement and orientation pairs admits an
+embedded cubic surface with 12 simple planar faces, all 66 adjacencies and E≤90. The rival is
+absence in this slice. No credence assigned.
+
+The [review checks](../reviews/strategy-review-2026-12-10-codex.md) recover all pairs at genus 11
+and partial surfaces at genus 10. Neither meets the target. A verified hit supports the hypothesis.
+Eight UNSAT-SOLVER outcomes park the slice for planning only. A timeout leaves the unit unresolved.
