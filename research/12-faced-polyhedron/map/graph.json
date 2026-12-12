@@ -1871,17 +1871,17 @@
    "id": "E-261212-01",
    "kind": "experiment",
    "title": "Eight inward orientation cases on the two published 12-plane arrangements",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-12",
-   "concluded": "",
+   "concluded": "2026-12-12",
    "path": "experiments/E-261212-01-inward-orientations/README.md",
    "direction": [
     "DR12",
     "DR18"
    ],
-   "verdict": "",
+   "verdict": "UNSAT-SOLVER 8/8 @0.11 core-h, no hit, controls passed (planning only)",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: family exhausted, UNSAT-SOLVER 8/8 @0.11 core-h, no hit. The eight formulas are parked for planning."
   },
   {
    "id": "FD11",
@@ -5061,7 +5061,7 @@
    "id": "I-261212-01",
    "kind": "idea",
    "title": "Order the search by inward face orientations while leaving chamber choices free",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-12",
    "concluded": "",
    "path": "ideas/I-261212-01-inward-orientations.md",

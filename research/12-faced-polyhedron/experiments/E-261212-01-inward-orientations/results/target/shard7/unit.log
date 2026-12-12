@@ -1,0 +1,3 @@
+RV mask 240 V<=24 SAT ok {"status": "SAT", "V": 24, "mask": 240, "solve_wall": 0.007}
+RV mask 240 V<=20 UNSAT ok {"status": "UNSAT-SOLVER", "V": null, "mask": null, "solve_wall": 0.018}
+{"shard": 7, "planes": "P2", "mask": 255, "bound": 60, "missing": [], "status": "UNSAT-SOLVER", "masks": 1, "cuts": 2542, "calls": 133, "solve_wall": 38.42, "clauses": 38558, "base_sha256": "569fd3bbc8b8923f56ee04756567642ddec66409b9ffe3ce0c1a20fbd5d3b933", "formula_sha256": "37cb0c212509a883c517f4029660983250e9fd97c4e0b652353399b05a00b62e"}

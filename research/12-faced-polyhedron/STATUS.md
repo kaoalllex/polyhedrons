@@ -1,7 +1,7 @@
 # Status ledger (single source of truth for "where are we")
 
 As of **2026-12-12** ([owner decision](reviews/strategy-review-2026-12-10-final.md)).
-Latest completed experiment E-261209-01 (3br). E-261212-01 is planned. See `SPEC.md` for definitions,
+Latest completed experiment E-261212-01 (3bs). See `SPEC.md` for definitions,
 `STRATEGY.md` for targets, `ROADMAP.md` for next steps and `experiment-log.md` for chronology.
 
 At a glance (2026-11-16): S5 (8, 2), (9, 3) decided at formula scope (section 3d); (10, 4) all 1117 admissible maps
@@ -95,13 +95,13 @@ No direction is REFUTED today.
 | DR9 | Rank-3 (normals-only) SAT per type with degree, covering, saddle, face-winding clauses | proposed (review 2026-10-30 dir. 6), not run | 0 | PROMISING: cheap, outcomes decisive either way |
 | DR10 | Proof mining: UNSAT cores of fixed-normal offset problems (Q1 sphere; r = 0 drift seeds) -> geometric lemmas | Q10 found cores empty of global triples (local + period conditions) | ~1 h | PROMISING |
 | DR11 | Local immersion theory (one reflex corner per vertex, crossing parity, minimal cores of symmetric instances) | REFLEX1, parity theorem PROVED-1 | - | PROMISING (turns computation into lemmas) |
-| DR12 | Relaxed S1 with symmetric arrangements | fransys-code P1/P2 registered at genus 11 (EXACT, 3br) | see 3br | OPEN at genus ≤10 via E-261212-01 |
+| DR12 | Relaxed S1 with symmetric arrangements | fransys-code P1/P2 registered at genus 11 (EXACT, 3br) | see 3br, 3bs | OPEN at genus ≤10. Eight invariant orientations UNSAT-SOLVER (3bs) |
 | DR13 | Chirotope chambers of the realization spaces (type-0 variants, archive) | 247 chirotopes stored, not analysed | 0 | OPEN (cheap, data exists) |
 | DR14 | Chain-consistent normals (Q1), projective ladder (P1), flips through degeneration (Q3), spine-seeded solids | Q1: normals found, sphere UNSAT | ~1 h | OPEN-LOW; Q1 feeds DR10 |
 | DR15 | n = 8 genus-2 rung, S5 (8,2) | Both plain census-map formulas UNSAT-VERIFIED in E-261103-03; CNF/DRAT retained, controls pass (section 3d) | pilot 0.009883229479 core-h; recheck separately recorded | FOUNDATION: exact formula decisions; geometric exclusion conditional on PROVED-1 census/encoding |
 | DR16 | Gauss clauses as SAT speed-up; kappa-CSP prefilter; symmetric plane sets; screw orbits; tangent planes of smooth surfaces; Szilassi embryo | E-261029-09, E-261029-10 | minutes each | LOW-YIELD@minutes each (small budgets; see the sprint board) |
 | DR17 | Configuration-space planning / rigidity (stress matrices) / homotopy continuation between levels | proposed, not tested | 0 | OPEN: E-261101-19 (barrier continuation with a non-saturating measure) and E-261101-17 (geometry of the realization spaces) are its first cheap tests |
-| DR18 | Arrangement first, with free chamber choices | Pure patches parked (3br). Ordered discovery passed review controls only (PROVED-1) | see 3br | OPEN for E-261212-01. The S0 catalogue stays parked. |
+| DR18 | Arrangement first, with free chamber choices | Pure patches parked (3br). Ordered discovery passed its registered controls (PROVED-1), eight target cases UNSAT-SOLVER (3bs) | see 3br, 3bs | OPEN, no run queued. The S0 catalogue stays parked. |
 | DR19 | S5 exact pipeline: census of the candidate maps (E-261103-01), OM-SAT per map with multiple adjacencies and symmetry clauses (E-261103-02, -03), realization or final polynomial; the dress rehearsal of the S0 pipeline at 10 elements | E-261103-01 census complete (section 3c); E-261103-02 multi-adjacency encoder controls pass (EXACT), soundness PROVED-1; free C2/C3 calibrated, fixed-face C2/D3 uniformity obstruction documented, both plain (8,2) formulas now UNSAT-VERIFIED in E-261103-03 (section 3d), partial (9,3) decisions (sections 3e-3f) | ~0.4 core-h (sampler) + 0.02273 recorded (census) + 0.058735 recorded (encoder controls) + 0.009883 recorded (decision pilot; control recheck separately manifested) | PROMISING (the queue since 2026-11-03) |
 
 ## 3a. Competing hypotheses
@@ -690,7 +690,13 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 * [Conclusion and erratum](experiments/E-261209-01-genus-reduction-patches/CONCLUSION.md). MISS@0.04 core-h on 11,468 pure connected changes of 1–4 bounded cells on four seeds. All 16 all-pairs passes have genus 11. Only this family is parked.
 * [Review recount](reviews/strategy-review-2026-12-10-codex-checks/audit.log) (PROVED-1). Of 164 lower counts, 28 pass geometry separately. Eight have genus 10 and 64 pairs. None passes S1.
 * [C5](reviews/strategy-review-2026-12-10-codex.md#cross-review-of-the-remaining-draft). Hinted CP-SAT OPTIMAL 96 at K≤8 on each published parent, solver level only. K counts original single pairs losing any old segment.
-* [Ordered control recovery](reviews/strategy-review-2026-12-10-codex-checks/independent.log) (PROVED-1) found all 66 pairs at genus 11 on both arrangements. No registered genus ≤10 orientation test yet.
+* [Ordered control recovery](reviews/strategy-review-2026-12-10-codex-checks/independent.log) (PROVED-1) found all 66 pairs at genus 11 on both arrangements. The registered genus ≤10 test is 3bs.
+
+## 3bs. E-261212-01 eight inward orientations (2026-12-12)
+
+* [Conclusion](experiments/E-261212-01-inward-orientations/CONCLUSION.md). P1 and P2 planes, inward masks 0, 15, 240, 255, free cells, all 66 pairs, V≤60 (genus ≤10). All eight formulas UNSAT-SOLVER (CaDiCaL, no proof, planning only), 0.11 core-h. No model, no cap.
+* Controls passed on the same encoder. Unhinted V=64 all-pairs and V=60 64-pair solids on both arrangements, planted accept and reject, strict slack of the bound.
+* Scope is these eight formulas. The other 400 / 430 surviving masks, other offsets and other arrangements were not run. No negative claim.
 
 ## 4. What may and may not be claimed
 

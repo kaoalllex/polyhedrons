@@ -13,3 +13,6 @@ absence in this slice. No credence assigned.
 The [review checks](../reviews/strategy-review-2026-12-10-codex.md) recover all pairs at genus 11
 and partial surfaces at genus 10. Neither meets the target. A verified hit supports the hypothesis.
 Eight UNSAT-SOLVER outcomes park the slice for planning only. A timeout leaves the unit unresolved.
+
+**2026-12-12**, [E-261212-01](../experiments/E-261212-01-inward-orientations/CONCLUSION.md): all eight cases
+UNSAT-SOLVER with passing controls. No checked proof, so the hypothesis stays open and the slice is parked.

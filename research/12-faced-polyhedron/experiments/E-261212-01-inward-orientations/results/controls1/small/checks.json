@@ -1,0 +1,269 @@
+[
+ {
+  "check": "Szilassi recover V=14",
+  "ok": true,
+  "status": "SAT",
+  "mask": 5,
+  "V": 14,
+  "cuts": 0,
+  "calls": 2,
+  "solve_wall": 0.002,
+  "clauses": 3180,
+  "base_sha256": "30501b962a57123477bf344a1de4ed1a8adf3da662d08d2e57bb8711e7c31483",
+  "formula_sha256": "30501b962a57123477bf344a1de4ed1a8adf3da662d08d2e57bb8711e7c31483",
+  "exact": {
+   "EMBEDDED": true,
+   "V_E_F_chi": [
+    14,
+    21,
+    7,
+    0
+   ],
+   "cells": 10,
+   "missing": [],
+   "multiplicities": {
+    "0,1": 1,
+    "0,2": 1,
+    "0,3": 1,
+    "0,4": 1,
+    "0,5": 1,
+    "0,6": 1,
+    "1,2": 1,
+    "1,3": 1,
+    "1,4": 1,
+    "1,5": 1,
+    "1,6": 1,
+    "2,3": 1,
+    "2,4": 1,
+    "2,5": 1,
+    "2,6": 1,
+    "3,4": 1,
+    "3,5": 1,
+    "3,6": 1,
+    "4,5": 1,
+    "4,6": 1,
+    "5,6": 1
+   },
+   "histogram": {
+    "1": 21
+   },
+   "independent": {
+    "verdict": "ACCEPT",
+    "V_E_F_chi": [
+     14,
+     21,
+     7,
+     0
+    ],
+    "genus": 1
+   }
+  }
+ },
+ {
+  "check": "RV invariant masks",
+  "ok": true,
+  "masks": [
+   0,
+   240
+  ],
+  "survivors": 16
+ },
+ {
+  "check": "RV recover V=24",
+  "ok": true,
+  "status": "SAT",
+  "mask": 240,
+  "V": 24,
+  "cuts": 80,
+  "calls": 14,
+  "solve_wall": 0.012,
+  "clauses": 6535,
+  "base_sha256": "e44a7149bcb87167aabc43b3393034f16b5b5d1b0ca10de6efd3b59c06acdddc",
+  "formula_sha256": "0b616c87171e9e8e421c48fa38552cec6efcd5dc403a7f2168d3dedf2118be42",
+  "exact": {
+   "EMBEDDED": true,
+   "V_E_F_chi": [
+    24,
+    36,
+    8,
+    -4
+   ],
+   "cells": 26,
+   "missing": [],
+   "multiplicities": {
+    "0,1": 1,
+    "0,2": 1,
+    "0,3": 1,
+    "0,4": 1,
+    "0,5": 2,
+    "0,6": 1,
+    "0,7": 2,
+    "1,2": 1,
+    "1,3": 1,
+    "1,4": 2,
+    "1,5": 1,
+    "1,6": 2,
+    "1,7": 1,
+    "2,3": 1,
+    "2,4": 1,
+    "2,5": 2,
+    "2,6": 1,
+    "2,7": 2,
+    "3,4": 2,
+    "3,5": 1,
+    "3,6": 2,
+    "3,7": 1,
+    "4,5": 1,
+    "4,6": 1,
+    "4,7": 1,
+    "5,6": 1,
+    "5,7": 1,
+    "6,7": 1
+   },
+   "histogram": {
+    "1": 20,
+    "2": 8
+   },
+   "independent": {
+    "verdict": "ACCEPT",
+    "V_E_F_chi": [
+     24,
+     36,
+     8,
+     -4
+    ],
+    "genus": 3
+   }
+  }
+ },
+ {
+  "check": "RV reject V=20",
+  "ok": true,
+  "status": "UNSAT-SOLVER",
+  "masks": 16,
+  "cuts": 0,
+  "calls": 16,
+  "solve_wall": 0.046,
+  "clauses": 6535,
+  "base_sha256": "343784994985398e71b29eb0971bcbf1c087760cb089da70aa30ddc698136fbb",
+  "formula_sha256": "343784994985398e71b29eb0971bcbf1c087760cb089da70aa30ddc698136fbb"
+ },
+ {
+  "check": "RV fixed V=24, bound 26",
+  "ok": true,
+  "status": "SAT",
+  "mask": 240,
+  "V": 24,
+  "cuts": 0,
+  "calls": 16,
+  "solve_wall": 0.003,
+  "clauses": 4666,
+  "base_sha256": "dcb3a41ab1e2183029a0f52fe80fd1da49e558c8ffcb4e417a20fdf9d386b00e",
+  "formula_sha256": "7ea2172db99263ce618d5ad7fb1f0be2663f353627416e73c6c876016c6b9fac"
+ },
+ {
+  "check": "RV fixed V=24, bound 24",
+  "ok": true,
+  "status": "SAT",
+  "mask": 240,
+  "V": 24,
+  "cuts": 0,
+  "calls": 16,
+  "solve_wall": 0.003,
+  "clauses": 4666,
+  "base_sha256": "3c8263a83d9a82b89f99e356e5c621eac7fec370b0fea44cf595dd4462098da2",
+  "formula_sha256": "3da019952f3313bcaa0e1c2679cb41aea1d3c38927346115dabaf605ce1a936e"
+ },
+ {
+  "check": "RV fixed V=24, bound 22",
+  "ok": true,
+  "status": "UNSAT-SOLVER",
+  "masks": 16,
+  "cuts": 0,
+  "calls": 16,
+  "solve_wall": 0.003,
+  "clauses": 4666,
+  "base_sha256": "942562832a120243f5314af71e0925f341c3113f0b3dcc6ec52f2e3914421319",
+  "formula_sha256": "cbb0617b5600ec1557ec4377333e1b3df4f953c2660433744de2559ce5dd3fc3"
+ },
+ {
+  "check": "RV mask 240 V<=24 SAT",
+  "ok": true,
+  "status": "SAT",
+  "mask": 240,
+  "V": 24,
+  "cuts": 53,
+  "calls": 8,
+  "solve_wall": 0.007,
+  "clauses": 4434,
+  "base_sha256": "c92ca6a18f65c242a672636eab574000dc0e13eb6a851250828b3a9252f9cd9d",
+  "formula_sha256": "ed3c5849fee00bdf199feb8376a98a327454262acaa48f485613c5c2d895bd35",
+  "exact": {
+   "EMBEDDED": true,
+   "V_E_F_chi": [
+    24,
+    36,
+    8,
+    -4
+   ],
+   "cells": 26,
+   "missing": [],
+   "multiplicities": {
+    "0,1": 1,
+    "0,2": 1,
+    "0,3": 1,
+    "0,4": 1,
+    "0,5": 2,
+    "0,6": 1,
+    "0,7": 2,
+    "1,2": 1,
+    "1,3": 1,
+    "1,4": 2,
+    "1,5": 1,
+    "1,6": 2,
+    "1,7": 1,
+    "2,3": 1,
+    "2,4": 1,
+    "2,5": 2,
+    "2,6": 1,
+    "2,7": 2,
+    "3,4": 2,
+    "3,5": 1,
+    "3,6": 2,
+    "3,7": 1,
+    "4,5": 1,
+    "4,6": 1,
+    "4,7": 1,
+    "5,6": 1,
+    "5,7": 1,
+    "6,7": 1
+   },
+   "histogram": {
+    "1": 20,
+    "2": 8
+   },
+   "independent": {
+    "verdict": "ACCEPT",
+    "V_E_F_chi": [
+     24,
+     36,
+     8,
+     -4
+    ],
+    "genus": 3
+   }
+  }
+ },
+ {
+  "check": "RV mask 240 V<=20 UNSAT",
+  "ok": true,
+  "status": "UNSAT-SOLVER",
+  "masks": 1,
+  "cuts": 0,
+  "calls": 1,
+  "solve_wall": 0.018,
+  "clauses": 4434,
+  "base_sha256": "3c99bf2da65807469f9d04d1dfa4c00bbe9b1cc63f2ed4d36b9143bebef591b9",
+  "formula_sha256": "3c99bf2da65807469f9d04d1dfa4c00bbe9b1cc63f2ed4d36b9143bebef591b9"
+ }
+]
