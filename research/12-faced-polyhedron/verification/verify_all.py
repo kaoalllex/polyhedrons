@@ -88,6 +88,21 @@ def s0_rejects_roest_vigh():
 GL = 'experiments/E-261030-03-genus-ladder-type0-genus3/results/'
 G4 = 'experiments/E-261030-04-type0-genus4-attempts/results/'
 SF = 'experiments/E-261030-02-solid-first-exact-inner-n12/results/'
+def external_s1_g11():
+    """fransys-code P1/P2 (CC BY 4.0, pinned commit): conversion reproduces, --all-pairs PASS with (64, 96, 12, -20)."""
+    E = 'experiments/E-261209-01-genus-reduction-patches'
+    ok, msg = run([os.path.join(ROOT, E, 'import_p1p2.py'), '--check'], ROOT, 'import reproduces')
+    reps = [r for n in ('P1', 'P2')
+            for r in verify_file(os.path.join(ROOT, 'witnesses/external_s1_g11', n + '.json'), target='all-pairs')]
+    good = len(reps) == 2 and all(r['PASS'] and tuple(r['V_E_F_chi']) == (64, 96, 12, -20) for r in reps)
+    return ok and good, '%s; %d record(s), all-pairs PASS %s' % (msg, len(reps), [r['PASS'] for r in reps])
+
+
+def planted_controls_s1_g11():
+    """E-261209-01: planted P1/P2 accepted at 4 and 5 edge runs per pair, rejected at 3."""
+    return run(['controls.py'], os.path.join(ROOT, 'experiments', 'E-261209-01-genus-reduction-patches'), 'controls PASS')
+
+
 CHECKS = [
     ('repository: English only (no Cyrillic in tracked files)', english_only),
     ('research graph: ideas, hypotheses, experiments; links resolve; map/graph.json in sync',
@@ -167,6 +182,10 @@ CHECKS = [
          run(['verify_s6_10_2.py', 's6_10_2_polished.json'], os.path.join(ROOT, 'witnesses'), '"verdict": "ACCEPT"'))),
     ('witness: 16 S6 (10,2) controls of E-261113-02 (13 maps), --target S6 and independent rational check',
      s6_10_2_controls),
+    ('witness: external genus-11 S1 solids P1, P2 (fransys-code, CC BY 4.0), conversion and --all-pairs',
+     external_s1_g11),
+    ('controls: planted P1/P2 accepted at 4 and 5 runs per pair, rejected at 3 (E-261209-01)',
+     planted_controls_s1_g11),
     ('negative control: --target S0 and S5 reject Roest-Vigh (doubled adjacencies; not maximal)', s0_rejects_roest_vigh),
     ('positive control: --target S5 accepts Szilassi (7 faces, genus 1, maximal)',
      lambda: (lambda r: (all(x['PASS'] for x in r), '%d record(s), S5 PASS %s' % (len(r), [x['PASS'] for x in r])))(

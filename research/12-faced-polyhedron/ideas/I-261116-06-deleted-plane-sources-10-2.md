@@ -24,3 +24,5 @@ that already carry a rich face-neighbourly solid. Untested proposal, not evidenc
 The 8-plane arm of E-261110-03 (minutes): rate p of all-pairs solids; >= 10 positives earns the 9-plane arm.
 
 Source: `reviews/strategy-review-2026-11-16b.md` §5 (N1).
+
+2026-12-09 reserve ([approved review](../reviews/strategy-review-2026-12-09-final.md)): on an owner return to (8,4), restrict a genus-11 P1/P2 arrangement to eight planes (495 labelled choices per parent) and price unaided recovery at (8,3) before a target search.

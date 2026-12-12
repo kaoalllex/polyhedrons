@@ -46,3 +46,5 @@ wrong, not the idea.
 ## Source
 
 Strategy review 2026-11-01 (`reviews/strategy-review-2026-11-01.md` section 3 and 7, direction 4 made concrete).
+
+2026-12-09 (genus-reduction variant, [approved review](../reviews/strategy-review-2026-12-09-final.md)): one exact wall crossing gives six asymmetric neighbours across P1/P2. Park their whole-arrangement CP-SAT search (1/1/0/1/2, J=2). Reconsider after unhinted free-cell recovery on a parent within the unit cap.
