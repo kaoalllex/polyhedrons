@@ -1,0 +1,17 @@
+hashed input files 54
+manifests 22 hashed outputs 119
+core-s / shared / wall-s 82.21 35.61 45.37
+P1 820 baseline, enhanced wall 1.37 1.38 known blocked / baseline rounds 0 0
+P1 22 baseline, enhanced wall 3.09 1.39 known blocked / baseline rounds 43 43
+P1 remaining size-four 87 above tested median eligibility 41 range 86 158
+P2 407 baseline, enhanced wall 1.3 1.39 known blocked / baseline rounds 0 0
+P2 24 baseline, enhanced wall 1.88 1.39 known blocked / baseline rounds 18 18
+P2 remaining size-four 96 above tested median eligibility 47 range 86 155
+live cuts 1229 rounds 61 known blocked 61
+solve-only sums (s) 2.501 0.106
+baseline / enhanced / setup / enhanced total / allowed / ratio / wins / promote 7.64 5.55 7.48 13.03 5.73 1.7055 2 False
+checker PASS / expected partial failures 6 2
+P1 baseline V64 mask / calls / cuts / solve only / cells 15 113 2164 4.845 82
+P1 enhanced V64 mask / calls / cuts / solve only / cells 15 2 0 0.05 78
+P2 baseline V64 mask / calls / cuts / solve only / cells 15 101 1826 3.382 76
+P2 enhanced V64 mask / calls / cuts / solve only / cells 15 2 0 0.07 74
