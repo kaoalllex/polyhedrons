@@ -1186,3 +1186,5 @@ E-261209-01 embedding erratum and STATUS 3br recorded. Pure patches parked. E-26
 2026-12-12 — After E-261212-01 at 7a2cb1c7 the owner approved the [paired pilot](reviews/strategy-review-2026-12-12-final.md) from [review](reviews/strategy-review-2026-12-12.md) d612744b.
 [E-261212-02](experiments/E-261212-02-paired-orientations/) planned. Four new orientations, each with and without same-parent cuts. Laptop registration and execution pending.
 2026-12-12 — E-261212-02 pre-registered (48eef0e1) and done on battery by owner permission: controls 8/8, then P1 masks 820, 22 and P2 masks 407, 24 gave UNSAT-SOLVER in both versions, 0.023 core-h, no model. The cut library missed its cost gate (2 wins, ratio 1.71) on very easy cases. See [CONCLUSION](experiments/E-261212-02-paired-orientations/CONCLUSION.md).
+2026-12-12 — After E-261212-02 at 64ef5279 the owner approved the [bounded sweep](reviews/strategy-review-2026-12-12b-final.md) from [review](reviews/strategy-review-2026-12-12b.md) 32651b37.
+[E-261212-03](experiments/E-261212-03-orbit-sweep/) planned. Allocation helper checked on synthetic inputs. Laptop registration, controls and target work pending.

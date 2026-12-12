@@ -1,8 +1,8 @@
 # Roadmap: the experiment queue
 
-**Focus approved 2026-12-12.** S1 with twelve faces and genus at most ten. One [paired pilot](#week-plan-for-the-paired-pilot-2026-12-12)
-on four new inward orientations with free chamber choices. The invariant formulas, four-seed
-pure patches and tested (8,4) slices remain parked (STATUS 3bs, 3br, 3bq).
+**Focus approved 2026-12-12.** S1 with twelve faces and genus at most ten. One [bounded sweep](#week-plan-for-the-orbit-sweep-2026-12-12)
+over 224 remaining inward orientation orbits. The twelve pilot cases, imported cut library,
+pure patches and tested (8,4) slices remain parked (STATUS 3bt, 3bs, 3br, 3bq).
 
 Nine faces parked by the owner (O5, 2026-11-23; STATUS 3bo, 3bp). No nine-plane sampling night without
 a measured rate one rung below (E-261110-04: no hit, STATUS 3ay). Mirror families only by plain formulas. (11, 5):
@@ -93,9 +93,34 @@ parallelise. Every item's `PLAN.md` states what SAT / UNSAT / timeout / near-mis
   push or a merge) is built only after two manual mornings went well. Already applied as wording on 2026-11-10: no
   night report, one commit per stage, the lead review's size and owner digest, chained lab items (`PROTOCOL.md` §8b).
 
+## Week plan for the orbit sweep (2026-12-12)
+
+[Owner decision](reviews/strategy-review-2026-12-12b-final.md) after STATUS 3bt. Only
+[E-261212-03](experiments/E-261212-03-orbit-sweep/) is queued on `lab/2026-12-12`.
+Exploit, J=2. Commit one PLAN, the runner, matrix, allocation rule and input hashes before controls.
+One preparation session. Use Opus 5.5 high / Codex gpt-6-astra high for both stages because
+orbit coverage, timeout recovery and any candidate require exact checks.
+
+| Stage | Work and decision | Ceiling |
+|---|---|---|
+| 1. Controls | Compare complete orbit inventories and assignments from both implementations. Check sign transport, small rungs, planted bounds, strict slack, unhinted V=64 controls, partial controls and a forced timeout followed by a successful control. Require SAT and UNSAT controls per shard. A failed gate stops the run. | 240 core-s |
+| 2. Bounded enumeration | One baseline attempt per remaining orbit, eight lists of 28. Original P1/P2 planes, free chambers, V≤60 and all 66 pairs. Fresh solver per case, live connectivity cuts only. No hints, imported library or cell symmetry. | 8 × 168 = 1,344 core-s |
+| Shared | Include preparation, driver, audit, external checks and shutdown. Hash the allocation before target work and finalize PROTOCOL §5 manifests after verification. | 216 core-s |
+
+Laptop on AC under `caffeinate -dimsu` after separate one-line job permission. Combined limits
+≤8 cores, ≤10 min wall and ≤1,800 core-s (0.5 core-h). Follow the [allocation rules](experiments/E-261212-03-orbit-sweep/README.md#bounded-enumeration).
+For each shard B starts at 168 core-s. With r cases left after the current one, cap this attempt at
+min(30, B−6r) seconds including setup. Charge actual max(wall, CPU). Reserve shutdown margin.
+Enforce local and global deadlines externally. Continue after a local timeout with that case UNKNOWN.
+
+Stop on a model for candidate-check and [STRATEGY §1](STRATEGY.md#1-targets). Return a verified hit
+for a predeclared transfer. Stop on failure, discrepancy, global cap or completion. Report UNKNOWN
+and NOT RUN separately. Only 224 UNSAT-SOLVER answers park this remaining inventory for planning.
+Return reserve A for a new decision in that event. No DRAT, retry, offset change or automatic follow-up.
+
 ## Week plan for the paired pilot (2026-12-12)
 
-**Completed** (STATUS 3bt). No next item until the lead decides.
+**Completed** (STATUS 3bt). Historical plan for E-261212-02.
 
 [Owner decision](reviews/strategy-review-2026-12-12-final.md) after STATUS 3bs. Only
 [E-261212-02](experiments/E-261212-02-paired-orientations/) was queued on `lab/2026-12-12`.
@@ -125,7 +150,7 @@ No retries, additional masks, offset changes, author contact or automatic extens
 
 ## Week plan (owner-approved 2026-12-12)
 
-**Completed.** Historical plan for E-261212-01. The [paired pilot above](#week-plan-for-the-paired-pilot-2026-12-12) is current.
+**Completed.** Historical plan for E-261212-01.
 
 [Final decision](reviews/strategy-review-2026-12-10-final.md) on the [cross-review](reviews/strategy-review-2026-12-10-codex.md).
 One [experiment](experiments/E-261212-01-inward-orientations/) on `lab/2026-12-12`. All items are done (STATUS 3bs).
@@ -154,6 +179,7 @@ genus directly).
 
 | ID | State | Tests | Question | T D F G R | Budget | Stop rule |
 |---|---|---|---|---|---|---|
+| [E-261212-03](experiments/E-261212-03-orbit-sweep/) | planned | H-261212-04 | **Exploit, J 2**, DR12 and DR18. Does a remaining P1/P2 orientation orbit admit S1 at g≤10? | 2 2 2 2 2 | 8 × 28 cases, ≤10 min wall, ≤0.5 core-h total | control failure, model, discrepancy, global cap or completion |
 | [E-261212-02](experiments/E-261212-02-paired-orientations/) | done 2026-12-12 (controls passed, 4/4 cases UNSAT-SOLVER @0.023 core-h, no hit; cut library missed its cost gate, parked; STATUS 3bt) | H-261212-02, H-261212-03 | **Explore, J 2**, DR12 and DR18. Test four new orientations for S1 at g≤10 and measure whether strengthened cuts reduce decision cost. | 2 2 2 2 2 | 4 pairs, 8 shards, ≤10 min wall, ≤0.5 core-h total | failed control, verified hit, discrepancy, shared cap or exhaustion |
 | [E-261212-01](experiments/E-261212-01-inward-orientations/) | done 2026-12-12 (controls passed, 8/8 UNSAT-SOLVER @0.11 core-h, no hit; the eight formulas parked, STATUS 3bs) | H-261212-01 | **Explore, J 2**, DR12 and DR18. Can one of eight invariant inward orientations support all 66 pairs at genus ≤10? | 2 2 2 2 2 | 8 shards, ≤10 min wall, ≤0.5 core-h total | control gate, first verified hit, checker discrepancy, cap or exhaustion |
 | [E-261209-01](experiments/E-261209-01-genus-reduction-patches/) | done 2026-12-10 (MISS@0.04 core-h; STATUS 3br) | H-261209-01 | **Explore, J 2**, DR18. Register P1/P2, then test connected patches of at most four cells | 2 2 2 1 2 | 8 shards, ≤10 min wall, ≤0.25 core-h | failed control, incomplete coverage at cap, verified hit or controlled exhaustion of the four seeds |

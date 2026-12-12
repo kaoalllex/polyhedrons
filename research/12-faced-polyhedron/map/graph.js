@@ -1897,7 +1897,23 @@ window.GRAPH = {
    ],
    "verdict": "4/4 cases UNSAT-SOLVER @0.023 core-h, no hit (planning only); cut library missed its cost gate",
    "preregistered": "true",
-   "conclusion": "Verdict: 4/4 cases UNSAT-SOLVER @0.023 core-h, no hit; cost gate missed (2 of 3 wins, ratio 1.71)."
+   "conclusion": "Verdict: 4/4 cases UNSAT-SOLVER @0.023 core-h, no hit; cost gate missed (2 strict wins, 3 needed; ratio 1.71, 0.75 allowed)."
+  },
+  {
+   "id": "E-261212-03",
+   "kind": "experiment",
+   "title": "Bounded baseline sweep of the remaining 224 inward orientation orbits on P1 and P2",
+   "status": "planned",
+   "date": "2026-12-12",
+   "concluded": "",
+   "path": "experiments/E-261212-03-orbit-sweep/README.md",
+   "direction": [
+    "DR12",
+    "DR18"
+   ],
+   "verdict": "",
+   "preregistered": "false",
+   "conclusion": ""
   },
   {
    "id": "FD11",
@@ -2567,6 +2583,18 @@ window.GRAPH = {
    "date": "2026-12-12",
    "concluded": "",
    "path": "hypotheses/H-261212-03-free-orbit-cases.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261212-04",
+   "kind": "hypothesis",
+   "title": "A remaining orientation orbit on P1 or P2 admits a twelve-face S1 solid of genus at most ten",
+   "status": "open",
+   "date": "2026-12-12",
+   "concluded": "",
+   "path": "hypotheses/H-261212-04-remaining-orbits.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -5156,6 +5184,21 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261212-05",
+   "kind": "idea",
+   "title": "Budget one baseline attempt per remaining inward orientation orbit",
+   "status": "open",
+   "date": "2026-12-12",
+   "concluded": "",
+   "path": "ideas/I-261212-05-orbit-sweep.md",
+   "direction": [
+    "DR12",
+    "DR18"
+   ],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -7342,12 +7385,27 @@ window.GRAPH = {
   },
   {
    "from": "E-261212-01",
+   "to": "E-261212-03",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261212-01",
    "to": "H-261212-01",
    "kind": "tests"
   },
   {
    "from": "E-261212-01",
    "to": "I-261212-04",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261212-01",
+   "to": "I-261212-05",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261212-02",
+   "to": "E-261212-03",
    "kind": "origin"
   },
   {
@@ -7358,6 +7416,16 @@ window.GRAPH = {
   {
    "from": "E-261212-02",
    "to": "H-261212-03",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261212-02",
+   "to": "I-261212-05",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261212-03",
+   "to": "H-261212-04",
    "kind": "tests"
   },
   {
@@ -8826,6 +8894,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261212-03",
+   "to": "I-261212-05",
+   "kind": "origin"
+  },
+  {
    "from": "I-261212-04",
    "to": "E-261212-02",
    "kind": "origin"
@@ -8833,6 +8906,16 @@ window.GRAPH = {
   {
    "from": "I-261212-04",
    "to": "H-261212-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261212-05",
+   "to": "E-261212-03",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261212-05",
+   "to": "H-261212-04",
    "kind": "origin"
   },
   {

@@ -1,0 +1,16 @@
+---
+id: H-261212-04
+title: A remaining orientation orbit on P1 or P2 admits a twelve-face S1 solid of genus at most ten
+date: 2026-12-12
+status: open
+origin: [I-261212-05]
+---
+
+CONJECTURE. At least one of the 224 remaining arrangement and orientation classes contains
+an embedded cubic surface with F=12, all 66 pairs and V≤60. The rival is absence on this
+finite inventory. The [approved test](../experiments/E-261212-03-orbit-sweep/) fixes the planes
+and inward signs only. The solid itself may break any of the arrangement's rotations.
+
+A verified hit supports the hypothesis. Even complete UNSAT-SOLVER coverage parks this inventory
+for planning only. A timeout is UNKNOWN. Unattempted cases are NOT RUN. Neither outcome refutes
+the hypothesis. No probability is assigned.

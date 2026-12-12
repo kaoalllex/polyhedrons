@@ -4,9 +4,10 @@ This repository has two parts:
 - the public 3D viewer: `index.html`, published by GitHub Pages from `main`, so every commit on `main` is live;
 - the research: `research/12-faced-polyhedron/`. Does a 12-face Szilassi-type polyhedron exist? Current focus
   (`STRATEGY.md`, owner-approved 2026-12-12): one constructive target, S1 at twelve faces and genus at most ten.
-  E-261212-02 compares four new P1/P2 inward orientations with and without strengthened connectivity cuts.
-  Keep all 66 pairs, V≤60 and free chamber choices. The eight invariant cases of E-261212-01 are parked at
-  UNSAT-SOLVER scope. The genus-11 controls are registered. The four-seed pure-patch search is parked.
+  E-261212-03 gives each of the 224 remaining P1/P2 orientation orbits one bounded baseline attempt.
+  Keep all 66 pairs, V≤60 and free chamber choices. The twelve cases from E-261212-01 and E-261212-02
+  are parked at UNSAT-SOLVER scope. The genus-11 controls are registered. Pure patches and the imported
+  cut library are parked.
   The tested (8, 4) slices remain parked. Nine mutually adjacent faces (SPEC S1, genus free) parked by the owner on
   2026-11-23 (O5) after both gates closed; the symmetric route ended at genus 4 (the C2 (9, 5) remainder postponed),
   P6 at the equivelar slice; no nine-plane sampling night without a rung-below rate; mirror families only by plain

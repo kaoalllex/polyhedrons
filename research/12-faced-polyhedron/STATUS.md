@@ -1,7 +1,7 @@
 # Status ledger (single source of truth for "where are we")
 
-As of **2026-12-12** ([owner decision](reviews/strategy-review-2026-12-12-final.md)).
-No experiment is queued; the next step is a lead decision.
+As of **2026-12-12** ([owner decision](reviews/strategy-review-2026-12-12b-final.md)).
+Next is [E-261212-03](experiments/E-261212-03-orbit-sweep/), planned.
 Latest completed experiment E-261212-02 (3bt). See `SPEC.md` for definitions,
 `STRATEGY.md` for targets, `ROADMAP.md` for next steps and `experiment-log.md` for chronology.
 
@@ -17,7 +17,7 @@ and orbit checks (`reviews/dialogue-2026-11-16-strategy-checks/`) are session ch
 **Focus since 2026-12-09. S1 at twelve faces and genus at most ten.** The external genus-11 controls
 are registered and the pure-patch search is parked (3br). The ordered search ran on twelve
 pairs of arrangement and inward orientation with free chamber variables, all UNSAT-SOLVER (3bs, 3bt).
-The tested (8,4) slices remain parked (3bq).
+The bounded baseline sweep of the remaining orbits is planned. The tested (8,4) slices remain parked (3bq).
 
 **From 2026-11-16 until O5 (2026-11-23) the focus was** nine
 mutually adjacent faces (S1, genus free), behind two gates (lead review 2026-11-23, final): the full (8, 3) rung (E-261123-01: closed, only the two known maps SAT, section 3bo) and P3 with guarded label breaking on the known negatives (E-261123-02: parked, no (8, 30) cube decided, section 3bp); both gates are closed and the owner parked nine faces to consolidate (O5, 2026-11-23); the lead review of 2026-12-02 planned it. The symmetric route (C3 3+3+3, C2 4 x 2 + 1) ended at genus 4 on the laptop: every per-map uniform symmetric formula at (9, 4) UNSAT-SOLVER (section 3bf), no C3 map at (9, 5) (3bg), the C2 (9, 5) random 10 % UNSAT-SOLVER (3bm; remainder postponed by the owner). Main line since 2026-11-22: P6, the equivelar slice by plain per-map formulas (E-261117-04: the (8, 3) rung with an enrichment control, then the (9, 4) census and plain pass; the (8, 3) rung passed, only the known maps SAT, 3bk; the (9, 4) census has 1071 admissible classes, 3bl; all 1071 plain formulas UNSAT-SOLVER, 3bn; P6 ends at the equivelar slice); no constructive result yet. The week of 2026-11-19: P3-sym power ladder (E-261119-01: discovery passed, refutation undecided, section 3bd), the symmetric nine-face census (E-261119-02, sections 3be-3bh), lemmas (E-261116-09, 3bi), face-transitive genus 7 (E-261119-03, 3bj). The week of 2026-11-18: the deletion sieve E-261118-04 (OPEN-LOW, section 3az), N1b E-261118-01 (section 3ba), P3-sym
@@ -102,7 +102,7 @@ No direction is REFUTED today.
 | DR15 | n = 8 genus-2 rung, S5 (8,2) | Both plain census-map formulas UNSAT-VERIFIED in E-261103-03; CNF/DRAT retained, controls pass (section 3d) | pilot 0.009883229479 core-h; recheck separately recorded | FOUNDATION: exact formula decisions; geometric exclusion conditional on PROVED-1 census/encoding |
 | DR16 | Gauss clauses as SAT speed-up; kappa-CSP prefilter; symmetric plane sets; screw orbits; tangent planes of smooth surfaces; Szilassi embryo | E-261029-09, E-261029-10 | minutes each | LOW-YIELD@minutes each (small budgets; see the sprint board) |
 | DR17 | Configuration-space planning / rigidity (stress matrices) / homotopy continuation between levels | proposed, not tested | 0 | OPEN: E-261101-19 (barrier continuation with a non-saturating measure) and E-261101-17 (geometry of the realization spaces) are its first cheap tests |
-| DR18 | Arrangement first, with free chamber choices | Pure patches parked (3br). Ordered discovery passed its registered controls (PROVED-1), twelve target cases UNSAT-SOLVER (3bs, 3bt). The eleven-line cut library missed its cost gate (3bt) | see 3br, 3bs, 3bt | OPEN, nothing queued. The S0 catalogue stays parked. |
+| DR18 | Arrangement first, with free chamber choices | Pure patches parked (3br). Ordered discovery passed its registered controls (PROVED-1), twelve target cases UNSAT-SOLVER (3bs, 3bt). The eleven-line cut library missed its cost gate (3bt) | see 3br, 3bs, 3bt | OPEN, E-261212-03 planned. The S0 catalogue stays parked. |
 | DR19 | S5 exact pipeline: census of the candidate maps (E-261103-01), OM-SAT per map with multiple adjacencies and symmetry clauses (E-261103-02, -03), realization or final polynomial; the dress rehearsal of the S0 pipeline at 10 elements | E-261103-01 census complete (section 3c); E-261103-02 multi-adjacency encoder controls pass (EXACT), soundness PROVED-1; free C2/C3 calibrated, fixed-face C2/D3 uniformity obstruction documented, both plain (8,2) formulas now UNSAT-VERIFIED in E-261103-03 (section 3d), partial (9,3) decisions (sections 3e-3f) | ~0.4 core-h (sampler) + 0.02273 recorded (census) + 0.058735 recorded (encoder controls) + 0.009883 recorded (decision pilot; control recheck separately manifested) | PROMISING (the queue since 2026-11-03) |
 
 ## 3a. Competing hypotheses
@@ -707,6 +707,7 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 * Cut library (one strengthened clause per archived cut): valid comparison, gate missed, 2 strict wins (3 needed) and cost ratio 1.71 (0.75 allowed). Parked by the registered rule. The cases were too easy to price it on hard masks.
 * All eight controls passed, including the forced timeout. Hashes and live cuts rechecked.
 * Scope is these four formulas. The other surviving orbits, offsets and arrangements were not run. No negative claim.
+* [Review count](reviews/strategy-review-2026-12-12b.md#independent-count-and-scope) (PROVED-1). Removing both pilots leaves 109 P1 and 115 P2 orbits. [Sign transport](reviews/strategy-review-2026-12-12b-checks/row_signs.log) checks the bits on equivalent descriptions of the known controls.
 
 ## 4. What may and may not be claimed
 

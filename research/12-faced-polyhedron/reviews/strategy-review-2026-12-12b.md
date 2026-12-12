@@ -128,4 +128,5 @@ First three actions are owner discussion, fresh cross-review of the count and ca
 
 ## Owner decisions
 
-Pending. No follow-up has been launched.
+2026-12-12. The owner accepted the bounded baseline sweep. See the [decision](strategy-review-2026-12-12b-final.md)
+and [week plan](../ROADMAP.md#week-plan-for-the-orbit-sweep-2026-12-12). Laptop registration and execution follow separately.
