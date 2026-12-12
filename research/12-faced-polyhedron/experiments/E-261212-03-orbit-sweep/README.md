@@ -2,12 +2,14 @@
 id: E-261212-03
 title: Bounded baseline sweep of the remaining 224 inward orientation orbits on P1 and P2
 date: 2026-12-12
-status: running
+status: done
 direction: [DR12, DR18]
 origin: [I-261212-05, E-261212-01, E-261212-02]
 tests: [H-261212-04]
 produces: []
 preregistered: true
+concluded: 2026-12-12
+verdict: 219/224 cases UNSAT-SOLVER, 5 UNKNOWN @0.327 core-h, no hit (planning only)
 ---
 
 ## Goal
@@ -16,6 +18,8 @@ Exploit, T/D/F/G/R 2/2/2/2/2, J=2. Look for an embedded cubic S1 surface with tw
 faces, all 66 pairs and V≤60. This tests the remaining D2 orbits of inward masks,
 including size-two orbits for the first time. The [week plan](../../ROADMAP.md#week-plan-for-the-orbit-sweep-2026-12-12)
 governs the run. The old pilots and their controls stay immutable.
+Pre-registered in [PLAN](PLAN.md) with `sweep.py`, `allocation.py`, `run.sh`, `matrix.json` and `inputs.json`.
+Done: controls passed, all 224 cases attempted, no model, five local timeouts; see [CONCLUSION](CONCLUSION.md).
 
 ## Before the first control
 

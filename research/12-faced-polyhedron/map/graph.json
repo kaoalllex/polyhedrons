@@ -1903,17 +1903,17 @@
    "id": "E-261212-03",
    "kind": "experiment",
    "title": "Bounded baseline sweep of the remaining 224 inward orientation orbits on P1 and P2",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-12",
-   "concluded": "",
+   "concluded": "2026-12-12",
    "path": "experiments/E-261212-03-orbit-sweep/README.md",
    "direction": [
     "DR12",
     "DR18"
    ],
-   "verdict": "",
+   "verdict": "219/224 cases UNSAT-SOLVER, 5 UNKNOWN @0.327 core-h, no hit (planning only)",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: 219/224 UNSAT-SOLVER, 5 UNKNOWN, 0 NOT RUN @0.327 core-h, no hit. The 219 formulas are parked for planning; the registered condition for parking the whole inventory (224 of 224) is not met."
   },
   {
    "id": "FD11",
@@ -5187,7 +5187,7 @@
    "id": "I-261212-05",
    "kind": "idea",
    "title": "Budget one baseline attempt per remaining inward orientation orbit",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-12",
    "concluded": "",
    "path": "ideas/I-261212-05-orbit-sweep.md",

@@ -2,7 +2,7 @@
 id: I-261212-05
 title: Budget one baseline attempt per remaining inward orientation orbit
 date: 2026-12-12
-status: open
+status: tried
 direction: [DR12, DR18]
 origin: [I-261212-03, E-261212-01, E-261212-02]
 ---
@@ -16,3 +16,5 @@ A quick finish lets later cases borrow time up to a 30 s ceiling.
 The [paired test](../experiments/E-261212-02-paired-orientations/CONCLUSION.md)
 suggests a cheap first pass. The cost of the untested cases remains unknown.
 [E-261212-03](../experiments/E-261212-03-orbit-sweep/) uses the baseline alone.
+
+Tried in [E-261212-03](../experiments/E-261212-03-orbit-sweep/CONCLUSION.md): 219 cases UNSAT-SOLVER, five UNKNOWN at the 30 s cap, no model.

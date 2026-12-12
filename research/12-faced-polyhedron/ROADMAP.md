@@ -1,7 +1,8 @@
 # Roadmap: the experiment queue
 
 **Focus approved 2026-12-12.** S1 with twelve faces and genus at most ten. One [bounded sweep](#week-plan-for-the-orbit-sweep-2026-12-12)
-over 224 remaining inward orientation orbits. The twelve pilot cases, imported cut library,
+over 224 remaining inward orientation orbits is done, without a hit and with five orbits unresolved (STATUS 3bu).
+The next step needs a lead decision. The twelve pilot cases, imported cut library,
 pure patches and tested (8,4) slices remain parked (STATUS 3bt, 3bs, 3br, 3bq).
 
 Nine faces parked by the owner (O5, 2026-11-23; STATUS 3bo, 3bp). No nine-plane sampling night without
@@ -96,7 +97,7 @@ parallelise. Every item's `PLAN.md` states what SAT / UNSAT / timeout / near-mis
 ## Week plan for the orbit sweep (2026-12-12)
 
 [Owner decision](reviews/strategy-review-2026-12-12b-final.md) after STATUS 3bt. Only
-[E-261212-03](experiments/E-261212-03-orbit-sweep/) is queued on `lab/2026-12-12`.
+[E-261212-03](experiments/E-261212-03-orbit-sweep/) was queued on `lab/2026-12-12` and is done (STATUS 3bu).
 Exploit, J=2. Commit one PLAN, the runner, matrix, allocation rule and input hashes before controls.
 One preparation session. Use Opus 5.5 high / Codex gpt-6-astra high for both stages because
 orbit coverage, timeout recovery and any candidate require exact checks.
@@ -179,7 +180,7 @@ genus directly).
 
 | ID | State | Tests | Question | T D F G R | Budget | Stop rule |
 |---|---|---|---|---|---|---|
-| [E-261212-03](experiments/E-261212-03-orbit-sweep/) | running | H-261212-04 | **Exploit, J 2**, DR12 and DR18. Does a remaining P1/P2 orientation orbit admit S1 at g≤10? | 2 2 2 2 2 | 8 × 28 cases, ≤10 min wall, ≤0.5 core-h total | control failure, model, discrepancy, global cap or completion |
+| [E-261212-03](experiments/E-261212-03-orbit-sweep/) | done 2026-12-12 (controls passed, 219/224 UNSAT-SOLVER, 5 UNKNOWN @0.327 core-h, no hit; STATUS 3bu) | H-261212-04 | **Exploit, J 2**, DR12 and DR18. Does a remaining P1/P2 orientation orbit admit S1 at g≤10? | 2 2 2 2 2 | 8 × 28 cases, ≤10 min wall, ≤0.5 core-h total | control failure, model, discrepancy, global cap or completion |
 | [E-261212-02](experiments/E-261212-02-paired-orientations/) | done 2026-12-12 (controls passed, 4/4 cases UNSAT-SOLVER @0.023 core-h, no hit; cut library missed its cost gate, parked; STATUS 3bt) | H-261212-02, H-261212-03 | **Explore, J 2**, DR12 and DR18. Test four new orientations for S1 at g≤10 and measure whether strengthened cuts reduce decision cost. | 2 2 2 2 2 | 4 pairs, 8 shards, ≤10 min wall, ≤0.5 core-h total | failed control, verified hit, discrepancy, shared cap or exhaustion |
 | [E-261212-01](experiments/E-261212-01-inward-orientations/) | done 2026-12-12 (controls passed, 8/8 UNSAT-SOLVER @0.11 core-h, no hit; the eight formulas parked, STATUS 3bs) | H-261212-01 | **Explore, J 2**, DR12 and DR18. Can one of eight invariant inward orientations support all 66 pairs at genus ≤10? | 2 2 2 2 2 | 8 shards, ≤10 min wall, ≤0.5 core-h total | control gate, first verified hit, checker discrepancy, cap or exhaustion |
 | [E-261209-01](experiments/E-261209-01-genus-reduction-patches/) | done 2026-12-10 (MISS@0.04 core-h; STATUS 3br) | H-261209-01 | **Explore, J 2**, DR18. Register P1/P2, then test connected patches of at most four cells | 2 2 2 1 2 | 8 shards, ≤10 min wall, ≤0.25 core-h | failed control, incomplete coverage at cap, verified hit or controlled exhaustion of the four seeds |

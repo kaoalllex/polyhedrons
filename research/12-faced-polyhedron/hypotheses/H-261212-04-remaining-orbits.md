@@ -14,3 +14,6 @@ and inward signs only. The solid itself may break any of the arrangement's rotat
 A verified hit supports the hypothesis. Even complete UNSAT-SOLVER coverage parks this inventory
 for planning only. A timeout is UNKNOWN. Unattempted cases are NOT RUN. Neither outcome refutes
 the hypothesis. No probability is assigned.
+
+**2026-12-12**, [E-261212-03](../experiments/E-261212-03-orbit-sweep/CONCLUSION.md): all 224 attempted, 219 UNSAT-SOLVER with passing
+controls and no checked proof. P1 masks 245, 247 and P2 masks 241, 245, 247 are UNKNOWN. The hypothesis stays open.

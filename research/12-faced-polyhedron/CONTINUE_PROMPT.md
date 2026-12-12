@@ -9,11 +9,12 @@ Continue the 12-face research in `research/12-faced-polyhedron/`.
 
 Use the handover below and follow `PROTOCOL.md` §8 to choose and carry out the current stage.
 
-## Hand-over (2026-12-12, bounded orbit sweep approved)
+## Hand-over (2026-12-12, bounded orbit sweep done)
 
-* Open `lab/2026-12-12`. E-261212-01 and E-261212-02 are complete, no job in flight. The twelve tested cases and imported cut library are parked.
-* Next, [E-261212-03](experiments/E-261212-03-orbit-sweep/README.md) only, [week plan](ROADMAP.md#week-plan-for-the-orbit-sweep-2026-12-12) stages 1 and 2. Use experiment-start. Commit PLAN, runner, matrix, allocation rule and input hashes before controls.
-* Use the owner's one-line laptop permission if supplied, otherwise obtain it before compute. AC, `caffeinate -dimsu`, ≤8 cores, ≤10 min wall and ≤0.5 core-h combined including controls and checks.
-* Confirm both complete inventories and all controls. The supplied allocation helper has synthetic tests only. Hash the eight lists of 28 before targets. Use the baseline with free cells, V≤60, all pairs and a fresh solver per case.
-* Follow the per-shard reserve. A local timeout means UNKNOWN and continue. Distinguish NOT RUN after a shared stop. Stop on a model for candidate-check. Conclude with experiment-conclude and reconcile every ID.
-* For the lead, assess unresolved cases or a verified hit. All 224 UNSAT-SOLVER outcomes would return reserve A for a decision. No retries, offset changes, automatic expansion, push or merge.
+* Open `lab/2026-12-12` (not pushed). No job in flight, no week-plan item left for the lab.
+* [E-261212-03](experiments/E-261212-03-orbit-sweep/CONCLUSION.md) is concluded (STATUS 3bu): all 224 orbits attempted, 219 UNSAT-SOLVER, 5 UNKNOWN at the 30 s cap, 0 NOT RUN, no model.
+* Verified: both inventories, all controls, every formula hash and live cut (`results/audit`). No proofs, by plan.
+* Next is a lead review (`strategy-review`).
+* For the lead: the five open orbits are P1 masks 245, 247 and P2 masks 241, 245, 247, all close to mask 240, which took 77 and 149 s. Decide on a longer attempt, reserve A or a pause.
+* For the lead: the condition for parking the inventory and returning reserve A (224 of 224) was not met, so neither happened.
+* No retry, offset change, push or merge without a decision.
