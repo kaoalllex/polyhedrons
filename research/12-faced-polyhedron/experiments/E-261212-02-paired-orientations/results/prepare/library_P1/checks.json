@@ -1,0 +1,44 @@
+[
+ {
+  "check": "P1 source mask 0",
+  "ok": true
+ },
+ {
+  "check": "P1 source mask 15",
+  "ok": true
+ },
+ {
+  "check": "P1 source mask 240",
+  "ok": true
+ },
+ {
+  "check": "P1 source mask 255",
+  "ok": true
+ },
+ {
+  "check": "P1 pooled count",
+  "ok": true,
+  "clauses": 6480,
+  "literals": 113772
+ },
+ {
+  "check": "P1 every clause necessary (second implementation)",
+  "ok": true
+ },
+ {
+  "check": "P1 second implementation rejects shortened clauses",
+  "ok": true
+ },
+ {
+  "check": "P1 published solid satisfies the pool",
+  "ok": true,
+  "cells": 82,
+  "edges_on": 160
+ },
+ {
+  "check": "P1 archived V=64 control satisfies the pool",
+  "ok": true,
+  "cells": 82,
+  "edges_on": 160
+ }
+]

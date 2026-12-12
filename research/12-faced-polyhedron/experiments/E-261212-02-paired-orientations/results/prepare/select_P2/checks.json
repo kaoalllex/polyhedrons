@@ -1,0 +1,21 @@
+[
+ {
+  "check": "P2 orbits partition the survivors",
+  "ok": true,
+  "survivors": 434
+ },
+ {
+  "check": "P2 archived orbit counts",
+  "ok": true,
+  "line": "P2 orbits 121 by size [(1, 4), (2, 19), (4, 98)]"
+ },
+ {
+  "check": "P2 archived eligible range",
+  "ok": true,
+  "line": "eligible cells min/max 78 161"
+ },
+ {
+  "check": "P2 representatives are new",
+  "ok": true
+ }
+]

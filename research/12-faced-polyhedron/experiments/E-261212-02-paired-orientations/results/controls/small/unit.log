@@ -1,0 +1,10 @@
+Szilassi recover V=14 ok {"status": "SAT", "V": 14, "mask": 5, "solve_wall": 0.002}
+RV invariant masks ok {"status": null, "V": null, "mask": null, "solve_wall": null}
+RV recover V=24 ok {"status": "SAT", "V": 24, "mask": 240, "solve_wall": 0.013}
+RV reject V=20 ok {"status": "UNSAT-SOLVER", "V": null, "mask": null, "solve_wall": 0.048}
+RV fixed V=24, bound 26 ok {"status": "SAT", "V": 24, "mask": 240, "solve_wall": 0.003}
+RV fixed V=24, bound 24 ok {"status": "SAT", "V": 24, "mask": 240, "solve_wall": 0.003}
+RV fixed V=24, bound 22 ok {"status": "UNSAT-SOLVER", "V": null, "mask": null, "solve_wall": 0.003}
+RV mask 240 V<=24 SAT ok {"status": "SAT", "V": 24, "mask": 240, "solve_wall": 0.007}
+RV mask 240 V<=20 UNSAT ok {"status": "UNSAT-SOLVER", "V": null, "mask": null, "solve_wall": 0.019}
+{"unit": "small", "status": "PASS", "checks": 9}
