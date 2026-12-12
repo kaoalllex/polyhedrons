@@ -2,12 +2,12 @@
 id: E-261212-02
 title: Four new inward orientations on P1 and P2 with and without strengthened connectivity cuts
 date: 2026-12-12
-status: planned
+status: running
 direction: [DR12, DR18]
 origin: [I-261212-03, I-261212-04, E-261212-01]
 tests: [H-261212-02, H-261212-03]
 produces: []
-preregistered: false
+preregistered: true
 ---
 
 ## Goal
@@ -16,6 +16,7 @@ Explore, T/D/F/G/R 2/2/2/2/2, J=2. Look for an embedded cubic S1 surface with F=
 all 66 pairs and genus ≤10. Separately test the effect of importing strengthened connectivity
 cuts on decision cost. Four new geometric cases, eight single-worker target units.
 The [week plan](../../ROADMAP.md#week-plan-for-the-paired-pilot-2026-12-12) governs both stages.
+Pre-registered in [PLAN](PLAN.md) with `paired.py`, `run.sh`, `matrix.json` and `inputs.json`.
 
 ## Implementation handover
 
