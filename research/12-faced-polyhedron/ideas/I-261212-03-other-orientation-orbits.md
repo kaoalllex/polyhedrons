@@ -2,7 +2,7 @@
 id: I-261212-03
 title: Price less symmetric inward orientations by eligible chamber count
 date: 2026-12-12
-status: open
+status: tried
 direction: [DR18]
 origin: [I-261212-01]
 ---
@@ -16,3 +16,5 @@ The [owner decision](../reviews/strategy-review-2026-12-12-final.md) supersedes 
 [initial price proposal](../reviews/strategy-review-2026-12-10-codex.md#two-creative-reserves-both-untested).
 Compare each input with and without I-261212-04. The selected cases can inform costs only.
 Hold all remaining orbits for a separate decision.
+
+Tried in [E-261212-02](../experiments/E-261212-02-paired-orientations/CONCLUSION.md): four cases UNSAT-SOLVER within seconds. The other orbits were not run.

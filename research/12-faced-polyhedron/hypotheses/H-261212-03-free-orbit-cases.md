@@ -14,3 +14,6 @@ The two solvers per input test the same geometric case.
 Only an exactly verified hit under [STRATEGY §1](../STRATEGY.md#1-targets) supports this.
 UNSAT-SOLVER parks a completed formula for planning only. A timeout is UNKNOWN.
 The eight invariant cases belong to H-261212-01. No other orbit is covered.
+
+**2026-12-12**, [E-261212-02](../experiments/E-261212-02-paired-orientations/CONCLUSION.md): all four cases UNSAT-SOLVER with passing controls. No checked
+proof, so the hypothesis stays open and the slice is parked.

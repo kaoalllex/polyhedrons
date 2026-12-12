@@ -2,7 +2,7 @@
 id: H-261212-02
 title: Strengthened connectivity cuts lower the cost of deciding four new orientation cases
 date: 2026-12-12
-status: open
+status: weakened
 origin: [I-261212-03, I-261212-04]
 ---
 
@@ -15,3 +15,6 @@ Use the [week plan](../ROADMAP.md#week-plan-for-the-paired-pilot-2026-12-12).
 Meeting the gate supports reuse for future cost estimates. A valid miss parks this version.
 A hit, discrepancy or invalid comparison takes precedence and leaves this question unresolved.
 No inference about the frequency of solutions or a general solver speed ratio.
+
+**2026-12-12**, [E-261212-02](../experiments/E-261212-02-paired-orientations/CONCLUSION.md): valid comparison, gate missed (2 strict wins, ratio 1.71). All four
+cases were easy, so the cost on hard masks stays untested. This version is parked.

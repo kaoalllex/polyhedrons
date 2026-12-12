@@ -95,8 +95,10 @@ parallelise. Every item's `PLAN.md` states what SAT / UNSAT / timeout / near-mis
 
 ## Week plan for the paired pilot (2026-12-12)
 
+**Completed** (STATUS 3bt). No next item until the lead decides.
+
 [Owner decision](reviews/strategy-review-2026-12-12-final.md) after STATUS 3bs. Only
-[E-261212-02](experiments/E-261212-02-paired-orientations/) is queued on `lab/2026-12-12`.
+[E-261212-02](experiments/E-261212-02-paired-orientations/) was queued on `lab/2026-12-12`.
 Explore, J=2. Commit one PLAN, matrix, runner and input hashes before any pilot. One preparation session.
 Use Opus 5.5 high / Codex gpt-6-astra high for both stages because an invalid cut can remove solutions.
 
@@ -152,7 +154,7 @@ genus directly).
 
 | ID | State | Tests | Question | T D F G R | Budget | Stop rule |
 |---|---|---|---|---|---|---|
-| [E-261212-02](experiments/E-261212-02-paired-orientations/) | running | H-261212-02, H-261212-03 | **Explore, J 2**, DR12 and DR18. Test four new orientations for S1 at g≤10 and measure whether strengthened cuts reduce decision cost. | 2 2 2 2 2 | 4 pairs, 8 shards, ≤10 min wall, ≤0.5 core-h total | failed control, verified hit, discrepancy, shared cap or exhaustion |
+| [E-261212-02](experiments/E-261212-02-paired-orientations/) | done 2026-12-12 (controls passed, 4/4 cases UNSAT-SOLVER @0.023 core-h, no hit; cut library missed its cost gate, parked; STATUS 3bt) | H-261212-02, H-261212-03 | **Explore, J 2**, DR12 and DR18. Test four new orientations for S1 at g≤10 and measure whether strengthened cuts reduce decision cost. | 2 2 2 2 2 | 4 pairs, 8 shards, ≤10 min wall, ≤0.5 core-h total | failed control, verified hit, discrepancy, shared cap or exhaustion |
 | [E-261212-01](experiments/E-261212-01-inward-orientations/) | done 2026-12-12 (controls passed, 8/8 UNSAT-SOLVER @0.11 core-h, no hit; the eight formulas parked, STATUS 3bs) | H-261212-01 | **Explore, J 2**, DR12 and DR18. Can one of eight invariant inward orientations support all 66 pairs at genus ≤10? | 2 2 2 2 2 | 8 shards, ≤10 min wall, ≤0.5 core-h total | control gate, first verified hit, checker discrepancy, cap or exhaustion |
 | [E-261209-01](experiments/E-261209-01-genus-reduction-patches/) | done 2026-12-10 (MISS@0.04 core-h; STATUS 3br) | H-261209-01 | **Explore, J 2**, DR18. Register P1/P2, then test connected patches of at most four cells | 2 2 2 1 2 | 8 shards, ≤10 min wall, ≤0.25 core-h | failed control, incomplete coverage at cap, verified hit or controlled exhaustion of the four seeds |
 | [E-261202-01](experiments/E-261202-01-8-4-symmetric-slices/) | done 2026-12-02 (313/313 UNSAT-SOLVER, arm B 6/6 INFEASIBLE at E >= 42; (8, 4) parked on these slices, STATUS 3bq) | H-261202-01 | **Explore, J 2.** S1 at (8, 4): the complete C4 (112 classes) and free Klein-four (201) map slices by plain formulas, genus-3 census equality as stage A (38, 25); arm B the two known arrangements and E-261113-03's four SOLID cells at E >= 42 | 2 2 2 1 2 | 1 session, <= 0.25 core-h, 8 shards | stage-A mismatch, failed control, a verified (8, 4) object, or every unit decided (all negative -> parked, pause) |

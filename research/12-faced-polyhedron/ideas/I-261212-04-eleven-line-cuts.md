@@ -2,7 +2,7 @@
 id: I-261212-04
 title: Reuse face connectivity cuts strengthened by the eleven required lines
 date: 2026-12-12
-status: open
+status: tried
 direction: [DR12, DR18]
 origin: [I-261212-01, E-261212-01]
 ---
@@ -17,3 +17,5 @@ The [archived check](../reviews/strategy-review-2026-12-12-checks/reuse.log) sup
 shortest subset per source cut on new masks. The rule is specific to the same segment graph
 and all-pairs requirement. Runtime savings are a conjecture. Compare cold and enhanced runs
 in [E-261212-02](../experiments/E-261212-02-paired-orientations/) with the same live cut loop.
+
+Tried in [E-261212-02](../experiments/E-261212-02-paired-orientations/CONCLUSION.md): no live cut round was left, but the registered cost gate was missed on easy cases.

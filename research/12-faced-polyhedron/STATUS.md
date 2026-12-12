@@ -1,8 +1,8 @@
 # Status ledger (single source of truth for "where are we")
 
 As of **2026-12-12** ([owner decision](reviews/strategy-review-2026-12-12-final.md)).
-Running: [E-261212-02](experiments/E-261212-02-paired-orientations/).
-Latest completed experiment E-261212-01 (3bs). See `SPEC.md` for definitions,
+No experiment is queued; the next step is a lead decision.
+Latest completed experiment E-261212-02 (3bt). See `SPEC.md` for definitions,
 `STRATEGY.md` for targets, `ROADMAP.md` for next steps and `experiment-log.md` for chronology.
 
 At a glance (2026-11-16): S5 (8, 2), (9, 3) decided at formula scope (section 3d); (10, 4) all 1117 admissible maps
@@ -15,8 +15,8 @@ and orbit checks (`reviews/dialogue-2026-11-16-strategy-checks/`) are session ch
 ## 0. State in one paragraph
 
 **Focus since 2026-12-09. S1 at twelve faces and genus at most ten.** The external genus-11 controls
-are registered and the pure-patch search is parked (3br). Next is one ordered search on eight choices
-of arrangement and inward orientation, with independent chamber variables. Target search pending.
+are registered and the pure-patch search is parked (3br). The ordered search ran on twelve
+pairs of arrangement and inward orientation with free chamber variables, all UNSAT-SOLVER (3bs, 3bt).
 The tested (8,4) slices remain parked (3bq).
 
 **From 2026-11-16 until O5 (2026-11-23) the focus was** nine
@@ -96,13 +96,13 @@ No direction is REFUTED today.
 | DR9 | Rank-3 (normals-only) SAT per type with degree, covering, saddle, face-winding clauses | proposed (review 2026-10-30 dir. 6), not run | 0 | PROMISING: cheap, outcomes decisive either way |
 | DR10 | Proof mining: UNSAT cores of fixed-normal offset problems (Q1 sphere; r = 0 drift seeds) -> geometric lemmas | Q10 found cores empty of global triples (local + period conditions) | ~1 h | PROMISING |
 | DR11 | Local immersion theory (one reflex corner per vertex, crossing parity, minimal cores of symmetric instances) | REFLEX1, parity theorem PROVED-1 | - | PROMISING (turns computation into lemmas) |
-| DR12 | Relaxed S1 with symmetric arrangements | fransys-code P1/P2 registered at genus 11 (EXACT, 3br) | see 3br, 3bs | OPEN at genus ≤10. Eight invariant orientations UNSAT-SOLVER (3bs) |
+| DR12 | Relaxed S1 with symmetric arrangements | fransys-code P1/P2 registered at genus 11 (EXACT, 3br) | see 3br, 3bs, 3bt | OPEN at genus ≤10. Eight invariant (3bs) and four non-invariant (3bt) orientations UNSAT-SOLVER |
 | DR13 | Chirotope chambers of the realization spaces (type-0 variants, archive) | 247 chirotopes stored, not analysed | 0 | OPEN (cheap, data exists) |
 | DR14 | Chain-consistent normals (Q1), projective ladder (P1), flips through degeneration (Q3), spine-seeded solids | Q1: normals found, sphere UNSAT | ~1 h | OPEN-LOW; Q1 feeds DR10 |
 | DR15 | n = 8 genus-2 rung, S5 (8,2) | Both plain census-map formulas UNSAT-VERIFIED in E-261103-03; CNF/DRAT retained, controls pass (section 3d) | pilot 0.009883229479 core-h; recheck separately recorded | FOUNDATION: exact formula decisions; geometric exclusion conditional on PROVED-1 census/encoding |
 | DR16 | Gauss clauses as SAT speed-up; kappa-CSP prefilter; symmetric plane sets; screw orbits; tangent planes of smooth surfaces; Szilassi embryo | E-261029-09, E-261029-10 | minutes each | LOW-YIELD@minutes each (small budgets; see the sprint board) |
 | DR17 | Configuration-space planning / rigidity (stress matrices) / homotopy continuation between levels | proposed, not tested | 0 | OPEN: E-261101-19 (barrier continuation with a non-saturating measure) and E-261101-17 (geometry of the realization spaces) are its first cheap tests |
-| DR18 | Arrangement first, with free chamber choices | Pure patches parked (3br). Ordered discovery passed its registered controls (PROVED-1), eight target cases UNSAT-SOLVER (3bs) | see 3br, 3bs | OPEN, E-261212-02 planned. The S0 catalogue stays parked. |
+| DR18 | Arrangement first, with free chamber choices | Pure patches parked (3br). Ordered discovery passed its registered controls (PROVED-1), twelve target cases UNSAT-SOLVER (3bs, 3bt). The eleven-line cut library missed its cost gate (3bt) | see 3br, 3bs, 3bt | OPEN, nothing queued. The S0 catalogue stays parked. |
 | DR19 | S5 exact pipeline: census of the candidate maps (E-261103-01), OM-SAT per map with multiple adjacencies and symmetry clauses (E-261103-02, -03), realization or final polynomial; the dress rehearsal of the S0 pipeline at 10 elements | E-261103-01 census complete (section 3c); E-261103-02 multi-adjacency encoder controls pass (EXACT), soundness PROVED-1; free C2/C3 calibrated, fixed-face C2/D3 uniformity obstruction documented, both plain (8,2) formulas now UNSAT-VERIFIED in E-261103-03 (section 3d), partial (9,3) decisions (sections 3e-3f) | ~0.4 core-h (sampler) + 0.02273 recorded (census) + 0.058735 recorded (encoder controls) + 0.009883 recorded (decision pilot; control recheck separately manifested) | PROMISING (the queue since 2026-11-03) |
 
 ## 3a. Competing hypotheses
@@ -700,6 +700,13 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 * Scope is these eight formulas. The other 400 / 430 surviving masks, other offsets and other arrangements were not run. No negative claim.
 * [Review audit](reviews/strategy-review-2026-12-12-checks/audit.log) (PROVED-1). All saved cuts separate the anchors. All units exited normally.
 * [Held-out mask check](reviews/strategy-review-2026-12-12.md#a-transferable-cut-from-the-neighbour-requirement) (PROVED-1, conditional on the logs). One strengthened clause per cut covers 1,011 of 1,019 recorded rounds. No speed measurement.
+
+## 3bt. E-261212-02 four non-invariant orientations, paired cost test (2026-12-12)
+
+* [Conclusion](experiments/E-261212-02-paired-orientations/CONCLUSION.md). P1 masks 820 and 22, P2 masks 407 and 24, free cells, all 66 pairs, V≤60. All four UNSAT-SOLVER in both versions (CaDiCaL, no proof, planning only), 0.023 core-h. No model, no cap.
+* Cut library (one strengthened clause per archived cut): valid comparison, gate missed, 2 strict wins (3 needed) and cost ratio 1.71 (0.75 allowed). Parked by the registered rule. The cases were too easy to price it on hard masks.
+* All eight controls passed, including the forced timeout. Hashes and live cuts rechecked.
+* Scope is these four formulas. The other surviving orbits, offsets and arrangements were not run. No negative claim.
 
 ## 4. What may and may not be claimed
 

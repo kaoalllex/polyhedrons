@@ -1887,17 +1887,17 @@
    "id": "E-261212-02",
    "kind": "experiment",
    "title": "Four new inward orientations on P1 and P2 with and without strengthened connectivity cuts",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-12",
-   "concluded": "",
+   "concluded": "2026-12-12",
    "path": "experiments/E-261212-02-paired-orientations/README.md",
    "direction": [
     "DR12",
     "DR18"
    ],
-   "verdict": "",
+   "verdict": "4/4 cases UNSAT-SOLVER @0.023 core-h, no hit (planning only); cut library missed its cost gate",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: 4/4 cases UNSAT-SOLVER @0.023 core-h, no hit; cost gate missed (2 of 3 wins, ratio 1.71)."
   },
   {
    "id": "FD11",
@@ -2551,7 +2551,7 @@
    "id": "H-261212-02",
    "kind": "hypothesis",
    "title": "Strengthened connectivity cuts lower the cost of deciding four new orientation cases",
-   "status": "open",
+   "status": "weakened",
    "date": "2026-12-12",
    "concluded": "",
    "path": "hypotheses/H-261212-02-reuse-cost.md",
@@ -5130,7 +5130,7 @@
    "id": "I-261212-03",
    "kind": "idea",
    "title": "Price less symmetric inward orientations by eligible chamber count",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-12",
    "concluded": "",
    "path": "ideas/I-261212-03-other-orientation-orbits.md",
@@ -5144,7 +5144,7 @@
    "id": "I-261212-04",
    "kind": "idea",
    "title": "Reuse face connectivity cuts strengthened by the eleven required lines",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-12",
    "concluded": "",
    "path": "ideas/I-261212-04-eleven-line-cuts.md",

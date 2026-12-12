@@ -2,12 +2,14 @@
 id: E-261212-02
 title: Four new inward orientations on P1 and P2 with and without strengthened connectivity cuts
 date: 2026-12-12
-status: running
+status: done
 direction: [DR12, DR18]
 origin: [I-261212-03, I-261212-04, E-261212-01]
 tests: [H-261212-02, H-261212-03]
 produces: []
 preregistered: true
+concluded: 2026-12-12
+verdict: 4/4 cases UNSAT-SOLVER @0.023 core-h, no hit (planning only); cut library missed its cost gate
 ---
 
 ## Goal
@@ -17,6 +19,7 @@ all 66 pairs and genus ≤10. Separately test the effect of importing strengthen
 cuts on decision cost. Four new geometric cases, eight single-worker target units.
 The [week plan](../../ROADMAP.md#week-plan-for-the-paired-pilot-2026-12-12) governs both stages.
 Pre-registered in [PLAN](PLAN.md) with `paired.py`, `run.sh`, `matrix.json` and `inputs.json`.
+Done: controls passed, no model in any of the four cases, cost gate missed on very easy cases; see [CONCLUSION](CONCLUSION.md).
 
 ## Implementation handover
 
