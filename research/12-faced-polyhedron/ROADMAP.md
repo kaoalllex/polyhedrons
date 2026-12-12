@@ -1,8 +1,8 @@
 # Roadmap: the experiment queue
 
-**Focus approved 2026-12-12.** S1 with twelve faces and genus at most ten. One bounded test of
-inward orientations on the two published arrangements, with free chamber choices. The four-seed
-pure patches and the tested (8,4) slices remain parked (STATUS 3br, 3bq).
+**Focus approved 2026-12-12.** S1 with twelve faces and genus at most ten. One [paired pilot](#week-plan-for-the-paired-pilot-2026-12-12)
+on four new inward orientations with free chamber choices. The invariant formulas, four-seed
+pure patches and tested (8,4) slices remain parked (STATUS 3bs, 3br, 3bq).
 
 Nine faces parked by the owner (O5, 2026-11-23; STATUS 3bo, 3bp). No nine-plane sampling night without
 a measured rate one rung below (E-261110-04: no hit, STATUS 3ay). Mirror families only by plain formulas. (11, 5):
@@ -93,10 +93,40 @@ parallelise. Every item's `PLAN.md` states what SAT / UNSAT / timeout / near-mis
   push or a merge) is built only after two manual mornings went well. Already applied as wording on 2026-11-10: no
   night report, one commit per stage, the lead review's size and owner digest, chained lab items (`PROTOCOL.md` §8b).
 
+## Week plan for the paired pilot (2026-12-12)
+
+[Owner decision](reviews/strategy-review-2026-12-12-final.md) after STATUS 3bs. Only
+[E-261212-02](experiments/E-261212-02-paired-orientations/) is queued on `lab/2026-12-12`.
+Explore, J=2. Commit one PLAN, matrix, runner and input hashes before any pilot. One preparation session.
+Use Opus 5.5 high / Codex gpt-6-astra high for both stages because an invalid cut can remove solutions.
+
+| Stage | Work and decision | Ceiling |
+|---|---|---|
+| 1. Controls | Fix timeout accounting and checker deadlines in the new runner. Exercise a forced timeout. Run the prior gates, including the strict upper-bound slack check, P1/P2 plants, unhinted V=64 controls with both versions and unchanged partial controls. Stop on failure or control cap. | 240 core-s |
+| 2. Four pairs | For each parent take the minimum mask in each size-four D2 orbit of surviving orientations. Sort representatives by eligible chamber count then mask. Test ranks 1 and ceil(N/2) in one-based order. Compare baseline and enhanced on each input. | 8 single-worker shards, ≤180 s each, 1,440 core-s total |
+| Shared | Include preparation computations, logs, verification and shutdown. Enforce the global deadline through the final checker. | 120 core-s |
+
+Laptop on AC under `caffeinate -dimsu` after one-line job permission. Simultaneous totals ≤8 cores,
+≤10 min wall and ≤1,800 core-s (0.5 core-h). Keep the original P1/P2 planes, V≤60, all 66 pairs,
+free chambers and the same base encoding, solver and lazy cut loop. Only the enhanced version imports
+one shortest subset per archived cut from the same parent. Follow the [implementation handover](experiments/E-261212-02-paired-orientations/#implementation-handover).
+
+Stop on failed control, discrepancy, verified hit, aggregate budget or exhaustion. Apply [STRATEGY §1](STRATEGY.md#1-targets)
+and candidate-check to any model. Return a hit for a predeclared transfer. A cap leaves unfinished work UNKNOWN.
+No DRAT. UNSAT-SOLVER applies to completed formulas for planning only.
+
+In a valid no-hit comparison, retain the library for future pricing only if all four enhanced runs finish,
+at least three beat their baseline strictly on unit wall, and enhanced cost including library preparation
+is ≤75% of baseline. Price a local timeout at 180 s for comparison only. An interruption of the driver or
+missing pair voids the comparison. A valid miss parks this version. Return to the lead in every case.
+No retries, additional masks, offset changes, author contact or automatic extension.
+
 ## Week plan (owner-approved 2026-12-12)
 
+**Completed.** Historical plan for E-261212-01. The [paired pilot above](#week-plan-for-the-paired-pilot-2026-12-12) is current.
+
 [Final decision](reviews/strategy-review-2026-12-10-final.md) on the [cross-review](reviews/strategy-review-2026-12-10-codex.md).
-One [experiment](experiments/E-261212-01-inward-orientations/) on `lab/2026-12-12`. All items are done (STATUS 3bs). Next is the lead.
+One [experiment](experiments/E-261212-01-inward-orientations/) on `lab/2026-12-12`. All items are done (STATUS 3bs).
 
 | Priority | Test and decision | Budget and lab |
 |---|---|---|
@@ -122,6 +152,7 @@ genus directly).
 
 | ID | State | Tests | Question | T D F G R | Budget | Stop rule |
 |---|---|---|---|---|---|---|
+| [E-261212-02](experiments/E-261212-02-paired-orientations/) | planned | H-261212-02, H-261212-03 | **Explore, J 2**, DR12 and DR18. Test four new orientations for S1 at g≤10 and measure whether strengthened cuts reduce decision cost. | 2 2 2 2 2 | 4 pairs, 8 shards, ≤10 min wall, ≤0.5 core-h total | failed control, verified hit, discrepancy, shared cap or exhaustion |
 | [E-261212-01](experiments/E-261212-01-inward-orientations/) | done 2026-12-12 (controls passed, 8/8 UNSAT-SOLVER @0.11 core-h, no hit; the eight formulas parked, STATUS 3bs) | H-261212-01 | **Explore, J 2**, DR12 and DR18. Can one of eight invariant inward orientations support all 66 pairs at genus ≤10? | 2 2 2 2 2 | 8 shards, ≤10 min wall, ≤0.5 core-h total | control gate, first verified hit, checker discrepancy, cap or exhaustion |
 | [E-261209-01](experiments/E-261209-01-genus-reduction-patches/) | done 2026-12-10 (MISS@0.04 core-h; STATUS 3br) | H-261209-01 | **Explore, J 2**, DR18. Register P1/P2, then test connected patches of at most four cells | 2 2 2 1 2 | 8 shards, ≤10 min wall, ≤0.25 core-h | failed control, incomplete coverage at cap, verified hit or controlled exhaustion of the four seeds |
 | [E-261202-01](experiments/E-261202-01-8-4-symmetric-slices/) | done 2026-12-02 (313/313 UNSAT-SOLVER, arm B 6/6 INFEASIBLE at E >= 42; (8, 4) parked on these slices, STATUS 3bq) | H-261202-01 | **Explore, J 2.** S1 at (8, 4): the complete C4 (112 classes) and free Klein-four (201) map slices by plain formulas, genus-3 census equality as stage A (38, 25); arm B the two known arrangements and E-261113-03's four SOLID cells at E >= 42 | 2 2 2 1 2 | 1 session, <= 0.25 core-h, 8 shards | stage-A mismatch, failed control, a verified (8, 4) object, or every unit decided (all negative -> parked, pause) |

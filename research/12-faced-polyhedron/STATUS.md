@@ -1,6 +1,7 @@
 # Status ledger (single source of truth for "where are we")
 
-As of **2026-12-12** ([owner decision](reviews/strategy-review-2026-12-10-final.md)).
+As of **2026-12-12** ([owner decision](reviews/strategy-review-2026-12-12-final.md)).
+Next is [E-261212-02](experiments/E-261212-02-paired-orientations/), planned.
 Latest completed experiment E-261212-01 (3bs). See `SPEC.md` for definitions,
 `STRATEGY.md` for targets, `ROADMAP.md` for next steps and `experiment-log.md` for chronology.
 
@@ -101,7 +102,7 @@ No direction is REFUTED today.
 | DR15 | n = 8 genus-2 rung, S5 (8,2) | Both plain census-map formulas UNSAT-VERIFIED in E-261103-03; CNF/DRAT retained, controls pass (section 3d) | pilot 0.009883229479 core-h; recheck separately recorded | FOUNDATION: exact formula decisions; geometric exclusion conditional on PROVED-1 census/encoding |
 | DR16 | Gauss clauses as SAT speed-up; kappa-CSP prefilter; symmetric plane sets; screw orbits; tangent planes of smooth surfaces; Szilassi embryo | E-261029-09, E-261029-10 | minutes each | LOW-YIELD@minutes each (small budgets; see the sprint board) |
 | DR17 | Configuration-space planning / rigidity (stress matrices) / homotopy continuation between levels | proposed, not tested | 0 | OPEN: E-261101-19 (barrier continuation with a non-saturating measure) and E-261101-17 (geometry of the realization spaces) are its first cheap tests |
-| DR18 | Arrangement first, with free chamber choices | Pure patches parked (3br). Ordered discovery passed its registered controls (PROVED-1), eight target cases UNSAT-SOLVER (3bs) | see 3br, 3bs | OPEN, no run queued. The S0 catalogue stays parked. |
+| DR18 | Arrangement first, with free chamber choices | Pure patches parked (3br). Ordered discovery passed its registered controls (PROVED-1), eight target cases UNSAT-SOLVER (3bs) | see 3br, 3bs | OPEN, E-261212-02 planned. The S0 catalogue stays parked. |
 | DR19 | S5 exact pipeline: census of the candidate maps (E-261103-01), OM-SAT per map with multiple adjacencies and symmetry clauses (E-261103-02, -03), realization or final polynomial; the dress rehearsal of the S0 pipeline at 10 elements | E-261103-01 census complete (section 3c); E-261103-02 multi-adjacency encoder controls pass (EXACT), soundness PROVED-1; free C2/C3 calibrated, fixed-face C2/D3 uniformity obstruction documented, both plain (8,2) formulas now UNSAT-VERIFIED in E-261103-03 (section 3d), partial (9,3) decisions (sections 3e-3f) | ~0.4 core-h (sampler) + 0.02273 recorded (census) + 0.058735 recorded (encoder controls) + 0.009883 recorded (decision pilot; control recheck separately manifested) | PROMISING (the queue since 2026-11-03) |
 
 ## 3a. Competing hypotheses
@@ -697,6 +698,8 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 * [Conclusion](experiments/E-261212-01-inward-orientations/CONCLUSION.md). P1 and P2 planes, inward masks 0, 15, 240, 255, free cells, all 66 pairs, V≤60 (genus ≤10). All eight formulas UNSAT-SOLVER (CaDiCaL, no proof, planning only), 0.11 core-h. No model, no cap.
 * Controls passed on the same encoder. Unhinted V=64 all-pairs and V=60 64-pair solids on both arrangements, planted accept and reject, strict slack of the bound.
 * Scope is these eight formulas. The other 400 / 430 surviving masks, other offsets and other arrangements were not run. No negative claim.
+* [Review audit](reviews/strategy-review-2026-12-12-checks/audit.log) (PROVED-1). All saved cuts separate the anchors. All units exited normally.
+* [Held-out mask check](reviews/strategy-review-2026-12-12.md#a-transferable-cut-from-the-neighbour-requirement) (PROVED-1, conditional on the logs). One strengthened clause per cut covers 1,011 of 1,019 recorded rounds. No speed measurement.
 
 ## 4. What may and may not be claimed
 

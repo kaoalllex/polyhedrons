@@ -8,15 +8,15 @@ orders the work under this strategy; `STATUS.md` owns the numbers; `SPEC.md` own
 * **Focus (owner, 2026-11-12): one constructive target at a time, each at least as significant as the 2026
   eight-face objects (owner's filter).**
   * **Current (owner, 2026-12-12): S1 at twelve faces and genus at most ten.** The genus-11 controls
-    are registered. The four-seed pure-patch test is complete and parked (STATUS 3br). Authorize one
-    [orientation pilot](experiments/E-261212-01-inward-orientations/) on the original P1 and P2 planes.
-    Test the four surviving D2-invariant choices of inward sides on each arrangement with free chamber
-    choices. Require all 66 pairs and V≤60. The surface may break the rotations.
+    are registered. The pure patches and eight invariant formulas are parked (STATUS 3br, 3bs).
+    Authorize one [paired pilot](experiments/E-261212-02-paired-orientations/) on the original P1 and P2
+    planes. Test two new inward orientations per parent, each with and without strengthened cuts from
+    the same parent. Keep free chamber choices, all 66 pairs and V≤60. The surface may break the rotations.
     Success requires candidate-check, `verify_candidate.py FILE --all-pairs` PASS, F=12, an embedded
     cubic surface with E≤90 and the full multiplicity table. At g=6 also require `--target S0` PASS for S0.
     Stop after the bounded pilot. A verified hit needs a predeclared transfer to a second solid before
-    sustained work. Solver negatives apply only to completed formulas. Keep both reserves and the
-    tested (8,4) slices parked.
+    sustained work. Solver negatives apply only to completed formulas. A cost win warrants future
+    pricing only. Further masks, reserve A, offset changes and the tested (8,4) slices stay parked.
 
   * **Nine faces (S1, genus free): parked (owner, 2026-11-23, decision O5)** after both gates closed (E-261123-01,
     STATUS 3bo; E-261123-02, 3bp); not refuted. The symmetric route ended at genus 4 and P6 at the equivelar slice;
@@ -177,3 +177,6 @@ orders the work under this strategy; `STATUS.md` owns the numbers; `SPEC.md` own
   [final decision](reviews/strategy-review-2026-12-10-final.md)): retain S1 at F=12, g≤10. Park pure patches.
   Fund one ordered orientation pilot after control recovery, with separate job permission. Retire the
   registered relaxed twelve-face forecast. Keep the current probability unquantified and S0 parked.
+* 2026-12-12 (second [owner decision](reviews/strategy-review-2026-12-12-final.md), after E-261212-01).
+  Park the invariant cases for planning. Open reserve B for one paired comparison of four selected
+  non-invariant cases with and without reusable cuts. Retain all targets, checks and scenario weights.

@@ -1884,6 +1884,22 @@ window.GRAPH = {
    "conclusion": "Verdict: family exhausted, UNSAT-SOLVER 8/8 @0.11 core-h, no hit. The eight formulas are parked for planning."
   },
   {
+   "id": "E-261212-02",
+   "kind": "experiment",
+   "title": "Four new inward orientations on P1 and P2 with and without strengthened connectivity cuts",
+   "status": "planned",
+   "date": "2026-12-12",
+   "concluded": "",
+   "path": "experiments/E-261212-02-paired-orientations/README.md",
+   "direction": [
+    "DR12",
+    "DR18"
+   ],
+   "verdict": "",
+   "preregistered": "false",
+   "conclusion": ""
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
@@ -2527,6 +2543,30 @@ window.GRAPH = {
    "date": "2026-12-12",
    "concluded": "",
    "path": "hypotheses/H-261212-01-inward-orientations.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261212-02",
+   "kind": "hypothesis",
+   "title": "Strengthened connectivity cuts lower the cost of deciding four new orientation cases",
+   "status": "open",
+   "date": "2026-12-12",
+   "concluded": "",
+   "path": "hypotheses/H-261212-02-reuse-cost.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261212-03",
+   "kind": "hypothesis",
+   "title": "One of the four selected non-invariant inward orientations admits a genus at most ten solid",
+   "status": "open",
+   "date": "2026-12-12",
+   "concluded": "",
+   "path": "hypotheses/H-261212-03-free-orbit-cases.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -5090,11 +5130,26 @@ window.GRAPH = {
    "id": "I-261212-03",
    "kind": "idea",
    "title": "Price less symmetric inward orientations by eligible chamber count",
-   "status": "parked",
+   "status": "open",
    "date": "2026-12-12",
    "concluded": "",
    "path": "ideas/I-261212-03-other-orientation-orbits.md",
    "direction": [
+    "DR18"
+   ],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261212-04",
+   "kind": "idea",
+   "title": "Reuse face connectivity cuts strengthened by the eleven required lines",
+   "status": "open",
+   "date": "2026-12-12",
+   "concluded": "",
+   "path": "ideas/I-261212-04-eleven-line-cuts.md",
+   "direction": [
+    "DR12",
     "DR18"
    ],
    "verdict": "",
@@ -7282,7 +7337,27 @@ window.GRAPH = {
   },
   {
    "from": "E-261212-01",
+   "to": "E-261212-02",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261212-01",
    "to": "H-261212-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261212-01",
+   "to": "I-261212-04",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261212-02",
+   "to": "H-261212-02",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261212-02",
+   "to": "H-261212-03",
    "kind": "tests"
   },
   {
@@ -8728,6 +8803,36 @@ window.GRAPH = {
   {
    "from": "I-261212-01",
    "to": "I-261212-03",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261212-01",
+   "to": "I-261212-04",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261212-03",
+   "to": "E-261212-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261212-03",
+   "to": "H-261212-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261212-03",
+   "to": "H-261212-03",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261212-04",
+   "to": "E-261212-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261212-04",
+   "to": "H-261212-02",
    "kind": "origin"
   },
   {

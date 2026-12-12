@@ -135,10 +135,11 @@ I-261209-01 and I-261212-01 are tried. The two parked reserves are ranked separa
 | Parked S0 geometry and ladders / dossier | 1 0 1 1 1 / 1 0 2 1 2 | 0 | One calibration / scope check |
 | Overrides I-261101-08 and E-261101-16 in S0 form / I-261116-06 | 1 1 1 2 2 / 2 1 1 1 2 | 2 / 0 | Reopening / one (8,3) control batch |
 
-Keep [ROADMAP scenario weights](../ROADMAP.md#L283). No strict-type or oriented-matroid evidence moved S0.
+Keep [ROADMAP scenario weights](../ROADMAP.md#decision-point). No strict-type or oriented-matroid evidence moved S0.
 No data on the other face counts or S6. Genus ≤10 stays unquantified. Only a verified target and predeclared transfer warrant sustained work.
 First three actions are owner discussion, a fresh Claude cross-review of the separator argument and budget, then reconciliation before adoption.
 
 ## Owner decisions
 
-Pending. The completed pilot is the only approved orientation experiment.
+2026-12-12. The owner accepted the paired pilot directly. See the [decision](strategy-review-2026-12-12-final.md).
+[The current week plan](../ROADMAP.md#week-plan-for-the-paired-pilot-2026-12-12) governs the lab.
