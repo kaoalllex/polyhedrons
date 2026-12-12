@@ -2,20 +2,20 @@
 id: E-261212-01
 title: Eight inward orientation cases on the two published 12-plane arrangements
 date: 2026-12-12
-status: planned
+status: running
 direction: [DR12, DR18]
 origin: [I-261212-01, E-261209-01]
 tests: [H-261212-01]
 produces: []
-preregistered: false
+preregistered: true
 ---
 
 ## Goal
 
 Explore, T/D/F/G/R 2/2/2/2/2, J=2. Find an embedded cubic S1 surface on the original P1 or P2
 planes with F=12, all 66 pairs and genus ≤10. The [approved week plan](../../ROADMAP.md#week-plan-owner-approved-2026-12-12)
-sets all limits. The experiment is queued. The lab prepares and commits PLAN.md, runner and matrix
-on `lab/2026-12-12` before any pilot. Update status and preregistration at that commit.
+sets all limits. Pre-registered in [PLAN](PLAN.md) with the
+encoder and driver `orient12.py`, `run.sh` and the eight-shard `matrix.json`.
 
 ## Implementation handover
 

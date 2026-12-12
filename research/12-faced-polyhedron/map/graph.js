@@ -1871,7 +1871,7 @@ window.GRAPH = {
    "id": "E-261212-01",
    "kind": "experiment",
    "title": "Eight inward orientation cases on the two published 12-plane arrangements",
-   "status": "planned",
+   "status": "running",
    "date": "2026-12-12",
    "concluded": "",
    "path": "experiments/E-261212-01-inward-orientations/README.md",
@@ -1880,7 +1880,7 @@ window.GRAPH = {
     "DR18"
    ],
    "verdict": "",
-   "preregistered": "false",
+   "preregistered": "true",
    "conclusion": ""
   },
   {
