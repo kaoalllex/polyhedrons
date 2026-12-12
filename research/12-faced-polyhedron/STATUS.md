@@ -1,7 +1,7 @@
 # Status ledger (single source of truth for "where are we")
 
 As of **2026-12-12** ([owner decision](reviews/strategy-review-2026-12-12b-final.md)).
-Next is [E-261212-03](experiments/E-261212-03-orbit-sweep/), planned.
+[E-261212-03](experiments/E-261212-03-orbit-sweep/) is running.
 Latest completed experiment E-261212-02 (3bt). See `SPEC.md` for definitions,
 `STRATEGY.md` for targets, `ROADMAP.md` for next steps and `experiment-log.md` for chronology.
 

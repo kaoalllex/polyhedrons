@@ -2,12 +2,12 @@
 id: E-261212-03
 title: Bounded baseline sweep of the remaining 224 inward orientation orbits on P1 and P2
 date: 2026-12-12
-status: planned
+status: running
 direction: [DR12, DR18]
 origin: [I-261212-05, E-261212-01, E-261212-02]
 tests: [H-261212-04]
 produces: []
-preregistered: false
+preregistered: true
 ---
 
 ## Goal

@@ -1903,7 +1903,7 @@ window.GRAPH = {
    "id": "E-261212-03",
    "kind": "experiment",
    "title": "Bounded baseline sweep of the remaining 224 inward orientation orbits on P1 and P2",
-   "status": "planned",
+   "status": "running",
    "date": "2026-12-12",
    "concluded": "",
    "path": "experiments/E-261212-03-orbit-sweep/README.md",
@@ -1912,7 +1912,7 @@ window.GRAPH = {
     "DR18"
    ],
    "verdict": "",
-   "preregistered": "false",
+   "preregistered": "true",
    "conclusion": ""
   },
   {
