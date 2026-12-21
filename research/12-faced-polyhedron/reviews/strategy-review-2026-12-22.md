@@ -11,11 +11,14 @@ near-misses: [`2026-12-22-joint-annealing/`](2026-12-22-joint-annealing/) (run t
    exist, genus free? Known: 4, 7, 8, 12. A first n = 9, 10, 11 or n >= 13, or an infinite family, would matter at
    least as much as Mizhaev's solid.
 3. How: a new search that needs no map as input (joint annealing). It finds all five known solids from random starts.
-4. **No solid with a new number of faces was found.**
+4. **Candidate: 11 pairwise adjacent faces, genus 8**, (V, E, F) = (50, 75, 11), half-turn symmetry, integer planes up to 45:
+   [`candidate-11-faces.json`](2026-12-22-joint-annealing/hits/candidate-11-faces.json). `verify_candidate.py --all-pairs`
+   returns PASS, and `check_cells.py`, which shares no code with it, agrees. It is an S1 object, not S0 or S5. Still open:
+   the `adversarial-verifier` re-check, registration in `verify_all.py`, a fresh novelty search.
 5. Best near-misses (EXACT, embedded, every face a disk): 16 faces with 114 of 120 pairs; 11 faces with 53 of 55.
 6. New lead: the 8- and 12-face solids also exist close to a "two-pencil" arrangement. It suggests n = 4k: 16, then 20.
 7. Approvals needed: the new target; item 1 below.
-8. First item: 16 faces near the two-pencil limit.
+8. First item: finish the check of the 11-face candidate, before any new search.
 
 ## Evidence
 
@@ -33,7 +36,7 @@ near-misses: [`2026-12-22-joint-annealing/`](2026-12-22-joint-annealing/) (run t
 
 | Class | Steps | Hits | Best |
 |---|---|---|---|
-| C2, 11 faces | 4.4e9 | 0 | one missing pair orbit |
+| C2, 11 faces, seed 501 | 4.4e9 | 0 | one missing pair orbit; seed 604 later gave the candidate |
 | D2, 16 faces | 1.06e10 | 0 | one missing pair orbit |
 | C2, 12 faces | 1.7e9 | 0 | one missing pair orbit |
 | D3, 15 faces | 1.2e9 | 0 | one face orbit split |
