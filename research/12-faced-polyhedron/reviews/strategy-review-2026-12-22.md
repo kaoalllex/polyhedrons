@@ -38,6 +38,7 @@ near-misses: [`2026-12-22-joint-annealing/`](2026-12-22-joint-annealing/) (run t
 |---|---|---|---|
 | C2, 11 faces, seed 501 | 4.4e9 | 0 | one missing pair orbit; seed 604 later gave the candidate |
 | D2, 16 faces | 1.06e10 | 0 | one missing pair orbit |
+| D2, 16 faces, near the two-pencil limit | 2.4e9 | 0 | one missing pair orbit in 16 runs, some of them restarts (1 run in the row above) |
 | C2, 12 faces | 1.7e9 | 0 | one missing pair orbit |
 | D3, 15 faces | 1.2e9 | 0 | one face orbit split |
 | T, 24 faces | 1.2e9 | 0 | energy 3.2 |
@@ -68,6 +69,6 @@ near-misses: [`2026-12-22-joint-annealing/`](2026-12-22-joint-annealing/) (run t
 
 ## Not done in this draft
 
-Scored table, credences, new idea files, the full reading of `ROADMAP.md` and of the 12-10 and 12-12 finals. Two runs
-were still going when this was written and are not counted above: a second batch on 11, 12, 15 and 16 faces, and 16 faces
-near the two-pencil limit.
+Scored table, credences, new idea files, the full reading of `ROADMAP.md` and of the 12-10 and 12-12 finals. One run
+was still going when this was written and is not counted above, except for the 11-face candidate it produced: a second
+batch on 11, 12, 15 and 16 faces.
