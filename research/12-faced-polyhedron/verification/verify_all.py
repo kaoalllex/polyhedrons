@@ -98,6 +98,14 @@ def external_s1_g11():
     return ok and good, '%s; %d record(s), all-pairs PASS %s' % (msg, len(reps), [r['PASS'] for r in reps])
 
 
+def s1_eleven_faces():
+    """Own S1 object, 11 pairwise adjacent faces: links by --all-pairs, the same solid as cells by an independent checker."""
+    path = 'witnesses/s1_11_genus8.json'
+    (r,) = verify_file(os.path.join(ROOT, path), target='all-pairs')
+    cells, msg = run(['verify_s1_cells.py', 's1_11_genus8.json'], os.path.join(ROOT, 'witnesses'), 'OK faces 11 V E F (50, 75, 11)')
+    return r['PASS'] and tuple(r['V_E_F_chi']) == (50, 75, 11, -14) and cells, 'all-pairs PASS %s; cells: %s' % (r['PASS'], msg)
+
+
 def planted_controls_s1_g11():
     """E-261209-01: planted P1/P2 accepted at 4 and 5 edge runs per pair, rejected at 3."""
     return run(['controls.py'], os.path.join(ROOT, 'experiments', 'E-261209-01-genus-reduction-patches'), 'controls PASS')
@@ -184,6 +192,8 @@ CHECKS = [
      s6_10_2_controls),
     ('witness: external genus-11 S1 solids P1, P2 (fransys-code, CC BY 4.0), conversion and --all-pairs',
      external_s1_g11),
+    ('witness: S1 with 11 pairwise adjacent faces, genus 8, --all-pairs and independent check from cells',
+     s1_eleven_faces),
     ('controls: planted P1/P2 accepted at 4 and 5 runs per pair, rejected at 3 (E-261209-01)',
      planted_controls_s1_g11),
     ('negative control: --target S0 and S5 reject Roest-Vigh (doubled adjacencies; not maximal)', s0_rejects_roest_vigh),

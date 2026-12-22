@@ -1,10 +1,14 @@
 """Independent exact check of a solid given as a union of cells of a plane arrangement. Uses signs of points only:
 no polygons, no links, no code shared with ladder_exact.py.
-usage: check_cells.py SOLFILE INDEX [PLANES.json]   cells come from the search file, planes from the JSON when given"""
+usage: verify_s1_cells.py WITNESS.json                  planes and cells (sign masks, bit i set where plane i is positive)
+       verify_s1_cells.py SOLFILE INDEX [PLANES.json]   cells come from the search file, planes from the JSON when given"""
 import sys, json, itertools, collections
 from fractions import Fraction as F
-w = open(sys.argv[1]).read().split('\n')[int(sys.argv[2])].split(); n = int(w[0]); S = set(map(int, w[n+2:]))
-H = [tuple(h) for h in json.load(open(sys.argv[3]))['planes']] if len(sys.argv) > 3 else [tuple(round(float(x) * 10**12) for x in t.split(',')) for t in w[1:n+1]]
+if len(sys.argv) == 2:
+    d = json.load(open(sys.argv[1])); H = [tuple(h) for h in d['planes']]; n = len(H); S = set(d['cells'])
+else:
+    w = open(sys.argv[1]).read().split('\n')[int(sys.argv[2])].split(); n = int(w[0]); S = set(map(int, w[n+2:]))
+    H = [tuple(h) for h in json.load(open(sys.argv[3]))['planes']] if len(sys.argv) > 3 else [tuple(round(float(x) * 10**12) for x in t.split(',')) for t in w[1:n+1]]
 det = lambda a, b, c: a[0]*(b[1]*c[2]-b[2]*c[1]) - a[1]*(b[0]*c[2]-b[2]*c[0]) + a[2]*(b[0]*c[1]-b[1]*c[0])
 val = lambda h, p: h[0]*p[0] + h[1]*p[1] + h[2]*p[2] + h[3]
 def comps(nodes, adj):

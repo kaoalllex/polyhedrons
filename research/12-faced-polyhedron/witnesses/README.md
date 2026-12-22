@@ -5,11 +5,29 @@ object in `witnesses.json`; the data stays in its source file, so nothing is cop
 
 | id | Object | Target | Source | Why it matters |
 |---|---|---|---|---|
+| `lab_s1_11_genus8` | 11 faces, genus 8, all 55 pairs adjacent (38 pairs share one edge, 14 two, 3 three) | S1 | `s1_11_genus8.json` | every two faces share an edge; the searched literature (2026-12-22) has such solids with 4, 7, 8 and 12 faces only |
 | `lab_type0_genus3` | 12 faces, genus 3, 48 of 66 pairs adjacent, all adjacencies single | S3 | `experiments/E-261030-03-genus-ladder-type0-genus3/results/type0_genus3_extendable_polished.json` | the best exact object: its map can be completed combinatorially to target type 0 by 3 handles (`verification/certificates/type0_handle_completion/`); the subject of ROADMAP E-261101-03 |
 | `lab_solid_genus3` | 12 faces, genus 3, 48 of 66 pairs, another map | S3 | `experiments/E-261030-02-solid-first-exact-inner-n12/results/genus3_12faces_48pairs_polished.json` | found from random planes without a given map (solid-first); a dead-end map |
 | `lab_s6_10_genus2` | 10 faces, genus 2, 36 of 45 pairs, single adjacencies | S6 (10,2) | `s6_10_2_polished.json` (polished copy of `s6_10_2.json`) | face-minimal in SPEC's cubic single-adjacency class; a positive control on 10 planes; literature novelty not established |
 
-None of them is a solution: only `verification/verify_candidate.py FILE --target S0` PASS is one (`SPEC.md` §1).
+None of them is a solution of the 12-face problem: only `verification/verify_candidate.py FILE --target S0` PASS is one (`SPEC.md` §1).
+
+## S1 with 11 faces, genus 8: provenance and scope
+
+Found on 2026-12-22 by the joint annealing of planes and cells described in `reviews/strategy-review-2026-12-22.md`
+(C2 symmetry, seed 604; raw hit in `reviews/2026-12-22-joint-annealing/hits/`). This was a session search, not a
+pre-registered experiment. The planes were then moved with the map unchanged and rounded to integers of size at most 5.
+
+* Counts: V=50, E=75, F=11, chi=-14, genus 8. Face sizes: 13 (eight faces), 14, 16, 16. A half-turn maps the solid to itself.
+* The file holds the planes, the coherently oriented links and the 47 cells of the arrangement that form the solid.
+* Exact checks: `verify_candidate.py --all-pairs` (from the links) and `verify_s1_cells.py` (from the cells, signs of
+  points only) share no code; both are in `verify_all.py`, so the label is EXACT. A third checker, written from
+  `SPEC.md` alone by a separate AI agent, accepted the raw hit and this file. No human has reviewed it.
+* Degeneracies (`SPEC.md` §3): no four planes through a point, no parallel planes, no zero edge. Five triples of planes,
+  each made of a swapped pair and the plane fixed by the half-turn, meet only at infinity; none of them is a vertex.
+* Size of the smallest features: shortest edge 6.5e-3 of the diameter, vertex to another face 1.0e-3.
+* Scope: an S1 object. It is not S0 or S6 (pairs share several edges) and not S5 (genus 8 allows more faces). Novelty
+  rests on searches that found nothing, not on a proof.
 
 ## S6 (10,2): provenance and scope
 

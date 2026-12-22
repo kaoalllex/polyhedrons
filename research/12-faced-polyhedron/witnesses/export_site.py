@@ -61,18 +61,22 @@ def model(w):
             use.setdefault(frozenset((a, b)), []).append((a, b))
     assert all(len(u) == 2 and u[0] == u[1][::-1] for u in use.values()), w['id'] + ': incoherent face cycles'
     pairs = sum(1 for X in range(F) for Y in range(X + 1, F) if Y in L[X])
+    status = '' if pairs == F * (F - 1) // 2 else ' · partial object, not a solution'
     sub = ('<a href="%s%s" target="_blank" rel="noopener noreferrer">Our search · source file</a> · exactly verified · '
-           'genus %d · %d of %d face pairs adjacent · partial object, not a solution.<br>%s '
+           'genus %d · %d of %d face pairs adjacent%s.<br>%s '
            '<a href="%switnesses/README.md" target="_blank" rel="noopener noreferrer">Details</a>'
-           % (BLOB, w["source"], w["genus"], pairs, F * (F - 1) // 2, html.escape(w['note']), BLOB))
+           % (BLOB, w["source"], w["genus"], pairs, F * (F - 1) // 2, status, html.escape(w['note']), BLOB))
     return {'id': w['id'], 'title': w['title'], 'subtitle': sub, 'vertices': verts, 'faces': faces,
             'colors': COLORS[:F]}, (V, len(use), F)
 
 
 def blocks():
     W = json.load(open(os.path.join(HERE, 'witnesses.json')))
-    opts = '    <optgroup label="Our search · partial objects">\n%s    </optgroup>\n' % ''.join(
-        '      <option value="%s">%s</option>\n' % (w['id'], html.escape(w['label'])) for w in W)
+    opts = ''
+    for title, group in (('every pair of faces adjacent', [w for w in W if w['target'] == 'S1']),
+                         ('partial objects', [w for w in W if w['target'] != 'S1'])):
+        opts += '    <optgroup label="Our search · %s">\n%s    </optgroup>\n' % (title, ''.join(
+            '      <option value="%s">%s</option>\n' % (w['id'], html.escape(w['label'])) for w in group))
     mods = ''
     for w in W:
         m, (V, E, F) = model(w)

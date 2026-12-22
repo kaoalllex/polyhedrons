@@ -1,5 +1,14 @@
 [
   {
+    "id": "lab_s1_11_genus8",
+    "label": "Lab · 11 faces, all pairs adjacent (genus 8)",
+    "title": "Lab · 11 pairwise adjacent faces, genus 8",
+    "source": "witnesses/s1_11_genus8.json",
+    "target": "S1",
+    "genus": 8,
+    "note": "Why it matters: every two of its 11 faces share an edge; 14 pairs share two edges and 3 pairs share three. 50 vertices, 75 edges, half-turn symmetry, eleven planes with integer coefficients at most 5. Solids with this property and exactly 11 faces were not found in the searched literature (2026-12-22). It is not a 12-face solution."
+  },
+  {
     "id": "lab_type0_genus3",
     "label": "Lab · genus 3, type 0",
     "title": "Lab · 12 faces, genus 3 (type 0)",
