@@ -1,0 +1,43 @@
+== control 5: two overlapping tetrahedra (faces cross): REJECT (failed: ['comb', 'A', 'tri3', 'B']; not reached: [])
+   BAD comb: connected (dual graph): False
+   BAD comb: all pairs adjacent: False
+   BAD A: forbidden contacts between different faces (crossing or touching): 5 [((0, 6), -0.6381249469674302, 1.0, 'segment'), ((0, 7), -0.7803867403314917, 0.8984650699583332, 'segment'), ((1, 5), -0.7519758228362454, -0.43184931506849317, 'segment'), ((1, 6), -0.3506849315068493, 1.0, 'segment')]
+   BAD degen: non-vertex triple points lying in all three of their faces (e.g. an edge through a face): 5 [((0, 1, 6), ['boundary', 'boundary', 'in']), ((0, 1, 7), ['boundary', 'boundary', 'in']), ((0, 6, 7), ['in', 'boundary', 'boundary'])]
+   BAD sym: planes not mapped to planes by (x,y,z)->(-x,-y,z)
+   BAD B: winding numbers: unbounded cells [0], bounded cells [0, 1, 2] (embedded needs {0,1}); cells inside: 11
+   BAD B: volume: divergence theorem 5.19917584 (exact 129941373806737446717809947/24992686900286150211379200); sum of w*vol(cell) 5.19917584; volume of inside cells 3.74345065; equal exactly: False; bounded part of arrangement 67.6953
+   BAD B: 2-faces of the arrangement in dS == 2-faces inside the face polygons: False (5 mismatches)
+    A forbidden contacts between different faces (crossing or touching): 5 [((0, 6), -0.6381249469674302, 1.0, 'segment'), ((0, 7), -0.7803867403314917, 0.8984650699583332, 'segment'), ((1, 5), -0.7519758228362454, -0.43184931
+    B winding numbers: unbounded cells [0], bounded cells [0, 1, 2] (embedded needs {0,1}); cells inside: 11
+    B solid S: (v,e,f,c)=(27,58,43,11) chi(S)=1; boundary: (v,e,f)=(26,51,27) chi(dS)=2
+== control 6: two disjoint tetrahedra (only "connected" may fail): REJECT (failed: ['comb']; not reached: [])
+   BAD comb: connected (dual graph): False
+   BAD comb: all pairs adjacent: False
+   BAD sym: planes not mapped to planes by (x,y,z)->(-x,-y,z)
+    A forbidden contacts between different faces (crossing or touching): 0 []
+    B winding numbers: unbounded cells [0], bounded cells [0, 1] (embedded needs {0,1}); cells inside: 2
+    B solid S: (v,e,f,c)=(8,12,8,2) chi(S)=2; boundary: (v,e,f)=(8,12,8) chi(dS)=4
+== control 7: tetrahedron vertex touching the interior of a face of another: REJECT (failed: ['comb', 'gp', 'A', 'tri3']; not reached: ['B'])
+   BAD comb: connected (dual graph): False
+   BAD comb: all pairs adjacent: False
+   BAD degen: four planes through one finite point (anywhere in the arrangement): 1 of 70 [(0, 5, 6, 7)]
+   BAD degen: vertices lying on a fourth plane: 1 [([5, 6, 7], 0)]
+   BAD A: forbidden contacts between different faces (crossing or touching): 3 [((0, 5), 0.3333333333333333, 0.3333333333333333, 'point'), ((0, 6), 0.3333333333333333, 0.3333333333333333, 'point'), ((0, 7), 0.3333333333333333, 0.3333333333333333, 'point')]
+   BAD degen: non-vertex triple points lying in all three of their faces (e.g. an edge through a face): 3 [((0, 5, 6), ['in', 'boundary', 'boundary']), ((0, 5, 7), ['in', 'boundary', 'boundary']), ((0, 6, 7), ['in', 'boundary', 'boundary'])]
+   BAD sym: planes not mapped to planes by (x,y,z)->(-x,-y,z)
+    A forbidden contacts between different faces (crossing or touching): 3 [((0, 5), 0.3333333333333333, 0.3333333333333333, 'point'), ((0, 6), 0.3333333333333333, 0.3333333333333333, 'point'), ((0, 7), 0.3333333333333333, 0.3
+   long move plane 0 coef 3 dir -1: first failure (-2.5, ['geom'])
+   long move plane 1 coef 3 dir -1: first failure (-2.5, ['geom'])
+   long move plane 4 coef 0 dir +1: first failure (2.5, ['geom'])
+   long move plane 4 coef 3 dir -1: first failure (-2.25, ['geom'])
+   long move plane 5 coef 0 dir -1: first failure (-2.5, ['geom'])
+   long move plane 5 coef 3 dir -1: first failure (-2.25, ['geom'])
+   long move plane 8 coef 3 dir -1: first failure (-2.5, ['geom'])
+   long move plane 9 coef 3 dir -1: first failure (-2.5, ['geom'])
+   long move plane 10 coef 2 dir +1: first failure (3.0, ['geom'])
+   long move plane 10 coef 2 dir -1: first failure (-7.5, ['geom'])
+   long move plane 10 coef 3 dir +1: first failure (3.0, ['geom'])
+   long move plane 10 coef 3 dir -1: first failure (-5.0, ['geom'])
+real 20.95
+user 17.71
+sys 0.04

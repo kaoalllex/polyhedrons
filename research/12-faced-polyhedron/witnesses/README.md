@@ -17,6 +17,7 @@ None of them is a solution of the 12-face problem: only `verification/verify_can
 Found on 2026-12-22 by the joint annealing of planes and cells described in `reviews/strategy-review-2026-12-22.md`
 (C2 symmetry, seed 604; raw hit in `reviews/2026-12-22-joint-annealing/hits/`). This was a session search, not a
 pre-registered experiment. The planes were then moved with the map unchanged and rounded to integers of size at most 5.
+Two later runs (seeds 1101 and 801) found solids of the same family of ten types.
 
 * Counts: V=50, E=75, F=11, chi=-14, genus 8. Face sizes: 13 (eight faces), 14, 16, 16. A half-turn maps the solid to itself.
 * The file holds the planes, the coherently oriented links and the 47 cells of the arrangement that form the solid.
