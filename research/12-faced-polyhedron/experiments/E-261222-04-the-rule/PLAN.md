@@ -43,3 +43,17 @@ limit (argument to be written; every solid is checked exactly anyway).
 * **Stop rule**: no rule after two sessions, or a failed control. **STATUS / ROADMAP**: new STATUS section, week item 4 updated.
 
 ## Amendments
+
+### 1. The frame pattern, and a second limit (2026-12-22, same session)
+
+* **Frame pattern** (UNSAT-SOLVER per arrangement type, planning only): controls as planned, C(4, 4) SAT with the D2 gluing, C(2, 4) with C(4, 2) never
+  both. C(4, 6) SAT. C(6, 4): no hit on 22,000 types with and 25,000 without the half-turn; C(6, 6): none on 18,500. With all
+  crossings in the central layer and the half-turn the 1,532 types are nearly all there are. The frame pattern stops at four lines.
+* **The 16-face solid lies in another limit** (`limit_test.py`, `nested_test.py`: no sign change in 1,820 determinants while the deviations shrink from 1
+  to 0.001). Its 16 planes are four bundles of four: a tetrahedron with every face replaced by k = 4 nearly equal planes. The bundle is nested:
+  one sheet far from the other three, one of these far from the last two. All crossing lines cut the same corner of the triangle.
+* **Rule candidate R(k)**: n = 4k planes from k - 1 such lines (`nested.py`). First look, before this amendment: planes made by the formula alone gave
+  a 16-face solid within 40 s of cell search, 12 faces gave none (best energy 2.6), 20 and 24 faces none in 50 s each.
+* **Next step**: a SAT solver on R(k) for k = 2 to 6, group D2, for several orders of the lines and nestings. **Reading**: SAT at k = 5 or 6 is a
+  candidate for 20 or 24 faces (`candidate-check`); UNSAT holds for the one arrangement type; the time limit gives nothing.
+* **Prediction**: R(2), R(4) SAT, R(3), R(5) UNSAT (70%); R(6) SAT for some order (35%). Budget: two cores, 50 min.
