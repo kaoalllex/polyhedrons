@@ -1,5 +1,14 @@
 [
   {
+    "id": "lab_s1_16_genus21",
+    "label": "Lab · 16 faces, all pairs adjacent (genus 21)",
+    "title": "Lab · 16 pairwise adjacent faces, genus 21",
+    "source": "witnesses/s1_16_genus21.json",
+    "target": "S1",
+    "genus": 21,
+    "note": "Why it matters: every two of its 16 faces share an edge (120 pairs; 102 share one edge, the others two, three or five). 112 vertices, 168 edges, three half-turn symmetries, sixteen planes with integer coefficients at most 128. Solids with this property and more than 12 faces were not found in the searched literature (2026-12-22). Some slits are very thin. It is not a 12-face solution."
+  },
+  {
     "id": "lab_s1_11_genus8",
     "label": "Lab · 11 faces, all pairs adjacent (genus 8)",
     "title": "Lab · 11 pairwise adjacent faces, genus 8",

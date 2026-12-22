@@ -1,0 +1,104 @@
+# Summary lines of the short tests of 2026-12-22 on solids near two pencils of planes. UNSAT = solver answer without a checked proof (planning only).
+
+## Half-turn walk near the limit (an16; x,y = pair of planes in a pencil, X = plane fixed by the half-turn; number = distance DL). The .1 and .03 logs of yyxxxX are 12-face runs of the split 8+4.
+t_yyxxxX_.01.log C2 g,g,g,g,g,i N=11 s2008 T 0.5-0.4 sw 1000000 pf 0.93: runs 318 steps 197M (1967k/s) hits 0 (0/min, mean 0k) acc fl 0.009 mv 0.550 best: 1.0:7 1.6:165 2.0:30 2.6:82 3.0:4 3.2:27 
+t_yyxxxX_.03.log C2 g,g,g,g,g,g N=12 s2012 T 0.5-0.4 sw 1000000 pf 0.93: runs 213 steps 146M (1457k/s) hits 0 (0/min, mean 0k) acc fl 0.009 mv 0.497 best: 1.0:8 1.6:36 2.0:4 2.6:82 3.0:2 3.2:38 
+t_yyxxxX_.1.log C2 g,g,g,g,g,g N=12 s2011 T 0.5-0.4 sw 1000000 pf 0.93: runs 205 steps 143M (1426k/s) hits 0 (0/min, mean 0k) acc fl 0.009 mv 0.491 best: 1.6:22 2.0:2 2.6:83 3.0:13 3.2:40 3.6:18 
+t_yyxxxX_.3.log C2 g,g,g,g,g,i N=11 s2002 T 0.5-0.4 sw 1000000 pf 0.93: runs 278 steps 181M (1814k/s) hits 0 (0/min, mean 0k) acc fl 0.010 mv 0.529 best: 1.0:10 1.6:82 2.0:40 2.6:99 3.0:11 3.2:33 
+t_yyyxxx_.01.log C2 g,g,g,g,g,g N=12 s2007 T 0.5-0.4 sw 1000000 pf 0.93: runs 244 steps 156M (1559k/s) hits 0 (0/min, mean 0k) acc fl 0.008 mv 0.515 best: 1.6:34 2.0:31 2.6:85 3.0:6 3.2:56 3.6:6 
+t_yyyxxx_.03.log C2 g,g,g,g,g,g N=12 s2005 T 0.5-0.4 sw 1000000 pf 0.93: runs 265 steps 154M (1541k/s) hits 0 (0/min, mean 0k) acc fl 0.008 mv 0.516 best: 1.6:24 2.6:143 3.2:60 3.6:11 4.2:25 4.6:1 
+t_yyyxxx_.1.log C2 g,g,g,g,g,g N=12 s2003 T 0.5-0.4 sw 1000000 pf 0.93: runs 215 steps 148M (1484k/s) hits 0 (0/min, mean 0k) acc fl 0.009 mv 0.506 best: 1.6:1 2.0:1 2.6:99 3.0:8 3.2:63 3.6:10 
+t_yyyxxx_.3.log C2 g,g,g,g,g,g N=12 s2001 T 0.5-0.4 sw 1000000 pf 0.93: runs 222 steps 139M (1388k/s) hits 0 (0/min, mean 0k) acc fl 0.009 mv 0.479 best: 1.6:36 2.0:8 2.6:63 3.0:3 3.2:66 3.6:15 
+
+## tp2
+c_1.log yyyxxx n=12 DL .02 s21: samples 90 types 90 dup 0 degenerate 0 | SAT 0 UNSAT 90 limit 0 in 100 s, first at -1.0 s, build 2.22 ms solve 1113.50 ms
+c_10.log yxxxx n=10 DL .02 s30: samples 3348 types 3348 dup 0 degenerate 0 | SAT 0 UNSAT 3348 limit 0 in 100 s, first at -1.0 s, build 1.26 ms solve 28.56 ms
+c_2.log yyyxxx n=12 DL .02 s22: samples 91 types 91 dup 0 degenerate 0 | SAT 0 UNSAT 91 limit 0 in 100 s, first at -1.0 s, build 2.23 ms solve 1099.57 ms
+c_3.log yyxxxX n=11 DL .02 s23: samples 1014 types 1014 dup 0 degenerate 0 | SAT 0 UNSAT 1014 limit 0 in 100 s, first at -1.0 s, build 1.65 ms solve 96.96 ms
+c_4.log yyxxxX n=11 DL .02 s24: samples 1023 types 1023 dup 0 degenerate 0 | SAT 0 UNSAT 1023 limit 0 in 100 s, first at -1.0 s, build 1.66 ms solve 96.04 ms
+c_5.log yyxxxX n=11 DL .02 s25: samples 1042 types 1042 dup 0 degenerate 0 | SAT 0 UNSAT 1042 limit 0 in 100 s, first at -1.0 s, build 1.64 ms solve 94.34 ms
+c_6.log yyxxxx n=12 DL .02 s26: samples 113 types 113 dup 0 degenerate 0 | SAT 0 UNSAT 113 limit 0 in 101 s, first at -1.0 s, build 2.22 ms solve 888.02 ms
+c_7.log yyxxX n=9 DL .02 s27: samples 52393 types 18495 dup 33898 degenerate 0 | SAT 0 UNSAT 18495 limit 0 in 100 s, first at -1.0 s, build 0.85 ms solve 2.76 ms
+c_8.log yxxxX n=9 DL .02 s28: samples 28494 types 26259 dup 2235 degenerate 0 | SAT 0 UNSAT 26259 limit 0 in 100 s, first at -1.0 s, build 0.88 ms solve 2.76 ms
+c_9.log yyxxx n=10 DL .02 s29: samples 3479 types 3476 dup 3 degenerate 0 | SAT 0 UNSAT 3476 limit 0 in 100 s, first at -1.0 s, build 1.26 ms solve 27.46 ms
+
+## One corner alone (crn PAIRS HORIZONTAL SLICEPAIRS)
+k_111.log corner: 3 planes, 2 slices: samples 112958 types 4 dup 112954 degenerate 0 | SAT 0 UNSAT 4 limit 0 in 12 s, first at -1.0 s, solve 0.00 ms
+k_112.log corner: 3 planes, 4 slices: samples 68116 types 8 dup 68108 degenerate 0 | SAT 0 UNSAT 8 limit 0 in 12 s, first at -1.0 s, solve 0.01 ms
+k_113.log corner: 3 planes, 6 slices: samples 48185 types 24 dup 48161 degenerate 0 | SAT 0 UNSAT 24 limit 0 in 12 s, first at -1.0 s, solve 0.02 ms
+k_114.log corner: 3 planes, 8 slices: samples 37097 types 96 dup 37001 degenerate 0 | SAT 0 UNSAT 96 limit 0 in 12 s, first at -1.0 s, solve 0.02 ms
+k_211.log corner: 5 planes, 2 slices: samples 34778 types 672 dup 34106 degenerate 0 | SAT 80 UNSAT 592 limit 0 in 12 s, first at 0.0 s, solve 0.21 ms
+k_212.log corner: 5 planes, 4 slices: samples 37421 types 4745 dup 32676 degenerate 0 | SAT 0 UNSAT 4745 limit 0 in 30 s, first at -1.0 s, solve 1.73 ms
+k_213.log corner: 5 planes, 6 slices: samples 5325 types 4521 dup 804 degenerate 0 | SAT 61 UNSAT 4460 limit 0 in 30 s, first at 0.3 s, solve 5.69 ms
+k_301.log corner: 6 planes, 2 slices: samples 13434 types 12005 dup 1429 degenerate 0 | SAT 2138 UNSAT 9867 limit 0 in 30 s, first at 0.0 s, solve 1.83 ms
+k_302.log corner: 6 planes, 4 slices: samples 1317 types 1315 dup 2 degenerate 0 | SAT 529 UNSAT 786 limit 0 in 30 s, first at 0.1 s, solve 21.88 ms
+k_303.log corner: 6 planes, 6 slices: samples 653 types 653 dup 0 degenerate 0 | SAT 468 UNSAT 185 limit 0 in 60 s, first at 0.3 s, solve 90.64 ms
+k_311.log corner: 7 planes, 2 slices: samples 10009 types 9986 dup 23 degenerate 0 | SAT 3 UNSAT 9983 limit 0 in 60 s, first at 1.1 s, solve 5.15 ms
+k_312.log corner: 7 planes, 4 slices: samples 818 types 818 dup 0 degenerate 0 | SAT 15 UNSAT 803 limit 0 in 60 s, first at 2.9 s, solve 72.06 ms
+k_313.log corner: 7 planes, 6 slices: samples 152 types 152 dup 0 degenerate 0 | SAT 8 UNSAT 144 limit 0 in 60 s, first at 2.8 s, solve 395.39 ms
+k_402.log corner: 8 planes, 4 slices: samples 71 types 71 dup 0 degenerate 0 | SAT 4 UNSAT 67 limit 0 in 60 s, first at 4.4 s, solve 848.86 ms
+k_403.log corner: 8 planes, 6 slices: samples 7 types 7 dup 0 degenerate 0 | SAT 3 UNSAT 4 limit 0 in 65 s, first at 11.5 s, solve 9280.67 ms
+k_404.log corner: 8 planes, 8 slices: samples 2 types 2 dup 0 degenerate 0 | SAT 2 UNSAT 0 limit 0 in 102 s, first at 56.5 s, solve 50976.71 ms
+
+## Two corners solved separately and joined on the middle pattern (mitm)
+control n=8 = 4+4 s1: rounds 3 | corner x types 60 feasible 60 | corner y types 60 feasible 60 | joined 1036 decided 1036 solids 2 | 30 s, whole 0.7 ms
+m11_1.log n=11 = 7+4 s1: rounds 4 | corner x types 1175 feasible 44 | corner y types 112 feasible 112 | joined 168 decided 168 solids 0 | 100 s, whole 8.7 ms
+m11_2.log n=11 = 7+4 s2: rounds 4 | corner x types 1084 feasible 26 | corner y types 108 feasible 108 | joined 192 decided 192 solids 0 | 100 s, whole 8.6 ms
+m11_3.log n=11 = 7+4 s3: rounds 4 | corner x types 1089 feasible 57 | corner y types 110 feasible 110 | joined 262 decided 262 solids 0 | 100 s, whole 8.8 ms
+m11_4.log n=11 = 7+4 s4: rounds 4 | corner x types 1040 feasible 53 | corner y types 112 feasible 112 | joined 225 decided 225 solids 0 | 100 s, whole 7.9 ms
+m11_5.log n=11 = 7+4 s5: rounds 4 | corner x types 1233 feasible 17 | corner y types 112 feasible 112 | joined 97 decided 97 solids 0 | 100 s, whole 7.9 ms
+m11_6.log n=11 = 7+4 s6: rounds 4 | corner x types 1222 feasible 21 | corner y types 112 feasible 112 | joined 117 decided 117 solids 0 | 100 s, whole 8.5 ms
+m11_7.log n=11 = 7+4 s7: rounds 4 | corner x types 1096 feasible 51 | corner y types 110 feasible 110 | joined 187 decided 187 solids 0 | 100 s, whole 8.2 ms
+m12_1.log n=12 = 6+6 s1: rounds 2 | corner x types 113 feasible 99 | corner y types 125 feasible 100 | joined 1388 decided 1388 solids 0 | 100 s, whole 28.3 ms
+m12_2.log n=12 = 6+6 s2: rounds 2 | corner x types 120 feasible 104 | corner y types 147 feasible 105 | joined 993 decided 993 solids 0 | 100 s, whole 39.9 ms
+m12_3.log n=12 = 6+6 s3: rounds 2 | corner x types 100 feasible 88 | corner y types 144 feasible 97 | joined 1315 decided 1315 solids 0 | 100 s, whole 33.4 ms
+
+## Few strips per plane in the middle section (np) The only control with a solid is a.log; the 12-face runs have none.
+a.log n=8 = 4+4 sym 1 strips<=1 s1: samples 72403 types 2371 dup 59047 skipped 10985 | SAT 8 UNSAT 2363 limit 0 in 40 s, first at 0.3 s, solve 0.6 ms max 0.0 s
+b.log n=12 = 6+6 sym 2 strips<=1 s1: samples 698 types 555 dup 4 skipped 139 | SAT 0 UNSAT 555 limit 0 in 40 s, first at -1.0 s, solve 69.8 ms max 0.1 s
+c.log n=12 = 6+6 sym 2 strips<=2 s1: samples 514 types 407 dup 3 skipped 104 | SAT 0 UNSAT 407 limit 0 in 40 s, first at -1.0 s, solve 96.0 ms max 0.2 s
+d.log n=12 = 6+6 sym 2 strips<=9 s1: samples 516 types 408 dup 3 skipped 105 | SAT 0 UNSAT 408 limit 0 in 40 s, first at -1.0 s, solve 95.8 ms max 0.2 s
+e.log n=12 = 6+6 sym 1 strips<=1 s1: samples 98 types 66 dup 0 skipped 32 | SAT 0 UNSAT 66 limit 0 in 40 s, first at -1.0 s, solve 608.7 ms max 1.1 s
+f.log n=12 = 6+6 sym 1 strips<=2 s1: samples 70 types 48 dup 0 skipped 22 | SAT 0 UNSAT 48 limit 0 in 40 s, first at -1.0 s, solve 833.5 ms max 1.5 s
+g.log n=11 = 7+4 sym 1 strips<=1 s1: samples 5850 types 4227 dup 2 skipped 1621 | SAT 0 UNSAT 4227 limit 0 in 40 s, first at -1.0 s, solve 7.7 ms max 0.1 s
+h.log n=11 = 7+4 sym 1 strips<=2 s1: samples 1121 types 799 dup 1 skipped 321 | SAT 0 UNSAT 799 limit 0 in 40 s, first at -1.0 s, solve 48.4 ms max 0.2 s
+i.log n=16 = 8+8 sym 2 strips<=1 s1: samples 5 types 3 dup 0 skipped 2 | SAT 0 UNSAT 3 limit 0 in 58 s, first at -1.0 s, solve 19476.7 ms max 26.4 s
+j.log n=16 = 8+8 sym 2 strips<=2 s1: samples 4 types 2 dup 0 skipped 2 | SAT 0 UNSAT 2 limit 0 in 48 s, first at -1.0 s, solve 23902.3 ms max 37.7 s
+
+## Cyclic arrangement, random plane at infinity (cyc)
+cyclic n=4 sym 1: 16 SAT, 0 UNSAT (control)
+cyclic n=7 sym 1: 0 SAT, 26975 UNSAT; sym 2: 0 SAT, 90 UNSAT (26201 repeats)
+cyclic n=8 sym 1: 0 SAT, 7180 UNSAT; sym 2: 0 SAT, 1289 UNSAT
+cyclic n=9 sym 3: 0 SAT, 651 UNSAT
+cyclic n=11 sym 1 eq 0 s2: samples 8 dup 0 degenerate 0 | SAT 0 UNSAT 8 limit 0 in 64 s, solve 7964.2 ms max 14.0 s
+cyclic n=11 sym 2 eq 0 s2: samples 1077 dup 49 degenerate 0 | SAT 0 UNSAT 1028 limit 0 in 100 s, solve 95.6 ms max 0.2 s
+cyclic n=12 sym 2 eq 0 s2: samples 106 dup 0 degenerate 0 | SAT 0 UNSAT 106 limit 0 in 100 s, solve 943.8 ms max 3.6 s
+cyclic n=12 sym 3 eq 0 s2: samples 467 dup 14 degenerate 0 | SAT 0 UNSAT 453 limit 0 in 100 s, solve 218.7 ms max 0.3 s
+cyclic n=15 sym 3 eq 0 s2: samples 1 dup 0 degenerate 0 | SAT 0 UNSAT 1 limit 0 in 125 s, solve 125025.4 ms max 125.0 s
+
+## Two families of planes parallel to two axes (prod); eps = tilt
+product n=4 = 2+0+2: SAT (control)
+product n=8 = 4+0+4 sym 1 eps 0: 0 SAT, 2051 UNSAT (24531 repeats); eps 0.3: 15 SAT, 10044 UNSAT
+product n=7 = 4+1+2 sym 1 eps 0: 0 SAT, 450 UNSAT; product n=10 = 6+0+4: 0 SAT, 7825 UNSAT
+product n=12 = 6+0+6 sym 2 eps 0: 0 SAT, 3757 UNSAT
+product n=12 = 6+0+6 sym 1 eps 0 s1: samples 1639 dup 0 degenerate 0 | SAT 0 UNSAT 1639 limit 0 in 50 s, solve 28.6 ms max 0.2 s
+product n=11 = 4+1+6 sym 1 eps 0 s1: samples 21026 dup 75 degenerate 0 | SAT 0 UNSAT 20951 limit 0 in 50 s, solve 1.0 ms max 0.0 s
+product n=16 = 8+0+8 sym 2 eps 0 s1: samples 224 dup 0 degenerate 0 | SAT 0 UNSAT 224 limit 0 in 110 s, solve 487.9 ms max 1.9 s
+product n=11 = 6+1+4 sym 1 eps 0 s1: samples 19909 dup 59 degenerate 0 | SAT 0 UNSAT 19850 limit 0 in 50 s, solve 1.2 ms max 0.0 s
+product n=16 = 8+0+8 sym 2 eps 0.3 s1: samples 3 dup 0 degenerate 0 | SAT 0 UNSAT 3 limit 0 in 55 s, solve 18296.0 ms max 23.6 s
+product n=15 = 8+1+6 sym 1 eps 0 s1: samples 175 dup 0 degenerate 0 | SAT 0 UNSAT 175 limit 0 in 106 s, solve 603.8 ms max 7.1 s
+
+## 16-face states with one missing orbit, freed to one half-turn (rep16); ctl12 = control on 12 faces
+ctl12.log C2 g,g,g,g,g,g N=12 s1301 T 0.5-0.4 sw 1000000 pf 0.93: runs 344 steps 103M (1284k/s) hits 1 (0.75/min, mean 87k) acc fl 0.004 mv 0.602 best: 0.0:1 1.0:28 1.6:84 2.0:46 2.6:108 3.0:4 
+r16_0.log C2 g,g,g,g,g,g,g,g N=16 s1310 T 0.5-0.4 sw 1000000 pf 0.93: runs 1714 steps 514M (569k/s) hits 0 (0/min, mean 0k) acc fl 0.002 mv 0.526 best: 2.0:1642 2.6:28 3.0:1 3.2:43 
+r16_1.log C2 g,g,g,g,g,g,g,g N=16 s1311 T 0.5-0.4 sw 1000000 pf 0.93: runs 1684 steps 505M (560k/s) hits 0 (0/min, mean 0k) acc fl 0.002 mv 0.528 best: 1.6:291 2.0:1356 2.6:6 3.0:2 3.2:29 
+r16_2.log C2 g,g,g,g,g,g,g,g N=16 s1312 T 0.5-0.4 sw 1000000 pf 0.93: runs 1696 steps 509M (563k/s) hits 0 (0/min, mean 0k) acc fl 0.002 mv 0.522 best: 1.6:2 2.0:1631 2.6:24 3.0:4 3.2:35 
+r16_3.log UNDO DRIFT 2 3.6
+r16_4.log C2 g,g,g,g,g,g,g,g N=16 s1314 T 0.5-0.4 sw 1000000 pf 0.93: runs 1704 steps 511M (566k/s) hits 0 (0/min, mean 0k) acc fl 0.002 mv 0.528 best: 1.6:349 2.0:1300 2.6:24 3.0:6 3.2:25 
+r16_5.log C2 g,g,g,g,g,g,g,g N=16 s1315 T 0.5-0.4 sw 1000000 pf 0.93: runs 1705 steps 511M (566k/s) hits 0 (0/min, mean 0k) acc fl 0.002 mv 0.527 best: 1.6:1 2.0:1637 2.6:15 3.0:16 3.2:36 
+r16_6.log C2 g,g,g,g,g,g,g,g N=16 s1316 T 0.5-0.4 sw 1000000 pf 0.93: runs 1698 steps 509M (564k/s) hits 0 (0/min, mean 0k) acc fl 0.002 mv 0.537 best: 1.6:98 2.0:1541 2.6:17 3.0:7 3.2:35 
+r16_7.log C2 g,g,g,g,g,g,g,g N=16 s1317 T 0.5-0.4 sw 1000000 pf 0.93: runs 1711 steps 513M (568k/s) hits 0 (0/min, mean 0k) acc fl 0.002 mv 0.538 best: 1.6:51 2.0:1619 2.6:11 3.2:30 
+r16_8.log C2 g,g,g,g,g,g,g,g N=16 s1318 T 0.5-0.4 sw 1000000 pf 0.93: runs 1708 steps 512M (567k/s) hits 0 (0/min, mean 0k) acc fl 0.002 mv 0.532 best: 1.6:72 2.0:1612 2.6:15 3.0:1 3.2:8 
+
+## Plane orbits of the 16-face solid that carry smaller solids with D2 symmetry (sub4)
+every two orbits: SAT (8 faces); every three orbits: UNSAT (12 faces); all four: SAT (16 faces)

@@ -1,0 +1,27 @@
+# 16 faces, D2, near the two-pencil limit, corrected rotation moves (an16, batches/n11.sh). Stopped by hand after 24 of 45 minutes; seed 1402 has the hit at about 4 minutes.
+d16_.03_1407.log
+D2 g,g,g,g N=16 s1407 T 0.6-0.45 sw 1000000 pf 0.93: runs 1856 steps 1.22e+03M (839k/s) hits 0 (0/min, mean 0k) acc fl 0.009 mv 0.409 best: 1.0:474 1.6:416 2.0:47 2.6:95 3.0:14 3.2:123 | 9.9.9.9:868 1.2.0.0:211 0.2.0.0:117 1.1.0.0:57 0.2.0.1:55 0.1.0.0:43 2.1.0.0:32 2.0.0.0:23 restarts 911 hits from restarts 0 pool 60 min 1.0 lineages 945 domino 427648350 acc 0.0140
+d16_.1_1404.log
+D2 g,g,g,g N=16 s1404 T 0.6-0.45 sw 1000000 pf 0.93: runs 1806 steps 1.19e+03M (820k/s) hits 0 (0/min, mean 0k) acc fl 0.009 mv 0.396 best: 1.0:477 1.6:302 2.0:64 2.6:142 3.0:12 3.2:107 | 9.9.9.9:816 1.2.0.0:208 0.2.0.0:94 1.1.0.0:62 0.2.0.1:48 0.1.0.0:39 1.1.0.1:37 1.0.0.0:32 restarts 879 hits from restarts 0 pool 60 min 1.0 lineages 927 domino 416569721 acc 0.0140
+d16_.1_1405.log
+D2 g,g,g,g N=16 s1405 T 0.5-0.4 sw 1000000 pf 0.93: runs 1865 steps 1.2e+03M (830k/s) hits 0 (0/min, mean 0k) acc fl 0.006 mv 0.390 best: 1.0:555 1.6:337 2.0:55 2.6:172 3.0:14 3.2:206 | 9.9.9.9:881 1.2.0.0:190 0.2.0.0:181 1.1.0.0:99 0.1.0.0:77 0.2.0.1:52 1.1.0.1:39 1.0.0.0:35 restarts 944 hits from restarts 0 pool 60 min 1.0 lineages 921 domino 422130881 acc 0.0094
+d16_.1_1406.log
+D2 g,g,g,g N=16 s1406 T 0.5-0.4 sw 1000000 pf 0.93: runs 1854 steps 1.2e+03M (828k/s) hits 0 (0/min, mean 0k) acc fl 0.006 mv 0.390 best: 1.0:491 1.6:403 2.0:52 2.6:174 3.0:9 3.2:171 | 9.9.9.9:890 1.2.0.0:183 0.2.0.0:163 1.1.0.0:85 0.1.0.0:64 0.2.0.1:53 1.1.0.1:44 2.1.0.0:34 restarts 931 hits from restarts 0 pool 60 min 1.0 lineages 923 domino 421591176 acc 0.0095
+d16_.3_1401.log
+D2 g,g,g,g N=16 s1401 T 0.6-0.45 sw 1000000 pf 0.93: runs 1726 steps 1.12e+03M (770k/s) hits 0 (0/min, mean 0k) acc fl 0.009 mv 0.357 best: 1.0:335 1.6:439 2.0:90 2.6:70 3.0:4 3.2:80 | 9.9.9.9:829 1.2.0.0:182 0.2.0.0:72 0.2.0.1:53 1.1.0.0:36 2.1.0.0:35 0.1.0.0:26 1.1.0.1:21 restarts 869 hits from restarts 0 pool 60 min 1.0 lineages 857 domino 389399512 acc 0.0141
+d16_.3_1402.log
+D2 g,g,g,g N=16 s1402 T 0.5-0.4 sw 1000000 pf 0.93: runs 1700 steps 1.13e+03M (777k/s) hits 1 (0.0413/min, mean 238k) acc fl 0.006 mv 0.353 best: 0.0:1 1.0:431 1.6:339 2.0:24 2.6:137 3.0:13 | 9.9.9.9:771 1.2.0.0:182 0.2.0.0:164 0.2.0.1:67 1.1.0.0:62 0.1.0.0:51 2.1.0.0:35 1.1.0.1:33 restarts 818 hits from restarts 1 pool 60 min 1.0 lineages 882 domino 393309657 acc 0.0097
+d16_.3_1403.log
+D2 g,g,g,g N=16 s1403 T 0.5-0.4 sw 1000000 pf 0.93: runs 1710 steps 1.13e+03M (777k/s) hits 0 (0/min, mean 0k) acc fl 0.006 mv 0.352 best: 1.0:192 1.6:414 2.0:104 2.6:219 3.0:11 3.2:183 | 9.9.9.9:778 1.2.0.0:227 0.2.0.0:155 1.1.0.0:73 0.2.0.1:58 0.1.0.0:44 1.1.0.1:32 2.1.0.0:31 restarts 831 hits from restarts 0 pool 60 min 1.0 lineages 879 domino 393709325 acc 0.0097
+
+# control: 12 faces, D2, 90 s per run
+d12_.003_1.log UNDO DRIFT 1 2.6
+d12_.003_2.log D2 g,g,g N=12 s302 T 0.6-0.45 sw 1000000 pf 0.93: runs 278 steps 174M (1935k/s) hits 8 (5.33/min, mean 102k) acc fl 0.015 mv 0.519 best: 0.0:8 1.0:159 1.6:111 
+d12_.01_3.log D2 g,g,g N=12 s303 T 0.5-0.4 sw 1000000 pf 0.93: runs 279 steps 177M (1972k/s) hits 24 (16/min, mean 421k) acc fl 0.010 mv 0.509 best: 0.0:24 1.0:173 1.6:82 
+d12_.01_4.log D2 g,g,g N=12 s304 T 0.6-0.45 sw 1000000 pf 0.93: runs 274 steps 172M (1914k/s) hits 22 (14.7/min, mean 400k) acc fl 0.015 mv 0.518 best: 0.0:22 1.0:167 1.6:85 
+d12_.03_5.log D2 g,g,g N=12 s305 T 0.5-0.4 sw 1000000 pf 0.93: runs 282 steps 175M (1946k/s) hits 32 (21.3/min, mean 469k) acc fl 0.010 mv 0.504 best: 0.0:32 1.0:156 1.6:94 
+d12_.03_6.log D2 g,g,g N=12 s306 T 0.6-0.45 sw 1000000 pf 0.93: runs 267 steps 170M (1891k/s) hits 30 (20/min, mean 317k) acc fl 0.015 mv 0.512 best: 0.0:30 1.0:145 1.6:92 
+d12_.1_7.log D2 g,g,g N=12 s307 T 0.5-0.4 sw 1000000 pf 0.93: runs 287 steps 169M (1882k/s) hits 49 (32.7/min, mean 447k) acc fl 0.010 mv 0.486 best: 0.0:49 1.0:122 1.6:116 
+d12_.1_8.log D2 g,g,g N=12 s308 T 0.6-0.45 sw 1000000 pf 0.93: runs 263 steps 165M (1828k/s) hits 43 (28.7/min, mean 468k) acc fl 0.015 mv 0.496 best: 0.0:43 1.0:84 1.6:136 
+d12_.3_10.log D2 g,g,g N=12 s3010 T 0.6-0.45 sw 1000000 pf 0.93: runs 247 steps 154M (1708k/s) hits 49 (32.7/min, mean 459k) acc fl 0.016 mv 0.458 best: 0.0:49 1.0:82 1.6:116 
+d12_.3_9.log D2 g,g,g N=12 s309 T 0.5-0.4 sw 1000000 pf 0.93: runs 274 steps 158M (1761k/s) hits 58 (38.7/min, mean 396k) acc fl 0.010 mv 0.446 best: 0.0:58 1.0:120 1.6:96 

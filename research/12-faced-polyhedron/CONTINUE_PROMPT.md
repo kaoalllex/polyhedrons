@@ -9,12 +9,15 @@ Continue the 12-face research in `research/12-faced-polyhedron/`.
 
 Use the handover below and follow `PROTOCOL.md` §8 to choose and carry out the current stage.
 
-## Hand-over (2026-12-12, bounded orbit sweep done)
+## Hand-over (2026-12-22, search paused by the owner, draft lead review waiting)
 
-* Open `lab/2026-12-12` (not pushed). No job in flight, no week-plan item left for the lab.
-* [E-261212-03](experiments/E-261212-03-orbit-sweep/CONCLUSION.md) is concluded (STATUS 3bu): all 224 orbits attempted, 219 UNSAT-SOLVER, 5 UNKNOWN at the 30 s cap, 0 NOT RUN, no model.
-* Verified: both inventories, all controls, every formula hash and live cut (`results/audit`). No proofs, by plan.
-* Next is a lead review (`strategy-review`).
-* For the lead: the five open orbits are P1 masks 245, 247 and P2 masks 241, 245, 247, all close to mask 240, which took 77 and 149 s. Decide on a longer attempt, reserve A or a pause.
-* For the lead: the condition for parking the inventory and returning reserve A (224 of 224) was not met, so neither happened.
-* No retry, offset change, push or merge without a decision.
+* Open `lab/2026-12-12` (not pushed). No job in flight.
+* New: polyhedra with 11 and with 16 pairwise adjacent faces, genus 8 and 21 (`witnesses/s1_11_genus8.json`, `witnesses/s1_16_genus21.json`, EXACT, S1 only). No human has reviewed them.
+* [Draft review](reviews/strategy-review-2026-12-22.md), step 1 of the cycle. The owner decides O1 (target), O2 (publication), O3 (nights). Then Codex cross-review and the final version.
+* Until the owner approves, `STRATEGY.md`, `ROADMAP.md` and `STATUS.md` still describe the old target. Do not start its next items.
+* First item if approved: the note on both solids, from [this draft](reviews/2026-12-22-joint-annealing/note-draft-11-faces.md) (11 faces only so far).
+* Research thread to resume: [structure near two pencils](reviews/2026-12-22-joint-annealing/two-pencils/NOTES.md), "Next tests". The 16-face solid is not described yet.
+* Verified: `verify_all.py --quick` on 2026-12-22 (39 checks) after the last code change; the 16-face check again after its final coordinates. No need to repeat.
+* Tools and the meaning of every file: [README](reviews/2026-12-22-joint-annealing/README.md).
+* For the lead: the preprint arXiv:2612.22739v1 on the strict 12-face problem is not yet in the ledgers (review, week plan item 5).
+* No push, merge, letter or publication without a decision.

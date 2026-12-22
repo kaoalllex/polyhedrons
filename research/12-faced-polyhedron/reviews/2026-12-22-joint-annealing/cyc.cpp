@@ -1,0 +1,15 @@
+// Exact SAT decision for the cyclic arrangement (osculating planes of the rational normal curve) with a random plane at infinity.
+// SYM 1: any plane at infinity; SYM 2: half-turn theta->-theta; SYM 3: rotation theta->theta+pi/3 (N divisible by 3); SYM 6: both.
+// usage: cyc N SYM SECONDS SEED [EQUAL 0/1] [CONFLICTS]
+#include "bsat.hpp"
+int main(int argc,char**argv){initVCL();int N=atoi(argv[1]),sym=atoi(argv[2]);double T=atof(argv[3]);int seed=atoi(argv[4]),eq=argc>5?atoi(argv[5]):0,cl=argc>6?atoi(argv[6]):-1;mt19937_64 rng(seed*7919ull+5);uniform_real_distribution<double>U(0,1);normal_distribution<double>G(0,1);auto t0=chrono::steady_clock::now();auto el=[&]{return chrono::duration<double>(chrono::steady_clock::now()-t0).count();};
+ unordered_set<unsigned long long>seen;long sm=0,dup=0,deg=0,tot[3]={};double ts=0,mx=0,first=-1;char fn[100];snprintf(fn,100,"cyc_%d_%d_%d.txt",N,sym,seed);FILE*fo=nullptr;
+ while(el()<T){sm++;vector<V4>A;vector<int>p(N),q(N);vector<pair<vector<int>,vector<int>>>tie;Inst I;auto nm=[&](V4 h){double z=1/sqrt(h[0]*h[0]+h[1]*h[1]+h[2]*h[2]);for(auto&x:h)x*=z;return h;};
+  if(sym==1){double M[4][4];for(auto&r:M)for(double&x:r)x=G(rng);vector<double>t;for(int i=0;i<N;i++)t.push_back(eq?M_PI*i/N:M_PI*U(rng));for(double a:t){double v[4]={cos(a),sin(a),cos(3*a),sin(3*a)};V4 h={0,0,0,0};for(int i=0;i<4;i++)for(int j=0;j<4;j++)h[i]+=M[i][j]*v[j];A.push_back(nm(h));}}
+  else if(sym==2){double f=M_PI*U(rng),a=cos(f),b=sin(f);int k=N/2;for(int i=0;i<k;i++){double t=eq?M_PI/2*(i+(N%2?1:.5))/(k+(N%2?.5:0)):M_PI/2*U(rng);V4 h=nm({sin(t),sin(3*t),-b*cos(t)+a*cos(3*t),a*cos(t)+b*cos(3*t)});A.push_back(h);A.push_back({-h[0],-h[1],h[2],h[3]});}for(int i=0;i<N;i++)p[i]=i^1;if(N%2){A.push_back(nm({0,0,a-b,a+b}));p[N-1]=N-1;for(int i=0;i<N-1;i+=2)I.par.insert(1u<<(N-1)|1u<<i|1u<<(i+1));}tie.push_back({p,vector<int>(N,0)});}
+  else{double f=M_PI*U(rng);int k=N/3;const double c=cos(2*M_PI/3),s=sin(2*M_PI/3);for(int i=0;i<k;i++){double t=eq?M_PI/3*i/k:M_PI/3*U(rng);V4 h=nm({cos(t),sin(t),sin(3*t+f),cos(3*t+f)});for(int r=0;r<3;r++){A.push_back(h);h={c*h[0]-s*h[1],s*h[0]+c*h[1],h[2],h[3]};p[3*i+r]=3*i+(r+1)%3;}}tie.push_back({p,vector<int>(N,0)});}
+  I.H=A;if(!I.build([](U32){return -1;},[](int,int){return true;},1e-11,tie.empty()?nullptr:&tie)){deg++;continue;}
+  unsigned long long hh=1469598103934665603ull;for(auto&v:I.V){hh=(hh^v.b)*1099511628211ull;hh^=hh>>29;}if(!seen.insert(hh).second){dup++;continue;}
+  double t2=el();vector<U32>o;int z=I.solve(20000,o,cl);double d=el()-t2;ts+=d;mx=max(mx,d);z=z==10?0:z==20?1:2;tot[z]++;
+  if(z==0){if(first<0){first=el();printf("SAT n=%d sym %d at %.1f s, %d cells\n",N,sym,first,(int)o.size());fflush(stdout);}if(!fo)fo=fopen(fn,"w");fprintf(fo,"%d",N);for(auto&h:A)fprintf(fo," %.17g,%.17g,%.17g,%.17g",h[0],h[1],h[2],h[3]);fprintf(fo," cells");for(U32 x:o)fprintf(fo," %u",x);fprintf(fo,"\n");fflush(fo);}}
+ printf("cyclic n=%d sym %d eq %d s%d: samples %ld dup %ld degenerate %ld | SAT %ld UNSAT %ld limit %ld in %.0f s, solve %.1f ms max %.1f s\n",N,sym,eq,seed,sm,dup,deg,tot[0],tot[1],tot[2],el(),1e3*ts/max(1l,tot[0]+tot[1]+tot[2]),mx);}

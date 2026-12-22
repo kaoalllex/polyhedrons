@@ -1,24 +1,30 @@
-"""Move the planes of a C2-symmetric solid (axis z) inside its realization space so that its smallest feature grows.
+"""Move the planes of a symmetric solid (half-turn about z, or the three half-turns with D2) inside its realization space so that its smallest feature grows.
 Feature = shortest edge, smallest distance between two disjoint edges, smallest vertex-to-face distance; all divided by the diameter.
-usage: polish_sym.py IN.json OUT.json SECONDS [seed]     sequential linear programming with a trust region; the map never changes (exact check at the end)"""
+usage: polish_sym.py IN.json OUT.json SECONDS [seed [D2]]     sequential linear programming with a trust region; the map never changes (exact check at the end)"""
 import sys, json, time, itertools, numpy as np
 from scipy.optimize import linprog
 inp, out, T = sys.argv[1], sys.argv[2], float(sys.argv[3]); rng = np.random.default_rng(int(sys.argv[4]) if len(sys.argv) > 4 else 0)
 d = json.load(open(inp)); H0 = np.array(d['planes'], float); L = {int(k): v for k, v in d['links'].items()}; n = len(H0)
 H0 /= np.linalg.norm(H0[:, :3], axis=1)[:, None]
-par = []; orb = []          # orbits: (i, j) swapped by the half-turn, or (i,) fixed
-seen = set()
+G = [(-1, -1, 1, 1), (1, -1, -1, 1), (-1, 1, -1, 1)] if len(sys.argv) > 5 and sys.argv[5] == 'D2' else [(-1, -1, 1, 1)]
+orb = []; seen = set()          # orbits: list of (plane, group element, sign); the first plane carries the parameters
 for i in range(n):
     if i in seen: continue
-    im = H0[i] * [-1, -1, 1, 1]; j = min(range(n), key=lambda k: min(np.abs(H0[k] - im).sum(), np.abs(H0[k] + im).sum())); s = 1 if np.abs(H0[j] - im).sum() < np.abs(H0[j] + im).sum() else -1
-    orb.append((i, j, s)); seen |= {i, j}
+    o = [(i, np.ones(4), 1)]; seen.add(i)
+    for g in G:
+        im = H0[i] * g; j = min(range(n), key=lambda k: min(np.abs(H0[k] - im).sum(), np.abs(H0[k] + im).sum())); s = 1 if np.abs(H0[j] - im).sum() < np.abs(H0[j] + im).sum() else -1
+        if j not in seen: o.append((j, np.array(g, float), s)); seen.add(j)
+    orb.append(o)
 def planes(x):
     H = np.zeros((n, 4)); k = 0
-    for i, j, s in orb:
-        if i == j: H[i] = [0, 0, np.sign(H0[i, 2]), x[k]]; k += 1
-        else: h = x[k:k+4] / np.linalg.norm(x[k:k+3]); H[i] = h; H[j] = s * h * [-1, -1, 1, 1]; k += 4
+    for o in orb:
+        i = o[0][0]
+        if len(o) == 1: H[i] = [0, 0, np.sign(H0[i, 2]), x[k]]; k += 1
+        else:
+            h = x[k:k+4] / np.linalg.norm(x[k:k+3]); k += 4
+            for j, g, s in o: H[j] = s * h * g
     return H
-x = np.concatenate([[H0[i, 3]] if i == j else H0[i] for i, j, s in orb])
+x = np.concatenate([[H0[o[0][0], 3]] if len(o) == 1 else H0[o[0][0]] for o in orb])
 vid = {}; F = []
 for X in range(n):
     l = L[X]; F.append([vid.setdefault(tuple(sorted((X, l[i], l[(i+1) % len(l)]))), len(vid)) for i in range(len(l))])
@@ -43,13 +49,14 @@ def feats(x):
 sys.path.insert(0, '../../code')
 from fractions import Fraction as Fr
 from ladder_exact import verify
-def ok(x): v = verify([[Fr(float(c)).limit_denominator(10**9) for c in h] for h in planes(x)], L); return v['EMBEDDED']
+def ok(x): v = verify([[Fr(float(c)).limit_denominator(10**14) for c in h] for h in planes(x)], L); return v['EMBEDDED']
 def climb(x, t1):
-    best = feats(x).min(); r = .02; it = 0
-    while time.time() < t1 and r > 1e-6:
-        it += 1; q = feats(x); J = np.zeros((len(q), len(x))); h = 1e-6
+    best = feats(x).min(); r = min(.02, 3 * best); it = 0
+    while time.time() < t1 and r > min(1e-6, best * 1e-3):
+        it += 1; q = feats(x); J = np.zeros((len(q), len(x))); h = min(1e-6, r * 1e-2)
+        if it % 20 == 0: print('   it %d best %.3g r %.3g' % (it, best, r), flush=True)
         for k in range(len(x)): e = np.zeros(len(x)); e[k] = h; J[:, k] = (feats(x+e) - feats(x-e)) / (2*h)
-        m = q < best * 4 + 6 * r; J = np.nan_to_num(np.clip(J, -50, 50))
+        m = q < best * 4 + 6 * r; J = np.nan_to_num(np.clip(J, -1e4, 1e4))
         A = np.hstack([-J[m], np.ones((m.sum(), 1))]); res = linprog(np.r_[np.zeros(len(x)), -1], A_ub=A, b_ub=q[m], bounds=[(-r, r)] * len(x) + [(None, None)], method='highs')
         if res.status != 0: r *= .5; continue
         y = x + res.x[:-1]; b = feats(y).min()

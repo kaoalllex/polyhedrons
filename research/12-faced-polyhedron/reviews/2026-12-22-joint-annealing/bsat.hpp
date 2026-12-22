@@ -1,7 +1,7 @@
 // Solid-first SAT (CaDiCaL, incremental, lazy connectivity cuts) for one arrangement of N planes: every plane carries exactly
 // one disk, all pairs of planes share an edge.  Cells = sign masks.
 #pragma once
-#include "cadical.hpp"
+#include "/Users/a.konyaev/.cache/sat-build/cadical/src/cadical.hpp"
 #include <cstdio>
 #include <cstdlib>
 #include <cmath>
@@ -28,11 +28,12 @@ struct Inst{
  vector<vector<int>>facv;vector<vector<vector<int>>>nbr;vector<vector<int>>flist;vector<int>fvar;vector<vector<char>>finf; // per plane local facet ids
  vector<unordered_map<U32,int>>fid; vector<vector<int>>edgesOf; vector<char>unb;long cuts=0;int iters=0;double minval=1e300;
  CaDiCaL::Solver*S=nullptr;~Inst(){delete S;}
+ unordered_set<U32>par; // triples of planes parallel to one line by symmetry: they have no vertex
  void cl(initializer_list<int>l){for(int x:l)S->add(x);S->add(0);}
  struct Vx{int t[3];U32 b;double p[3];};vector<Vx>V;
  // fixed: -1 none, 0 void, 1 solid.  need(a,b): pair must be adjacent
  bool build(const function<int(U32)>&fixed,const function<bool(int,int)>&need,double tol,const vector<pair<vector<int>,vector<int>>>*tie=nullptr){N=H.size();V.clear();
-  for(int i=0;i<N;i++)for(int j=i+1;j<N;j++){const V4&A=H[i],&B=H[j];for(int k=j+1;k<N;k++){const V4&C=H[k];double bc[3]={B[1]*C[2]-B[2]*C[1],B[2]*C[0]-B[0]*C[2],B[0]*C[1]-B[1]*C[0]},ca[3]={C[1]*A[2]-C[2]*A[1],C[2]*A[0]-C[0]*A[2],C[0]*A[1]-C[1]*A[0]},ab[3]={A[1]*B[2]-A[2]*B[1],A[2]*B[0]-A[0]*B[2],A[0]*B[1]-A[1]*B[0]};double D=A[0]*bc[0]+A[1]*bc[1]+A[2]*bc[2];if(fabs(D)<1e-13)return false;Vx v;v.t[0]=i;v.t[1]=j;v.t[2]=k;for(int q=0;q<3;q++)v.p[q]=-(A[3]*bc[q]+B[3]*ca[q]+C[3]*ab[q])/D;v.b=0;for(int l=0;l<N;l++)if(l!=i&&l!=j&&l!=k){double x=dot3(&H[l][0],v.p)+H[l][3];minval=min(minval,fabs(x));if(fabs(x)<tol)return false;if(x>0)v.b|=1u<<l;}V.push_back(v);}}
+  for(int i=0;i<N;i++)for(int j=i+1;j<N;j++){const V4&A=H[i],&B=H[j];for(int k=j+1;k<N;k++){const V4&C=H[k];double bc[3]={B[1]*C[2]-B[2]*C[1],B[2]*C[0]-B[0]*C[2],B[0]*C[1]-B[1]*C[0]},ca[3]={C[1]*A[2]-C[2]*A[1],C[2]*A[0]-C[0]*A[2],C[0]*A[1]-C[1]*A[0]},ab[3]={A[1]*B[2]-A[2]*B[1],A[2]*B[0]-A[0]*B[2],A[0]*B[1]-A[1]*B[0]};double D=A[0]*bc[0]+A[1]*bc[1]+A[2]*bc[2];if(par.count(1u<<i|1u<<j|1u<<k))continue;if(fabs(D)<1e-13)return false;Vx v;v.t[0]=i;v.t[1]=j;v.t[2]=k;for(int q=0;q<3;q++)v.p[q]=-(A[3]*bc[q]+B[3]*ca[q]+C[3]*ab[q])/D;v.b=0;for(int l=0;l<N;l++)if(l!=i&&l!=j&&l!=k){double x=dot3(&H[l][0],v.p)+H[l][3];minval=min(minval,fabs(x));if(fabs(x)<tol)return false;if(x>0)v.b|=1u<<l;}V.push_back(v);}}
   S=new CaDiCaL::Solver();S->set("quiet",1);cellv.assign(1u<<N,0);auto cell=[&](U32 q){int&c=cellv[q];if(!c){c=++nv;cells.push_back(q);}return c;};
   for(auto&v:V){int c8[8];U32 w[3]={1u<<v.t[0],1u<<v.t[1],1u<<v.t[2]};for(int o=0;o<8;o++)c8[o]=cell(v.b|(o&1?w[0]:0)|(o&2?w[1]:0)|(o&4?w[2]:0));for(auto&pt:VCLc){for(int u=0;u<8;u++)if(pt[0]>>u&1)S->add(pt[1]>>u&1?-c8[u]:c8[u]);S->add(0);}}
   fid.assign(N,{});flist.assign(N,{});nbr.assign(N,{});finf.assign(N,{});unb.assign(1u<<N,0);

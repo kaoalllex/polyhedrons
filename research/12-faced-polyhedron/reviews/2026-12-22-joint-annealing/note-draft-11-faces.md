@@ -8,12 +8,18 @@ There is a closed polyhedral surface without self-intersections in three-dimensi
 every two faces share at least one edge. It has 50 vertices, all of degree 3, 75 edges and genus 8. The half-turn
 (x, y, z) -> (-x, -y, z) maps it to itself. Of the 55 pairs of faces, 38 share one edge, 14 share two and 3 share three.
 
+If three faces meet at every vertex, some pair must share several edges: one edge per pair would give 55 edges and 110/3 vertices.
+
 ## Context
 
 Polyhedra with this property were known to us for 4 faces (tetrahedron), 7 (Szilassi 1977), 8 (Mizhaev, arXiv:2609.17700; Roest and Vigh,
-arXiv:2609.32998) and 12 (two solids of genus 11, repository `fransys-code/face-neighborly-polyhedra`). For 8 and 9 faces Mizhaev
-(arXiv:2611.28066) states that genus at most 3 allows only the two solids with 8 faces. Searches of arXiv, the web and that repository on
-2026-12-22 found no example with 11 faces. This is not a proof of novelty, and the search must be repeated before publication.
+arXiv:2609.32998) and 12 (two solids of genus 11, repository `fransys-code/math-computations`, folder `face-neighborly-polyhedra`). For 8 and 9
+faces Mizhaev (arXiv:2611.28066) states that genus at most 3 allows only the two solids with 8 faces. For 12 faces with exactly one common edge
+per pair, a preprint claims that no polyhedron exists (Pirozhkov, arXiv:2612.22739).
+
+Searches of arXiv, the web and that repository on 2026-12-22 found no example with 11 faces. One text could not be opened: "Polyhedra with Every
+Face Connected to All Others Through Edges" (ResearchGate 393052907, uploaded by F. Pavlov in June 2025). A search excerpt of it names only the
+tetrahedron and the Szilassi polyhedron. All this is not a proof of novelty, and the search must be repeated before publication.
 
 ## Data
 

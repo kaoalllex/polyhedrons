@@ -98,12 +98,11 @@ def external_s1_g11():
     return ok and good, '%s; %d record(s), all-pairs PASS %s' % (msg, len(reps), [r['PASS'] for r in reps])
 
 
-def s1_eleven_faces():
-    """Own S1 object, 11 pairwise adjacent faces: links by --all-pairs, the same solid as cells by an independent checker."""
-    path = 'witnesses/s1_11_genus8.json'
-    (r,) = verify_file(os.path.join(ROOT, path), target='all-pairs')
-    cells, msg = run(['verify_s1_cells.py', 's1_11_genus8.json'], os.path.join(ROOT, 'witnesses'), 'OK faces 11 V E F (50, 75, 11)')
-    return r['PASS'] and tuple(r['V_E_F_chi']) == (50, 75, 11, -14) and cells, 'all-pairs PASS %s; cells: %s' % (r['PASS'], msg)
+def s1_own(name, VEF):
+    """Own S1 object (all faces pairwise adjacent): links by --all-pairs, the same solid as cells by an independent checker."""
+    (r,) = verify_file(os.path.join(ROOT, 'witnesses', name), target='all-pairs')
+    cells, msg = run(['verify_s1_cells.py', name], os.path.join(ROOT, 'witnesses'), 'OK faces %d V E F %s' % (VEF[2], VEF))
+    return r['PASS'] and tuple(r['V_E_F_chi'][:3]) == VEF and cells, 'all-pairs PASS %s; cells: %s' % (r['PASS'], msg)
 
 
 def planted_controls_s1_g11():
@@ -193,7 +192,9 @@ CHECKS = [
     ('witness: external genus-11 S1 solids P1, P2 (fransys-code, CC BY 4.0), conversion and --all-pairs',
      external_s1_g11),
     ('witness: S1 with 11 pairwise adjacent faces, genus 8, --all-pairs and independent check from cells',
-     s1_eleven_faces),
+     lambda: s1_own('s1_11_genus8.json', (50, 75, 11))),
+    ('witness: S1 with 16 pairwise adjacent faces, genus 21, --all-pairs and independent check from cells',
+     lambda: s1_own('s1_16_genus21.json', (112, 168, 16))),
     ('controls: planted P1/P2 accepted at 4 and 5 runs per pair, rejected at 3 (E-261209-01)',
      planted_controls_s1_g11),
     ('negative control: --target S0 and S5 reject Roest-Vigh (doubled adjacencies; not maximal)', s0_rejects_roest_vigh),
