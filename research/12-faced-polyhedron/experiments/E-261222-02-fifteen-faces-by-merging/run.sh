@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# Runner of E-261222-02: caffeinate -dimsu bash run.sh pilot   (stage 1 of PLAN.md, 8 cores, at most 10 min)
+# Runner of E-261222-02 (PLAN.md). Nights: bash overnight/launch.sh 1222-02 start | status | stop; it calls run.sh SHARD with SHARDS set.
+# Pilot: caffeinate -dimsu bash run.sh pilot   (8 cores, at most 10 min)
 # Writes results/<SHARD>/ next to this file, starting with the provenance manifest (PROTOCOL.md section 5).
 set -euo pipefail
+[[ -d "$HOME/.venvs/polyhedra/bin" ]] && export PATH="$HOME/.venvs/polyhedra/bin:$PATH"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"                 # research/12-faced-polyhedron
 SHARD="${1:-0}"
@@ -39,5 +41,5 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMBA_N
 if [[ "$SHARD" == pilot ]]; then
   python3 -u "$HERE/pilot.py" "$OUT" 2>&1 | tee "$OUT/pilot.log"
 else
-  echo "the night mode is added by an amendment after the pilot (PLAN.md)"; exit 1
+  python3 -u "$HERE/night.py" "$HERE" "$SHARD" "$SHARDS"
 fi

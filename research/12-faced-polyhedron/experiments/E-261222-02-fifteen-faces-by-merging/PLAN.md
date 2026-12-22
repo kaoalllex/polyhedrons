@@ -60,3 +60,15 @@ Why 250: the logs hold one hit per 11,700 near-misses at 11 faces (3 hits) and o
 * **Stop rule**: failed control, or the time caps. **STATUS / ROADMAP**: new STATUS section, row and week item updated.
 
 ## Amendments
+
+### 1. Pilot result and night 1 (2026-12-22, before the night)
+
+* **Pilot** (b3a1d81c, 533 s wall, 1.19 core-hours, [table](results/pilot/pilot.log)): all controls as expected. Live controls inside their ranges: about 11,000 near-misses per core-hour at 11 faces, 1,385 at 16. No engine stop. One 11-face solid, a known map, passes both exact checks.
+* **15 faces**: no near-miss in 1.55e9 steps (NUMERICAL). Merged starts end at energy 2.6 (194 of 926 runs at the short setting), random starts at 3.2.
+* **Gate**: r = 0, so night 1 runs seven processes on 16, two on 15 (setting 15-merge-short) and one on 11.
+* **Predictions**: r >= 250 (15%) no; 2.6 or lower at 15 (50%) yes; merged below both other starts (60%) yes; a hit at 11 (75%) yes.
+* **Power at 15 for night 1**: 3.2e10 steps, about 1% by the estimate above. The night is for new 16-face families.
+* **Night 1** ([units](night1.json), [runner](night.py)): 240 units of 20 min, ten at a time, 80 core-hours, seeds from 100000. The four settings at 16 faces rotate, 14 core-hours each. Starts at 11 come from the 79 twelve-face solids of the pilot.
+* **Hits**: both exact checks at once, then comparison with the 112 and 10 [known face maps](known_maps.json). A new map is saved in `results/solids/`.
+* **Stop and restart**: `stop` ends the engines within seconds and records what they did; the next `start` runs only the time that is left. `kill` repeats the units in flight and loses no solid.
+* **Invalid night**: no solid at 11 (about 35 expected: 3 hits in 4.4e9 merged steps so far). Engine stops above 20% of the time of a setting: that setting only.

@@ -17,5 +17,10 @@ Pre-registered in [PLAN](PLAN.md). Engine and tools: [joint annealing](../../rev
 
 ## Next
 
-Stage 1, the pilot: `bash run.sh pilot` (at most 10 min, 8 cores). Its gate sets the shares of night 1.
-Stage 2, two owner nights: the night mode of `run.sh` is added by an amendment after the pilot.
+Pilot done ([amendment 1](PLAN.md#amendments)): no near-miss at 15 faces, controls as expected. Night 1 is ready, 8 h on ten cores:
+
+    bash research/12-faced-polyhedron/overnight/launch.sh 1222-02 start      # then status, stop
+
+Morning: read `status`; run `candidate-check` on every file in `results/solids/`; walk 40 s from every 16-face solid with a new map
+([command](../../reviews/2026-12-22-joint-annealing/README.md)); then amendment 2 with `night2.json`, merged starts from the new families.
+Both nights use the same three words. Units already recorded are never repeated.
