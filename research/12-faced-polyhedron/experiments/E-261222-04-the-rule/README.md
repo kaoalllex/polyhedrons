@@ -60,4 +60,5 @@ The energies are floating point; only the exact checks count.
 
 1. Describe the cells of the solids with 8, 16 and 24 faces as one pattern in k, then try to prove it for every even k.
 2. 32 faces: anneal the class `-++++++` with `cells.cpp` (the old engine stops at 24 planes).
-3. A thicker 24-face solid with small integers, then the viewer.
+3. Polish the 24-face solid: start from [a thicker one](results/candidate-24-thicker.json) (integers up to 13,792, `--all-pairs` PASS), widen the
+   narrowest places with the map unchanged, round, check exactly, then `witnesses.json` and the viewer. The owner sees it locally before it is published.
