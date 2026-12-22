@@ -97,6 +97,8 @@ models, not a headline, never S0 or S5 objects; literature novelty is not examin
   into the root `index.html`, between the LAB markers.
   * Each model is prefixed `Lab ·` and links to its source file on GitHub.
   * Never edit that block by hand. After changing `witnesses.json`, run `python3 witnesses/export_site.py`.
+  * The order of `witnesses.json` is the order in the viewer's list: the most important object first. Models of other
+    authors follow our block in `index.html`, from the newest to the oldest (owner, 2026-12-22).
 * **What checks it.** `verification/verify_all.py` runs `export_site.py --check`, so the site and this list
   cannot drift apart.
 * **Larger data.** The 247-realization archive (`experiments/E-261030-10-realization-archive-climb/results/arch/archive.json`) is a dataset, not a list of
