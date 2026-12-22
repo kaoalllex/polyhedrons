@@ -1,7 +1,8 @@
 # Status ledger (single source of truth for "where are we")
 
-As of **2026-12-12** ([owner decision](reviews/strategy-review-2026-12-12b-final.md)).
-Latest completed experiment E-261212-03 (3bu). The next step needs a lead decision. See `SPEC.md` for definitions,
+As of **2026-12-22** ([owner's decisions](reviews/strategy-review-2026-12-22.md#owners-decisions-2026-12-22)).
+Latest completed experiment E-261212-03 (3bu). Latest result: S1 solids with 11 and 16 faces (3bv).
+Next step: the week plan in `ROADMAP.md`. See `SPEC.md` for definitions,
 `STRATEGY.md` for targets, `ROADMAP.md` for next steps and `experiment-log.md` for chronology.
 
 At a glance (2026-11-16): S5 (8, 2), (9, 3) decided at formula scope (section 3d); (10, 4) all 1117 admissible maps
@@ -13,7 +14,10 @@ and orbit checks (`reviews/dialogue-2026-11-16-strategy-checks/`) are session ch
 
 ## 0. State in one paragraph
 
-**Focus since 2026-12-09. S1 at twelve faces and genus at most ten.** The external genus-11 controls
+**Focus since 2026-12-22. The spectrum problem: for which n does a closed polyhedron with n pairwise adjacent faces
+exist (S1 at any n, genus free)?** Known n: 4, 7, 8, 11, 12 and 16; 11 and 16 were found in this project (3bv).
+
+**From 2026-12-09 to 2026-12-22 the focus was S1 at twelve faces and genus at most ten.** The external genus-11 controls
 are registered and the pure-patch search is parked (3br). The ordered search attempted all 236 inward
 orientation orbits on P1 and P2 with free chamber variables. 231 are UNSAT-SOLVER, five UNKNOWN (3bs–3bu).
 No model was found. The tested (8,4) slices remain parked (3bq).
@@ -714,6 +718,16 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 * Unresolved: P1 masks 245, 247 and P2 masks 241, 245, 247.
 * Controls passed, with equal inventories from two implementations and a forced timeout on each shard. All formula hashes rebuilt, all live cuts rechecked.
 * Scope is the 219 completed formulas. The inventory is not exhausted; other offsets and arrangements were not run. No negative claim.
+
+## 3bv. S1 solids with 11 and 16 faces by joint annealing of planes and cells (2026-12-22)
+
+* Found in a lead review session, not in a pre-registered experiment ([draft review](reviews/strategy-review-2026-12-22.md), [tools and logs](reviews/2026-12-22-joint-annealing/README.md)).
+* 11 faces, genus 8, (V, E, F) = (50, 75, 11), one half-turn. 16 faces, genus 21, (112, 168, 16), three half-turns. All pairs adjacent, some pairs share several edges, so S1 only, not S0, S5 or S6. EXACT (`verify_all.py`, from the links and from the cells; data in [`witnesses/`](witnesses/README.md)).
+* A third checker, written by a separate AI agent, accepted both. No human has reviewed them. That they are new rests on literature searches (2026-12-22) only.
+* Polished copies with the same face maps are on the site. Narrowest gap 2.8e-3 (11 faces) and 2.1e-5 (16 faces) of the diameter.
+* Flips that keep the symmetry reach 4 face maps with 11 faces and 112 with 16 ([log](reviews/2026-12-22-joint-annealing/logs/families_shape_merge.log), NUMERICAL, each solid passed one exact check). No 16-face map of this family can be made thicker than 3.8e-5 (NUMERICAL).
+* Misses (NUMERICAL, never exclusions): 9 faces 2.0e10 steps, 10 faces 6.0e10, 15 faces with D3 7.6e9. 19 and 20 faces had one-minute pilots only. Not run: 15 faces from merged 16-face solids.
+* For n = 1, 2 (mod 4) some pair must share an even number of edges (PROVED-1, [notes](reviews/2026-12-22-joint-annealing/notes_parity.md)).
 
 ## 4. What may and may not be claimed
 

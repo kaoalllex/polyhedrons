@@ -3,13 +3,14 @@
 This repository has two parts:
 - the public 3D viewer: `index.html`, published by GitHub Pages from `main`, so every commit on `main` is live;
 - the research: `research/12-faced-polyhedron/`. Does a 12-face Szilassi-type polyhedron exist? Current focus
-  (`STRATEGY.md`, owner-approved 2026-12-12): one constructive target, S1 at twelve faces and genus at most ten.
-  E-261212-03 gives each of the 224 remaining P1/P2 orientation orbits one bounded baseline attempt.
-  Keep all 66 pairs, V≤60 and free chamber choices. The twelve cases from E-261212-01 and E-261212-02
-  are parked at UNSAT-SOLVER scope. The genus-11 controls are registered. Pure patches and the imported
-  cut library are parked.
+  (`STRATEGY.md`, owner-approved 2026-12-22): the spectrum problem, for which n a closed polyhedron with n pairwise
+  adjacent faces exists (SPEC S1 at any n, genus free). Solids with 11 and 16 faces are registered (S1 only). The week
+  plan is in `ROADMAP.md`: publish both, then 15 and 16 faces, then 9 to 11, by day the rule behind the known solids.
+  The search at twelve faces and genus at most ten has ended (231 of 236 orientation orbits UNSAT-SOLVER, five UNKNOWN).
+  Pure patches and the imported cut library are parked.
   The tested (8, 4) slices remain parked. Nine mutually adjacent faces (SPEC S1, genus free) parked by the owner on
-  2026-11-23 (O5) after both gates closed; the symmetric route ended at genus 4 (the C2 (9, 5) remainder postponed),
+  2026-11-23 (O5) after both gates closed, reopened for one night (E-261222-03, owner, 2026-12-22);
+  the symmetric route ended at genus 4 (the C2 (9, 5) remainder postponed),
   P6 at the equivelar slice; no nine-plane sampling night without a rung-below rate; mirror families only by plain
   formulas; P3-sym parked; (11, 5) closed for the laptop; S6 parked after (10, 3) (all 20 formulas UNSAT-SOLVER,
   replay deferred with the note); the S0 price probe withdrawn. (8, 2) and (9, 3) are decided (conditional negative;

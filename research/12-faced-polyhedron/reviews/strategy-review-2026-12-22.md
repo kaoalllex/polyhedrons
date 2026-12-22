@@ -1,4 +1,4 @@
-# Strategy review 2026-12-22 (draft for the owner, step 1 of the cycle)
+# Strategy review 2026-12-22 (step 1 of the cycle; the owner's decisions are at the end)
 
 Labels follow `SPEC.md` §5. Misses of the random search are NUMERICAL evidence, never exclusions. UNSAT-SOLVER is planning only.
 "Exact check" means exact arithmetic by a script of this session that `verify_all.py` does not repeat, so it is below the label EXACT.
@@ -16,9 +16,7 @@ Tools, logs and objects: [`2026-12-22-joint-annealing/`](2026-12-22-joint-anneal
 6. How: change the planes and the solid together, with no map given, near a limit where the planes pass almost through two lines.
    Then read off a rule that gives infinitely many n.
 7. Not found: 9, 10 and 15 faces, a step by one face, and a rule. The search was paused by the owner on 2026-12-22 at 08:05.
-8. Decisions needed: (O1) the new target; (O2) publication; (O3) nights for items 3 and 4.
-9. First item: the publication package of both solids. The repository is public, so a push of this branch already publishes them.
-   The author of the 12-face solids cites this repository and searches the same question, so an early decision matters.
+8. Decisions needed: (O1) the new target; (O2) publication; (O3) nights for items 3 and 4. **Decided on 2026-12-22, see the end.**
 
 ## Why the last plans gave nothing
 
@@ -32,8 +30,6 @@ Tools, logs and objects: [`2026-12-22-joint-annealing/`](2026-12-22-joint-anneal
 `verify_s1_cells.py` OK, registered in `verify_all.py`), a rule that gives infinitely many n, or a proof that excludes an n or a residue class.
 Order: the rule behind 8, 11, 12 and 16, then 15, 19 and 20, then 9 and 10. The sweep at 12 faces and genus at most 10 ends. S0 stays parked;
 the preprint is recorded, not adopted.
-
-Significance (opinion): the 8-face solids of 2026 were firsts of this kind; 11 and 16 are two more. A rule for infinitely many n would matter more.
 
 ## Evidence
 
@@ -147,4 +143,8 @@ with those of the preprint. E-261101-08 (12 faces, doubled pairs) can close: P1 
 * `verify_all.py --quick` passes (39 checks, both solids included; this option skips the archive of genus-3 realizations). The full suite was not run.
 * `SPEC.md` still calls the 12-face S1 "untried", although P1 and P2 are registered. Item 5 corrects it.
 
-Not done: Codex cross-review, owner's decisions, idea and experiment files, any change of `ROADMAP.md`, `STATUS.md`, `STRATEGY.md` or `SPEC.md`.
+## Owner's decisions (2026-12-22)
+* O1: the spectrum problem is the target. O2: both solids go into the repository and the viewer, so push, PR and merge are allowed.
+  O3: two nights on 15, 16, 19 and 20 faces, one on 9 to 11.
+* Polish the solids without changing them: done, same face maps, narrowest gaps 2.7 times wider. The note (item 1) is postponed.
+* The current week plan is in `ROADMAP.md`; it replaces the plan above. Codex cross-review not run, credences not adopted.

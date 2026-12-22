@@ -9,15 +9,14 @@ Continue the 12-face research in `research/12-faced-polyhedron/`.
 
 Use the handover below and follow `PROTOCOL.md` §8 to choose and carry out the current stage.
 
-## Hand-over (2026-12-22, search paused by the owner, draft lead review waiting)
+## Hand-over (2026-12-22, paused by the owner; new target approved)
 
-* Open `lab/2026-12-12` (not pushed). No job in flight.
-* New: polyhedra with 11 and with 16 pairwise adjacent faces, genus 8 and 21 (`witnesses/s1_11_genus8.json`, `witnesses/s1_16_genus21.json`, EXACT, S1 only). No human has reviewed them.
-* [Draft review](reviews/strategy-review-2026-12-22.md), step 1 of the cycle. The owner decides O1 (target), O2 (publication), O3 (nights). Then Codex cross-review and the final version.
-* Until the owner approves, `STRATEGY.md`, `ROADMAP.md` and `STATUS.md` still describe the old target. Do not start its next items.
-* First item if approved: the note on both solids, from [this draft](reviews/2026-12-22-joint-annealing/note-draft-11-faces.md) (11 faces only so far).
-* Research thread to resume: [structure near two pencils](reviews/2026-12-22-joint-annealing/two-pencils/NOTES.md), "Next tests". The 16-face solid is not described yet.
-* Verified: `verify_all.py --quick` on 2026-12-22 (39 checks) after the last code change; the 16-face check again after its final coordinates. No need to repeat.
-* Tools and the meaning of every file: [README](reviews/2026-12-22-joint-annealing/README.md).
-* For the lead: the preprint arXiv:2612.22739v1 on the strict 12-face problem is not yet in the ledgers (review, week plan item 5).
-* No push, merge, letter or publication without a decision.
+* Open `lab/2026-12-12` (not pushed). No job in flight. Order of work: [week plan](ROADMAP.md#week-plan-for-new-face-counts-2026-12-22).
+* Decided by the owner ([record](reviews/strategy-review-2026-12-22.md#owners-decisions-2026-12-22)): the spectrum problem as target, both solids public in the repository and the viewer, two nights on 15 to 20 faces, one on 9 to 11, the note postponed.
+* **Start with item 1, publish.** The approval covers the push of this branch, the PR into `main`, the merge when `verify` is green and the new branch `lab/2026-12-22`. Then look at `#lab_s1_11_genus8` and `#lab_s1_16_genus21` on the live page.
+* **Then item 2, 15 faces.** Merge two swapped faces of a 16-face solid: 2688 start states are ready, the run is not done. [Commands](reviews/2026-12-22-joint-annealing/README.md), [numbers](reviews/2026-12-22-joint-annealing/logs/families_shape_merge.log). First the PLAN and the 10-minute pilot, then the nights.
+* Nights: prepare them with `experiment-start` and `overnight-run-script`; the owner starts them with `overnight/launch.sh`. Prepare E-261222-02 and E-261222-03 in one session.
+* Known limits: a clearly thicker 16-face solid needs another family; 19 and 20 faces look out of reach with the present settings.
+* Verified on 2026-12-22 after the last code change: `verify_all.py --quick`. No need to repeat it before the PR.
+* Not done: Codex cross-review, human review of the solids, `SPEC.md` and idea files (item 5), full `verify_all.py`.
+* For the lead: may the unused share of 19 and 20 faces go to 15 and 16 (the plan assumes yes)? Are the credences of the review adopted?

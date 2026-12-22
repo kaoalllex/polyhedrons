@@ -7,16 +7,15 @@ orders the work under this strategy; `STATUS.md` owns the numbers; `SPEC.md` own
 
 * **Focus (owner, 2026-11-12): one constructive target at a time, each at least as significant as the 2026
   eight-face objects (owner's filter).**
-  * **Current (owner, 2026-12-12): S1 at twelve faces and genus at most ten.** The genus-11 controls
-    are registered. The pure patches, twelve pilot cases and imported cut library are parked (STATUS 3br–3bt).
-    Authorize one [bounded baseline sweep](experiments/E-261212-03-orbit-sweep/) on the original P1 and P2
-    planes. Use one representative from each of the remaining 224 inward orientation orbits.
-    Keep free chamber choices, all 66 pairs and V≤60. The surface may break the rotations.
-    Success requires candidate-check, `verify_candidate.py FILE --all-pairs` PASS, F=12, an embedded
-    cubic surface with E≤90 and the full multiplicity table. At g=6 also require `--target S0` PASS for S0.
-    Stop after one pass. A verified hit needs a predeclared transfer to a second solid before
-    sustained work. Solver negatives apply only to completed formulas for planning. List all unresolved
-    cases. Reserve A, offset changes and the tested (8,4) slices stay parked.
+  * **Current (owner, 2026-12-22): the spectrum problem, S1 at any number of faces n, genus free.** For which n does a
+    closed polyhedron with n pairwise adjacent faces exist? Known: 4, 7, 8, 11, 12 and 16. Success is a first solid at a
+    new n (candidate-check, `verify_candidate.py FILE --all-pairs` PASS, `verify_s1_cells.py` OK, registered in
+    `verify_all.py`), a rule that gives infinitely many n, or a proof that excludes an n or a residue class.
+    Order: 15 faces and new 16-face families, then 9 and 10, by day the rule behind 8, 11, 12 and 16.
+    Basis: [draft review](reviews/strategy-review-2026-12-22.md). Random misses are never exclusions.
+  * **S1 at twelve faces and genus at most ten: ended (owner, 2026-12-22).** One pass over all 236 inward orientation
+    orbits of P1 and P2: 231 UNSAT-SOLVER, five UNKNOWN (STATUS 3bs–3bu), planning only. Reserve A, offset changes and
+    the tested (8,4) slices stay parked.
 
   * **Nine faces (S1, genus free): parked (owner, 2026-11-23, decision O5)** after both gates closed (E-261123-01,
     STATUS 3bo; E-261123-02, 3bp); not refuted. The symmetric route ended at genus 4 and P6 at the equivelar slice;
@@ -183,3 +182,7 @@ orders the work under this strategy; `STATUS.md` owns the numbers; `SPEC.md` own
 * 2026-12-12 (third [owner decision](reviews/strategy-review-2026-12-12b-final.md), after E-261212-02).
   Park the four paired cases and the cut library. Approve one capped baseline pass over the remaining
   orientation orbits, with a separate laptop job permission. No target, verification or forecast changes.
+* 2026-12-22 ([owner's decisions](reviews/strategy-review-2026-12-22.md#owners-decisions-2026-12-22) on the draft lead review). The target becomes the
+  spectrum problem, after solids with 11 and 16 pairwise adjacent faces were found. The sweep at twelve faces ends. Both
+  solids go public in the repository and the viewer. Three nights: two on 15, 16, 19 and 20 faces, one on 9 to 11. The note
+  is postponed. The Codex cross-review was not run. The credences proposed in the draft are not adopted yet.

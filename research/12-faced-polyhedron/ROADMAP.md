@@ -1,18 +1,19 @@
 # Roadmap: the experiment queue
 
-**Focus approved 2026-12-12.** S1 with twelve faces and genus at most ten. One [bounded sweep](#week-plan-for-the-orbit-sweep-2026-12-12)
-over 224 remaining inward orientation orbits is done, without a hit and with five orbits unresolved (STATUS 3bu).
-The next step needs a lead decision. The twelve pilot cases, imported cut library,
-pure patches and tested (8,4) slices remain parked (STATUS 3bt, 3bs, 3br, 3bq).
+**Focus approved 2026-12-22: the spectrum problem.** For which n does a closed polyhedron with n pairwise adjacent
+faces exist (S1 at any n, genus free)? Solids with 11 and 16 faces are found (STATUS 3bv). Work of the week:
+[week plan](#week-plan-for-new-face-counts-2026-12-22). The search at twelve faces and genus at most ten has ended
+without a hit and with five orbits unresolved (STATUS 3bu). Its pilot cases, the imported cut library, the pure
+patches and the tested (8,4) slices remain parked (STATUS 3bt, 3bs, 3br, 3bq).
 
-Nine faces parked by the owner (O5, 2026-11-23; STATUS 3bo, 3bp). No nine-plane sampling night without
-a measured rate one rung below (E-261110-04: no hit, STATUS 3ay). Mirror families only by plain formulas. (11, 5):
+Nine faces were parked by the owner (O5, 2026-11-23; STATUS 3bo, 3bp) and return for one night (E-261222-03, owner,
+2026-12-22). Otherwise no nine-plane sampling night without a measured rate one rung below (E-261110-04: no hit, STATUS 3ay). Mirror families only by plain formulas. (11, 5):
 closed for the laptop (E-261118-03). S6 parked after (10, 3), its replay deferred with the note (E-261116-08).
 (10, 4): all 1117 admissible maps UNSAT-SOLVER, replay parked (I-261116-02). The S0 price probe is withdrawn. The
 significance filter excludes (11, 3); S6 (10,2) is a control, not a headline. The note is deferred and its novelty
 pre-empted by Theorem 1.
 
-As of 2026-12-12. Compute is laptop-only, no Actions or rented compute. Prefer a certified finite cell list
+As of 2026-12-22. Compute is laptop-only, no Actions or rented compute. Prefer a certified finite cell list
 when enumeration and decisions fit the budget. Sampled misses need a measured discovery-power statement;
 solver answers without checked proofs are not family negatives. Current evidence: `STATUS.md`; run rules:
 `PROTOCOL.md`.
@@ -94,7 +95,29 @@ parallelise. Every item's `PLAN.md` states what SAT / UNSAT / timeout / near-mis
   push or a merge) is built only after two manual mornings went well. Already applied as wording on 2026-11-10: no
   night report, one commit per stage, the lead review's size and owner digest, chained lab items (`PROTOCOL.md` §8b).
 
+## Week plan for new face counts (2026-12-22)
+
+The owner's decisions on the [draft review](reviews/strategy-review-2026-12-22.md#owners-decisions-2026-12-22): the new target, both solids go public in the
+repository and the viewer, two nights on 15, 16, 19 and 20 faces, one night on 9 to 11, the note postponed. The Codex
+cross-review was not run. Items run in this order.
+
+| # | Item | Kill rule | Next if it works | Budget | Model |
+|---|---|---|---|---|---|
+| 1 | **Publish.** Push `lab/2026-12-12`, PR into `main`, merge when `verify` is green, look at both models on the live page, open `lab/2026-12-22` from the updated `main` | `verify` red: fix it first | item 2 | 1 short session | Sonnet medium / Codex gpt-6.1-sol medium |
+| 2 | **E-261222-02, 15 and 16 faces.** PLAN and runner on `an19.cpp`. Pilot of at most 10 min on 8 cores: 15 faces from the 2688 merged start states, with 12 -> 11 faces as control in the same code. Then two nights. Night 1, ten processes: five on 15 from merged states, four on 16 near two lines, one on 11 as control. Night 2 by the measured rates | no hit at 11 in a night: run invalid. No hit at 16 in two nights: withdraw the rate of one hit per 2.8 core-h. No 15 after two nights: park the direct search for 15 with the measured bound | `candidate-check`, then the family walk (40 s) and the shape limit | 1 session, then 2 owner nights of 8 h | preparation Opus high / Codex gpt-6-astra high; morning Sonnet medium (hit: Opus high) / Codex gpt-6.1-sol medium (hit: gpt-6-astra high) |
+| 3 | **E-261222-03, 9, 10 and 11 faces**, half-turn: two, five and three of ten processes. 11 is the live control and shows how many families exist | fewer than 3 hits at 11: run invalid. No hit at 9 or 10: park both with the measured bound | `candidate-check` | preparation with item 2, 1 owner night | as item 2 |
+| 4 | **E-261222-04, the rule.** Describe the 16-face solid (exact sections, the 112 maps of its family), then search the central turn of one pencil alone with 6 to 12 planes ([notes](reviews/2026-12-22-joint-annealing/two-pencils/NOTES.md)) | no rule after two sessions | build 20 or 24 faces directly | 2 sessions by day | Opus high / Codex gpt-6-astra high |
+| 5 | **Ledgers.** S1 for any n in `SPEC.md`, the preprint arXiv:2612.22739v1 on S0, five extra 12-face types, idea files for the new ideas of the review, the new address of the P1/P2 source | none | none | 1 session | Sonnet medium / Codex gpt-6.1-sol medium |
+
+Why these shares ([log](reviews/2026-12-22-joint-annealing/logs/families_shape_merge.log)). One-minute pilots from random starts came down to energy 1.6 at 16 faces, 3.6 at 15, 5.8 at 20
+and 16.4 at 19 (0 is a solid). So 19 gets no process and 20 at most one, in night 2. Merging two swapped faces of a
+12-face solid gave 11-face solids about ten times more often per step than random starts, on two hits only. The same
+step from 16 to 15 faces is ready and has not been run. Adding faces to a finished solid gave no gain.
+Tools and commands: [README](reviews/2026-12-22-joint-annealing/README.md).
+
 ## Week plan for the orbit sweep (2026-12-12)
+
+**Completed** (STATUS 3bu). Historical plan for E-261212-03.
 
 [Owner decision](reviews/strategy-review-2026-12-12b-final.md) after STATUS 3bt. Only
 [E-261212-03](experiments/E-261212-03-orbit-sweep/) was queued on `lab/2026-12-12` and is done (STATUS 3bu).
@@ -173,13 +196,16 @@ predeclared transfer. Eight UNSAT-SOLVER outcomes park only these eight formulas
 No automatic extension. Further orientations, changes to offsets and the six wall neighbours stay parked.
 No author contact is part of this plan.
 
-## Queue: constructive targets on the laptop (owner-approved 2026-11-12, reordered 2026-12-12)
+## Queue: constructive targets on the laptop (owner-approved 2026-11-12, reordered 2026-12-22)
 
 A queue row is not a launch: commit its PLAN and pass its gates before compute. "J" = jump (2 reaches the target
 genus directly).
 
 | ID | State | Tests | Question | T D F G R | Budget | Stop rule |
 |---|---|---|---|---|---|---|
+| E-261222-02 | queued (week item 2; no PLAN yet) | - | **Exploit, J 2.** S1 at 15 faces from merged 16-face solids, and new 16-face families near two lines | 2 2 2 2 2 | 1 session, pilot <= 10 min, 2 owner nights | verified candidate, failed control or cap |
+| E-261222-03 | queued (week item 3; no PLAN yet) | - | **Explore, J 2.** S1 at 9, 10 and 11 faces with a half-turn, 11 as live control | 2 1 2 1 2 | 1 owner night | verified candidate at 9 or 10, failed control or cap |
+| E-261222-04 | queued (week item 4; no PLAN yet) | - | **Explore, J 2.** The rule behind 8, 11, 12 and 16 faces; the central turn of one pencil | 2 1 2 2 2 | 2 sessions | a rule, or two sessions without one |
 | [E-261212-03](experiments/E-261212-03-orbit-sweep/) | done 2026-12-12 (controls passed, 219/224 UNSAT-SOLVER, 5 UNKNOWN @0.327 core-h, no hit; STATUS 3bu) | H-261212-04 | **Exploit, J 2**, DR12 and DR18. Does a remaining P1/P2 orientation orbit admit S1 at g≤10? | 2 2 2 2 2 | 8 × 28 cases, ≤10 min wall, ≤0.5 core-h total | control failure, model, discrepancy, global cap or completion |
 | [E-261212-02](experiments/E-261212-02-paired-orientations/) | done 2026-12-12 (controls passed, 4/4 cases UNSAT-SOLVER @0.023 core-h, no hit; cut library missed its cost gate, parked; STATUS 3bt) | H-261212-02, H-261212-03 | **Explore, J 2**, DR12 and DR18. Test four new orientations for S1 at g≤10 and measure whether strengthened cuts reduce decision cost. | 2 2 2 2 2 | 4 pairs, 8 shards, ≤10 min wall, ≤0.5 core-h total | failed control, verified hit, discrepancy, shared cap or exhaustion |
 | [E-261212-01](experiments/E-261212-01-inward-orientations/) | done 2026-12-12 (controls passed, 8/8 UNSAT-SOLVER @0.11 core-h, no hit; the eight formulas parked, STATUS 3bs) | H-261212-01 | **Explore, J 2**, DR12 and DR18. Can one of eight invariant inward orientations support all 66 pairs at genus ≤10? | 2 2 2 2 2 | 8 shards, ≤10 min wall, ≤0.5 core-h total | control gate, first verified hit, checker discrepancy, cap or exhaustion |
