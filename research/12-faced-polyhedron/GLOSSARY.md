@@ -25,7 +25,7 @@ nobody has proved it impossible.
 
 ## Our best object, in plain words
 
-`witnesses/` and the site show "Lab · 12 faces, genus 3 (type 0)". It is a real polyhedron in space:
+`witnesses/` and the site show "12 faces, 3 holes (type 0)". It is a real polyhedron in space:
 - 12 flat faces;
 - no self-intersections, checked in exact arithmetic;
 - only **48 of the 66** face pairs touch;
