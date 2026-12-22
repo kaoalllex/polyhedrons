@@ -1,6 +1,6 @@
 # Is the 16-face solid in the limit where the 16 planes form four bundles?  Scale the deviations from a common base plane by eps and compare the signs of all 4x4 determinants.
-import numpy as np, itertools, sys
-l=open('/Users/a.konyaev/src/my/polyhedrons/research/12-faced-polyhedron/reviews/2026-12-22-joint-annealing/hits/a9_D2_g.g.g.g_1402_91047.txt').read().split('\n')[0].split()
+import numpy as np, itertools, sys, os
+l=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../reviews/2026-12-22-joint-annealing/hits/a9_D2_g.g.g.g_1402_91047.txt')).read().split('\n')[0].split()
 n=int(l[0]); H=np.array([[float(x) for x in p.split(',')] for p in l[1:n+1]])
 rep=H[::4]; rep=rep/rep[:,3:4]; print(np.round(rep,4))
 D2=np.array([[1,1,1,1],[1,-1,-1,1],[-1,1,-1,1],[-1,-1,1,1]],float)

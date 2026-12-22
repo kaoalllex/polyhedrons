@@ -57,3 +57,26 @@ limit (argument to be written; every solid is checked exactly anyway).
 * **Next step**: a SAT solver on R(k) for k = 2 to 6, group D2, for several orders of the lines and nestings. **Reading**: SAT at k = 5 or 6 is a
   candidate for 20 or 24 faces (`candidate-check`); UNSAT holds for the one arrangement type; the time limit gives nothing.
 * **Prediction**: R(2), R(4) SAT, R(3), R(5) UNSAT (70%); R(6) SAT for some order (35%). Budget: two cores, 50 min.
+
+### 2. Corrections to amendment 1, and fans (2026-12-22, same session)
+
+Corrections:
+
+* C(6, 4) with the half-turn: 17,821 types (16,289 random, 1,532 with all crossings in the central layer), not 22,000.
+* The first look at 8, 12, 20 and 24 faces used lines that cut both sides at the same fraction. Four planes then meet in a point, the engine drops
+  such a set and goes on with a random one. That look says nothing about R(3), R(5) and R(6). The look at 16 faces is not affected.
+
+Done before this amendment (NUMERICAL, a miss is not an exclusion):
+
+* The formula-made 16-face solid passes both exact checkers after rounding ([planes](formula-16-faces.json), integers up to 323). Its face map is one of
+  the 112 known ones.
+* **Fans** (`fans.py`). In the known solid every one of the k - 1 lines of a bundle cuts off the corner V2, and every two lines meet beyond the side
+  V1V2. Such sets of lines fall into finitely many classes: 2, 4, 16 and 128 for k = 2 to 5, at least 1,768 for k = 6. The lowest energy of the cell
+  search depends almost only on the class.
+* k = 2: both classes give a solid. k = 3: none of the four (UNSAT-SOLVER on five plane sets each). k = 4: exactly one class of 16, `-++ -`, 12
+  solids on 22 plane sets; the other 15 classes gave none on 22 sets each.
+* A search that walks from class to class finds the 16-face class from random starts in 2, 12 and 2 s on one core (control).
+
+**Next step**: the same search at k = 5 and k = 6, one core each, 15 and 24 min, then as long as the session lasts. **Reading**: energy 0 is a candidate
+for 20 or 24 faces (`candidate-check`). No hit leaves the classes open, because at k >= 5 one annealing often misses the lowest energy of a class.
+**Prediction**: a solid at k = 5 (10%), at k = 6 (30%) in some class; in this session 3% and 10%.

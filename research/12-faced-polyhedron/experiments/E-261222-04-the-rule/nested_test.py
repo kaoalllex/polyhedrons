@@ -1,6 +1,7 @@
 # nested scales inside a bundle: orbit 4 | orbit 1 | orbits 2, 3
+import os
 import numpy as np
-exec(open('lim.py').read().split("rng=np.random")[0].replace("print(np.round(rep,4))",""))
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'limit_test.py')).read().split("rng=np.random")[0].replace("print(np.round(rep,4))",""))
 base=np.array([1.5170185,1.99598745,1.15032864]); u=U(base); 
 b0=base; ref=np.sign(dets(planes(1e-2*u)))
 def sc(u): return int((np.sign(dets(planes(u)))!=ref).sum())
