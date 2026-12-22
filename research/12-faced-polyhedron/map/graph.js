@@ -1916,6 +1916,19 @@ window.GRAPH = {
    "conclusion": "Verdict: 219/224 UNSAT-SOLVER, 5 UNKNOWN, 0 NOT RUN @0.327 core-h, no hit. The 219 formulas are parked for planning; the registered condition for parking the whole inventory (224 of 224) is not met."
   },
   {
+   "id": "E-261222-02",
+   "kind": "experiment",
+   "title": "15 pairwise adjacent faces by merging, and new 16-face families",
+   "status": "running",
+   "date": "2026-12-22",
+   "concluded": "",
+   "path": "experiments/E-261222-02-fifteen-faces-by-merging/README.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": "true",
+   "conclusion": ""
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
@@ -2595,6 +2608,30 @@ window.GRAPH = {
    "date": "2026-12-12",
    "concluded": "",
    "path": "hypotheses/H-261212-04-remaining-orbits.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261222-01",
+   "kind": "hypothesis",
+   "title": "A closed polyhedron with 15 pairwise adjacent faces exists",
+   "status": "open",
+   "date": "2026-12-22",
+   "concluded": "",
+   "path": "hypotheses/H-261222-01-fifteen-faces.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261222-02",
+   "kind": "hypothesis",
+   "title": "There are 16-face solids outside the known family of 112",
+   "status": "open",
+   "date": "2026-12-22",
+   "concluded": "",
+   "path": "hypotheses/H-261222-02-second-sixteen-face-family.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -5199,6 +5236,18 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261222-01",
+   "kind": "idea",
+   "title": "Merge two swapped faces of a symmetric solid to lose one face",
+   "status": "open",
+   "date": "2026-12-22",
+   "concluded": "",
+   "path": "ideas/I-261222-01-merge-swapped-faces.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -5446,6 +5495,30 @@ window.GRAPH = {
    "date": "",
    "concluded": "",
    "path": "literature/README.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "W:lab_s1_11_genus8",
+   "kind": "witness",
+   "title": "Lab · 11 pairwise adjacent faces, genus 8",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/s1_11_genus8_polished.json",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "W:lab_s1_16_genus21",
+   "kind": "witness",
+   "title": "Lab · 16 pairwise adjacent faces, genus 21",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/s1_16_genus21_polished.json",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -7429,6 +7502,16 @@ window.GRAPH = {
    "kind": "tests"
   },
   {
+   "from": "E-261222-02",
+   "to": "H-261222-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261222-02",
+   "to": "H-261222-02",
+   "kind": "tests"
+  },
+  {
    "from": "FD2",
    "to": "I-261101-18",
    "kind": "origin"
@@ -7581,6 +7664,16 @@ window.GRAPH = {
   {
    "from": "H-261103-02",
    "to": "I-261103-06",
+   "kind": "origin"
+  },
+  {
+   "from": "H-261222-01",
+   "to": "E-261222-02",
+   "kind": "origin"
+  },
+  {
+   "from": "H-261222-02",
+   "to": "E-261222-02",
    "kind": "origin"
   },
   {
@@ -8919,6 +9012,16 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261222-01",
+   "to": "E-261222-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261222-01",
+   "to": "H-261222-01",
+   "kind": "origin"
+  },
+  {
    "from": "L:abs1996",
    "to": "E-261029-01",
    "kind": "origin"
@@ -9301,6 +9404,26 @@ window.GRAPH = {
   {
    "from": "L:szilassi1977",
    "to": "I-261108-11",
+   "kind": "origin"
+  },
+  {
+   "from": "W:lab_s1_11_genus8",
+   "to": "I-261222-01",
+   "kind": "origin"
+  },
+  {
+   "from": "W:lab_s1_16_genus21",
+   "to": "E-261222-02",
+   "kind": "origin"
+  },
+  {
+   "from": "W:lab_s1_16_genus21",
+   "to": "H-261222-02",
+   "kind": "origin"
+  },
+  {
+   "from": "W:lab_s1_16_genus21",
+   "to": "I-261222-01",
    "kind": "origin"
   },
   {
@@ -9696,6 +9819,11 @@ window.GRAPH = {
   {
    "from": "owner",
    "to": "I-261212-01",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "I-261222-01",
    "kind": "origin"
   }
  ],
