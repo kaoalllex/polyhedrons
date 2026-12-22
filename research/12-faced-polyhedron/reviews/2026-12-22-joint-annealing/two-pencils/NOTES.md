@@ -21,6 +21,8 @@ Files `*-faces-normal-form.txt`: planes and cells in this frame. `mid2.py` print
 
 * The 16-face solid was found with the search box at distance 0.3 from the limit. So the box helps the search, but this solid is not known to
   reach the limit, and its structure is still to be described.
+* Flips lead from it to 112 solids with 112 different face maps. None can be made thicker than 3.8e-5 of the diameter, because three of the four
+  plane orbits nearly coincide (`../logs/families_shape_merge.log`). A thicker 16-face solid needs another family.
 * Every two of its four plane orbits carry an 8-face solid; no three carry a 12-face solid (UNSAT-SOLVER, D2 only).
 
 ## Candidate rule for n = 4K faces, K even (CONJECTURE, read off the 8-face solid only)
@@ -35,7 +37,9 @@ point, the heights of the tips change sign across the centre, so for K >= 3 the 
 
 ## Next tests, cheapest first
 
-1. Describe the 16-face solid itself: exact sections, pieces of every face, the thin slits; look for solids of its family with thicker features.
+0. **15 faces by merging.** Replace two swapped faces of a 16-face solid by one plane across the half-turn axis. 2688 start states are ready
+   (`../README.md`). The same step from 12 to 11 faces gave 2 hits in 2.6e9 steps, about 10 times more per step than random starts (2 hits only).
+1. Describe the 16-face solid itself: exact sections, pieces of every face, the thin slits. Compare the 112 maps of its family.
 2. Search the turn alone: 2K planes near one point, K = 3, 4, 5, 6, fixed fingers far away. This is a problem with 6 to 12 planes.
 3. The walk near the limit with corrected moves for 15 = 8 + 7 faces (`BASES=yyyyxxxX`) and 20 faces.
 

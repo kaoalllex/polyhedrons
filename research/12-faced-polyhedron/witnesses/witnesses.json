@@ -3,19 +3,19 @@
     "id": "lab_s1_16_genus21",
     "label": "Lab · 16 faces, all pairs adjacent (genus 21)",
     "title": "Lab · 16 pairwise adjacent faces, genus 21",
-    "source": "witnesses/s1_16_genus21.json",
+    "source": "witnesses/s1_16_genus21_polished.json",
     "target": "S1",
     "genus": 21,
-    "note": "Why it matters: every two of its 16 faces share an edge (120 pairs; 102 share one edge, the others two, three or five). 112 vertices, 168 edges, three half-turn symmetries, sixteen planes with integer coefficients at most 128. Solids with this property and more than 12 faces were not found in the searched literature (2026-12-22). Some slits are very thin. It is not a 12-face solution."
+    "note": "Why it matters: every two of its 16 faces share an edge (120 pairs; 102 share one edge, the others two, three or five). 112 vertices, 168 edges, three half-turn symmetries, sixteen planes with integer coefficients at most 196 (the smallest version found has at most 35). Solids with this property and more than 12 faces were not found in the searched literature (2026-12-22). The planes were moved, with the map unchanged, to open its slits; some of them stay very thin. It is not a 12-face solution."
   },
   {
     "id": "lab_s1_11_genus8",
     "label": "Lab · 11 faces, all pairs adjacent (genus 8)",
     "title": "Lab · 11 pairwise adjacent faces, genus 8",
-    "source": "witnesses/s1_11_genus8.json",
+    "source": "witnesses/s1_11_genus8_polished.json",
     "target": "S1",
     "genus": 8,
-    "note": "Why it matters: every two of its 11 faces share an edge; 14 pairs share two edges and 3 pairs share three. 50 vertices, 75 edges, half-turn symmetry, eleven planes with integer coefficients at most 5. Solids with this property and exactly 11 faces were not found in the searched literature (2026-12-22). It is not a 12-face solution."
+    "note": "Why it matters: every two of its 11 faces share an edge; 14 pairs share two edges and 3 pairs share three. 50 vertices, 75 edges, half-turn symmetry, eleven planes with integer coefficients at most 40 (the smallest version found has at most 5). Solids with this property and exactly 11 faces were not found in the searched literature (2026-12-22). It is not a 12-face solution."
   },
   {
     "id": "lab_type0_genus3",
