@@ -1,47 +1,99 @@
 [
   {
     "id": "lab_s1_16_genus21",
-    "label": "Lab · 16 faces, all pairs adjacent (genus 21)",
-    "title": "Lab · 16 pairwise adjacent faces, genus 21",
+    "label": "16 faces, 21 holes",
+    "title": "16 faces, every two share an edge",
     "source": "witnesses/s1_16_genus21_polished.json",
     "target": "S1",
     "genus": 21,
-    "note": "Why it matters: every two of its 16 faces share an edge (120 pairs; 102 share one edge, the others two, three or five). 112 vertices, 168 edges, three half-turn symmetries, sixteen planes with integer coefficients at most 196 (the smallest version found has at most 35). Solids with this property and more than 12 faces were not found in the searched literature (2026-12-22). The planes were moved, with the map unchanged, to open its slits; some of them stay very thin. It is not a 12-face solution."
+    "summary": "Found in this project in December 2026. We know of no earlier solid of this kind with more than 12 faces. Three independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.",
+    "note": "102 of the 120 pairs of faces share one edge; the others share two, three or five. The solid has three half-turn symmetries, and its sixteen planes have integer coefficients of at most 196 (the smallest version found has at most 35). Solids with this property and more than 12 faces were not found in the searched literature (2026-12-22). The planes were moved, with the map unchanged, to open its slits; some of them stay very thin. It is not a solution of the strict 12-face problem."
   },
   {
     "id": "lab_s1_11_genus8",
-    "label": "Lab · 11 faces, all pairs adjacent (genus 8)",
-    "title": "Lab · 11 pairwise adjacent faces, genus 8",
+    "label": "11 faces, 8 holes",
+    "title": "11 faces, every two share an edge",
     "source": "witnesses/s1_11_genus8_polished.json",
     "target": "S1",
     "genus": 8,
-    "note": "Why it matters: every two of its 11 faces share an edge; 14 pairs share two edges and 3 pairs share three. 50 vertices, 75 edges, half-turn symmetry, eleven planes with integer coefficients at most 40 (the smallest version found has at most 5). Solids with this property and exactly 11 faces were not found in the searched literature (2026-12-22). It is not a 12-face solution."
+    "summary": "Found in this project in December 2026. We know of no earlier solid of this kind with 11 faces. Three independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.",
+    "note": "38 of the 55 pairs of faces share one edge, 14 share two and 3 share three. The solid has a half-turn symmetry, and its eleven planes have integer coefficients of at most 40 (the smallest version found has at most 5). Solids with this property and exactly 11 faces were not found in the searched literature (2026-12-22). It is not a solution of the strict 12-face problem."
   },
   {
     "id": "lab_type0_genus3",
-    "label": "Lab · genus 3, type 0",
-    "title": "Lab · 12 faces, genus 3 (type 0)",
+    "label": "12 faces, 3 holes (type 0)",
+    "title": "12 faces, 48 of 66 pairs adjacent",
     "source": "experiments/E-261030-03-genus-ladder-type0-genus3/results/type0_genus3_extendable_polished.json",
     "target": "S3",
     "genus": 3,
-    "note": "Why it matters: its map extends, by 3 explicit handles (certificate in the repo), to one of the 59 maps a 12-face Szilassi-type polyhedron must have; realizing those handles geometrically would solve the open problem. Planes and map in the source file."
+    "summary": "A partial object from our search for a 12-face solid in which every two faces share exactly one edge. On paper, three more holes would complete it.",
+    "note": "Its map extends, by three explicit handles (certificate in the repository), to one of the 59 maps that such a 12-face solid must have. Realizing those handles with flat faces would solve the strict 12-face problem."
   },
   {
     "id": "lab_solid_genus3",
-    "label": "Lab · genus 3, solid-first",
-    "title": "Lab · 12 faces, genus 3 (solid-first)",
+    "label": "12 faces, 3 holes (dead end)",
+    "title": "12 faces, 48 of 66 pairs adjacent, another type",
     "source": "experiments/E-261030-02-solid-first-exact-inner-n12/results/genus3_12faces_48pairs_polished.json",
     "target": "S3",
     "genus": 3,
-    "note": "Why it matters: found from random planes without prescribing any map, which shows such objects are not rare; but adding handles to its map reaches at most 54 of 66 adjacencies, so it cannot grow into a solution."
+    "summary": "A partial object found from random planes, with no map prescribed, so such solids are not rare. It cannot grow into a complete one: adding holes to its map reaches at most 54 of the 66 pairs."
   },
   {
     "id": "lab_s6_10_genus2",
-    "label": "Lab · 10 faces, genus 2 (S6)",
-    "title": "Lab · face-minimal S6 (10, 2)",
+    "label": "10 faces, 2 holes",
+    "title": "10 faces, no two share more than one edge",
     "source": "witnesses/s6_10_2_polished.json",
     "target": "S6",
     "genus": 2,
-    "note": "Why it matters: a face-minimal cubic single-adjacency example under SPEC S6 and a positive control on 10 planes. Exactly checked: 24 vertices, 36 edges, 36 of 45 pairs adjacent. Found without a prescribed map; shown after polishing the planes with the map unchanged. Literature novelty is not established; this is not an all-pairs object."
+    "summary": "A test object of our search. Ten is the fewest faces possible with two holes when no two faces share more than one edge and three faces meet at every vertex.",
+    "note": "36 of its 45 pairs of faces share an edge. It was found without a prescribed map and is shown after moving the planes with the map unchanged. Whether it is new is not established."
+  },
+  {
+    "id": "fransys_p1",
+    "label": "12 faces, 11 holes · Fransys P1",
+    "title": "Fransys P1: 12 faces, every two share an edge",
+    "credit": "fransys-code, November 2026 (CC BY 4.0)",
+    "url": "https://github.com/fransys-code/math-computations/tree/main/face-neighborly-polyhedra",
+    "source": "witnesses/external_s1_g11/P1.json",
+    "target": "S1",
+    "genus": 11,
+    "summary": "Four 19-gons, four 14-gons and four 15-gons. 44 pairs of faces share one edge, 16 share two, 4 share three and 2 share four.",
+    "note": "It has three half-turn symmetries. The strict 12-face problem asks for exactly one edge per pair, so this solid does not solve it."
+  },
+  {
+    "id": "fransys_p2",
+    "label": "12 faces, 11 holes · Fransys P2",
+    "title": "Fransys P2: 12 faces, every two share an edge",
+    "credit": "fransys-code, November 2026 (CC BY 4.0)",
+    "url": "https://github.com/fransys-code/math-computations/tree/main/face-neighborly-polyhedra",
+    "source": "witnesses/external_s1_g11/P2.json",
+    "target": "S1",
+    "genus": 11,
+    "summary": "The twin of the first one: four 20-gons, four 13-gons and four 15-gons. 48 pairs of faces share one edge, 12 share two and 6 share four.",
+    "note": "It has three half-turn symmetries. The strict 12-face problem asks for exactly one edge per pair, so this solid does not solve it."
+  },
+  {
+    "id": "fransys_8_genus2",
+    "label": "8 faces, 2 holes · Fransys",
+    "title": "Eight faces and two holes",
+    "credit": "fransys-code, December 2026 (CC BY 4.0)",
+    "url": "https://github.com/fransys-code/math-computations/tree/main/eight-face-polyhedra",
+    "source": "witnesses/external_octahedra/octahedron_two_holes.json",
+    "target": "embedded",
+    "genus": 2,
+    "summary": "One of 339 types with eight faces and two holes found by a random computer search. 26 of the 28 pairs of faces share an edge, the most among them.",
+    "note": "Shown after a linear stretch that makes it more compact; which faces touch does not change."
+  },
+  {
+    "id": "fransys_8_torus",
+    "label": "8 hexagons, 1 hole · Fransys",
+    "title": "A ring of eight hexagons",
+    "credit": "fransys-code, December 2026 (CC BY 4.0)",
+    "url": "https://github.com/fransys-code/math-computations/tree/main/eight-face-polyhedra",
+    "source": "witnesses/external_octahedra/torus_eight_hexagons.json",
+    "target": "embedded",
+    "genus": 1,
+    "summary": "Like the Szilassi polyhedron with one more face: every hexagon shares exactly one edge with six of the other seven.",
+    "note": "Shown after a linear stretch that makes it more compact; which faces touch does not change."
   }
 ]
