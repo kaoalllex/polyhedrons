@@ -53,6 +53,18 @@ were then moved with the map unchanged, rounded to integers of size at most 35 a
   For every one of them the shape search stops at a narrowest gap of 3.8e-5 or less, so a clearly thicker solid needs another family.
 * Scope: an S1 object, not S0, S5 or S6. Novelty rests on searches that found nothing, not on a proof.
 
+## S1 with 24 faces, genus 55: provenance and scope
+
+Found on 2026-12-22 in E-261222-04: planes by the [fan rule](../experiments/E-261222-04-the-rule/README.md#the-rule) (four bundles of six nearly equal planes, three
+half-turns), cells by annealing, integers of size at most 6,570,816 with the same signs of all determinants as the raw hit.
+
+* Counts: V=264, E=396, F=24, chi=-108, genus 55. Face sizes: 30 (four faces), 33 (eight), 34 (twelve). All 276 pairs adjacent: 250 share one edge, 12 four, 6 five, 4 eight, 4 nine.
+* Exact checks as for the 11-face solid, both in `verify_all.py`, so the label is EXACT. The checker of fransys-code and a checker written from the definition by a
+  separate AI agent ([scripts](../experiments/E-261222-04-the-rule/reviewer/)) accept it and reject broken copies. No human has reviewed it.
+* Degeneracies: no four planes through a point, no three planes with parallel intersection lines, no parallel planes.
+* It is extremely thin: the six planes of a bundle differ by 1e-7 to 0.2 of their coefficients. No polished copy yet, so it is not in `witnesses.json` and not on the site.
+* Scope: an S1 object, not S0, S5 or S6. Whether 24 faces are new was not searched again; the search of 2026-12-22 for this problem found at most 12.
+
 ## S6 (10,2): provenance and scope
 
 Found by Claude's `s6_native.py`, seed 903, iteration 4, in dialogue `2026-11-10-strategy`;

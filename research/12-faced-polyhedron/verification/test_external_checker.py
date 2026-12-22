@@ -1,6 +1,6 @@
 """Our exact verifier against a checker by another author (fransys-code, see literature/fransys-eight-face-polyhedra/ATTRIBUTION.md).
 
-1. That checker accepts our solids with 11 and 16 faces and P1, P2, and rejects copies of them with one plane moved or two
+1. That checker accepts our solids with 11, 16 and 24 faces and P1, P2, and rejects copies of them with one plane moved or two
    vertices of a face swapped.
 2. Our verifier accepts all 1325 solids with 8 faces of that author, each with the stated genus.
 3. Both give the same verdict on copies of these solids with moved planes.
@@ -36,7 +36,8 @@ external.canonical_map = lambda faces: None  # slow, and not part of the verdict
 
 # witness -> vertices, edges, genus; every two faces share an edge
 OWN = {'s1_11_genus8': (50, 75, 8), 's1_11_genus8_polished': (50, 75, 8), 's1_16_genus21': (112, 168, 21),
-       's1_16_genus21_polished': (112, 168, 21), 'external_s1_g11/P1': (64, 96, 11), 'external_s1_g11/P2': (64, 96, 11)}
+       's1_16_genus21_polished': (112, 168, 21), 's1_24_genus55': (264, 396, 55),
+       'external_s1_g11/P1': (64, 96, 11), 'external_s1_g11/P2': (64, 96, 11)}
 
 
 def external_verdict(solid):

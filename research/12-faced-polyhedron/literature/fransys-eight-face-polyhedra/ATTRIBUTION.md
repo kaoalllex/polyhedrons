@@ -7,7 +7,7 @@ checker. Credit belongs to the source.
 * Source: https://github.com/fransys-code/math-computations, folder `eight-face-polyhedra`, commit `5ee1a2fc201ce2b3aea3c95a9cf14e0267306603`, dated 2026-12-18.
 * Licences: `verify.py` MIT (`LICENSE`), the three data files CC BY 4.0 (`LICENSE-DATA.md`). All files are copied unchanged. Not
   copied: `index.csv` (derived from the data), the control files and the shell script.
-* Used by `verification/test_external_checker.py`, which runs in `verify_all.py`: the checker accepts our solids with 11 and 16 faces and
+* Used by `verification/test_external_checker.py`, which runs in `verify_all.py`: the checker accepts our solids with 11, 16 and 24 faces and
   P1, P2; our verifier accepts all 1325 solids with the stated genus; both give the same verdict on copies with moved planes.
 * `verify.py` was read completely before its first run (standard library only, reads the given files, writes nothing). The test
   executes only the version with the hash below.

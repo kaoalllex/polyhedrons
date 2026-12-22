@@ -12,3 +12,6 @@ every 16-face solid with three half-turns near two lines belongs to this family.
 
 A second family would give thicker solids, new start states for 15 faces and a second example for the rule
 (week item 4). A verified solid whose face map is not among the 112 and whose own walk does not reach them proves it.
+
+2026-12-22 (E-261222-04): planes made by the fan rule give 16-face solids in seconds. The three compared maps are numbers 42, 67 and 102 (from 0)
+of the known 112, so the rule leads into the known family. No second family yet.

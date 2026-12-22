@@ -1,7 +1,7 @@
 # Status ledger (single source of truth for "where are we")
 
 As of **2026-12-22** ([owner's decisions](reviews/strategy-review-2026-12-22.md#owners-decisions-2026-12-22)).
-Latest completed experiment E-261212-03 (3bu). Latest result: S1 solids with 11 and 16 faces (3bv).
+Latest completed experiment E-261212-03 (3bu). Latest results: S1 solids with 11 and 16 faces (3bv) and with 24 faces (3bx).
 Next step: the week plan in `ROADMAP.md`. See `SPEC.md` for definitions,
 `STRATEGY.md` for targets, `ROADMAP.md` for next steps and `experiment-log.md` for chronology.
 
@@ -15,7 +15,7 @@ and orbit checks (`reviews/dialogue-2026-11-16-strategy-checks/`) are session ch
 ## 0. State in one paragraph
 
 **Focus since 2026-12-22. The spectrum problem: for which n does a closed polyhedron with n pairwise adjacent faces
-exist (S1 at any n, genus free)?** Known n: 4, 7, 8, 11, 12 and 16; 11 and 16 were found in this project (3bv).
+exist (S1 at any n, genus free)?** Known n: 4, 7, 8, 11, 12, 16 and 24; 11, 16 and 24 were found in this project (3bv, 3bx).
 
 **From 2026-12-09 to 2026-12-22 the focus was S1 at twelve faces and genus at most ten.** The external genus-11 controls
 are registered and the pure-patch search is parked (3br). The ordered search attempted all 236 inward
@@ -62,6 +62,7 @@ for genus 6 exists; no type has been excluded. The question is open in both dire
 | FD9 | Fixed-normal obstruction is cohomological (36 handle periods); face simplicity is an independent strong wall | NUMERICAL (~200 normal sets) | `reviews/fresh-eyes-review.md` 2.3; `period_defect.py`; night 2 | observation, not a theorem |
 | FD10 | Exact verifiers (`ladder_exact`, `verify_solid`, `planes.check_embedding`) and the one-command suite | EXACT | caught 4 optimizer exploits; `verification/verify_all.py` (14 checks incl. the S0 negative control and the research graph, all PASS 2026-11-01) | rational rounding at 1e-9 (SPEC §3) |
 | FD11 | All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22) | EXACT per instance | `results.md` PI sections; re-check of all 1005 in `reviews/strategy-review-2026-11-01.md` A.2 | the earlier wording ">= 7" held for the first 300 seeds only |
+| FD12 | No closed polyhedron of the kind S1 has 5 or 6 faces | PROVED-1, with an exact search | [note](reviews/2026-12-22-joint-annealing/notes_five_six.md), `planes56.py`: all surfaces in all arrangements of 5 and 6 planes | one AI author, unreviewed; three faces at every vertex; the number of arrangements of seven lines (11) is taken from the literature |
 
 ## 2. Exact witnesses (objects, re-checked by `verify_all`)
 
@@ -729,12 +730,28 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 * Misses (NUMERICAL, never exclusions): 9 faces 2.0e10 steps, 10 faces 6.0e10, 15 faces with D3 7.6e9. 19 and 20 faces had one-minute pilots only. Not run: 15 faces from merged 16-face solids.
 * For n = 1, 2 (mod 4) some pair must share an even number of edges (PROVED-1, [notes](reviews/2026-12-22-joint-annealing/notes_parity.md)).
 
+## 3bw. Outside news and small entries (2026-12-22, week item 5)
+
+* **S0 is claimed impossible by a third party**: A. Pirozhkov, [arXiv:2612.22739v1](https://arxiv.org/abs/2612.22739v1) (2026-12-14). All 59 formulas refuted in 1,385,631 cases, each accepted by the verified checker cake_lpr; the proof traces were discarded and the author recomputed 3,450 cases. CLAIMED: only the abstract was read here, nothing was reproduced. S0 stays parked, our rows do not change, and the claim says nothing about S1.
+* **12 faces**: edge flips on one arrangement give seven types of genus 11, P1, P2 and five that no other ledger row has (exact check, not in `verify_all.py`; [16 solids](reviews/2026-12-22-joint-annealing/families/12-faces-16-solids.txt)).
+* **fransys-code** (README read 2026-12-22): the author now says, as we found in E-261209-01, that the P2-type solid lies inside the P1-type one, and credits this project. The author also reports no solution in about 660,000 arrangement types of three other symmetric families with 10 or 12 faces (CLAIMED).
+
+## 3bx. A solid with 24 pairwise adjacent faces, and one rule for 8, 16 and 24 (2026-12-22, E-261222-04)
+
+* **24 faces, genus 55**, (V, E, F) = (264, 396, 24), three half-turns, all 276 pairs adjacent (250 share one edge, 12 four, 6 five, 4 eight, 4 nine). S1 only, not S0, S5 or S6.
+  EXACT: `--all-pairs` and the check from the cells, both in `verify_all.py`; the external checker of fransys-code and a checker written by a separate AI agent accept it too ([witness](witnesses/s1_24_genus55.json)). No human has reviewed it.
+* **The rule** ([text](experiments/E-261222-04-the-rule/README.md#the-rule)): the planes are the faces of a tetrahedron, each replaced by k nearly equal planes whose crossing lines form a fan of one
+  fixed class. It gives 8, 16 and 24 faces; the class for 24 was named before the solid was found. All three obey V = n(n - 2)/2 and genus 1 + n(n - 6)/8 (observed).
+* That the rule works for every n = 8m is a CONJECTURE (H-261222-05). It would give infinitely many n.
+* Not from this rule: 12 faces (UNSAT-SOLVER on the sampled planes), 20 faces (no hit, NUMERICAL). Neither is an exclusion.
+* The solid is extremely thin and not in the viewer yet. 16-face solids made by the rule belong to the known family of 112 maps.
+
 ## 4. What may and may not be claimed
 
 May: the CERTIFIED and EXACT rows above, with their caveats; "genus-3 exact constructions on 12 faces for
 four types, one on a map combinatorially completable to a target map".
 
-May not: "the 12-face polyhedron does not exist"; "we are close to genus 6" (18 missing adjacencies are not a
+May not: "the 12-face polyhedron does not exist" (a third party claims it, 3bw); "we are close to genus 6" (18 missing adjacencies are not a
 local defect); "correct Gauss degree implies realizability" (refuted by Q1); "covering is proved" (sampled);
 "no type is realizable"; "no symmetric immersion" for mirrors or point reflections until I-261101-16 is reviewed (the certificates cover rotations); anything about the hemisphere wall from the nights-4/5 drift (E-261101-07); any statement from a timeout; any UNSAT beyond its exact formula; that census completeness has an independent human review (the coverage argument is PROVED-1); an unconditional, CERTIFIED or human-reviewed (9, 3) non-existence theorem (single encoder, coverage and soundness PROVED-1, proofs not archived; section 3d), or an unconditional/human-reviewed (8, 2) non-existence theorem (section 3d).
 

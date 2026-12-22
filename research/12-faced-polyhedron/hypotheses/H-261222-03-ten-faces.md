@@ -6,7 +6,7 @@ status: open
 origin: [owner, W:lab_s1_11_genus8]
 ---
 
-CONJECTURE (S1, genus free). Solids are known with 4, 7, 8, 11, 12 and 16 faces. The rival: 10 is impossible, as the pattern of the known
+CONJECTURE (S1, genus free). Solids are known with 4, 7, 8, 11, 12, 16 and 24 faces. The rival: 10 is impossible, as the pattern of the known
 counts (0 or 3 after division by 4) suggests.
 
 Known restriction, PROVED-1: some pair of faces shares an even number of edges, and with a half-turn it is a pair that the turn swaps

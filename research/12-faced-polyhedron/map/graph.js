@@ -2687,6 +2687,18 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "H-261222-05",
+   "kind": "hypothesis",
+   "title": "A fan solid exists for every n = 8m",
+   "status": "open",
+   "date": "2026-12-22",
+   "concluded": "",
+   "path": "hypotheses/H-261222-05-fans-for-every-multiple-of-eight.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "I-261029-01",
    "kind": "idea",
    "title": "Maxwell-Cremona lifting criterion for genus g",
@@ -5334,6 +5346,18 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261222-05",
+   "kind": "idea",
+   "title": "Four bundles of planes with one fan of lines each, a rule for n = 8m faces",
+   "status": "open",
+   "date": "2026-12-22",
+   "concluded": "",
+   "path": "ideas/I-261222-05-fans.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -7621,8 +7645,33 @@ window.GRAPH = {
   },
   {
    "from": "E-261222-04",
+   "to": "H-261222-02",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261222-04",
    "to": "H-261222-04",
    "kind": "tests"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "H-261222-05",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "H-261222-05",
+   "kind": "produces"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "I-261222-05",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "I-261222-05",
+   "kind": "produces"
   },
   {
    "from": "FD2",
@@ -9165,6 +9214,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261222-05",
+   "to": "H-261222-05",
+   "kind": "origin"
+  },
+  {
    "from": "L:abs1996",
    "to": "E-261029-01",
    "kind": "origin"
@@ -9612,6 +9666,11 @@ window.GRAPH = {
   {
    "from": "W:lab_s1_16_genus21",
    "to": "I-261222-02",
+   "kind": "origin"
+  },
+  {
+   "from": "W:lab_s1_16_genus21",
+   "to": "I-261222-05",
    "kind": "origin"
   },
   {
