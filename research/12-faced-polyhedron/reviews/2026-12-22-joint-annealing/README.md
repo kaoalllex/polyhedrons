@@ -56,11 +56,14 @@ The control for the second command is 12 -> 11 faces: the same options with `C2 
 | `note-draft-11-faces.md`, `check_note.py` | draft note with exact tables; a check that reads only the note (78 altered copies with recomputed vertices were all rejected) |
 | `reviewer/` | the separate checker of the 11-face solid, written from `SPEC.md` alone, with its controls and transcripts; `16-faces/`: the same for the 16-face solid by another agent |
 | `to_fransys.py` | a witness in the format of the fransys-code checkers |
+| `planes56.py` | all closed surfaces in five and in six planes: no solid with 5 or 6 pairwise adjacent faces ([note](notes_five_six.md)) |
 
 Checked by another author's programs on 2026-12-22: `verify_faces.py` and `verify_triangles.py` of [fransys-code](https://github.com/fransys-code/math-computations/tree/main/face-neighborly-polyhedra)
 (commit `5ee1a2f`, read before the run, standard library only) accept the four files `witnesses/s1_11_genus8*.json` and
 `witnesses/s1_16_genus21*.json` with our counts. They reject two broken controls of that project and a copy of our 16-face file with
-two vertices of a face swapped. Their third program needs CGAL and was not run. This is not a human review.
+two vertices of a face swapped. Their CGAL program was not run. This is not a human review.
+`verify.py` of the same author accepts the four files too. It is kept in [`literature/fransys-eight-face-polyhedra/`](../../literature/fransys-eight-face-polyhedra/ATTRIBUTION.md) with
+1325 solids with 8 faces, and `verification/test_external_checker.py` compares it with our verifier in every run of `verify_all.py`.
 
 ## Solver tests on fixed planes (CaDiCaL; answers without proofs)
 

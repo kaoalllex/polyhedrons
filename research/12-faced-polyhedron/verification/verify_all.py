@@ -199,6 +199,8 @@ CHECKS = [
      lambda: s1_own('s1_11_genus8', (50, 75, 11))),
     ('witness: S1 with 16 pairwise adjacent faces, genus 21, --all-pairs and independent check from cells',
      lambda: s1_own('s1_16_genus21', (112, 168, 16))),
+    ('external checker (fransys-code): our S1 solids accepted, broken copies rejected; same verdicts on 8-face solids',
+     lambda: run(['test_external_checker.py'], HERE, lambda out: out.startswith('OK: ') and ', 0 different' in out)),
     ('controls: planted P1/P2 accepted at 4 and 5 runs per pair, rejected at 3 (E-261209-01)',
      planted_controls_s1_g11),
     ('negative control: --target S0 and S5 reject Roest-Vigh (doubled adjacencies; not maximal)', s0_rejects_roest_vigh),
