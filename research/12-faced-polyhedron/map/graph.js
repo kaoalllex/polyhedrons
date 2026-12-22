@@ -1942,6 +1942,19 @@ window.GRAPH = {
    "conclusion": ""
   },
   {
+   "id": "E-261222-04",
+   "kind": "experiment",
+   "title": "The rule behind 8, 12 and 16 faces, one corner at a time",
+   "status": "running",
+   "date": "2026-12-22",
+   "concluded": "",
+   "path": "experiments/E-261222-04-the-rule/README.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": "true",
+   "conclusion": ""
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
@@ -2657,6 +2670,18 @@ window.GRAPH = {
    "date": "2026-12-22",
    "concluded": "",
    "path": "hypotheses/H-261222-03-ten-faces.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261222-04",
+   "kind": "hypothesis",
+   "title": "Pairwise adjacent faces exist for infinitely many n",
+   "status": "open",
+   "date": "2026-12-22",
+   "concluded": "",
+   "path": "hypotheses/H-261222-04-infinitely-many-n.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -5273,6 +5298,42 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261222-02",
+   "kind": "idea",
+   "title": "One turn per pencil, a rule for n = 4K faces",
+   "status": "open",
+   "date": "2026-12-22",
+   "concluded": "",
+   "path": "ideas/I-261222-02-one-turn-per-pencil.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261222-03",
+   "kind": "idea",
+   "title": "A second invariant for n = 1, 2 (mod 4) with a half-turn",
+   "status": "open",
+   "date": "2026-12-22",
+   "concluded": "",
+   "path": "ideas/I-261222-03-second-parity-invariant.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261222-04",
+   "kind": "idea",
+   "title": "Describe the smallest solids as a union of few tetrahedra or wedges",
+   "status": "open",
+   "date": "2026-12-22",
+   "concluded": "",
+   "path": "ideas/I-261222-04-few-pieces.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -5520,6 +5581,18 @@ window.GRAPH = {
    "date": "",
    "concluded": "",
    "path": "literature/README.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "W:fransys_p1",
+   "kind": "witness",
+   "title": "Fransys P1: 12 faces, every two share an edge",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/external_s1_g11/P1.json",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -7547,6 +7620,11 @@ window.GRAPH = {
    "kind": "tests"
   },
   {
+   "from": "E-261222-04",
+   "to": "H-261222-04",
+   "kind": "tests"
+  },
+  {
    "from": "FD2",
    "to": "I-261101-18",
    "kind": "origin"
@@ -7719,6 +7797,16 @@ window.GRAPH = {
   {
    "from": "H-261222-03",
    "to": "E-261222-03",
+   "kind": "origin"
+  },
+  {
+   "from": "H-261222-03",
+   "to": "I-261222-03",
+   "kind": "origin"
+  },
+  {
+   "from": "H-261222-04",
+   "to": "E-261222-04",
    "kind": "origin"
   },
   {
@@ -9067,6 +9155,16 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261222-02",
+   "to": "E-261222-04",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261222-02",
+   "to": "H-261222-04",
+   "kind": "origin"
+  },
+  {
    "from": "L:abs1996",
    "to": "E-261029-01",
    "kind": "origin"
@@ -9452,6 +9550,21 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "W:fransys_p1",
+   "to": "E-261222-04",
+   "kind": "origin"
+  },
+  {
+   "from": "W:fransys_p1",
+   "to": "I-261222-02",
+   "kind": "origin"
+  },
+  {
+   "from": "W:fransys_p1",
+   "to": "I-261222-04",
+   "kind": "origin"
+  },
+  {
    "from": "W:lab_s1_11_genus8",
    "to": "E-261222-03",
    "kind": "origin"
@@ -9467,8 +9580,18 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "W:lab_s1_11_genus8",
+   "to": "I-261222-04",
+   "kind": "origin"
+  },
+  {
    "from": "W:lab_s1_16_genus21",
    "to": "E-261222-02",
+   "kind": "origin"
+  },
+  {
+   "from": "W:lab_s1_16_genus21",
+   "to": "E-261222-04",
    "kind": "origin"
   },
   {
@@ -9478,7 +9601,17 @@ window.GRAPH = {
   },
   {
    "from": "W:lab_s1_16_genus21",
+   "to": "H-261222-04",
+   "kind": "origin"
+  },
+  {
+   "from": "W:lab_s1_16_genus21",
    "to": "I-261222-01",
+   "kind": "origin"
+  },
+  {
+   "from": "W:lab_s1_16_genus21",
+   "to": "I-261222-02",
    "kind": "origin"
   },
   {
@@ -9889,6 +10022,21 @@ window.GRAPH = {
   {
    "from": "owner",
    "to": "I-261222-01",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "I-261222-02",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "I-261222-03",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "I-261222-04",
    "kind": "origin"
   }
  ],
