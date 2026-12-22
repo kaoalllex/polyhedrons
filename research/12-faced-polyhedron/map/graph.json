@@ -1929,6 +1929,19 @@
    "conclusion": ""
   },
   {
+   "id": "E-261222-03",
+   "kind": "experiment",
+   "title": "9, 10 and 11 pairwise adjacent faces with a half-turn, one night of joint annealing",
+   "status": "planned",
+   "date": "2026-12-22",
+   "concluded": "",
+   "path": "experiments/E-261222-03-nine-to-eleven-faces/README.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": "true",
+   "conclusion": ""
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
@@ -2632,6 +2645,18 @@
    "date": "2026-12-22",
    "concluded": "",
    "path": "hypotheses/H-261222-02-second-sixteen-face-family.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261222-03",
+   "kind": "hypothesis",
+   "title": "A closed polyhedron with 10 pairwise adjacent faces exists",
+   "status": "open",
+   "date": "2026-12-22",
+   "concluded": "",
+   "path": "hypotheses/H-261222-03-ten-faces.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -7512,6 +7537,16 @@
    "kind": "tests"
   },
   {
+   "from": "E-261222-03",
+   "to": "H-261123-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261222-03",
+   "to": "H-261222-03",
+   "kind": "tests"
+  },
+  {
    "from": "FD2",
    "to": "I-261101-18",
    "kind": "origin"
@@ -7667,6 +7702,11 @@
    "kind": "origin"
   },
   {
+   "from": "H-261123-01",
+   "to": "E-261222-03",
+   "kind": "origin"
+  },
+  {
    "from": "H-261222-01",
    "to": "E-261222-02",
    "kind": "origin"
@@ -7674,6 +7714,11 @@
   {
    "from": "H-261222-02",
    "to": "E-261222-02",
+   "kind": "origin"
+  },
+  {
+   "from": "H-261222-03",
+   "to": "E-261222-03",
    "kind": "origin"
   },
   {
@@ -9408,6 +9453,16 @@
   },
   {
    "from": "W:lab_s1_11_genus8",
+   "to": "E-261222-03",
+   "kind": "origin"
+  },
+  {
+   "from": "W:lab_s1_11_genus8",
+   "to": "H-261222-03",
+   "kind": "origin"
+  },
+  {
+   "from": "W:lab_s1_11_genus8",
    "to": "I-261222-01",
    "kind": "origin"
   },
@@ -9444,6 +9499,11 @@
   {
    "from": "owner",
    "to": "E-261112-02",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "E-261222-03",
    "kind": "origin"
   },
   {
@@ -9569,6 +9629,11 @@
   {
    "from": "owner",
    "to": "H-261202-01",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "H-261222-03",
    "kind": "origin"
   },
   {

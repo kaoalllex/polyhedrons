@@ -1,0 +1,97 @@
+{
+ "unit_seconds": 2400,
+ "blocks": 12,
+ "lanes": [
+  {
+   "faces": 9,
+   "share": 2,
+   "group": "C2",
+   "orbits": "g,g,g,g,i",
+   "variants": [
+    {
+     "name": "plain",
+     "sched": [
+      ".5",
+      ".4",
+      "1000000"
+     ],
+     "env": {
+      "T2A": ".35",
+      "T2B": ".48",
+      "ZM": ".15"
+     }
+    },
+    {
+     "name": "even pair",
+     "sched": [
+      ".5",
+      ".4",
+      "1000000"
+     ],
+     "env": {
+      "T2A": ".35",
+      "T2B": ".48",
+      "ZM": ".15",
+      "NEED": "0-1:2"
+     }
+    }
+   ]
+  },
+  {
+   "faces": 10,
+   "share": 5,
+   "group": "C2",
+   "orbits": "g,g,g,g,g",
+   "variants": [
+    {
+     "name": "plain",
+     "sched": [
+      ".5",
+      ".4",
+      "1000000"
+     ],
+     "env": {
+      "T2A": ".35",
+      "T2B": ".48",
+      "ZM": ".15"
+     }
+    },
+    {
+     "name": "even pair",
+     "sched": [
+      ".5",
+      ".4",
+      "1000000"
+     ],
+     "env": {
+      "T2A": ".35",
+      "T2B": ".48",
+      "ZM": ".15",
+      "NEED": "0-1:2"
+     }
+    }
+   ]
+  },
+  {
+   "faces": 11,
+   "share": 3,
+   "group": "C2",
+   "orbits": "g,g,g,g,g,i",
+   "variants": [
+    {
+     "name": "plain",
+     "sched": [
+      ".5",
+      ".4",
+      "1000000"
+     ],
+     "env": {
+      "T2A": ".35",
+      "T2B": ".48",
+      "ZM": ".15"
+     }
+    }
+   ]
+  }
+ ]
+}
