@@ -36,11 +36,13 @@ near-misses: [`2026-12-22-joint-annealing/`](2026-12-22-joint-annealing/) (run t
 
 | Class | Steps | Hits | Best |
 |---|---|---|---|
-| C2, 11 faces, seed 501 | 4.4e9 | 0 | one missing pair orbit; seed 604 later gave the candidate |
-| D2, 16 faces | 1.06e10 | 0 | one missing pair orbit |
-| D2, 16 faces, near the two-pencil limit | 2.4e9 | 0 | one missing pair orbit in 16 runs, some of them restarts (1 run in the row above) |
-| C2, 12 faces | 1.7e9 | 0 | one missing pair orbit |
-| D3, 15 faces | 1.2e9 | 0 | one face orbit split |
+| C2, 11 faces | 1.36e10 (two seeds) | 1 | the candidate, found once, by a restart from the pool |
+| D2, 16 faces, random starts only | 1.06e10 | 0 | one missing pair orbit in 1 run |
+| D2, 16 faces, with restarts | 6.3e9 | 0 | one missing pair orbit in 8 runs |
+| D2, 16 faces, near the two-pencil limit | 2.4e9 | 0 | one missing pair orbit in 16 runs, with restarts: about 5 times the rate of the row above |
+| C2, 12 faces | 7.9e9 | 0 | one missing pair orbit |
+| D3, 15 faces | 7.6e9 | 0 | one face orbit split |
+| S4, 16 faces | 3.2e9 | 0 | one face orbit split |
 | T, 24 faces | 1.2e9 | 0 | energy 3.2 |
 | 116 classes with forced multiple points | 40 s each | 0 | see `deg.log` |
 
@@ -69,6 +71,4 @@ near-misses: [`2026-12-22-joint-annealing/`](2026-12-22-joint-annealing/) (run t
 
 ## Not done in this draft
 
-Scored table, credences, new idea files, the full reading of `ROADMAP.md` and of the 12-10 and 12-12 finals. One run
-was still going when this was written and is not counted above, except for the 11-face candidate it produced: a second
-batch on 11, 12, 15 and 16 faces.
+Scored table, credences, new idea files, the full reading of `ROADMAP.md` and of the 12-10 and 12-12 finals.
