@@ -9,7 +9,7 @@ Tools, logs and objects: [`2026-12-22-joint-annealing/`](2026-12-22-joint-anneal
 1. **Result: two new closed polyhedra in which every two faces share an edge, with 11 faces (genus 8) and with 16 faces (genus 21)**, both EXACT
    ([data and scope](../witnesses/README.md)). The searched literature has such solids for 4, 7, 8 and 12 faces only.
 2. Both are S1 objects: some pairs share several edges. Neither solves the strict 12-face problem.
-3. Programs that share no code accept them. No human has reviewed them. Novelty rests on searches that found nothing.
+3. Three programs that share no code accept each of them. No human has reviewed them. Novelty rests on searches that found nothing.
 4. Verdict: change the target. The present one (12 faces, genus at most 10) has 231 of 236 cases UNSAT-SOLVER. The strict problem
    is now claimed impossible by a third party (arXiv:2612.22739v1, CLAIMED).
 5. Proposed goal, the **spectrum problem**: for which n does a closed polyhedron with n pairwise adjacent faces exist, genus free?
@@ -66,7 +66,7 @@ all cells anew: 150 eight-face, 3 eleven-face and 8 twelve-face solids. All cell
 sets of nine planes and 10,591 of ten. No new solid in any test; the controls at 8 and 11 planes are SAT ([counts](2026-12-22-joint-annealing/logs/solver_tests.log)).
 
 **The 16-face solid.** One hit in 2.8 core-hours (seed 1402): three half-turn symmetries, V = 112, E = 168; 102 of the 120 pairs share one edge. Small
-integers (up to 35) carry it, but it has thin places: shortest edge 6e-4 of the diameter, two vertices 2e-4 apart. The search was kept near a limit where half of the
+integers (up to 35) carry it, but it has thin places: shortest edge 6e-4 of the diameter, vertex to another face 8e-6. The search was kept near a limit where half of the
 planes pass almost through one line and half through another. Earlier near-limit runs at 16 faces used wrongly scaled rotation moves, so their
 misses count for little. Its structure is not yet understood ([notes](2026-12-22-joint-annealing/two-pencils/NOTES.md)).
 

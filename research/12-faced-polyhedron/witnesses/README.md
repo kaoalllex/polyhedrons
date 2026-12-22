@@ -41,8 +41,8 @@ were then moved with the map unchanged, rounded to integers of size at most 35 a
 * Counts: V=112, E=168, F=16, chi=-40, genus 21. Face sizes: 20 (four faces), 21 (eight), 22 (four). Three half-turns map the solid to itself.
 * The file holds the planes, the coherently oriented links and the 292 cells of the arrangement that form the solid.
 * Exact checks as for the 11-face solid, both in `verify_all.py`, so the label is EXACT. The planes as found pass at six rounding scales from
-  1e-6 to 1e-15. No human has reviewed it.
-* It has thin places: shortest edge 6.3e-4 of the diameter, two vertices 2.1e-4 apart. Three of the four plane orbits are nearly parallel.
+  1e-6 to 1e-15. A third checker, written by a separate AI agent, accepted the raw hit and this file. No human has reviewed it.
+* It has thin places: shortest edge 6.3e-4 of the diameter, vertex to another face 8.0e-6. Three of the four plane orbits are nearly parallel.
 * Scope: an S1 object, not S0, S5 or S6. Novelty rests on searches that found nothing, not on a proof.
 
 ## S6 (10,2): provenance and scope
