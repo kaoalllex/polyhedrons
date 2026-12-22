@@ -1,6 +1,7 @@
 # Strategy review 2026-12-22 (draft for the owner, step 1 of the cycle)
 
 Labels follow `SPEC.md` §5. Misses of the random search are NUMERICAL evidence, never exclusions. UNSAT-SOLVER is planning only.
+"Exact check" means exact arithmetic by a script of this session that `verify_all.py` does not repeat, so it is below the label EXACT.
 Tools, logs and objects: [`2026-12-22-joint-annealing/`](2026-12-22-joint-annealing/) (run the scripts from that folder).
 
 ## Owner digest
@@ -13,9 +14,10 @@ Tools, logs and objects: [`2026-12-22-joint-annealing/`](2026-12-22-joint-anneal
    is now claimed impossible by a third party (arXiv:2612.22739v1, CLAIMED).
 5. Proposed goal, the **spectrum problem**: for which n does a closed polyhedron with n pairwise adjacent faces exist, genus free?
 6. How: a search that changes the planes and the solid together and needs no map. It finds all five older solids from random starts.
-7. What failed tonight: 9, 10, 15 and 16 faces. Best near-misses (EXACT, embedded): 9 faces
-   with 35 of 36 pairs, 10 with 44 of 45, 16 with 116 of 120.
-8. Decisions needed: (O1) the new target, (O2) who reviews the 11-face solid and where it is published, (O3) nights for items 2 and 3.
+7. What failed tonight: 9, 10, 15 and 16 faces. Best near-misses (embedded, exact check): 9 faces with
+   35 of 36 pairs, 10 with 44 of 45, 16 with 116 of 120.
+8. Decisions needed: (O1) the new target; (O2) publication: merging this branch puts the solid on the public site with a date, a note and a
+   human reviewer would follow; (O3) nights for items 2 and 3.
 9. First item: the publication package of the 11-face solid. Others search the same question, so an early decision matters.
 
 ## Why the last plans gave nothing
@@ -54,17 +56,17 @@ pairs, extra face components, holes and bad vertices. Zero is a valid solid.
 | 10, 12 and 13, C3; 12, S4 and D3; 16 and 24, T | 2e8 to 2e9 each | 0 | one orbit, 12 faces |
 | 116 classes with forced multiple points | 40 s each | 0 | `deg.log` |
 
-**The 11-face family** (EXACT). On the raw planes 16 solids of 10 types exist: one smallest solid plus any choice of four independent edge flips.
+**The 11-face family** (exact check). On the raw planes 16 solids of 10 types exist: one smallest solid plus any choice of four independent edge flips.
 All three random hits (seeds 604, 1101, 801) fall into these types, so only one family has been seen.
 
 **Growing a solid by one face failed** (UNSAT-SOLVER at each tested position, all other cells kept). Splitting a face plane in two: about 110,000
 positions on 16 eleven-face solids and 193,000 on 16 twelve-face solids. Adding a plane to an 11-face solid: 138,000 positions.
 The planes of 109 ten-face and 71 eleven-face near-misses carry no complete solid either, with all cells free.
 
-**12 faces.** The same flips turn P2 into P1. They give seven types on one arrangement, five of them not in our ledgers (EXACT). All have genus 11.
+**12 faces.** The same flips turn P2 into P1. They give seven types on one arrangement, five of them not in our ledgers (exact check). All have genus 11.
 In a limit where half of the planes pass nearly through one line and half through another, a run hits about every 0.2 s (NUMERICAL).
 
-**Side result for S0.** S4-symmetric search gives embedded solids with 12 faces, genus 6 and 62 of 66 pairs (EXACT). Our best partial object
+**Side result for S0.** S4-symmetric search gives embedded solids with 12 faces, genus 6 and 62 of 66 pairs (exact check). Our best partial object
 before was genus 3 with 48 pairs. They are not S0 objects: four pairs are missing and others share several edges.
 
 **Patterns.**
@@ -74,14 +76,15 @@ before was genus 3 with 48 pairs. They are not S0 objects: four pairs are missin
 * This is no exclusion: 73 of 109 ten-face near-misses satisfy the parity rule and miss another pair.
 * If the rate per step fell evenly with n (half-turn: from 8 to 11 faces, D2: from 8 to 12), tonight's steps would have given about 800 hits at
   9 faces, 30 at 10 and 40 at 16. There were none (NUMERICAL, a rough rule). So 16 is also harder than the trend, not only 9 and 10.
+* The genus follows the axis: g = c/2 - 1 (mod 2) for a half-turn axis that crosses the surface c times (PROVED-1, all 144 tested objects agree).
 * D2 solids have the centre inside or outside. All checked 12-face solids are outside and need an even multiplicity on every axis. The good
-  16-face near-misses have odd ones only (EXACT, `sw.py`).
+  16-face near-misses have odd ones only (exact check, `sw.py`).
 
 ## Proposed week plan
 
 | # | Item | Kill rule | Next if it works | Budget | Model |
 |---|---|---|---|---|---|
-| 1 | **E-261222-01, the 11-face solid as a short note**: planes, face cycles, figure, a check a reader can do by hand, fresh novelty search | a failed check, or an earlier publication | the owner chooses the reviewer and the place | 2 sessions | Opus high / Codex gpt-6-astra high |
+| 1 | **E-261222-01, the 11-face solid as a short note**: planes, 50 vertices (denominators at most 145), face cycles, figure, a check a reader can do by hand, fresh novelty search | a failed check, or an earlier publication | the owner chooses the reviewer and the place | 2 sessions | Opus high / Codex gpt-6-astra high |
 | 2 | **E-261222-02, 10 and 9 faces**, half-turn, two of ten processes on 11 faces as the live control | control below 2 hits: run invalid. No target hit after one night each: park with the measured bound | `candidate-check`, then flips and polishing | 2 nights | Sonnet medium (SAT or hit: high) / Codex gpt-6.1-sol medium |
 | 3 | **E-261222-03, 16 faces (D2, centre inside and outside; S4), 15 faces (D3)**, 12 faces as the live control | no hit after two nights: park | `candidate-check`, then 19 and 20 | 2 nights | Sonnet medium (hit: high) / Codex gpt-6.1-sol medium |
 | 4 | **E-261222-04, the rule behind 11 and 12**: describe both families by hand, find the step to 15 or 16 | no rule after two sessions | build the next solid directly | 2 sessions | Opus high / Codex gpt-6-astra high |
@@ -133,12 +136,10 @@ Tried on 16 faces tonight: five patterns with even multiplicities (centre inside
 | 12 faces, genus at most 10 | - | 0.10 | every 12-face hit has genus 11 |
 
 ## For the lead
-
-* Five open cases (P1 245, 247; P2 241, 245, 247): pause, they serve the old target. The parking condition (224 of 224) was not met: no retry.
-* Reserve A stays parked.
+* Five open cases (P1 245, 247; P2 241, 245, 247): pause, they serve the old target. The parking condition (224 of 224) was not met: no
+  retry. Reserve A stays parked.
 
 ## Audit
-
 * The last four 12-face experiments used 0.50 core-hours in total and 844 lines of review text (`strategy-review-2026-12-09*` to `-12b*`).
 * The first engine of this session rejected some valid moves. All of its zero-hit runs were repeated with the corrected one.
 * Runs of up to 48 min exceeded the 10 min of this skill, and files outside `reviews/` changed (witness, `verify_all.py`, site block).

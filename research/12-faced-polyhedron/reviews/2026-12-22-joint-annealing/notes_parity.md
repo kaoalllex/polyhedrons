@@ -24,7 +24,16 @@ exactly when O lies inside S.
 Proof.  The four planes of an orbit meet the axis a in two opposite points, two planes in each.  By Lemma 3 the axis crosses S there exactly
 when m(j, a) is odd.  So the half-axis from infinity to O crosses S exactly q(a) times, and O is inside exactly when q(a) is odd.
 
-Data (EXACT, `sw.py` on hits and near-misses).  m(j, .) per orbit, up to the order of the orbits and the axes:
+Lemma 5 (genus and axis crossings).  (a) If S is invariant under a half-turn whose axis crosses S in c points, then g = c/2 - 1 (mod 2).
+(b) Under the assumptions of Lemma 4, g = q(x) + q(y) + q(z) + 1 (mod 4).
+Proof.  Rotations that preserve the solid preserve the orientation of S, so the quotient surface is closed, connected and orientable, of genus h.
+The fixed points of a rotation on S are the points where its axis crosses S.  Riemann-Hurwitz: (a) 2 - 2g = 2(2 - 2h) - c, so g = c/2 - 1 + 2h.
+(b) The 2q(a) crossings on the axis a have stabilizers of order 2, so 2 - 2g = 4(2 - 2h) - 2(q(x) + q(y) + q(z)) and g = q(x) + q(y) + q(z) - 3 + 4h.
+By Lemma 3, c is the number of swapped pairs with an odd number of common edges, plus one if a face is perpendicular to the axis.
+Check (`gpar.py`): all 144 solids and near-misses tested with 7, 8, 10, 11, 12 and 16 faces obey the relations.  Ten faces with one even swapped pair
+have c = 4, so their genus is odd; the near-misses have genus 5 and 7.
+
+Data (exact arithmetic by `sw.py` and `par10.py` on hits and near-misses; not part of `verify_all.py`).  m(j, .) per orbit, up to the order of the orbits and the axes:
 * 8 faces, 20 of 20 solids: (1,1,1), (1,1,1); O outside.
 * 12 faces, 30 of 30 solids: (4,2,1), (1,1,2), (1,1,1); O outside, so every axis needs an orbit with an even number.
 * 16 faces, 12 near-misses with 116 of 120 pairs: only odd numbers, (1,1,1) or (1,1,3); O outside.
