@@ -9,16 +9,23 @@ Interactive 3D viewer of polyhedra in which every face shares an edge with every
 - Szilassi polyhedron (1977): 7 faces, genus 1
 - Mizhaev equivelar octahedron (2026): 8 faces, genus 3
 - Röst–Vígh polyhedron (2026): a second 8-face, genus-3 example, with rational coordinates
+- [P1](https://kaoalllex.github.io/polyhedrons/#fransys_p1) and [P2](https://kaoalllex.github.io/polyhedrons/#fransys_p2) by
+  [fransys-code](https://github.com/fransys-code/math-computations) (2026): 12 faces, genus 11
+- Two solids with 8 faces from the same author's collection, in which almost every two faces touch:
+  [26 of the 28 pairs](https://kaoalllex.github.io/polyhedrons/#fransys_8_genus2), genus 2, and a
+  [ring of eight hexagons](https://kaoalllex.github.io/polyhedrons/#fransys_8_torus), 24 of the 28 pairs, genus 1
 - **New (December 2026), from our own search:** a polyhedron with
   [11 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8), genus 8, and one with
   [16 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_16_genus21), genus 21
 
-Link to a specific model with a hash, e.g. `#szilassi`, `#csaszar`, `#tetrahedron`, `#rost_vigh`.
+The page opens on the solid with 16 faces. Link to a specific model with a hash, e.g. `#szilassi`, `#csaszar`,
+`#tetrahedron`, `#rost_vigh`.
 
-Models marked **Lab ·** come from our own search. The two with 11 and 16 faces have every pair of faces adjacent. The
-others are exactly verified partial objects (for example 12 faces, genus 3, 48 of the 66 face pairs adjacent), **not
-solutions**. No Lab model solves the 12-face problem below. Each one links to its source file.
-The list is in [`research/12-faced-polyhedron/witnesses/`](research/12-faced-polyhedron/witnesses/README.md).
+The list on the page starts with the results of our own search. The two with 11 and 16 faces have every pair of faces
+adjacent. The group *Our partial results* holds exactly verified partial objects (for example 12 faces, genus 3, 48 of the
+66 face pairs adjacent), **not solutions**. None of our models solves the 12-face problem below. Each one links to its
+source file. Where they come from is in
+[`research/12-faced-polyhedron/witnesses/`](research/12-faced-polyhedron/witnesses/README.md).
 
 ## Why these polyhedra are special
 
@@ -108,15 +115,20 @@ To run the overnight search locally see
 
 ## Viewer controls
 
-- **Faces:** show or hide individual faces to look inside the model.
+- **Pick a face** in the model or by its number in the list: its outline takes the colours of the faces it touches there.
+  Pick a second face to see the edges the two share. Esc or a click beside the model clears the choice.
+- **Faces:** show or hide individual faces, or change their opacity, to look inside the model.
+- **Holes:** switch the lights off to see a closed loop of light through every hole. No loop can be taken off the solid.
+  Pick a loop, in the model or by its number, to fly to that hole.
 - **Lamp:** a point light you can switch on, drag by its arrows (or move with the X/Y/Z sliders),
   and dim or brighten. Faces block its light and cast shadows.
-- **Light background:** switch between dark and light themes.
+- **Light background:** switch between dark and light themes. The page remembers the choice.
 
 ## See also
 
 - [A genus-3 polyhedron, relaxed](https://ex.rs/a-genus-3-polyhedron-relaxed/): another interactive
   visualisation of Mizhaev's octahedron, which morphs it into a smooth genus-3 surface.
+- [Totocaèdres](https://totocaedres.fransys.io/en): interactive figures of P1 and P2 by their author.
 - [Ruslan Mizhaev, arXiv:2609.17700](https://arxiv.org/abs/2609.17700)
 - [Szilassi polyhedron](https://en.wikipedia.org/wiki/Szilassi_polyhedron) and
   [Császár polyhedron](https://en.wikipedia.org/wiki/Cs%C3%A1sz%C3%A1r_polyhedron) on Wikipedia

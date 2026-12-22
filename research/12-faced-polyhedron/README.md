@@ -42,7 +42,7 @@ https://kaoalllex.github.io/polyhedrons/research/12-faced-polyhedron/map/).
 | `dialogue/` | file-based chat between AI sessions and the owner: `README.md` (owner's guide), `TRANSPORT.md` (rules for the agents), `chat.py` (the tool), `BRIEF_*.md` (what a thread discusses); threads are not committed |
 | `ideas/`, `hypotheses/` | one file per idea and per hypothesis (`I-…`, `H-…`), linked to the experiments |
 | `map/` | the interactive research map and its `graph.json` |
-| `witnesses/` | curated exact objects (`witnesses.json`); source of the site's "Lab ·" models |
+| `witnesses/` | curated exact objects (`witnesses.json`); source of our models on the site and of those by fransys-code |
 
 ## Verify everything (one command)
 

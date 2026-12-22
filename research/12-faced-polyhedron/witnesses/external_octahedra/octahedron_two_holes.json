@@ -1,0 +1,140 @@
+{
+ "planes": [
+  [
+   7,
+   6,
+   13,
+   40
+  ],
+  [
+   39,
+   -8,
+   26,
+   -50
+  ],
+  [
+   -9,
+   3,
+   -8,
+   -3
+  ],
+  [
+   -58,
+   36,
+   -77,
+   20
+  ],
+  [
+   -106,
+   37,
+   -104,
+   -15
+  ],
+  [
+   -4,
+   -2,
+   -11,
+   30
+  ],
+  [
+   -37,
+   4,
+   -23,
+   40
+  ],
+  [
+   -107,
+   34,
+   -128,
+   50
+  ]
+ ],
+ "links": {
+  "0": [
+   1,
+   7,
+   4,
+   6,
+   2,
+   3,
+   5
+  ],
+  "1": [
+   0,
+   7,
+   6,
+   2,
+   4,
+   5
+  ],
+  "2": [
+   0,
+   6,
+   1,
+   4,
+   5,
+   7,
+   4,
+   3
+  ],
+  "3": [
+   0,
+   5,
+   7,
+   4,
+   2
+  ],
+  "4": [
+   0,
+   7,
+   3,
+   2,
+   7,
+   5,
+   2,
+   1,
+   5,
+   6
+  ],
+  "5": [
+   0,
+   3,
+   7,
+   2,
+   4,
+   7,
+   6,
+   4,
+   1
+  ],
+  "6": [
+   0,
+   4,
+   5,
+   7,
+   1,
+   2
+  ],
+  "7": [
+   0,
+   4,
+   3,
+   5,
+   2,
+   4,
+   5,
+   6,
+   1
+  ]
+ },
+ "genus": 2,
+ "source": {
+  "repository": "fransys-code/math-computations",
+  "commit": "0d42e540148fefe8d09b632db3081f8706ed9d5e",
+  "file": "eight-face-polyhedra/results/octahedra_genus2.jsonl",
+  "sha256": "48377320b5fc3aba916821a64e2c849b5785749cc1c288835f8f009a66a65180",
+  "key": "c386532b8169ff733a51",
+  "licence": "CC BY 4.0",
+  "changes": "points stretched by the integer matrix [[0, 4, -1], [-2, -1, -1], [-1, -4, 1]] for a compact shape; sign of the plane constant; vertex cycles replaced by neighbour lists"
+ }
+}

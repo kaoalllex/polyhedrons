@@ -5527,7 +5527,7 @@ window.GRAPH = {
   {
    "id": "W:lab_s1_11_genus8",
    "kind": "witness",
-   "title": "Lab · 11 pairwise adjacent faces, genus 8",
+   "title": "11 faces, every two share an edge",
    "status": "",
    "date": "",
    "concluded": "",
@@ -5539,7 +5539,7 @@ window.GRAPH = {
   {
    "id": "W:lab_s1_16_genus21",
    "kind": "witness",
-   "title": "Lab · 16 pairwise adjacent faces, genus 21",
+   "title": "16 faces, every two share an edge",
    "status": "",
    "date": "",
    "concluded": "",
@@ -5551,7 +5551,7 @@ window.GRAPH = {
   {
    "id": "W:lab_solid_genus3",
    "kind": "witness",
-   "title": "Lab · 12 faces, genus 3 (solid-first)",
+   "title": "12 faces, 48 of 66 pairs adjacent, another type",
    "status": "",
    "date": "",
    "concluded": "",
@@ -5563,7 +5563,7 @@ window.GRAPH = {
   {
    "id": "W:lab_type0_genus3",
    "kind": "witness",
-   "title": "Lab · 12 faces, genus 3 (type 0)",
+   "title": "12 faces, 48 of 66 pairs adjacent",
    "status": "",
    "date": "",
    "concluded": "",
