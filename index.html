@@ -79,6 +79,7 @@
   .face input { appearance: none; flex: none; border: 2px solid var(--face); border-radius: 4px; cursor: pointer; }
   .face input:checked { background: var(--face); }
   .face button { flex: 1; justify-content: space-between; padding: 4px 7px 4px 3px; border: 0; background: none; }
+  .face i { flex: none; width: 15px; height: 15px; border: 3px solid var(--face); border-radius: 50%; }
   .face small { color: var(--muted); font-size: 12px; }
   details > summary { padding: 3px 0; font-weight: 650; cursor: pointer; }
   details[open] > summary { margin-bottom: 6px; }
@@ -100,6 +101,7 @@
     #panel { top: auto; right: calc(8px + env(safe-area-inset-right)); bottom: calc(8px + env(safe-area-inset-bottom)); left: calc(8px + env(safe-area-inset-left)); width: auto; max-height: 62dvh; }
     #panel-toggle svg { transform: rotate(180deg); }
     #panel-toggle[aria-expanded="false"] svg { transform: none; }
+    #toolbar { flex-direction: column; }
     #toolbar button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   }
   @media (pointer: coarse) {
@@ -124,6 +126,7 @@
 
 <div id="toolbar">
   <button id="rotate-toggle" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.6 3.8M12 1v3.2H8.8"/></svg><span>Rotate</span></button>
+  <button id="holes-toggle" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v4.2M8 10.3v4.2M8 5.7c3.4 0 6 1 6 2.3s-2.6 2.3-6 2.3S2 9.3 2 8s2.6-2.3 6-2.3"/></svg><span>Holes</span></button>
   <button id="reset-view" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span>Reset view</span></button>
 </div>
 
@@ -148,7 +151,12 @@
       <p id="model-text"></p>
       <p id="adjacency"></p>
     </section>
-    <section>
+    <section id="holes" hidden>
+      <h3>Holes</h3>
+      <p class="muted">A closed loop of light runs through each hole and cannot be taken off the solid. Set the face opacity to 0 to see only the loops and the edges.</p>
+      <div id="hole-list" class="face-list"></div>
+    </section>
+    <section id="faces">
       <div class="row"><h3>Faces</h3><label class="row">Show all <input id="faces-all" type="checkbox" checked></label></div>
       <p id="face-hint" class="muted"></p>
       <div id="face-list" class="face-list"></div>
@@ -188,7 +196,7 @@
   <h2 id="about-title">Can every face touch every other face?</h2>
   <p>In most solids a face meets only a few others: the top of a cube never meets its bottom. In the solids here, every two faces share an edge. With more than four faces this is possible only if the solid has holes, like a ring.</p>
   <p>Such solids are known with 4, 7, 8, 11, 12 and 16 faces. The ones with 11 and 16 faces were found in this project in December 2026. Which other numbers are possible is an open question.</p>
-  <p class="muted">Drag to turn the model and scroll or pinch to zoom. Move it with the right mouse button or with two fingers. Pick a face to see which faces it touches.</p>
+  <p class="muted">Drag to turn the model and scroll or pinch to zoom. Move it with the right mouse button or with two fingers. Pick a face to see which faces it touches. The Holes button switches the lights off and draws a loop of light through every hole.</p>
   <form method="dialog">
     <span><a href="https://github.com/kaoalllex/polyhedrons#why-these-polyhedra-are-special" target="_blank" rel="noopener">Read more</a> · <a href="research/12-faced-polyhedron/map/" target="_blank" rel="noopener">Research map</a></span>
     <button>Close</button>
@@ -330,6 +338,7 @@ const EPSILON = RADIUS * 1e-6;
 const HOME_DIRECTION = [.25, .22, 1];
 const PICK = matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click';
 const narrow = matchMedia('(max-width: 760px)');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
 
 const $ = id => document.getElementById(id);
 const canvas = $('scene');
@@ -338,6 +347,9 @@ const pairKey = (a, b) => a < b ? `${a}:${b}` : `${b}:${a}`;
 let solid = null;
 let picked = []; // no face, one face, or the two faces that are compared
 let shown = []; // for every face: is it drawn?
+let lightsOff = false; // the view that shows the holes
+let loops = null; // a closed path through every hole, found when the lights go off
+let hole; // the picked loop
 let rotating = false;
 let atHome = true; // The camera has not been moved, so the view follows the window size.
 let needsRender = true;
@@ -356,8 +368,9 @@ orbit.minDistance = RADIUS * .1;
 orbit.maxDistance = RADIUS * 25;
 
 // The main light moves with the camera: faces look the same from every side.
-scene.add(camera, new THREE.AmbientLight(0xffffff, 2));
-const headlight = new THREE.DirectionalLight(0xffffff, 2);
+const ambient = new THREE.AmbientLight();
+scene.add(camera, ambient);
+const headlight = new THREE.DirectionalLight();
 headlight.position.set(-.5, .8, 1);
 camera.add(headlight, headlight.target);
 
@@ -373,6 +386,33 @@ const sharedLines = new LineSegments2(new LineSegmentsGeometry(), new LineMateri
 sharedLines.renderOrder = 1;
 const vertexLabels = new THREE.Group();
 modelGroup.add(faceMesh, edgeLines, sharedLines, vertexLabels);
+
+// The loops through the holes glow like neon tubes, and show as thin lines where a face hides them. The glow is much wider
+// than its line, so every pixel of it asks the depth of the faces whether the middle of the line is hidden. The brighter of
+// two overlapping parts wins, otherwise every joint of a loop would stand out.
+const depthMesh = new THREE.Mesh(faceMesh.geometry, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
+const faceDepth = new THREE.WebGLRenderTarget(1, 1, { depthTexture: new THREE.DepthTexture(1, 1) });
+const neon = new LineMaterial({
+  linewidth: 30, vertexColors: true, transparent: true, depthTest: false, depthWrite: false,
+  blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor
+});
+neon.uniforms.faceDepth = { value: faceDepth.depthTexture };
+neon.vertexShader = neon.vertexShader.replace('void main() {', 'varying vec4 vMiddle; void main() {')
+  .replace('gl_Position = clip;', 'gl_Position = clip; vMiddle = position.y < .5 ? clipStart : clipEnd;');
+neon.fragmentShader = neon.fragmentShader.replace('void main() {', 'varying vec4 vMiddle; uniform sampler2D faceDepth; void main() {')
+  .replace('gl_FragColor = vec4( diffuseColor.rgb, alpha );', `
+    vec3 middle = vMiddle.xyz / vMiddle.w * .5 + .5, tone = diffuseColor.rgb;
+    float off = min( length( vec2( vUv.x, max( abs( vUv.y ) - 1., 0. ) ) ), 1. );
+    if ( texture2D( faceDepth, middle.xy ).x < middle.z ) tone *= .6 * smoothstep( .09, .05, off );
+    else tone = tone * .5 * pow( 1. - off, 3.5 ) + mix( tone, vec3( max( tone.r, max( tone.g, tone.b ) ) ), .6 ) * smoothstep( .16, .06, off );
+    gl_FragColor = vec4( tone, 1. );`);
+const loopLines = new LineSegments2(new LineSegmentsGeometry(), neon), sparks = new LineSegments2(new LineSegmentsGeometry(), neon);
+loopLines.renderOrder = sparks.renderOrder = 3;
+sparks.frustumCulled = false;
+const sparkLight = new THREE.PointLight(0xffffff, 1, 0, 1);
+const loopGroup = new THREE.Group();
+loopGroup.add(loopLines, sparks, sparkLight);
+modelGroup.add(loopGroup);
 
 /* Geometry */
 
@@ -431,6 +471,11 @@ function triangulate(points, { normal }) {
   return { triangles: triangles.map(t => t.map(i => points[i])), exact: Math.abs(area - expected) <= expected * 1e-6 };
 }
 
+const middleOf = points => points.reduce((sum, p) => sum.add(p), new THREE.Vector3()).divideScalar(points.length);
+
+// The side of every plane on which a point lies: 1, -1, or 0 on the plane itself.
+const sidesOf = (point, planes) => planes.map(plane => { const h = plane.distanceToPoint(point); return Math.abs(h) < EPSILON ? 0 : Math.sign(h); });
+
 function cutByPlane(points, plane) {
   const heights = points.map(p => plane.distanceToPoint(p));
   if (heights.every(h => h >= -EPSILON) || heights.every(h => h <= EPSILON)) return [points];
@@ -454,11 +499,7 @@ function cutByPlane(points, plane) {
 function cutFaces(triangles, planes) {
   return triangles.flatMap((parts, face) => {
     for (const [i, plane] of planes.entries()) if (i !== face) parts = parts.flatMap(points => cutByPlane(points, plane));
-    return parts.map(points => {
-      const center = points.reduce((sum, p) => sum.add(p), new THREE.Vector3()).divideScalar(points.length);
-      const sides = planes.map(plane => { const h = plane.distanceToPoint(center); return Math.abs(h) < EPSILON ? 0 : Math.sign(h); });
-      return { face, points, sides };
-    });
+    return parts.map(points => ({ face, points, sides: sidesOf(middleOf(points), planes) }));
   });
 }
 
@@ -479,7 +520,8 @@ function buildSolid(model) {
     const key = pairKey(uses[0].face, uses[1].face);
     shared.set(key, (shared.get(key) ?? 0) + 1);
   }
-  return { model, vertices, faces, edges, planes, shared, euler, problems, pieces: cutFaces(triangulated.map(t => t.triangles), planes) };
+  const triangles = triangulated.map(t => t.triangles);
+  return { model, vertices, faces, edges, planes, shared, euler, problems, triangles: triangles.flat(), pieces: cutFaces(triangles, planes) };
 }
 
 const sharedEdges = (a, b) => solid.shared.get(pairKey(a, b)) ?? 0;
@@ -508,6 +550,7 @@ function drawSolid() {
   faceMesh.geometry = new THREE.BufferGeometry();
   faceMesh.geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   faceMesh.geometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array(positions.length / 3 * 4), 4));
+  depthMesh.geometry = faceMesh.geometry;
   faceMesh.geometry.setIndex(new THREE.BufferAttribute(new Uint32Array(corners), 1));
 }
 
@@ -536,10 +579,14 @@ function sortPieces() {
 }
 
 function updateLook() {
-  const opacity = $('opacity-range').value / 100, light = $('theme-toggle').checked;
+  const opacity = $('opacity-range').value / 100, light = $('theme-toggle').checked && !lightsOff;
   $('opacity-value').textContent = `${$('opacity-range').value}%`;
   document.documentElement.dataset.theme = light ? 'light' : 'dark';
-  scene.background.set(light ? 0xeef2f7 : 0x080c13);
+  scene.background.set(lightsOff ? 0x010204 : light ? 0xeef2f7 : 0x080c13);
+  ambient.intensity = lightsOff ? .06 : 2;
+  headlight.intensity = lightsOff ? .14 : 2;
+  loopGroup.visible = lightsOff;
+  depthMesh.visible = opacity > 0;
 
   const { color } = faceMesh.geometry.attributes;
   for (const { face, start, points } of solid.pieces) {
@@ -553,7 +600,7 @@ function updateLook() {
   faceMaterial.transparent = seeThrough;
   faceMaterial.depthWrite = !seeThrough;
 
-  edgeLines.material.color.set(light ? 0x1b2635 : 0xe7f4ff);
+  edgeLines.material.color.set(lightsOff ? 0x2c3a4c : light ? 0x1b2635 : 0xe7f4ff);
   const [face, other] = picked;
   const at = (edge, f) => edge.uses.some(use => use.face === f);
   setSegments(edgeLines, edgePositions(solid.edges.filter(edge => !picked.length || picked.some(f => at(edge, f)))));
@@ -601,25 +648,258 @@ function removeVertexLabels() {
   vertexLabels.clear();
 }
 
+/* Holes */
+
+// One closed loop outside the solid for every hole, as a row of doors. The face planes cut the space around the solid into
+// convex rooms; a door is a piece of a face plane between two rooms that does not belong to the surface, so a walk through
+// doors never touches the solid. A segment where only doors meet can be walked around without circling the solid: the marks
+// of its doors must cancel. Elimination modulo 2 finds such marks. A loop whose marks do not cancel cannot be taken off the
+// solid, and the shortest loops with independent marks are chosen.
+function findHoles({ planes, pieces }) {
+  const cube = [1, -1].flatMap(sign => [0, 1, 2].map(axis => new THREE.Plane(new THREE.Vector3().setComponent(axis, sign), RADIUS * 1.1)));
+  const doors = cutFaces(planes.map(plane => {
+    const u = new THREE.Vector3(...(Math.abs(plane.normal.x) < .8 ? [1, 0, 0] : [0, 1, 0])).cross(plane.normal).setLength(RADIUS * 2);
+    const v = plane.normal.clone().cross(u), middle = plane.coplanarPoint(new THREE.Vector3());
+    const square = [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([a, b]) => middle.clone().addScaledVector(u, a).addScaledVector(v, b));
+    return [cube.reduce((points, side) => cutByPlane(points, side)[0], square)];
+  }), planes);
+
+  const surface = new Set(pieces.map(({ sides }) => sides.join())), rooms = new Map();
+  const roomAt = sides => {
+    if (!rooms.has(sides.join())) rooms.set(sides.join(), { doors: [] });
+    return rooms.get(sides.join());
+  };
+  for (const door of doors) {
+    door.center = middleOf(door.points);
+    if (surface.has(door.sides.join())) continue;
+    door.rooms = [1, -1].map(side => roomAt(door.sides.with(door.face, side)));
+    for (const room of door.rooms) room.doors.push(door);
+  }
+
+  // Walk from a corner of the cube into every room outside the solid. The doors that are not needed for this close a loop.
+  const outside = [roomAt(sidesOf(new THREE.Vector3().setScalar(RADIUS * 1.1), planes))], closing = [];
+  for (const room of outside) {
+    room.center = middleOf(room.doors.map(door => door.center));
+    for (const door of room.doors) {
+      const next = door.rooms.find(other => !outside.includes(other));
+      if (next) {
+        outside.push(next);
+        door.bit = 0n;
+        door.mark = 0n;
+      } else door.bit ??= 1n << BigInt(closing.push(door) - 1);
+    }
+  }
+
+  const meeting = new Map(); // segment -> the doors that meet there
+  for (const door of doors) door.points.forEach((p, i) => {
+    const sides = sidesOf(p.clone().lerp(door.points[(i + 1) % door.points.length], .5), planes), name = sides.join();
+    if (sides.filter(side => !side).length < 2) return; // on the cube
+    if (!meeting.has(name)) meeting.set(name, []);
+    meeting.get(name).push(door);
+  });
+  const relations = []; // by the highest bit
+  for (const ring of meeting.values()) {
+    if (ring.some(door => door.bit === undefined)) continue; // at the surface or inside the solid
+    for (let row = ring.reduce((sum, door) => sum ^ door.bit, 0n), top; row; row ^= relations[top]) {
+      top = row.toString(2).length - 1;
+      if (!relations[top]) { relations[top] = row; break; }
+    }
+  }
+  let holes = 0;
+  closing.forEach((door, i) => {
+    door.mark = relations[i] ? closing.slice(0, i).reduce((mark, other) => relations[i] & other.bit ? mark ^ other.mark : mark, 0n) : 1n << BigInt(holes++);
+  });
+
+  // The shortest loop with every mark: from a room to both sides of a door.
+  const open = new Set(outside.flatMap(room => room.doors)), best = new Map();
+  for (const door of open) door.length = door.rooms.reduce((sum, room) => sum + room.center.distanceTo(door.center), 0);
+  for (const root of outside) {
+    const start = { room: root, length: 0, mark: 0n }, ways = new Map([[root, start]]), waiting = new Set([start]);
+    while (waiting.size) {
+      let way = null;
+      for (const other of waiting) if (!way || other.length < way.length) way = other;
+      waiting.delete(way);
+      for (const door of way.room.doors) {
+        const room = door.rooms.find(other => other !== way.room), known = ways.get(room), length = way.length + door.length;
+        if (known?.length <= length) continue;
+        waiting.delete(known);
+        ways.set(room, { room, length, mark: way.mark ^ door.mark, door, back: way });
+        waiting.add(ways.get(room));
+      }
+    }
+    for (const door of open) {
+      const [a, b] = door.rooms.map(room => ways.get(room)), mark = a.mark ^ door.mark ^ b.mark, length = a.length + door.length + b.length;
+      if (mark && !(best.get(mark)?.length <= length)) best.set(mark, { mark, length, door, a, b });
+    }
+  }
+  const chosen = [], basis = [];
+  for (const { mark, door, a, b } of [...best.values()].sort((p, q) => p.length - q.length)) {
+    const rest = basis.reduce((sum, row) => (sum ^ row) < sum ? sum ^ row : sum, mark);
+    if (!rest) continue;
+    basis.push(rest);
+    basis.sort((p, q) => q > p ? 1 : -1);
+    const walk = way => way.door ? [...walk(way.back), way.door] : [];
+    chosen.push([...walk(a), door, ...walk(b).reverse()]);
+  }
+  return chosen;
+}
+
+// Pull a loop tight like a rubber band that keeps off the frames of its doors, and round its corners.
+function tightLoop(doors) {
+  const nearest = (points, p) => points.slice(2).map((c, i) => new THREE.Triangle(points[0], points[i + 1], c).closestPointToPoint(p, new THREE.Vector3()))
+    .reduce((a, b) => b.distanceTo(p) < a.distanceTo(p) ? b : a);
+  const frames = doors.map(({ points, center }) => points.map(p => center.clone().lerp(p, .7)));
+  const row = doors.map(door => door.center);
+  for (let round = 0; round < 80; round++) frames.forEach((frame, i) => { row[i] = nearest(frame, row.at(i - 1).clone().lerp(row[(i + 1) % row.length], .5)); });
+
+  const path = row.flatMap((p, i) => {
+    const plane = solid.planes[doors[i].face];
+    for (let size = .5; ; size *= .7) {
+      const a = p.clone().lerp(row.at(i - 1), size), b = p.clone().lerp(row[(i + 1) % row.length], size);
+      const h = plane.distanceToPoint(a), k = plane.distanceToPoint(b), crossing = h === k ? p : a.clone().lerp(b, h / (h - k));
+      // The rounded corner stays between a, p and b. It keeps to the two rooms if the line from a to b goes through the door.
+      if (size < .01 || nearest(doors[i].points, crossing).distanceTo(crossing) < EPSILON) return new THREE.QuadraticBezierCurve3(a, p, b).getPoints(8);
+    }
+  }).filter((p, i, all) => p.distanceTo(all.at(i - 1)) > EPSILON);
+  const steps = path.map((p, i) => p.distanceTo(path[(i + 1) % path.length]));
+  const center = new THREE.Box3().setFromPoints(path).getCenter(new THREE.Vector3());
+  return { path, steps, length: steps.reduce((sum, step) => sum + step, 0), center, size: Math.max(...path.map(p => p.distanceTo(center))) };
+}
+
+function setLights(on) {
+  if (hole !== undefined) pickHole();
+  lightsOff = !on;
+  $('holes-toggle').setAttribute('aria-pressed', lightsOff);
+  $('theme-toggle').disabled = lightsOff;
+  $('holes').hidden = on;
+  $('faces').hidden = lightsOff;
+  pick(); // releases the faces and puts the caption back
+  if (lightsOff) showHoles();
+}
+
+function showHoles() {
+  if (!loops) {
+    loops = findHoles(solid).map(tightLoop).sort((p, q) => q.length - p.length);
+    $('hole-list').replaceChildren(...loops.map((_, i) => {
+      const item = document.createElement('div'), button = document.createElement('button');
+      item.className = 'face';
+      item.style.setProperty('--face', `#${faceColor(i).getHexString()}`);
+      button.type = 'button';
+      button.ariaLabel = `Hole ${i + 1}`;
+      button.append(i + 1);
+      button.addEventListener('click', () => pickHole(i));
+      item.append(document.createElement('i'), button);
+      return item;
+    }));
+  }
+  [...$('hole-list').children].forEach((item, i) => item.lastChild.setAttribute('aria-pressed', i === hole));
+  $('caption-clear').hidden = hole === undefined;
+  $('caption-text').textContent = hole !== undefined ? `Hole ${hole + 1} of ${loops.length}. Drag to look at it from all sides.`
+    : loops.length > 1 ? `${loops.length} loops of light, one through each hole. ${PICK} a loop to look closer.`
+    : loops.length ? 'The loop of light runs through the only hole.' : 'This solid has no holes.';
+
+  const dim = i => hole === undefined || hole === i ? 1 : .1;
+  const positions = loops.flatMap(({ path }) => path.flatMap((p, i) => [...p, ...path[(i + 1) % path.length]]));
+  const colors = loops.flatMap(({ path }, i) => path.flatMap(() => [...faceColor(i), ...faceColor(i)].map(value => value * dim(i))));
+  setSegments(loopLines, positions, colors);
+  setSegments(sparks, loops.flatMap(() => Array(6).fill(0)), loops.flatMap((_, i) => Array(6).fill(dim(i) === 1 ? 1 : 0)));
+  sparkLight.visible = hole !== undefined;
+  if (sparkLight.visible) sparkLight.intensity = loops[hole].size * 1.2;
+  moveSparks(0);
+  updateLook();
+}
+
+// A spark runs round every loop. The spark of the picked loop also lights the walls of the hole.
+function moveSparks(time) {
+  if (!loops.length) return;
+  const { data } = sparks.geometry.attributes.instanceStart;
+  loops.forEach(({ path, steps, length }, i) => {
+    const at = part => {
+      let rest = part % 1 * length, k = 0;
+      while (rest > steps[k] && k < steps.length - 1) rest -= steps[k++];
+      return path[k].clone().lerp(path[(k + 1) % path.length], rest / steps[k]);
+    };
+    const head = at(time / 7000 + .02);
+    data.array.set([...at(time / 7000), ...head], i * 6);
+    if (i === hole) sparkLight.position.copy(head);
+  });
+  data.needsUpdate = needsRender = true;
+}
+
+// Fly to a hole, or back to the whole solid.
+function pickHole(i) {
+  const before = hole;
+  hole = i === hole ? undefined : i;
+  if (hole === before) return;
+  showHoles();
+  fly(() => {
+    atHome = hole === undefined;
+    if (atHome) return updateFrame();
+    const { center, size, path } = loops[hole], distance = size * innerHeight / Math.min(free.width, free.height) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.25;
+    modelGroup.updateMatrixWorld();
+    const eye = center.clone().addScaledVector(clearestDirection(path, center, distance), distance);
+    orbit.target.copy(modelGroup.localToWorld(center.clone()));
+    camera.position.copy(modelGroup.localToWorld(eye));
+  });
+}
+
+// The direction from which the faces hide the least of the path and its opening looks widest, with a small bonus for the
+// present one.
+function clearestDirection(path, center, distance) {
+  const present = modelGroup.worldToLocal(camera.position.clone().sub(orbit.target)).normalize();
+  const normal = path.reduce((sum, p, i) => sum.add(p.clone().sub(center).cross(path[(i + 1) % path.length].clone().sub(center))), new THREE.Vector3()).normalize();
+  const points = path.filter((_, i) => i % 6 === 0), hit = new THREE.Vector3();
+  const directions = Array.from({ length: 90 }, (_, i) => new THREE.Vector3().setFromSphericalCoords(1, Math.acos(.9 - .02 * i), i * 2.4));
+  const score = direction => {
+    const eye = center.clone().addScaledVector(direction, distance);
+    const seen = points.filter(p => {
+      const ray = new THREE.Ray(p, eye.clone().sub(p).normalize());
+      return !solid.triangles.some(([a, b, c]) => ray.intersectTriangle(a, b, c, false, hit));
+    });
+    return seen.length / points.length + .5 * Math.abs(direction.dot(normal)) + .1 * direction.dot(present);
+  };
+  return directions.map(direction => ({ direction, score: score(direction) })).reduce((a, b) => b.score > a.score ? b : a).direction;
+}
+
+// The loop that passes within a finger's width of the pointer.
+function holeAt({ clientX, clientY }) {
+  const pointer = new THREE.Vector3(clientX, clientY, 0), near = new THREE.Vector3();
+  let best, distance = 16;
+  loops.forEach(({ path }, i) => {
+    const points = path.map(p => {
+      const { x, y } = modelGroup.localToWorld(p.clone()).project(camera);
+      return new THREE.Vector3((x + 1) / 2 * innerWidth, (1 - y) / 2 * innerHeight, 0);
+    });
+    points.forEach((p, k) => {
+      const gap = new THREE.Line3(p, points[(k + 1) % points.length]).closestPointToPoint(pointer, true, near).distanceTo(pointer);
+      if (gap < distance) { best = i; distance = gap; }
+    });
+  });
+  return best;
+}
+
 /* Camera */
+
+let free = null; // the size of the part of the window that the panel leaves free
 
 // Put the middle of the free part of the window at the centre of the view and fit the model into it.
 function updateFrame() {
   const width = innerWidth, height = innerHeight, box = $('panel').getBoundingClientRect(), open = !$('panel-body').hidden;
   const left = !narrow.matches && open ? box.right : 0, bottom = narrow.matches ? box.top : height;
-  const free = { width: width - left, height: Math.max(bottom - 120, 80) }; // 120: the title above and the caption below
+  free = { width: width - left, height: Math.max(bottom - 120, 80) }; // 120: the title above and the caption below
   document.documentElement.style.setProperty('--free-center', `${left + free.width / 2}px`);
   document.documentElement.style.setProperty('--free-width', `${free.width}px`);
   document.documentElement.style.setProperty('--free-bottom', `${bottom}px`);
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.setSize(width, height, false);
+  faceDepth.setSize(canvas.width, canvas.height);
   camera.aspect = width / height;
   camera.setViewOffset(width, height, width / 2 - left - free.width / 2, height / 2 - 56 - free.height / 2, width, height);
-  if (atHome) goHome(free);
+  if (atHome) goHome();
   needsRender = true;
 }
 
-function goHome(free) {
+function goHome() {
   const back = new THREE.Vector3(...(solid.model.view ?? HOME_DIRECTION)).normalize();
   const vertical = new THREE.Vector3(0, 1, 0), right = vertical.clone().cross(back).normalize(), up = back.clone().cross(right);
   const scale = innerHeight / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / .94;
@@ -639,6 +919,28 @@ function goHome(free) {
   orbit.update();
 }
 
+// Animate a change of the camera: its target moves straight and the camera swings around it.
+let flight = null;
+function fly(change) {
+  setRotating(false);
+  const view = () => {
+    const arm = camera.position.clone().sub(orbit.target);
+    return { target: orbit.target.clone(), distance: arm.length(), direction: arm.normalize() };
+  };
+  const from = view();
+  change();
+  const to = view();
+  if (!still.matches) flight = { from, to, turn: new THREE.Quaternion().setFromUnitVectors(from.direction, to.direction), start: performance.now() };
+}
+
+function continueFlight() {
+  const { from, to, turn, start } = flight, t = THREE.MathUtils.clamp((performance.now() - start) / 900, 0, 1), part = t * t * (3 - 2 * t);
+  orbit.target.lerpVectors(from.target, to.target, part);
+  camera.position.copy(from.direction).applyQuaternion(new THREE.Quaternion().slerp(turn, part)).multiplyScalar(from.distance * (to.distance / from.distance) ** part).add(orbit.target);
+  if (t === 1) flight = null;
+  needsRender = true;
+}
+
 function setRotating(on) {
   rotating = on;
   $('rotate-toggle').setAttribute('aria-pressed', on);
@@ -646,6 +948,7 @@ function setRotating(on) {
 
 function resetView() {
   setRotating(false);
+  flight = null;
   modelGroup.rotation.y = 0;
   atHome = true;
   updateFrame();
@@ -660,6 +963,9 @@ function showModel(id) {
   picked = [];
   shown = solid.faces.map(() => true);
   sortedFor = '';
+  loops = null;
+  hole = undefined;
+  flight = null;
   removeVertexLabels();
   drawSolid();
 
@@ -669,6 +975,7 @@ function showModel(id) {
   describeSolid();
   buildFaceList();
   showPicked();
+  if (lightsOff) showHoles();
   modelGroup.rotation.y = 0;
   atHome = true;
   updateFrame();
@@ -803,14 +1110,15 @@ function faceAt({ clientX, clientY }) {
 let press = null; // where a click may have started
 canvas.addEventListener('pointerdown', event => {
   setRotating(false);
+  flight = null;
   press = event.isPrimary && event.button === 0 && !(lamp.visible && lampArrows.axis) ? event : null;
 });
 canvas.addEventListener('pointerup', event => {
-  if (press && Math.hypot(event.clientX - press.clientX, event.clientY - press.clientY) < 6) pick(faceAt(event));
+  if (press && Math.hypot(event.clientX - press.clientX, event.clientY - press.clientY) < 6) lightsOff ? pickHole(holeAt(event)) : pick(faceAt(event));
   press = null;
 });
 canvas.addEventListener('pointermove', event => {
-  if (event.pointerType === 'mouse' && !event.buttons) canvas.style.cursor = faceAt(event) === undefined ? '' : 'pointer';
+  if (event.pointerType === 'mouse' && !event.buttons) canvas.style.cursor = (lightsOff ? holeAt(event) : faceAt(event)) === undefined ? '' : 'pointer';
 });
 let dragging = false;
 orbit.addEventListener('start', () => { dragging = true; });
@@ -833,20 +1141,26 @@ addEventListener('hashchange', () => showModel(location.hash.slice(1)));
 
 $('panel-toggle').addEventListener('click', () => togglePanel($('panel-body').hidden));
 $('rotate-toggle').addEventListener('click', () => setRotating(!rotating));
+$('holes-toggle').addEventListener('click', () => setLights(lightsOff));
 $('reset-view').addEventListener('click', () => {
   shown.fill(true);
   showVisibility();
-  pick();
+  release();
   resetView();
 });
 $('faces-all').addEventListener('change', event => { shown.fill(event.target.checked); showVisibility(); });
-$('caption-clear').addEventListener('click', () => pick());
-addEventListener('keydown', event => { if (event.key === 'Escape' && !$('about').open) pick(); });
+const release = () => lightsOff ? pickHole() : pick();
+$('caption-clear').addEventListener('click', release);
+addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || $('about').open) return;
+  if (lightsOff && hole === undefined) setLights(true);
+  else release();
+});
 $('opacity-range').addEventListener('input', updateLook);
 $('labels-toggle').addEventListener('change', updateLook);
 $('theme-toggle').addEventListener('change', () => {
   updateLook();
-  try { localStorage.setItem('theme', document.documentElement.dataset.theme); } catch {}
+  try { localStorage.setItem('theme', $('theme-toggle').checked ? 'light' : 'dark'); } catch {}
 });
 $('about-open').addEventListener('click', () => $('about').showModal());
 $('about').addEventListener('click', event => { if (event.target === $('about')) $('about').close(); });
@@ -858,17 +1172,32 @@ narrow.addEventListener('change', () => togglePanel(!narrow.matches));
 $('theme-toggle').checked = document.documentElement.dataset.theme === 'light';
 updateLamp();
 showModel(location.hash.slice(1));
-setRotating(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+setRotating(!still.matches);
 
 started = true;
 
 let lastFrame = 0;
 renderer.setAnimationLoop(time => {
-  if (rotating) modelGroup.rotation.y += Math.min(time - lastFrame, 50) * .00022;
+  if (flight) continueFlight();
+  else if (rotating) {
+    // The view follows its centre, so the model turns around the point that the camera looks at.
+    const turn = Math.min(time - lastFrame, 50) * .00022, target = orbit.target.clone().applyAxisAngle(camera.up, turn);
+    modelGroup.rotation.y += turn;
+    camera.position.add(target).sub(orbit.target);
+    orbit.target.copy(target);
+  }
   lastFrame = time;
+  if (lightsOff && !still.matches) moveSparks(time);
   if (!orbit.update() && !rotating && !needsRender) return;
   needsRender = false;
   sortPieces();
+  if (lightsOff) {
+    depthMesh.rotation.copy(modelGroup.rotation);
+    camera.updateMatrixWorld();
+    renderer.setRenderTarget(faceDepth);
+    renderer.render(depthMesh, camera);
+    renderer.setRenderTarget(null);
+  }
   renderer.render(scene, camera);
 });
 </script>

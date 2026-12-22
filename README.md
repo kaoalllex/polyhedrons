@@ -118,6 +118,8 @@ To run the overnight search locally see
 - **Pick a face** in the model or by its number in the list: its outline takes the colours of the faces it touches there.
   Pick a second face to see the edges the two share. Esc or a click beside the model clears the choice.
 - **Faces:** show or hide individual faces, or change their opacity, to look inside the model.
+- **Holes:** switch the lights off to see a closed loop of light through every hole. No loop can be taken off the solid.
+  Pick a loop, in the model or by its number, to fly to that hole.
 - **Lamp:** a point light you can switch on, drag by its arrows (or move with the X/Y/Z sliders),
   and dim or brighten. Faces block its light and cast shadows.
 - **Light background:** switch between dark and light themes. The page remembers the choice.
