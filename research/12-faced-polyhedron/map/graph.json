@@ -1868,6 +1868,54 @@
    "conclusion": "Verdict: complete controlled miss, MISS@0.04 core-h, four seeds, pure connected patches <= 4 cells. The four-seed pure-patch search is parked and the pause resumes."
   },
   {
+   "id": "E-261212-01",
+   "kind": "experiment",
+   "title": "Eight inward orientation cases on the two published 12-plane arrangements",
+   "status": "done",
+   "date": "2026-12-12",
+   "concluded": "2026-12-12",
+   "path": "experiments/E-261212-01-inward-orientations/README.md",
+   "direction": [
+    "DR12",
+    "DR18"
+   ],
+   "verdict": "UNSAT-SOLVER 8/8 @0.11 core-h, no hit, controls passed (planning only)",
+   "preregistered": "true",
+   "conclusion": "Verdict: family exhausted, UNSAT-SOLVER 8/8 @0.11 core-h, no hit. The eight formulas are parked for planning."
+  },
+  {
+   "id": "E-261212-02",
+   "kind": "experiment",
+   "title": "Four new inward orientations on P1 and P2 with and without strengthened connectivity cuts",
+   "status": "done",
+   "date": "2026-12-12",
+   "concluded": "2026-12-12",
+   "path": "experiments/E-261212-02-paired-orientations/README.md",
+   "direction": [
+    "DR12",
+    "DR18"
+   ],
+   "verdict": "4/4 cases UNSAT-SOLVER @0.023 core-h, no hit (planning only); cut library missed its cost gate",
+   "preregistered": "true",
+   "conclusion": "Verdict: 4/4 cases UNSAT-SOLVER @0.023 core-h, no hit; cost gate missed (2 strict wins, 3 needed; ratio 1.71, 0.75 allowed)."
+  },
+  {
+   "id": "E-261212-03",
+   "kind": "experiment",
+   "title": "Bounded baseline sweep of the remaining 224 inward orientation orbits on P1 and P2",
+   "status": "done",
+   "date": "2026-12-12",
+   "concluded": "2026-12-12",
+   "path": "experiments/E-261212-03-orbit-sweep/README.md",
+   "direction": [
+    "DR12",
+    "DR18"
+   ],
+   "verdict": "219/224 cases UNSAT-SOLVER, 5 UNKNOWN @0.327 core-h, no hit (planning only)",
+   "preregistered": "true",
+   "conclusion": "Verdict: 219/224 UNSAT-SOLVER, 5 UNKNOWN, 0 NOT RUN @0.327 core-h, no hit. The 219 formulas are parked for planning; the registered condition for parking the whole inventory (224 of 224) is not met."
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
@@ -2267,7 +2315,7 @@
    "id": "H-261101-08",
    "kind": "hypothesis",
    "title": "Some structured 12-plane arrangement carries an all-adjacent solid of genus >= 4",
-   "status": "open",
+   "status": "supported",
    "date": "2026-11-01",
    "concluded": "",
    "path": "hypotheses/H-261101-08-structured-arrangement-high-genus-solid.md",
@@ -2499,6 +2547,54 @@
    "date": "2026-12-09",
    "concluded": "",
    "path": "hypotheses/H-261209-01-four-seed-genus-reduction.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261212-01",
+   "kind": "hypothesis",
+   "title": "An invariant inward orientation on P1 or P2 admits an all-pairs solid of genus at most ten",
+   "status": "open",
+   "date": "2026-12-12",
+   "concluded": "",
+   "path": "hypotheses/H-261212-01-inward-orientations.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261212-02",
+   "kind": "hypothesis",
+   "title": "Strengthened connectivity cuts lower the cost of deciding four new orientation cases",
+   "status": "weakened",
+   "date": "2026-12-12",
+   "concluded": "",
+   "path": "hypotheses/H-261212-02-reuse-cost.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261212-03",
+   "kind": "hypothesis",
+   "title": "One of the four selected non-invariant inward orientations admits a genus at most ten solid",
+   "status": "open",
+   "date": "2026-12-12",
+   "concluded": "",
+   "path": "hypotheses/H-261212-03-free-orbit-cases.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261212-04",
+   "kind": "hypothesis",
+   "title": "A remaining orientation orbit on P1 or P2 admits a twelve-face S1 solid of genus at most ten",
+   "status": "open",
+   "date": "2026-12-12",
+   "concluded": "",
+   "path": "hypotheses/H-261212-04-remaining-orbits.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -5019,11 +5115,84 @@
    "id": "I-261209-01",
    "kind": "idea",
    "title": "Predict genus change under a connected patch of bounded cells",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-09",
    "concluded": "",
    "path": "ideas/I-261209-01-connected-cell-patches.md",
    "direction": [
+    "DR18"
+   ],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261212-01",
+   "kind": "idea",
+   "title": "Order the search by inward face orientations while leaving chamber choices free",
+   "status": "tried",
+   "date": "2026-12-12",
+   "concluded": "",
+   "path": "ideas/I-261212-01-inward-orientations.md",
+   "direction": [
+    "DR12",
+    "DR18"
+   ],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261212-02",
+   "kind": "idea",
+   "title": "Change two incidences and vary offsets to restore missing pairs at genus ten",
+   "status": "parked",
+   "date": "2026-12-12",
+   "concluded": "",
+   "path": "ideas/I-261212-02-two-pair-repair.md",
+   "direction": [
+    "DR18"
+   ],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261212-03",
+   "kind": "idea",
+   "title": "Price less symmetric inward orientations by eligible chamber count",
+   "status": "tried",
+   "date": "2026-12-12",
+   "concluded": "",
+   "path": "ideas/I-261212-03-other-orientation-orbits.md",
+   "direction": [
+    "DR18"
+   ],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261212-04",
+   "kind": "idea",
+   "title": "Reuse face connectivity cuts strengthened by the eleven required lines",
+   "status": "tried",
+   "date": "2026-12-12",
+   "concluded": "",
+   "path": "ideas/I-261212-04-eleven-line-cuts.md",
+   "direction": [
+    "DR12",
+    "DR18"
+   ],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261212-05",
+   "kind": "idea",
+   "title": "Budget one baseline attempt per remaining inward orientation orbit",
+   "status": "tried",
+   "date": "2026-12-12",
+   "concluded": "",
+   "path": "ideas/I-261212-05-orbit-sweep.md",
+   "direction": [
+    "DR12",
     "DR18"
    ],
    "verdict": "",
@@ -7191,7 +7360,72 @@
   },
   {
    "from": "E-261209-01",
+   "to": "E-261212-01",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261209-01",
    "to": "H-261209-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261209-01",
+   "to": "I-261212-01",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261209-01",
+   "to": "I-261212-02",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261212-01",
+   "to": "E-261212-02",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261212-01",
+   "to": "E-261212-03",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261212-01",
+   "to": "H-261212-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261212-01",
+   "to": "I-261212-04",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261212-01",
+   "to": "I-261212-05",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261212-02",
+   "to": "E-261212-03",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261212-02",
+   "to": "H-261212-02",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261212-02",
+   "to": "H-261212-03",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261212-02",
+   "to": "I-261212-05",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261212-03",
+   "to": "H-261212-04",
    "kind": "tests"
   },
   {
@@ -7955,6 +8189,11 @@
    "kind": "origin"
   },
   {
+   "from": "I-261101-08",
+   "to": "I-261212-01",
+   "kind": "origin"
+  },
+  {
    "from": "I-261101-09",
    "to": "E-261101-17",
    "kind": "origin"
@@ -8612,6 +8851,71 @@
   {
    "from": "I-261209-01",
    "to": "H-261209-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261209-01",
+   "to": "I-261212-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261212-01",
+   "to": "E-261212-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261212-01",
+   "to": "H-261212-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261212-01",
+   "to": "I-261212-03",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261212-01",
+   "to": "I-261212-04",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261212-03",
+   "to": "E-261212-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261212-03",
+   "to": "H-261212-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261212-03",
+   "to": "H-261212-03",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261212-03",
+   "to": "I-261212-05",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261212-04",
+   "to": "E-261212-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261212-04",
+   "to": "H-261212-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261212-05",
+   "to": "E-261212-03",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261212-05",
+   "to": "H-261212-04",
    "kind": "origin"
   },
   {
@@ -9388,19 +9692,24 @@
    "from": "owner",
    "to": "I-261209-01",
    "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "I-261212-01",
+   "kind": "origin"
   }
  ],
  "directions": {
   "DR1": "Genus ladder / branching ladder / archive + bandit (`genus_ladder`, `beam_ladder`, `archive_climb`)",
   "DR10": "Proof mining: UNSAT cores of fixed-normal offset problems (Q1 sphere; r = 0 drift seeds) -> geometric lemmas",
   "DR11": "Local immersion theory (one reflex corner per vertex, crossing parity, minimal cores of symmetric instances)",
-  "DR12": "Relaxed S1 target with a symmetric orbit ansatz (Roest-Vigh style), after calibration on their polyhedron",
+  "DR12": "Relaxed S1 with symmetric arrangements",
   "DR13": "Chirotope chambers of the realization spaces (type-0 variants, archive)",
   "DR14": "Chain-consistent normals (Q1), projective ladder (P1), flips through degeneration (Q3), spine-seeded solids",
   "DR15": "n = 8 genus-2 rung, S5 (8,2)",
   "DR16": "Gauss clauses as SAT speed-up; kappa-CSP prefilter; symmetric plane sets; screw orbits; tangent planes of smooth surfaces; Szilassi embryo",
   "DR17": "Configuration-space planning / rigidity (stress matrices) / homotopy continuation between levels",
-  "DR18": "Arrangement first: exact chamber-SAT on structured arrangements (a symmetric arrangement with an asymmetric solid is the one loophole FD5 leaves; archived and near-miss arrangements with any solid)",
+  "DR18": "Arrangement first, with free chamber choices",
   "DR19": "S5 exact pipeline: census of the candidate maps (E-261103-01), OM-SAT per map with multiple adjacencies and symmetry clauses (E-261103-02, -03), realization or final polynomial; the dress rehearsal of the S0 pipeline at 10 elements",
   "DR2": "Normals first + exact offsets; k-drift (`normals_first`, `kdrift`, `nf_control`)",
   "DR3": "Gauss class as a necessary filter (gate, T1, test 2.2)",

@@ -1,0 +1,24 @@
+== n3_11_701.log
+C2 g,g,g,g,g,i N=11 s701 T 0.55-0.4 sw 1000000 pf 0.93: runs 3394 steps 2.18e+03M (3245k/s) hits 0 (0/min, mean 0k) acc fl 0.021 mv 0.815 best: 1.0:193 1.6:1356 2.0:128 2.6:490 3.0:56 3.2:500 | mv triv 0.64 inc 0.30 reb 0.06 (order 0.00 many 0.02 par 0.02 inf 0.02) | 9.9.9.9:1691 0.2.0.0:482 1.1.0.0:261 1.2.0.0:242 2.1.0.0:172 0.1.0.1:105 1.1.0.1:95 0.1.0.0:71 restarts 1726 hits from restarts 0 pool 58 min 1.0 lineages 1668
+  types (state: runs/distinct/seen once/seen twice): 0001: 3/3/3/0 0002: 6/6/6/0 0100: 71/70/69/1 0101: 105/104/103/1 1000: 11/6/3/2 1001: 1/1/1/0 1100: 261/260/259/1 2000: 37/35/34/0
+== n3_11_702.log
+C2 g,g,g,g,g,i N=11 s702 T 0.55-0.4 sw 1000000 pf 0.93: runs 3376 steps 2.18e+03M (3240k/s) hits 0 (0/min, mean 0k) acc fl 0.021 mv 0.814 best: 1.0:280 1.6:1294 2.0:76 2.6:507 3.0:63 3.2:549 | mv triv 0.64 inc 0.30 reb 0.06 (order 0.00 many 0.02 par 0.02 inf 0.02) | 9.9.9.9:1676 0.2.0.0:538 1.1.0.0:258 1.2.0.0:223 2.1.0.0:147 0.1.0.1:120 1.1.0.1:82 0.1.0.0:67 restarts 1706 hits from restarts 0 pool 60 min 1.0 lineages 1670
+  types (state: runs/distinct/seen once/seen twice): 0001: 2/2/2/0 0002: 9/9/9/0 0100: 67/67/67/0 0101: 120/120/120/0 1000: 9/8/7/1 1001: 3/3/3/0 1100: 258/256/254/2 2000: 26/26/26/0
+== n3_11_703.log
+C2 g,g,g,g,g,i N=11 s703 T 0.55-0.4 sw 1000000 pf 0.93: runs 3441 steps 2.19e+03M (3255k/s) hits 0 (0/min, mean 0k) acc fl 0.021 mv 0.816 best: 1.0:273 1.6:1196 2.0:255 2.6:485 3.0:78 3.2:543 | mv triv 0.64 inc 0.30 reb 0.06 (order 0.00 many 0.02 par 0.02 inf 0.02) | 9.9.9.9:1738 0.2.0.0:509 1.1.0.0:272 1.2.0.0:212 2.1.0.0:170 0.1.0.1:99 1.1.0.1:76 0.1.0.0:71 restarts 1785 hits from restarts 0 pool 60 min 1.0 lineages 1656
+  types (state: runs/distinct/seen once/seen twice): 0001: 2/2/2/0 0002: 13/13/13/0 0100: 71/70/69/1 0101: 99/99/99/0 1000: 8/6/4/2 1001: 5/5/5/0 1100: 272/271/270/1 2000: 40/39/38/1
+== n3_16_.0003_715.log
+D2 g,g,g,g N=16 s715 T 0.55-0.4 sw 1000000 pf 0.93: runs 1615 steps 1.07e+03M (1584k/s) hits 0 (0/min, mean 0k) acc fl 0.015 mv 0.305 best: 1.0:51 1.6:338 2.0:97 2.6:212 3.0:6 3.2:149 | mv triv 0.15 inc 0.25 reb 0.12 (order 0.01 many 0.11 par 0.00 inf 0.00) | 9.9.9.9:750 1.2.0.0:97 0.2.0.0:38 0.2.0.1:33 0.1.0.0:27 1.1.0.1:19 1.1.0.0:17 2.1.0.0:14 restarts 784 hits from restarts 0 pool 60 min 1.0 lineages 831
+  types (state: runs/distinct/seen once/seen twice): 0002: 3/3/3/0 0100: 27/26/25/1 0101: 6/6/6/0 1000: 6/6/6/0 1001: 2/2/2/0 1100: 17/17/17/0 2000: 3/3/3/0
+== n3_16_.001_714.log
+D2 g,g,g,g N=16 s714 T 0.55-0.4 sw 1000000 pf 0.93: runs 1574 steps 982M (1458k/s) hits 0 (0/min, mean 0k) acc fl 0.015 mv 0.315 best: 1.0:210 1.6:317 2.0:91 2.6:167 3.0:5 3.2:124 | mv triv 0.16 inc 0.27 reb 0.15 (order 0.01 many 0.13 par 0.00 inf 0.00) | 9.9.9.9:806 1.2.0.0:78 0.2.0.0:34 0.1.0.0:25 0.2.0.1:23 1.1.0.0:16 2.0.0.0:14 1.1.0.1:13 restarts 846 hits from restarts 0 pool 60 min 1.0 lineages 728
+  types (state: runs/distinct/seen once/seen twice): 0002: 2/2/2/0 0100: 25/24/23/1 0101: 4/4/4/0 1000: 11/11/11/0 1100: 16/16/16/0 2000: 14/14/14/0
+== n3_16_.003_713.log
+D2 g,g,g,g N=16 s713 T 0.55-0.4 sw 1000000 pf 0.93: runs 1353 steps 893M (1326k/s) hits 0 (0/min, mean 0k) acc fl 0.016 mv 0.336 best: 1.0:108 1.6:299 2.0:145 2.6:115 3.0:7 3.2:56 | mv triv 0.17 inc 0.29 reb 0.17 (order 0.01 many 0.15 par 0.00 inf 0.00) | 9.9.9.9:635 1.2.0.0:77 0.2.0.0:41 0.2.0.1:29 1.1.0.0:16 1.1.0.1:15 0.1.0.0:13 2.1.0.0:7 restarts 657 hits from restarts 0 pool 60 min 1.0 lineages 696
+  types (state: runs/distinct/seen once/seen twice): 0002: 1/1/1/0 0100: 13/13/13/0 0101: 4/4/4/0 1000: 7/7/7/0 1001: 3/3/3/0 1100: 16/16/16/0 2000: 6/6/6/0
+== n3_16_.01_712.log
+D2 g,g,g,g N=16 s712 T 0.55-0.4 sw 1000000 pf 0.93: runs 1220 steps 799M (1186k/s) hits 0 (0/min, mean 0k) acc fl 0.015 mv 0.369 best: 1.0:167 1.6:111 2.0:32 2.6:166 3.2:196 3.6:27 | mv triv 0.18 inc 0.33 reb 0.19 (order 0.02 many 0.17 par 0.00 inf 0.00) | 9.9.9.9:579 1.2.0.0:78 0.2.0.0:41 0.2.0.1:20 1.1.0.0:16 1.1.0.1:15 0.1.0.0:15 2.1.0.0:9 restarts 602 hits from restarts 0 pool 60 min 1.0 lineages 618
+  types (state: runs/distinct/seen once/seen twice): 0100: 15/15/15/0 0101: 7/7/7/0 1000: 5/5/5/0 1001: 2/2/2/0 1100: 16/16/16/0 2000: 7/7/7/0
+== n3_16_.03_711.log
+D2 g,g,g,g N=16 s711 T 0.55-0.4 sw 1000000 pf 0.93: runs 35 steps 29.8M (1163k/s) hits 0 (0/min, mean 0k) acc fl 0.016 mv 0.397 best: 2.6:2 3.2:6 3.6:1 4.2:6 4.6:2 4.8:2 | mv triv 0.19 inc 0.36 reb 0.21 (order 0.02 many 0.19 par 0.00 inf 0.00) | 9.9.9.9:6 1.2.0.0:5 1.1.0.0:2 1.1.0.1:1 0.2.0.1:1 restarts 7 hits from restarts 0 pool 4 min 3.2 lineages 28
+  types (state: runs/distinct/seen once/seen twice): 1100: 2/2/2/0

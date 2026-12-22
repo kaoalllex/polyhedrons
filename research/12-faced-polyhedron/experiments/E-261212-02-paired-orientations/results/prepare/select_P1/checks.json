@@ -1,0 +1,21 @@
+[
+ {
+  "check": "P1 orbits partition the survivors",
+  "ok": true,
+  "survivors": 404
+ },
+ {
+  "check": "P1 archived orbit counts",
+  "ok": true,
+  "line": "P1 orbits 115 by size [(1, 4), (2, 22), (4, 89)]"
+ },
+ {
+  "check": "P1 archived eligible range",
+  "ok": true,
+  "line": "eligible cells min/max 78 161"
+ },
+ {
+  "check": "P1 representatives are new",
+  "ok": true
+ }
+]

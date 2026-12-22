@@ -1,0 +1,30 @@
+Solver answers without proofs (CaDiCaL), 2026-12-22. All bounded cells free, no symmetry, planes moved by 1e-8.
+
+sat9, stored nine-plane states of the walk: {'UNSAT': 11011}
+sat9, random part of the 26733 stored ten-plane states (stopped to free the processors): {'UNSAT': 10591}
+sat9, control, 40 eight-face solids: 40 SAT
+
+subsat, 8 -> 7 planes, 150 solids: {'n=8 k=7: 8 subsets, 0 SAT, 0 degenerate': 150}
+subsat, 12 -> 11 planes, 8 solids: {'n=12 k=11: 12 subsets, 0 SAT, 0 degenerate': 8}
+subsat, 8 planes kept, 3 solids (control): 1 SAT of 1 each
+subsat, 12 planes kept (control): stopped without an answer after 10 min
+
+11-face hit 604_9208
+n=11 k=10: 11 subsets, 0 SAT, 0 degenerate
+11-face hit 604_9208
+n=11 k=9: 55 subsets, 0 SAT, 0 degenerate
+11-face hit 1101_46622
+n=11 k=10: 11 subsets, 0 SAT, 0 degenerate
+11-face hit 1101_46622
+n=11 k=9: 55 subsets, 0 SAT, 0 degenerate
+11-face hit 801_56800
+n=11 k=10: 11 subsets, 0 SAT, 0 degenerate
+11-face hit 801_56800
+n=11 k=9: 55 subsets, 0 SAT, 0 degenerate
+12-face solid 0
+n=12 k=10: 66 subsets, 0 SAT, 0 degenerate
+12-face solid 1
+n=12 k=10: 66 subsets, 0 SAT, 0 degenerate
+control, 11 planes kept
+n=11 k=11: 1 subsets, 1 SAT, 0 degenerate
+Tue 22 Dec 2026 07:02:56 +03

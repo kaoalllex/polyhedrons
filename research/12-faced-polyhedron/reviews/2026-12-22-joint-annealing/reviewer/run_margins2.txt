@@ -1,0 +1,14 @@
+pairs with 3 edges: [(2, 3), (2, 7), (3, 6)]
+pairs with 2 edges: [(0, 4), (0, 9), (0, 10), (1, 5), (1, 8), (1, 10), (2, 6), (2, 9), (3, 7), (3, 8), (4, 9), (4, 10), (5, 8), (5, 10)]
+bounding box: [(-16.59375, 16.59375), (-59.09375, 59.09375), (-5.648954703832753, 73.09375)]
+min distance between two edges without a common vertex: 0.0244 ([2, 5, 9], [2, 6, 9], [3, 5, 6], [5, 6, 10])
+all 44 coefficients perturbed uniformly in [-0.1, 0.1]: 5/20 still valid (first failing item counts {'geom': 15}) [1s]
+all 44 coefficients perturbed uniformly in [-0.05, 0.05]: 15/20 still valid (first failing item counts {'geom': 5}) [3s]
+all 44 coefficients perturbed uniformly in [-0.02, 0.02]: 20/20 still valid (first failing item counts {}) [4s]
+all 44 coefficients perturbed uniformly in [-0.01, 0.01]: 20/20 still valid (first failing item counts {}) [4s]
+all 44 coefficients perturbed uniformly in [-0.005, 0.005]: 20/20 still valid (first failing item counts {}) [4s]
+all 44 coefficients perturbed uniformly in [-0.002, 0.002]: 20/20 still valid (first failing item counts {}) [5s]
+all 44 coefficients perturbed uniformly in [-0.001, 0.001]: 20/20 still valid (first failing item counts {}) [5s]
+real 26.54
+user 26.41
+sys 0.03

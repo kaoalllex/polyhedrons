@@ -4,6 +4,7 @@ certificates. Run it before claiming anything and in CI (.github/workflows/verif
 Usage: python3 verify_all.py [--quick]     (--quick skips the 94-record archive re-check)
 Exit status 0 iff every check gives its expected outcome."""
 import glob
+import json
 import os
 import re
 import subprocess
@@ -98,6 +99,16 @@ def external_s1_g11():
     return ok and good, '%s; %d record(s), all-pairs PASS %s' % (msg, len(reps), [r['PASS'] for r in reps])
 
 
+def s1_own(name, VEF):
+    """Own S1 object (all faces pairwise adjacent) and its polished copy with the same map: links by --all-pairs, cells by an independent checker."""
+    names = [name + '.json', name + '_polished.json']
+    reps = [r for f in names for r in verify_file(os.path.join(ROOT, 'witnesses', f), target='all-pairs')]
+    links = [json.load(open(os.path.join(ROOT, 'witnesses', f)))['links'] for f in names]
+    cells = [run(['verify_s1_cells.py', f], os.path.join(ROOT, 'witnesses'), 'OK faces %d V E F %s' % (VEF[2], VEF)) for f in names]
+    ok = len(reps) == 2 and all(r['PASS'] and tuple(r['V_E_F_chi'][:3]) == VEF for r in reps) and links[0] == links[1]
+    return ok and all(c for c, _ in cells), 'all-pairs PASS %s; cells: %s; polished copy: same map' % ([r['PASS'] for r in reps], cells[0][1])
+
+
 def planted_controls_s1_g11():
     """E-261209-01: planted P1/P2 accepted at 4 and 5 edge runs per pair, rejected at 3."""
     return run(['controls.py'], os.path.join(ROOT, 'experiments', 'E-261209-01-genus-reduction-patches'), 'controls PASS')
@@ -184,6 +195,10 @@ CHECKS = [
      s6_10_2_controls),
     ('witness: external genus-11 S1 solids P1, P2 (fransys-code, CC BY 4.0), conversion and --all-pairs',
      external_s1_g11),
+    ('witness: S1 with 11 pairwise adjacent faces, genus 8, --all-pairs and independent check from cells',
+     lambda: s1_own('s1_11_genus8', (50, 75, 11))),
+    ('witness: S1 with 16 pairwise adjacent faces, genus 21, --all-pairs and independent check from cells',
+     lambda: s1_own('s1_16_genus21', (112, 168, 16))),
     ('controls: planted P1/P2 accepted at 4 and 5 runs per pair, rejected at 3 (E-261209-01)',
      planted_controls_s1_g11),
     ('negative control: --target S0 and S5 reject Roest-Vigh (doubled adjacencies; not maximal)', s0_rejects_roest_vigh),

@@ -1,0 +1,68 @@
+[
+ {
+  "check": "P2 source planes equal the witness",
+  "ok": true,
+  "cells": 70
+ },
+ {
+  "check": "P2 invariant masks",
+  "ok": true,
+  "masks": [
+   0,
+   15,
+   240,
+   255
+  ],
+  "survivors": 434
+ },
+ {
+  "check": "P2 planted, natural five-run cap",
+  "ok": true,
+  "status": "SAT",
+  "mask": 15,
+  "V": 64,
+  "cuts": 0,
+  "calls": 16,
+  "solve_wall": 0.046,
+  "clauses": 68023,
+  "base_sha256": "0f2ee2fb14f02661c354786b197bad2b02f0db9017ef76904f1f8cce64b5bfae",
+  "formula_sha256": "94353dc81254fbe067b29ab4099a72faf3bf0e7d2a5c09d9347d6d194eac800d"
+ },
+ {
+  "check": "P2 planted, at most three runs",
+  "ok": true,
+  "status": "UNSAT-SOLVER",
+  "masks": 434,
+  "cuts": 0,
+  "calls": 434,
+  "solve_wall": 0.063,
+  "clauses": 68023,
+  "base_sha256": "0f2ee2fb14f02661c354786b197bad2b02f0db9017ef76904f1f8cce64b5bfae",
+  "formula_sha256": "db3a184f5454543c32e8aae73a9605070bfbb66dbe39e65783c9251e2755559b"
+ },
+ {
+  "check": "P2 planted V=64, bound 64",
+  "ok": true,
+  "status": "SAT",
+  "mask": 15,
+  "V": 64,
+  "cuts": 0,
+  "calls": 16,
+  "solve_wall": 0.033,
+  "clauses": 42208,
+  "base_sha256": "76e00be6edfbbab7bcf1229ae2fed43e7dc229cf3ff20b795a805d14400578a0",
+  "formula_sha256": "8c1fb05e40643fa2cd7b0b2ab7a5d4a4b66ad05bcb976df0b2381f6a385a4ac3"
+ },
+ {
+  "check": "P2 planted V=64, bound 60",
+  "ok": true,
+  "status": "UNSAT-SOLVER",
+  "masks": 434,
+  "cuts": 0,
+  "calls": 434,
+  "solve_wall": 0.042,
+  "clauses": 42208,
+  "base_sha256": "fa81cb810816e28c89207832e96298f7a3c1843423e8d5bb4b8274e1a5cedfe2",
+  "formula_sha256": "6d3a6d45d22713f72fa4b2e8723c8eac812292b67614de85ac64aeb94fd40750"
+ }
+]

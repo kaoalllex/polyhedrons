@@ -1,0 +1,4 @@
+$ verify_candidate.py P1_V64.json --all-pairs
+0 {"all_pairs_adjacent": true, "V_E_F_chi": [64, 96, 12, -20], "points_distinct": true, "simple_faces": 12, "nonsimple_faces": [], "edges_consistent": true, "bad_pairs": [], "EMBEDDED": true, "single_adjacency": false, "target": "all-pairs", "PASS": true}
+1 record(s), target all-pairs: 1 PASS, 0 fail
+exit 0, ended by exit

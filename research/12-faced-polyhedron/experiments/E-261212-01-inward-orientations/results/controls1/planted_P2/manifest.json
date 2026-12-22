@@ -1,0 +1,32 @@
+{
+ "experiment": "E-261212-01-inward-orientations",
+ "stage": "controls",
+ "commit": "e92fbc6612899c6b93903d7461c750df8e540159",
+ "branch": "lab/2026-12-12",
+ "tracked_changes": [],
+ "workers": 1,
+ "host": "Darwin 27.2.0 arm64",
+ "cpus": 14,
+ "python": "3.14.6",
+ "code_sha256": "692aecd604afc726ae4e9dc2d702638f878be7051d8dfd09864a6a35a87a48d8",
+ "cap_s": 60,
+ "inputs": {
+  "P1": "e63dc996581bcc6e4627458d73bdd0d70a69ec14e63de3e2d7afb3f59ce938a7",
+  "P2": "c298e6cdab94b1a36c19e4d61f46a7727ca0ebad5e797f98a2df2e854314e180"
+ },
+ "unit": "planted_P2",
+ "status": "PASS",
+ "ended_by": "exit",
+ "exit_status": 0,
+ "wall_s": 4.22,
+ "cpu_s": 1.36,
+ "core_s": 4.22,
+ "started_utc": "2026-12-12T14:08:21Z",
+ "finished_utc": "2026-12-12T14:08:26Z",
+ "core_hours": 0.00117,
+ "outputs": {
+  "checks.json": "722903bf33f366d55998145a3864fff0755076b12e96d7850253b230ad033196",
+  "result.json": "e950c8dbd98d342ec7477d6e3646f68553b3d2fb28a18f5075a510df4b75fe12",
+  "unit.log": "9c736267413cbe3018cc32887cd24e070a7c247c8825ed3998bd15e769b71d2a"
+ }
+}

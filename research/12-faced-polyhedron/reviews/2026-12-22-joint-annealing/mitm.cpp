@@ -1,0 +1,30 @@
+// Meet in the middle for solids with a half-turn near the two-pencil limit: solve the two corners separately, join them on the middle pattern, then decide the whole solid exactly.
+// Pencil x: K pairs (and the horizontal plane if F=1) through {x=0,z=-1}; pencil y: M pairs through {y=0,z=1}.  The slopes are shared: slopes of one pencil are the slices of the other corner.
+// usage: mitm K F M SECONDS_PER_CORNER SECONDS SEED [MAXPAT]
+#include "crn.hpp"
+#include <set>
+#include "inst_only.hpp"
+struct Ent{vector<double>d,e;double ef;vector<string>P;};
+static bool cornerP(int k,int F,int m,const vector<double>&r,const vector<double>&t,const Ent&g,unordered_set<unsigned long long>&seen,vector<string>&out,int maxpat,long*st){int n=2*k+F+2*m,NA=2*k+F;vector<V4>A;for(int i=0;i<k;i++){A.push_back({1,g.d[i],r[i],g.e[i]});A.push_back({-1,-g.d[i],r[i],g.e[i]});}if(F)A.push_back({0,0,1,g.ef});for(int j=0;j<m;j++){A.push_back({0,1,0,-t[j]});A.push_back({0,-1,0,-t[j]});}
+ vector<int>p(n);for(int i=0;i<2*k;i++)p[i]=i^1;if(F)p[2*k]=2*k;for(int i=0;i<2*m;i++)p[NA+i]=NA+(i^1);vector<pair<vector<int>,vector<int>>>tie={{p,vector<int>(n,0)}};Crn I;I.H=A;I.NA=NA;if(F)for(int i=0;i<k;i++)I.par.insert(1u<<(2*k)|1u<<(2*i)|1u<<(2*i+1));
+ vector<double>R,Y;for(double x:r){R.push_back(x);R.push_back(-x);}for(double x:t){Y.push_back(x);Y.push_back(-x);}sort(R.begin(),R.end());sort(Y.begin(),Y.end());vector<U32>P;
+ for(size_t i=0;i+1<R.size();i++){double q=(R[i]+R[i+1])/2;for(size_t j=0;j+1<Y.size();j++){double y=(Y[j]+Y[j+1])/2;U32 z=0;for(int a=0;a<n;a++){double v=a<2*k?(a%2?q+A[a][2]:-q+A[a][2]):a<NA?1:A[a][1]*y+A[a][3];if(v>0)z|=1u<<a;}P.push_back(z);I.open.insert(z);}}
+ if(!I.build([](U32){return -1;},[&](int a,int b){return b<NA||(F&&a==NA-1);},1e-10,&tie)){st[3]++;return false;}
+ unsigned long long hh=1469598103934665603ull;for(auto&v:I.V){hh=(hh^v.b)*1099511628211ull;hh^=hh>>29;}if(!seen.insert(hh).second){st[2]++;return false;}st[0]++;
+ while((int)out.size()<maxpat){vector<U32>o;if(I.solve(20000,o)!=10)break;set<U32>z(o.begin(),o.end());string s;for(U32 q:P)s+=z.count(q)?'#':'.';out.push_back(s);for(size_t i=0;i<P.size();i++)I.S->add(s[i]=='#'?-I.cellv[P[i]]:I.cellv[P[i]]);I.S->add(0);}
+ if(!out.empty())st[1]++;return !out.empty();}
+int main(int argc,char**argv){initVCL();int K=atoi(argv[1]),F=atoi(argv[2]),M=atoi(argv[3]);double T1=atof(argv[4]),T=atof(argv[5]);int seed=atoi(argv[6]),mp=argc>7?atoi(argv[7]):64;mt19937_64 rng(seed*7919ull+11);uniform_real_distribution<double>U(0,1);auto t0=chrono::steady_clock::now();auto el=[&]{return chrono::duration<double>(chrono::steady_clock::now()-t0).count();};auto lu=[&](double lo,double hi){return pow(10.,lo+(hi-lo)*U(rng));};auto sg=[&]{return U(rng)<.5?-1.:1.;};
+ int n=2*K+F+2*M;long hits=0,rounds=0,ft=0,full_types=0;char fn[200];snprintf(fn,200,"mitm_%d%d%d_%d.txt",K,F,M,seed);FILE*fo=nullptr;long sx[4]={},sy[4]={};double tf=0;
+ while(el()<T){rounds++;vector<double>rho(K),sig(M);for(auto&x:rho)x=lu(-.8,.8);for(auto&x:sig)x=lu(-.8,.8);vector<Ent>X,Y;vector<double>tx,ty;for(double s:sig)tx.push_back(2*s);for(double r:rho)ty.push_back(2*r);
+  // the sign of a slope is free: each pair holds both signs, so rho,sig>0 loses nothing (d,e change sign together with it)
+  auto run=[&](int k,int f,int m,const vector<double>&r,const vector<double>&t,vector<Ent>&L,long*st){unordered_set<unsigned long long>seen;double t1=el();while(el()-t1<T1&&el()<T){Ent g;for(int i=0;i<k;i++){g.d.push_back(sg()*lu(-1.5,.5));g.e.push_back(sg()*lu(-1.5,.5));}g.ef=sg()*lu(-1.5,.5);long d0=st[2],s0=st[0];if(cornerP(k,f,m,r,t,g,seen,g.P,mp,st))L.push_back(g);if(st[2]-d0>0&&seen.size()>20&&U(rng)<2e-4)break;(void)s0;}};
+  run(M,0,K,sig,ty,Y,sy);if(Y.empty())continue;run(K,F,M,rho,tx,X,sx);if(X.empty())continue;
+  int a=2*K-1,b=2*M-1;map<string,vector<int>>my;for(size_t i=0;i<Y.size();i++)for(auto&s:Y[i].P){string q(a*b,'.');for(int u=0;u<b;u++)for(int v=0;v<a;v++)q[v*b+u]=s[u*a+v];my[q].push_back(i);}
+  for(auto&x:X)for(auto&s:x.P){auto it=my.find(s);if(it==my.end())continue;for(int yi:it->second){if(el()>T)break;auto&y=Y[yi];const double D=.01;vector<V4>A;auto add=[&](V4 h,bool pr){double z=sqrt(h[0]*h[0]+h[1]*h[1]+h[2]*h[2]);for(auto&q:h)q/=z;A.push_back(h);if(pr)A.push_back({-h[0],-h[1],h[2],h[3]});};
+    for(int i=0;i<K;i++){double e=-x.e[i]/(2*rho[i]);add({1,D*x.d[i],rho[i]*(1+D*e),rho[i]*(1-D*e)},true);}for(int j=0;j<M;j++){double e=-y.e[j]/(2*sig[j]);add({-D*y.d[j],-1,sig[j]*(1+D*e),-sig[j]*(1-D*e)},true);}if(F){double e=-x.ef/2;add({0,0,1+D*e,1-D*e},false);}
+    // corner y in its own frame: Y + d*x + r*Z'' + e = 0 with Z''=1-z>0 towards the middle, r = sig; in global terms Y + d*x - sig*(z-1) + e
+    vector<int>p(n);for(int i=0;i<n;i++)p[i]=(F&&i==n-1)?i:i^1;vector<pair<vector<int>,vector<int>>>tie={{p,vector<int>(n,0)}};Inst I;I.H=A;if(F)for(int i=0;i<n-1;i+=2)I.par.insert(1u<<(n-1)|1u<<i|1u<<(i+1));
+    vector<double>gx,gy;for(double r:rho){gx.push_back(r);gx.push_back(-r);}for(double r:sig){gy.push_back(r);gy.push_back(-r);}sort(gx.begin(),gx.end());sort(gy.begin(),gy.end());unordered_map<U32,int>fx;for(int i=0;i<a;i++)for(int j=0;j<b;j++){double px=-(gx[i]+gx[i+1])/2,py=(gy[j]+gy[j+1])/2;U32 z=0;for(int q=0;q<n;q++)if(A[q][0]*px+A[q][1]*py+A[q][3]>0)z|=1u<<q;fx[z]=s[i*b+j]=='#';}
+    double t2=el();ft++;if(!I.build([&](U32 q){auto f=fx.find(q);return f==fx.end()?-1:f->second;},[](int,int){return true;},1e-13,&tie))continue;vector<U32>out;int z=I.solve(20000,out);full_types++;tf+=el()-t2;
+    if(z==10){hits++;if(!fo)fo=fopen(fn,"w");fprintf(fo,"%d",n);for(auto&h:A)fprintf(fo," %.17g,%.17g,%.17g,%.17g",h[0],h[1],h[2],h[3]);fprintf(fo," cells");for(U32 q:out)fprintf(fo," %u",q);fprintf(fo,"\n");fflush(fo);if(hits==1)printf("first solid at %.1f s\n",el()),fflush(stdout);}}}}
+ printf("n=%d = %d+%d s%d: rounds %ld | corner x types %ld feasible %ld | corner y types %ld feasible %ld | joined %ld decided %ld solids %ld | %.0f s, whole %.1f ms\n",n,2*K+F,2*M,seed,rounds,sx[0],sx[1],sy[0],sy[1],ft,full_types,hits,el(),1e3*tf/max(1l,full_types));}

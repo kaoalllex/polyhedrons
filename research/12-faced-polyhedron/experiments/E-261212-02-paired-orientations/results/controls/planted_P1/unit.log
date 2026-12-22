@@ -1,0 +1,13 @@
+P1 source planes equal the witness ok {"status": null, "V": null, "mask": null, "solve_wall": null}
+P1 invariant masks ok {"status": null, "V": null, "mask": null, "solve_wall": null}
+P1 planted, natural five-run cap ok {"status": "SAT", "V": 64, "mask": 15, "solve_wall": 0.037}
+P1 planted, at most three runs ok {"status": "UNSAT-SOLVER", "V": null, "mask": null, "solve_wall": 0.056}
+P1 planted V=64, bound 64 ok {"status": "SAT", "V": 64, "mask": 15, "solve_wall": 0.025}
+P1 planted V=64, bound 60 ok {"status": "UNSAT-SOLVER", "V": null, "mask": null, "solve_wall": 0.035}
+P1 source planes equal the witness ok {"status": null, "V": null, "mask": null, "solve_wall": null}
+P1 invariant masks ok {"status": null, "V": null, "mask": null, "solve_wall": null}
+P1 planted, natural five-run cap ok {"status": "SAT", "V": 64, "mask": 15, "solve_wall": 0.046}
+P1 planted, at most three runs ok {"status": "UNSAT-SOLVER", "V": null, "mask": null, "solve_wall": 0.063}
+P1 planted V=64, bound 64 ok {"status": "SAT", "V": 64, "mask": 15, "solve_wall": 0.034}
+P1 planted V=64, bound 60 ok {"status": "UNSAT-SOLVER", "V": null, "mask": null, "solve_wall": 0.041}
+{"unit": "planted_P1", "status": "PASS", "checks": 12}

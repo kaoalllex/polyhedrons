@@ -1,0 +1,33 @@
+2026-12-22, after the hits at 11 and 16 faces: families, shape limits, pilots, adding and merging faces.
+Session runs, not pre-registered. All statements NUMERICAL unless marked; "exact check" as defined in the review. One line per result.
+
+FAMILIES (engine mode WALK=1: walk through solids at zero energy, every new solid becomes a further start)
+16 faces, D2, from seed 1402: four walks of 40 s, T 0.15-0.25: 84 solids; T 0.25-0.35, 0.35-0.45, 0.2-0.5: 112 each. Nine more walks of 50 s with higher T: nothing new.
+  112 solids = 112 different face maps, all (V,E,F) = (112,168,16), no missing pair, valid in the exact check at rounding 1e-12. File families/16-faces-112-solids.txt.
+11 faces, C2, from the three hits: four walks of 40 s, 30 solids each time. Nine more walks: nothing new.
+  30 labelled solids = 4 different face maps, all four among the 10 types of families/11-faces-16-solids.txt (that list also has solids without the half-turn).
+  All (50,75,11), no missing pair, valid in the exact check.
+
+SHAPE LIMITS (shape.cpp: annealing on the smallest feature / diameter; feature = shortest edge, distance of disjoint edges, vertex to face)
+16 faces, registered map: five independent runs 3.81e-5. With one half-turn kept: 3.81e-5, 3.96e-5, 3.81e-5. Without symmetry: 3.81e-5.
+16 faces, all 112 maps, 3.5 s each: 2.48e-5 to 3.81e-5, median 3.80e-5. So a clearly thicker solid needs another family.
+  Bottleneck: plane orbits 0-3, 4-7 and 8-11 nearly coincide; tight places are vertex (0,4,12) at face 8, vertex (4,8,13) at face 0, edges (1,12) and (5,9).
+11 faces, registered map: 4.8e-3 to 5.0e-3; best of the 4 maps 5.45e-3 (three runs agree).
+Polished witnesses (small integers): 16 faces 2.1e-5 (was 8.0e-6), 11 faces 2.8e-3 (was 1.0e-3).
+
+PILOTS from random starts, one core each, 50 s, lowest energy of a run (0 = solid)
+11 C2 near two pencils 1.0 | 16 D2 near two pencils 1.6 | 16 C2 2.6 | 15 C2 general 3.6, near two pencils 4.8 | 20 D2 general 5.8, near two pencils 6.8 | 19 C2 16.4
+Steps per second: 16 D2 780k, 15 C2 730k, 20 D2 350k, 19 C2 280k. Reading: 16 is in reach, 15 needs longer cooling, 20 is far, 19 is out of reach with these settings.
+
+ADDING AN ORBIT (GROW: a finished solid plus one random plane orbit)
+8 -> 12 faces, D2: 24 to 42 hits per minute and core, the same as from random starts. No gain.
+
+MERGING TWO SWAPPED FACES (MERGE, merge_seeds.py: D2 solid with 4k faces, keep one half-turn, replace a face and its image by one plane across the axis)
+8 -> 7 faces: 306 of 380 runs end in a solid (3700 hits per minute and core).
+12 -> 11 faces: 1008 start states from 56 solids, 17 runs of 45 to 55 s, 1.70e9 steps, 2 hits (seeds 5 and 24), one of them after 2000 steps from a good state.
+  Both hits are the known map 002 of the 11-face family (exact check). 46,000 short runs from all start states: 8.8e8 steps, 0 hits.
+  Together 2 hits in 2.6e9 steps, against 3 hits in 4.1e10 steps from random starts: about 10 times more per step, but on 2 hits only.
+16 -> 15 faces: 2688 start states are ready (merge_seeds.py families/16-faces-112-solids.txt OUT). NOT RUN beyond an 8 s smoke test: 18 runs, best energy 5.8,
+  start energies 28 to 115 (12 -> 11: 10 to 48).
+Can the two faces be made flat inside the solid first? flat.cpp, 56 twelve-face solids, 3 axes, 672 pairs: 5 pairs reached a tilt of 1e-6 with features above 1e-7;
+  replacing them by one plane gave no valid solid in any of the 5 (exact check).

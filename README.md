@@ -9,11 +9,15 @@ Interactive 3D viewer of polyhedra in which every face shares an edge with every
 - Szilassi polyhedron (1977): 7 faces, genus 1
 - Mizhaev equivelar octahedron (2026): 8 faces, genus 3
 - Röst–Vígh polyhedron (2026): a second 8-face, genus-3 example, with rational coordinates
+- **New (December 2026), from our own search:** a polyhedron with
+  [11 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8), genus 8, and one with
+  [16 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_16_genus21), genus 21
 
 Link to a specific model with a hash, e.g. `#szilassi`, `#csaszar`, `#tetrahedron`, `#rost_vigh`.
 
-Models marked **Lab ·** come from our own search for the 12-face polyhedron. They are exactly verified partial
-objects (12 faces, genus 3, 48 of the 66 face pairs adjacent), **not solutions**. Each one links to its source file.
+Models marked **Lab ·** come from our own search. The two with 11 and 16 faces have every pair of faces adjacent. The
+others are exactly verified partial objects (for example 12 faces, genus 3, 48 of the 66 face pairs adjacent), **not
+solutions**. No Lab model solves the 12-face problem below. Each one links to its source file.
 The list is in [`research/12-faced-polyhedron/witnesses/`](research/12-faced-polyhedron/witnesses/README.md).
 
 ## Why these polyhedra are special
@@ -63,21 +67,33 @@ The tetrahedron is its own dual, so it starts both series. Here the next step is
 in 2010 Lars Schewe proved that a 12-vertex polyhedron of this kind cannot be built without
 self-intersections.
 
-### Standing apart: the Mizhaev octahedron
+### Standing apart: some pairs of faces share several edges
 
-8 flat nine-sided faces, 24 vertices, 36 edges, three faces at every vertex, and three holes
+The Mizhaev octahedron has 8 flat nine-sided faces, 24 vertices, 36 edges, three faces at every vertex, and three holes
 (`24 − 36 + 8 = −4`, so `g = 3`). Every face still meets every other, but the rule is relaxed:
 20 pairs of faces share one edge, and the other 8 pairs share two.
 
 It cannot belong to series 1: for 8 faces the formula gives `(8−3)(8−4)/12 = 20/12`, which is not
-a whole number. We know of no formula for this relaxed series, so it is not clear which polyhedron
-comes next or how many holes it would have. All its vertices have integer coordinates, so every
-property can be checked exactly, with no rounding.
+a whole number. All its vertices have integer coordinates, so every property can be checked exactly, with no rounding.
 
 The [Röst–Vígh polyhedron](https://arxiv.org/abs/2609.32998) (2026) is a second, different example with the same
 counts: 8 nine-sided faces, 20 pairs sharing one edge and 8 pairs sharing two, genus 3, rational coordinates.
 
-## Research on the 12-face problem
+Every face meets every other in all of these, and all leave a remainder of 0 or 3 when the number of faces is divided by 4:
+
+| Faces | Vertices | Edges | Holes | Source |
+|---|---|---|---|---|
+| 8 | 24 | 36 | 3 | Mizhaev (2026), Röst and Vígh (2026) |
+| 11 | 50 | 75 | 8 | this project (2026) |
+| 12 | 64 | 96 | 11 | [fransys-code](https://github.com/fransys-code/math-computations) (2026) |
+| 16 | 112 | 168 | 21 | this project (2026) |
+
+Which numbers of faces are possible, and whether there is a rule behind them, is open. We found no earlier example with 11 or
+16 faces (search of 2026-12-22). Three programs that share no code accept both solids in exact arithmetic. They have not been
+reviewed by a human yet. Planes, face lists and checks are in the
+[witness list](research/12-faced-polyhedron/witnesses/README.md).
+
+## Research
 
 New to the terms (genus, map, handle, UNSAT, DRAT, Gauss degree)? Read the plain-language
 [glossary](research/12-faced-polyhedron/GLOSSARY.md).
