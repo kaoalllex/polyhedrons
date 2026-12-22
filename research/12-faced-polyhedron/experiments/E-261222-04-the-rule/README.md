@@ -53,10 +53,11 @@ innermost one may cross. Near V2 the order of the sheets is reversed, and along 
 
 `build.sh DIR` builds the engine with fixed planes, `fans.py` surveys and searches classes, `warm.py` moves the lines of a fan and keeps the cells,
 `integers.py` finds integer planes with the same signs of all determinants, `nested.py` makes planes from lines, `nest.cpp` is the SAT solver.
+`cells.py` makes fans of the working class for any k and writes the signs of their planes, `cells.cpp` anneals the cells for up to 64 planes.
 The energies are floating point; only the exact checks count.
 
 ## Next (session 2)
 
 1. Describe the cells of the solids with 8, 16 and 24 faces as one pattern in k, then try to prove it for every even k.
-2. 32 faces: the engine stops at 24 planes (8-bit counters, 256-bit sets); extend it and anneal the class `-++++++`.
+2. 32 faces: anneal the class `-++++++` with `cells.cpp` (the old engine stops at 24 planes).
 3. A thicker 24-face solid with small integers, then the viewer.

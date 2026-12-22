@@ -14,7 +14,7 @@ Use the handover below and follow `PROTOCOL.md` §8 to choose and carry out the 
 * Open `lab/2026-12-22` (local commits, not pushed). Order of work: [week plan](ROADMAP.md#week-plan-for-new-face-counts-2026-12-22).
 * **New: a closed polyhedron with 24 pairwise adjacent faces, genus 55** (S1, EXACT, [STATUS 3bx](STATUS.md)), and one [rule](experiments/E-261222-04-the-rule/README.md#the-rule) for 8, 16 and 24 faces. Not published, not in the viewer.
 * **Running**: night 1 of [E-261222-02](experiments/E-261222-02-fifteen-faces-by-merging/README.md), started by the owner 2026-12-22 16:27, eight processes, 80 core-hours. `launch.sh 1222-02 status`; the morning steps are in its README. Its `results/` are not committed yet.
-* **Item 4, session 2**: write the cells of the three solids as one pattern in k ([sections](experiments/E-261222-04-the-rule/results/sections.txt)) and prove it for every even k (H-261222-05). Or test 32 faces: the engine stops at 24 planes, a new cell annealer for fixed planes is needed.
+* **Item 4, session 2**: write the cells of the three solids as one pattern in k ([sections](experiments/E-261222-04-the-rule/results/sections.txt)) and prove it for every even k (H-261222-05). Or 32 faces: `cells.cpp` and `cells.py` there work up to 64 planes; a first look (two plane sets, 5 annealings, 5 core-minutes) had no hit, lowest energy 7.4.
 * **Item 3**: [E-261222-03](experiments/E-261222-03-nine-to-eleven-faces/README.md) (9 to 11 faces) is ready, `launch.sh 1222-03 start 8`, after night 1. Item 5 (ledgers) is done.
 * Then: a thicker 24-face solid with small integers and its page in the viewer; `witnesses.json` has no entry for it yet.
 * Item 6 (letter to fransys-code) waits for the owner's yes; its draft does not mention 24 faces.

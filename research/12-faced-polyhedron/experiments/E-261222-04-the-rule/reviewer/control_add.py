@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, '/private/tmp/claude-502/s/790021534320/scratchpad/falsify24')
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from check import load, check, verdict, solve3
 from itertools import combinations
 P, cells, links, g = load('../../../witnesses/s1_24_genus55.json')

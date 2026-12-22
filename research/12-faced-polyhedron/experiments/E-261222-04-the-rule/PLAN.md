@@ -80,3 +80,18 @@ Done before this amendment (NUMERICAL, a miss is not an exclusion):
 **Next step**: the same search at k = 5 and k = 6, one core each, 15 and 24 min, then as long as the session lasts. **Reading**: energy 0 is a candidate
 for 20 or 24 faces (`candidate-check`). No hit leaves the classes open, because at k >= 5 one annealing often misses the lowest energy of a class.
 **Prediction**: a solid at k = 5 (10%), at k = 6 (30%) in some class; in this session 3% and 10%.
+
+### 3. Outcome of session 1 (2026-12-22, evening)
+
+* **k = 6: a solid with 24 faces**, genus 55, EXACT ([witness](../../witnesses/s1_24_genus55.json)). The prediction gave it 10% for this session. The
+  search over classes did not reach it. It came from reading the k = 4 table: the class that works there has one "-" and all triples "-", and the
+  same class at k = 6 gave energy 0 in the first annealing.
+* k = 5: none (3% for this session); the lowest energy of the predicted class is 4.2 in 22 runs. NUMERICAL, not an exclusion.
+* Not done: gluing C(2, 2) and C(4, 4) and checking the result exactly. The frame pattern stops at four lines, so the solid would not lead further.
+* **Added for the next step** (`cells.cpp`, `cells.py`): an annealer for the cells of fixed planes, up to 64 of them. Controls from random cells: the
+  formula-made 16-face planes gave 79 solids in 113 runs, 14 s; the 24-face planes 1 in 6 runs, 40 s; the two known solids have energy 0.
+* **Next step**: the class `-++++++` at k = 8, 32 planes. **Reading**: energy 0 is a candidate for 32 faces (`candidate-check`), V = 480 and genus 105
+  expected; a miss moves H-261222-05 little. **Prediction**: 50% within one hour of one core
+  (written while the first two runs were going, before any of their results). The other half of session 2 is the pattern in k.
+* **First look at 32 planes** (two plane sets, 150 s each, `cells FILE SEED 150 40000000 .8 .3`): three full annealings with lowest energies 7.4, 25.0 and
+  27.0, two more cut by the time limit. No hit; NUMERICAL, not an exclusion. The session was paused here, long before the budget of the prediction.

@@ -2,10 +2,11 @@
 
 This is a curated list of exact objects worth showing or citing: the ones this project built, then four by another
 author. It is one entry per object in `witnesses.json`; the data stays in its source file, so nothing is copied twice.
+The [solid with 24 faces](#s1-with-24-faces-genus-55-provenance-and-scope) is described below and not in `witnesses.json` yet: it is too thin to show.
 
 | id | Object | Target | Source | Why it matters |
 |---|---|---|---|---|
-| `lab_s1_16_genus21` | 16 faces, genus 21, all 120 pairs adjacent (102 pairs share one edge, 4 two, 6 three, 8 five) | S1 | `s1_16_genus21_polished.json` (shown), `s1_16_genus21.json` | every two faces share an edge; the largest such face count known to us (searched literature, 2026-12-22: at most 12) |
+| `lab_s1_16_genus21` | 16 faces, genus 21, all 120 pairs adjacent (102 pairs share one edge, 4 two, 6 three, 8 five) | S1 | `s1_16_genus21_polished.json` (shown), `s1_16_genus21.json` | every two faces share an edge; the largest such face count in the searched literature is 12 (2026-12-22); since the same day we also have 24 faces, see below |
 | `lab_s1_11_genus8` | 11 faces, genus 8, all 55 pairs adjacent (38 pairs share one edge, 14 two, 3 three) | S1 | `s1_11_genus8_polished.json` (shown), `s1_11_genus8.json` | every two faces share an edge; the searched literature (2026-12-22) has such solids with 4, 7, 8 and 12 faces only |
 | `lab_type0_genus3` | 12 faces, genus 3, 48 of 66 pairs adjacent, all adjacencies single | S3 | `experiments/E-261030-03-genus-ladder-type0-genus3/results/type0_genus3_extendable_polished.json` | the best exact object: its map can be completed combinatorially to target type 0 by 3 handles (`verification/certificates/type0_handle_completion/`); the subject of ROADMAP E-261101-03 |
 | `lab_solid_genus3` | 12 faces, genus 3, 48 of 66 pairs, another map | S3 | `experiments/E-261030-02-solid-first-exact-inner-n12/results/genus3_12faces_48pairs_polished.json` | found from random planes without a given map (solid-first); a dead-end map |

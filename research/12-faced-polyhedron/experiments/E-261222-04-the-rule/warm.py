@@ -8,7 +8,7 @@ def run(Q):
     open(tag+'.txt','w').write(''.join(raw(planes(bundle(A,B,d)),c)+'\n' for A,B,c in Q)); out=tag+'.keep'
     if os.path.exists(out): os.remove(out)
     env=dict(os.environ,SOL=tag+'.txt',FIXP='1',HOT='1',KEEP='12',KEEPTO=out,RB='1',SG='-1',PD='.5',PR='0',MD='1',EM='60',ES='0',TRY='1000000',TD='1e-15',TV='1e-16',ZM='0')
-    r=subprocess.run(['./anw','D2',','.join('g'*k),'3600',str(rng.integers(1,10**6)),th,tc,st,'1','1','1.6','1.6','1'],env=env,text=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE).stderr
+    r=subprocess.run(['./anf','D2',','.join('g'*k),'3600',str(rng.integers(1,10**6)),th,tc,st,'1','1','1.6','1.6','1'],env=env,text=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE).stderr
     R=[(99.,None)]*len(Q)
     if os.path.exists(out):
         for l in open(out): w=l.split(); R[int(w[0])]=(float(w[1]),list(map(int,w[w.index('cells')+1:])))

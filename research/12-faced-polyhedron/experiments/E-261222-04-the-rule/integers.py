@@ -1,6 +1,6 @@
-# integer planes with the exact D2 symmetry and the same signs of all 4x4 and 3x3 determinants as the raw candidate; then links and cells.  usage: int24.py RAW OUT
-import sys, json, itertools, time, numpy as np
-sys.path.insert(0,'.'); sys.path.insert(0,'../../code'); from tocand import solve; from links2cells import cells as l2c
+# integer planes with the exact D2 symmetry and the same signs of all 4x4 and 3x3 determinants as the raw candidate; then links and cells.  usage: integers.py RAW OUT
+import sys, os, json, itertools, time, numpy as np
+R_=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../..'); sys.path[:0]=[R_+'/reviews/2026-12-22-joint-annealing',R_+'/code']; from tocand import solve; from links2cells import cells as l2c
 l=open(sys.argv[1]).readline().split(); n=int(l[0]); P=np.array([[float(x) for x in p.split(',')] for p in l[1:n+1]]); C=set(map(int,l[n+2:]))
 Q4=np.array(list(itertools.combinations(range(n),4))); Q3=np.array(list(itertools.combinations(range(n),3)))
 def det_exact_sign(M):
