@@ -1,7 +1,7 @@
 # Witnesses: our notable exact objects
 
-This is a curated list of the objects this project built that are worth showing or citing. It is one entry per
-object in `witnesses.json`; the data stays in its source file, so nothing is copied twice.
+This is a curated list of exact objects worth showing or citing: the ones this project built, then four by another
+author. It is one entry per object in `witnesses.json`; the data stays in its source file, so nothing is copied twice.
 
 | id | Object | Target | Source | Why it matters |
 |---|---|---|---|---|
@@ -10,6 +10,9 @@ object in `witnesses.json`; the data stays in its source file, so nothing is cop
 | `lab_type0_genus3` | 12 faces, genus 3, 48 of 66 pairs adjacent, all adjacencies single | S3 | `experiments/E-261030-03-genus-ladder-type0-genus3/results/type0_genus3_extendable_polished.json` | the best exact object: its map can be completed combinatorially to target type 0 by 3 handles (`verification/certificates/type0_handle_completion/`); the subject of ROADMAP E-261101-03 |
 | `lab_solid_genus3` | 12 faces, genus 3, 48 of 66 pairs, another map | S3 | `experiments/E-261030-02-solid-first-exact-inner-n12/results/genus3_12faces_48pairs_polished.json` | found from random planes without a given map (solid-first); a dead-end map |
 | `lab_s6_10_genus2` | 10 faces, genus 2, 36 of 45 pairs, single adjacencies | S6 (10,2) | `s6_10_2_polished.json` (polished copy of `s6_10_2.json`) | face-minimal in SPEC's cubic single-adjacency class; a positive control on 10 planes; literature novelty not established |
+| `fransys_p1`, `fransys_p2` | 12 faces, genus 11, all 66 pairs adjacent | S1 | `external_s1_g11/P1.json`, `P2.json` | by [fransys-code](https://github.com/fransys-code/math-computations/tree/main/face-neighborly-polyhedra), 2026; the first S1 solids with 12 faces known to us |
+| `fransys_8_genus2` | 8 faces, genus 2, 26 of 28 pairs adjacent | embedded | `external_octahedra/octahedron_two_holes.json` | by [fransys-code](https://github.com/fransys-code/math-computations/tree/main/eight-face-polyhedra), 2026; see below |
+| `fransys_8_torus` | 8 hexagons, genus 1, 24 of 28 pairs adjacent, all adjacencies single | embedded | `external_octahedra/torus_eight_hexagons.json` | by [fransys-code](https://github.com/fransys-code/math-computations/tree/main/eight-face-polyhedra), 2026; see below |
 
 None of them is a solution of the 12-face problem: only `verification/verify_candidate.py FILE --target S0` PASS is one (`SPEC.md` §1).
 
@@ -89,16 +92,30 @@ length 7.8e-8 on `7a8cea998e09`, 1.4e-10 on the variant `10ff5482cc2b_b`) but ex
 Evidence label EXACT (reproduced by `verify_all.py`). They are control objects for E-261117-03 (C1), not site
 models, not a headline, never S0 or S5 objects; literature novelty is not examined.
 
+## Two solids with 8 faces by fransys-code (`external_octahedra/`)
+
+Two of the 1,325 records of the author's [collection of polyhedra with 8 faces](https://github.com/fransys-code/math-computations/tree/main/eight-face-polyhedra),
+found there by random sampling (a lower bound, not a complete count). Data licence
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); credit for the solids belongs to the source.
+
+* `octahedron_two_holes.json`: V=20, E=30, F=8, genus 2. 26 of the 28 pairs are adjacent, the most among the 339 records
+  of genus 2; 16 records reach it, and this one was chosen for its shape.
+* `torus_eight_hexagons.json`: V=16, E=24, F=8, genus 1. Every face is a hexagon that touches six of the other seven.
+* The `source` field of each file names the repository, commit, file, SHA-256 and record key, and lists the changes: a linear stretch
+  by an integer matrix for a compact shape (the map does not change), the sign of the plane constant, neighbour lists instead of vertex cycles.
+* `export_site.py --check` in `verify_all.py` verifies both exactly (closed, embedded, expected genus).
+
 ## Rules
 
 * **Who adds an entry.** The `candidate-check` skill, after `verify_candidate.py` passes and the object is in a
-  `verify_all` check. Each entry needs `id`, `label`, `title`, `source`, `target` and `genus`.
-* **How the site is built.** `export_site.py` re-verifies every entry exactly and writes the "Our search" models
-  into the root `index.html`, between the LAB markers.
-  * Each model is prefixed `Lab ·` and links to its source file on GitHub.
+  `verify_all` check. Each entry needs `id`, `label`, `title`, `source`, `target`, `genus` and a short `summary`; a longer
+  `note` is optional. An object of another author also needs `credit` (with the licence) and `url`.
+* **How the site is built.** `export_site.py` re-verifies every entry exactly and writes it into the root `index.html`,
+  between the LAB markers.
+  * Our models link to their source file on GitHub, the others to their author. The page opens on the first entry.
   * Never edit that block by hand. After changing `witnesses.json`, run `python3 witnesses/export_site.py`.
   * The order of `witnesses.json` is the order in the viewer's list: the most important object first. Models of other
-    authors follow our block in `index.html`, from the newest to the oldest (owner, 2026-12-22).
+    authors follow ours, from the newest to the oldest (owner, 2026-12-22); the older ones are written by hand in `index.html`.
 * **What checks it.** `verification/verify_all.py` runs `export_site.py --check`, so the site and this list
   cannot drift apart.
 * **Larger data.** The 247-realization archive (`experiments/E-261030-10-realization-archive-climb/results/arch/archive.json`) is a dataset, not a list of
