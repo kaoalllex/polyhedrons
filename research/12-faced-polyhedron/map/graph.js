@@ -1955,6 +1955,19 @@ window.GRAPH = {
    "conclusion": "Verdict: the focus target of STRATEGY §1 is reached in its second form, a rule for infinitely many n. PROVED-1."
   },
   {
+   "id": "E-261223-01",
+   "kind": "experiment",
+   "title": "Nine pairwise adjacent faces with a symmetry - planes and cells in one formula, every genus, with checked proofs",
+   "status": "running",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "experiments/E-261223-01-nine-faces-one-formula/README.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": "true",
+   "conclusion": ""
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
@@ -2706,6 +2719,18 @@ window.GRAPH = {
    "date": "2026-12-22",
    "concluded": "",
    "path": "hypotheses/H-261222-05-fans-for-every-multiple-of-eight.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261223-01",
+   "kind": "hypothesis",
+   "title": "No closed polyhedron with nine pairwise adjacent faces has a symmetry",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "hypotheses/H-261223-01-nine-faces-no-symmetry.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -5394,6 +5419,18 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261223-03",
+   "kind": "idea",
+   "title": "One SAT formula whose unknowns are the types of the planes and the solid cells",
+   "status": "tried",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-03-planes-and-cells-in-one-formula.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -7460,9 +7497,19 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "E-261116-07",
+   "to": "I-261223-03",
+   "kind": "origin"
+  },
+  {
    "from": "E-261116-08",
    "to": "H-261110-03",
    "kind": "tests"
+  },
+  {
+   "from": "E-261116-09",
+   "to": "E-261223-01",
+   "kind": "origin"
   },
   {
    "from": "E-261116-09",
@@ -7566,8 +7613,18 @@ window.GRAPH = {
   },
   {
    "from": "E-261119-02",
+   "to": "E-261223-01",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261119-02",
    "to": "H-261123-01",
    "kind": "tests"
+  },
+  {
+   "from": "E-261119-02",
+   "to": "H-261223-01",
+   "kind": "origin"
   },
   {
    "from": "E-261119-03",
@@ -7681,6 +7738,11 @@ window.GRAPH = {
   },
   {
    "from": "E-261222-04",
+   "to": "E-261223-01",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-04",
    "to": "FD13",
    "kind": "produces"
   },
@@ -7743,6 +7805,21 @@ window.GRAPH = {
    "from": "E-261222-04",
    "to": "I-261223-02",
    "kind": "produces"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "I-261223-03",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-01",
+   "to": "H-261123-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-01",
+   "to": "H-261223-01",
+   "kind": "tests"
   },
   {
    "from": "FD2",
@@ -7902,6 +7979,11 @@ window.GRAPH = {
   {
    "from": "H-261123-01",
    "to": "E-261222-03",
+   "kind": "origin"
+  },
+  {
+   "from": "H-261123-01",
+   "to": "H-261223-01",
    "kind": "origin"
   },
   {
@@ -9292,6 +9374,21 @@ window.GRAPH = {
   {
    "from": "I-261222-05",
    "to": "I-261223-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-01",
+   "to": "I-261223-03",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-03",
+   "to": "E-261223-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-03",
+   "to": "H-261223-01",
    "kind": "origin"
   },
   {
