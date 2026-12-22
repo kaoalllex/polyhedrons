@@ -1945,19 +1945,31 @@ window.GRAPH = {
    "id": "E-261222-04",
    "kind": "experiment",
    "title": "The rule behind 8, 12 and 16 faces, one corner at a time",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-22",
-   "concluded": "",
+   "concluded": "2026-12-23",
    "path": "experiments/E-261222-04-the-rule/README.md",
    "direction": [],
-   "verdict": "",
+   "verdict": "a rule for every even number of faces n >= 8, PROVED-1; solids up to 24 faces EXACT",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: the focus target of STRATEGY §1 is reached in its second form, a rule for infinitely many n. PROVED-1."
   },
   {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "STATUS.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "FD13",
+   "kind": "foundation",
+   "title": "For every even n >= 8 there is a closed polyhedron of the kind S1 with n faces, of genus (n - 2)(n - 4)/8",
    "status": "",
    "date": "",
    "concluded": "",
@@ -2666,7 +2678,7 @@ window.GRAPH = {
    "id": "H-261222-03",
    "kind": "hypothesis",
    "title": "A closed polyhedron with 10 pairwise adjacent faces exists",
-   "status": "open",
+   "status": "proved",
    "date": "2026-12-22",
    "concluded": "",
    "path": "hypotheses/H-261222-03-ten-faces.md",
@@ -2678,7 +2690,7 @@ window.GRAPH = {
    "id": "H-261222-04",
    "kind": "hypothesis",
    "title": "Pairwise adjacent faces exist for infinitely many n",
-   "status": "open",
+   "status": "proved",
    "date": "2026-12-22",
    "concluded": "",
    "path": "hypotheses/H-261222-04-infinitely-many-n.md",
@@ -2690,7 +2702,7 @@ window.GRAPH = {
    "id": "H-261222-05",
    "kind": "hypothesis",
    "title": "A fan solid exists for every n = 8m",
-   "status": "open",
+   "status": "proved",
    "date": "2026-12-22",
    "concluded": "",
    "path": "hypotheses/H-261222-05-fans-for-every-multiple-of-eight.md",
@@ -5313,7 +5325,7 @@ window.GRAPH = {
    "id": "I-261222-02",
    "kind": "idea",
    "title": "One turn per pencil, a rule for n = 4K faces",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-22",
    "concluded": "",
    "path": "ideas/I-261222-02-one-turn-per-pencil.md",
@@ -5349,10 +5361,34 @@ window.GRAPH = {
    "id": "I-261222-05",
    "kind": "idea",
    "title": "Four bundles of planes with one fan of lines each, a rule for n = 8m faces",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-22",
    "concluded": "",
    "path": "ideas/I-261222-05-fans.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261223-01",
+   "kind": "idea",
+   "title": "An odd number of faces near a tetrahedron, class by class",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-01-odd-bundles-near-a-tetrahedron.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261223-02",
+   "kind": "idea",
+   "title": "From n to n + 1 faces by dividing a face with 2n - 4 edges",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-02-divide-a-large-face.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -7645,7 +7681,17 @@ window.GRAPH = {
   },
   {
    "from": "E-261222-04",
+   "to": "FD13",
+   "kind": "produces"
+  },
+  {
+   "from": "E-261222-04",
    "to": "H-261222-02",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "H-261222-03",
    "kind": "tests"
   },
   {
@@ -7665,12 +7711,37 @@ window.GRAPH = {
   },
   {
    "from": "E-261222-04",
+   "to": "H-261222-05",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261222-04",
    "to": "I-261222-05",
    "kind": "origin"
   },
   {
    "from": "E-261222-04",
    "to": "I-261222-05",
+   "kind": "produces"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "I-261223-01",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "I-261223-01",
+   "kind": "produces"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "I-261223-02",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "I-261223-02",
    "kind": "produces"
   },
   {
@@ -9216,6 +9287,11 @@ window.GRAPH = {
   {
    "from": "I-261222-05",
    "to": "H-261222-05",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261222-05",
+   "to": "I-261223-01",
    "kind": "origin"
   },
   {

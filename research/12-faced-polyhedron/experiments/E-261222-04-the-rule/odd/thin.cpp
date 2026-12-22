@@ -1,0 +1,17 @@
+// n -> n+1 (or n+2) by thin layers: one plane h of a given solid is replaced by m = 2 or 3 almost equal planes; all other cells keep their value, cells between the new planes are free.
+// usage: thin FILE.txt M SEED SECONDS [ETA DEL CONFL FREE PLANE]     FILE.txt: "n" / planes a b c d / "cells" masks;  FREE 1: every cell is free
+#include "../../../reviews/2026-12-22-joint-annealing/bsat.hpp"
+int main(int c,char**v){initVCL();FILE*f=fopen(v[1],"r");int n;if(fscanf(f,"%d",&n)!=1)return 1;vector<V4>B(n);for(auto&h:B){for(auto&x:h)if(fscanf(f,"%lf",&x)!=1)return 1;double m=sqrt(dot3(&h[0],&h[0]));for(auto&x:h)x/=m;}int nc;if(fscanf(f,"%d",&nc)!=1)return 1;unordered_set<U32>C;for(int i=0;i<nc;i++){U32 q;if(fscanf(f,"%u",&q)!=1)return 1;C.insert(q);}
+ int M=atoi(v[2]);mt19937_64 g(atoll(v[3]));double T=atof(v[4]),eta=c>5?atof(v[5]):1e-4,del=c>6?atof(v[6]):.03;int confl=c>7?atoi(v[7]):20000,fre=c>8?atoi(v[8]):0,only=c>9?atoi(v[9]):-1;uniform_real_distribution<double>ud(0,1);
+ // vertices of the arrangement, to draw lines that pass through its middle
+ vector<V3>P;for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)for(int k=j+1;k<n;k++){const V4&a=B[i],&b=B[j],&d=B[k];double bc[3]={b[1]*d[2]-b[2]*d[1],b[2]*d[0]-b[0]*d[2],b[0]*d[1]-b[1]*d[0]},ca[3]={d[1]*a[2]-d[2]*a[1],d[2]*a[0]-d[0]*a[2],d[0]*a[1]-d[1]*a[0]},ab[3]={a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]};double D=dot3(&a[0],bc);V3 p;for(int z=0;z<3;z++)p[z]=-(a[3]*bc[z]+b[3]*ca[z]+d[3]*ab[z])/D;P.push_back(p);}
+ vector<vector<int>>on(n);{int q=0;for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)for(int k=j+1;k<n;k++,q++){on[i].push_back(q);on[j].push_back(q);on[k].push_back(q);}}
+ auto t0=chrono::steady_clock::now();auto el=[&]{return chrono::duration<double>(chrono::steady_clock::now()-t0).count();};long tried=0,sat=0,uns=0,unk=0,deg=0;map<int,array<long,3>>H;
+ while(el()<T){int h=only>=0?only:g()%n;Inst I;I.H=B;double s=1;vector<int>nw={h};V4 b=B[h];
+  for(int m=1;m<M;m++){ // a line of the plane h: through two random points, each a random mixture of two vertices of the arrangement on h
+   V3 a[2];for(auto&x:a){auto&o=on[h];V3 p=P[o[g()%o.size()]],q=P[o[g()%o.size()]];double t=ud(g)*1.2-.1;for(int z=0;z<3;z++)x[z]=p[z]+t*(q[z]-p[z]);}
+   double d[3]={a[1][0]-a[0][0],a[1][1]-a[0][1],a[1][2]-a[0][2]},w[3]={b[1]*d[2]-b[2]*d[1],b[2]*d[0]-b[0]*d[2],b[0]*d[1]-b[1]*d[0]},l=sqrt(dot3(w,w));if(l<1e-12)goto next;{V4 u;for(int z=0;z<3;z++)u[z]=w[z]/l;u[3]=-dot3(w,&a[0][0])/l;if(g()&1)for(auto&x:u)x=-x;V4 q=b;for(int z=0;z<4;z++)q[z]+=eta*s*u[z];nw.push_back(I.H.size());I.H.push_back(q);s*=del;}}
+  {U32 all=0;for(int q:nw)all|=1u<<q;U32 keep=(1u<<n)-1;tried++;auto fix=[&](U32 q){U32 t=q&all;if(fre||(t&&t!=all))return -1;U32 o=(q&keep&~(1u<<h))|(t?1u<<h:0);return C.count(o)?1:0;};
+   if(!I.build(fix,[](int,int){return true;},1e-13)){deg++;goto next;}vector<U32>out;int r=I.solve(100000,out,confl);auto&S=H[h];if(r==20)uns++,S[1]++;else if(r!=10)unk++,S[2]++;else{sat++;S[0]++;printf("%d",I.N);for(auto&x:I.H)printf(" %.17g,%.17g,%.17g,%.17g",x[0],x[1],x[2],x[3]);printf(" cells");for(U32 q:out)printf(" %u",q);printf("\n");fflush(stdout);}}
+  next:;}
+ fprintf(stderr,"%s +%d: tried %ld, solids %ld, UNSAT %ld, unknown %ld, degenerate %ld, %.0f s; plane:solids/unsat/unknown",v[1],M-1,tried,sat,uns,unk,deg,el());for(auto&x:H)fprintf(stderr," %d:%ld/%ld/%ld",x.first,x.second[0],x.second[1],x.second[2]);fprintf(stderr,"\n");}

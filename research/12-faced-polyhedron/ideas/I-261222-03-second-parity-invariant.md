@@ -14,3 +14,6 @@ Why it might help: 9 and 10 faces gave no hit in 2e10 and 6e10 steps, far below 
 invariant would turn this into a proof for symmetric solids, or show where to look.
 
 Cheapest test: compare the ten-face near-misses that miss only a swapped pair with the 11-face solids, one session.
+
+2026-12-23: the counts alone are no obstacle: the rule of E-261222-04 gives solids with 10, 14 and 18 faces (STATUS 3by). They have no half-turn; the solids of the rule with a half-turn all have a multiple of 4 faces.
+So the question is now only about symmetric solids, and a search at 9 or 13 faces should not insist on a half-turn before it is answered.

@@ -1,7 +1,7 @@
 # Status ledger (single source of truth for "where are we")
 
-As of **2026-12-22** ([owner's decisions](reviews/strategy-review-2026-12-22.md#owners-decisions-2026-12-22)).
-Latest completed experiment E-261212-03 (3bu). Latest results: S1 solids with 11 and 16 faces (3bv) and with 24 faces (3bx).
+As of **2026-12-23** ([owner's decisions of 2026-12-22](reviews/strategy-review-2026-12-22.md#owners-decisions-2026-12-22)).
+Latest completed experiment E-261222-04 (3by). Latest result: S1 solids for every even number of faces from 8 on (FD13, PROVED-1).
 Next step: the week plan in `ROADMAP.md`. See `SPEC.md` for definitions,
 `STRATEGY.md` for targets, `ROADMAP.md` for next steps and `experiment-log.md` for chronology.
 
@@ -15,7 +15,7 @@ and orbit checks (`reviews/dialogue-2026-11-16-strategy-checks/`) are session ch
 ## 0. State in one paragraph
 
 **Focus since 2026-12-22. The spectrum problem: for which n does a closed polyhedron with n pairwise adjacent faces
-exist (S1 at any n, genus free)?** Known n: 4, 7, 8, 11, 12, 16 and 24; 11, 16 and 24 were found in this project (3bv, 3bx).
+exist (S1 at any n, genus free)?** Known n: 4, 7, 11 and every even n >= 8 (FD13); all but 4, 7, 8 and 12 come from this project (3bv, 3bx, 3by). Excluded: 5 and 6 (FD12). Open: 9 and every odd n >= 13.
 
 **From 2026-12-09 to 2026-12-22 the focus was S1 at twelve faces and genus at most ten.** The external genus-11 controls
 are registered and the pure-patch search is parked (3br). The ordered search attempted all 236 inward
@@ -63,6 +63,7 @@ for genus 6 exists; no type has been excluded. The question is open in both dire
 | FD10 | Exact verifiers (`ladder_exact`, `verify_solid`, `planes.check_embedding`) and the one-command suite | EXACT | caught 4 optimizer exploits; `verification/verify_all.py` (14 checks incl. the S0 negative control and the research graph, all PASS 2026-11-01) | rational rounding at 1e-9 (SPEC §3) |
 | FD11 | All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22) | EXACT per instance | `results.md` PI sections; re-check of all 1005 in `reviews/strategy-review-2026-11-01.md` A.2 | the earlier wording ">= 7" held for the first 300 seeds only |
 | FD12 | No closed polyhedron of the kind S1 has 5 or 6 faces | PROVED-1, with an exact search | [note](reviews/2026-12-22-joint-annealing/notes_five_six.md), `planes56.py`: all surfaces in all arrangements of 5 and 6 planes | one AI author, unreviewed; three faces at every vertex; the number of arrangements of seven lines (11) is taken from the literature |
+| FD13 | For every even n >= 8 there is a closed polyhedron of the kind S1 with n faces, of genus (n - 2)(n - 4)/8 | PROVED-1; every checked size EXACT | [proof](experiments/E-261222-04-the-rule/PROOF.md), `rule.py`, `proof_check.py`, `reviewer/referee.py`; one entry in `verify_all.py` | AI author, AI referee, no human review; many pairs share several edges; the solids are extremely thin |
 
 ## 2. Exact witnesses (objects, re-checked by `verify_all`)
 
@@ -745,6 +746,15 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 * That the rule works for every n = 8m is a CONJECTURE (H-261222-05). It would give infinitely many n.
 * Not from this rule: 12 faces (UNSAT-SOLVER on the sampled planes), 20 faces (no hit, NUMERICAL). Neither is an exclusion.
 * The solid is extremely thin and not in the viewer yet. 16-face solids made by the rule belong to the known family of 112 maps.
+
+## 3by. Pairwise adjacent faces for every even n >= 8 (2026-12-23, E-261222-04)
+
+* **One formula gives a closed polyhedron with n pairwise adjacent faces for every even n >= 8** (FD13), V = n(n - 2)/2, genus (n - 2)(n - 4)/8 ([rule](experiments/E-261222-04-the-rule/README.md#the-rule), [proof](experiments/E-261222-04-the-rule/PROOF.md)).
+  PROVED-1: written by an AI session, [read in three rounds by a second AI system](experiments/E-261222-04-the-rule/REVIEW.md), by no human. It replaces the CONJECTURE of 3bx. S1 only, not S0, S5 or S6.
+* EXACT: all 81 sizes from 2, 4, 6 with 8 to 24 faces (`rule.py battery 24`), 625 sizes in the program of the second system. `verify_all.py` runs the sizes with 8 to 14 faces and two larger ones.
+* Registered with polished copies: 10 faces, genus 6, and 12 faces, genus 10 ([witnesses](witnesses/README.md#s1-with-10-and-12-faces-from-the-rule-provenance-and-scope)). Not in the viewer yet. Genus 10 at twelve faces is the old target "at most ten"; before, 11 was the lowest known.
+* Literature: four web searches (2026-12-23) found no infinite family and no other solid with 10 or more than 12 faces. This is no proof of novelty.
+* Odd n stays open from 9 and 13 on. [Exploratory tests](experiments/E-261222-04-the-rule/README.md#odd-numbers-of-faces-exploratory) had no hit; two short arguments there say why the rule stays even (PROVED-1).
 
 ## 4. What may and may not be claimed
 
