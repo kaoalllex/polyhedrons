@@ -109,6 +109,15 @@ def s1_own(name, VEF, polished=True):
     return ok and all(c for c, _ in cells), 'all-pairs PASS %s; cells: %s; polished copy: %s' % ([r['PASS'] for r in reps], cells[0][1], 'same map' if polished else 'none')
 
 
+def s1_rule():
+    """E-261222-04: the rule for every even number of faces. All sizes with 8 to 14 faces from the cells, the lists of PROOF.md, and two sizes with 20 and 24 faces."""
+    E = os.path.join(ROOT, 'experiments', 'E-261222-04-the-rule')
+    runs = [run(['rule.py', 'battery', '14'], E, 'sizes 31 faces 8 to 14 failed 0'), run(['proof_check.py', '14'], E, 'all lists agree'),
+            run(['proof_check.py', '2,4,6,8', '100', '1000'], E, 'all lists agree'), run(['proof_check.py', '6,6,6,6'], E, 'all lists agree'),
+            run(['local_check.py'], E, 'none diagonal')]
+    return all(r[0] for r in runs), '; '.join(r[1] for r in runs[:2])
+
+
 def planted_controls_s1_g11():
     """E-261209-01: planted P1/P2 accepted at 4 and 5 edge runs per pair, rejected at 3."""
     return run(['controls.py'], os.path.join(ROOT, 'experiments', 'E-261209-01-genus-reduction-patches'), 'controls PASS')
@@ -201,6 +210,12 @@ CHECKS = [
      lambda: s1_own('s1_16_genus21', (112, 168, 16))),
     ('witness: S1 with 24 pairwise adjacent faces, genus 55, --all-pairs and independent check from cells',
      lambda: s1_own('s1_24_genus55', (264, 396, 24), polished=False)),
+    ('witness: S1 with 10 pairwise adjacent faces, genus 6 (rule 4, 2, 2, 2), --all-pairs and independent check from cells',
+     lambda: s1_own('s1_10_genus6', (40, 60, 10))),
+    ('witness: S1 with 12 pairwise adjacent faces, genus 10 (rule 4, 2, 4, 2), --all-pairs and independent check from cells',
+     lambda: s1_own('s1_12_genus10', (60, 90, 12))),
+    ('rule: S1 for every even number of faces >= 8 (E-261222-04), sizes with 8 to 14, 20 and 24 faces',
+     s1_rule),
     ('external checker (fransys-code): our S1 solids accepted, broken copies rejected; same verdicts on 8-face solids',
      lambda: run(['test_external_checker.py'], HERE, lambda out: out.startswith('OK: ') and ', 0 different' in out)),
     ('controls: planted P1/P2 accepted at 4 and 5 runs per pair, rejected at 3 (E-261209-01)',

@@ -37,6 +37,7 @@ external.canonical_map = lambda faces: None  # slow, and not part of the verdict
 # witness -> vertices, edges, genus; every two faces share an edge
 OWN = {'s1_11_genus8': (50, 75, 8), 's1_11_genus8_polished': (50, 75, 8), 's1_16_genus21': (112, 168, 21),
        's1_16_genus21_polished': (112, 168, 21), 's1_24_genus55': (264, 396, 55),
+       's1_10_genus6': (40, 60, 6), 's1_10_genus6_polished': (40, 60, 6), 's1_12_genus10': (60, 90, 10), 's1_12_genus10_polished': (60, 90, 10),
        'external_s1_g11/P1': (64, 96, 11), 'external_s1_g11/P2': (64, 96, 11)}
 
 

@@ -2,7 +2,8 @@
 
 This is a curated list of exact objects worth showing or citing: the ones this project built, then four by another
 author. It is one entry per object in `witnesses.json`; the data stays in its source file, so nothing is copied twice.
-The [solid with 24 faces](#s1-with-24-faces-genus-55-provenance-and-scope) is described below and not in `witnesses.json` yet: it is too thin to show.
+The [solid with 24 faces](#s1-with-24-faces-genus-55-provenance-and-scope) and the [solids with 10 and 12 faces](#s1-with-10-and-12-faces-from-the-rule-provenance-and-scope)
+are described below and not in `witnesses.json` yet: the first is too thin to show, the other two wait for the owner's yes.
 
 | id | Object | Target | Source | Why it matters |
 |---|---|---|---|---|
@@ -65,6 +66,22 @@ half-turns), cells by annealing, integers of size at most 6,570,816 with the sam
 * Degeneracies: no four planes through a point, no three planes with parallel intersection lines, no parallel planes.
 * It is extremely thin: the six planes of a bundle differ by 1e-7 to 0.2 of their coefficients. No polished copy yet, so it is not in `witnesses.json` and not on the site.
 * Scope: an S1 object, not S0, S5 or S6. Whether 24 faces are new was not searched again; the search of 2026-12-22 for this problem found at most 12.
+
+## S1 with 10 and 12 faces from the rule: provenance and scope
+
+Written down on 2026-12-23 in E-261222-04 without any search: `rule.py` with the sizes (4, 2, 2, 2) and (4, 2, 4, 2). The [proof](../experiments/E-261222-04-the-rule/PROOF.md)
+(PROVED-1) gives such a solid for every even number of faces from 8 on; these two are the examples we can also show.
+
+| File | V, E, F | Genus | Face sizes | Edges per pair | Integers up to | Shortest edge, narrowest gap |
+|---|---|---|---|---|---|---|
+| `s1_10_genus6_polished.json` | 40, 60, 10 | 6 | 11 (four), 12 (three), 13 (two), 14 | 34 pairs one, 8 two, 2 three, 1 four | 29 | 2.1e-3, 1.4e-3 of the diameter |
+| `s1_12_genus10_polished.json` | 60, 90, 12 | 10 | 13 (two), 14 (four), 16 (four), 17 (two) | 53 pairs one, 6 two, 5 three, 2 five | 59 | 1.8e-3, 6.9e-4 |
+
+* `s1_10_genus6.json` and `s1_12_genus10.json` are the same maps with the planes of the rule (eps = delta = 1/100, narrowest gap 1e-10). The solid with 12 faces has a half-turn symmetry.
+* Exact checks as for the 11-face solid, all four files in `verify_all.py`, so the label is EXACT. The checker of fransys-code accepts them and rejects broken copies; a checker written from the definition
+  by a separate AI agent accepted the two solids with the planes of the rule. No human has reviewed them.
+* Twelve faces were known at genus 11 only (P1, P2 above); this one has genus 10. It is no S0 solution: that needs genus 6 and exactly one edge per pair.
+* Scope: S1 objects, not S0, S5 or S6. We know of no earlier solid of this kind with 10 faces; this rests on searches that found nothing, not on a proof.
 
 ## S6 (10,2): provenance and scope
 
