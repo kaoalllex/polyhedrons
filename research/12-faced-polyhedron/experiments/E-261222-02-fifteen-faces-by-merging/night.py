@@ -111,9 +111,13 @@ class Shard:
     def check(self, line, cwd):
         """Two exact checks that share no code, then the face map; a solid with a new map is saved in results/solids/."""
         tmp = os.path.join(cwd, 'check.json')
-        e = self.pilot.exact(line, tmp)
+        try:
+            e = self.pilot.exact(line, tmp)
+            if e['valid']:
+                e['map'] = map_code(json.load(open(tmp))['links'])
+        except Exception as x:             # one odd state must not end the night; its raw line stays in checked_*.txt
+            return {'pass': False, 'error': repr(x)[:200]}
         if e['valid']:
-            e['map'] = map_code(json.load(open(tmp))['links'])
             e['known'] = e['map'] in self.known.get(str(e['faces']), {})
             if e['pass'] and not e['known']:
                 os.makedirs(os.path.join(self.exp, 'results', 'solids'), exist_ok=True)
@@ -175,6 +179,9 @@ def status(exp):
     wait = collections.Counter(x.split()[0] for f in glob.glob(os.path.join(work, '[0-9]-[0-9][0-9]-[0-9]', 'a9_*.txt')) for x in open(f))
     if wait:
         print('not checked yet (units still running):', ', '.join('%d with %s faces' % (c, n) for n, c in sorted(wait.items())))
+    odd = sum(not x['pass'] for r in R for x in r['solids']), sum(r['unchecked'] for r in R)
+    if any(odd):
+        print('look at these in the morning: %d states failed the exact checks, %d were not checked' % odd)
     for f in sorted(glob.glob(os.path.join(exp, 'results', 'solids', '*.json'))):
         print('NEW FACE MAP, both exact checks passed:', os.path.relpath(f, exp))
 
