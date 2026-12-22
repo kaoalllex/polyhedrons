@@ -33,7 +33,7 @@ def even(k):
 
 
 def pieces(K, X, i):
-    """section 5: the pieces (r; y, z, p) of the face of sheet i and their common edges"""
+    """section 6: the polygons (r; y, z, p) of the face of sheet i and their common edges"""
     k, kY, kZ, kP = K[X], K[X ^ 1], K[X ^ 2], K[X ^ 3]
     A1, A2 = (INF, INF, INF), (INF, INF, 1)
     r = INF if i == k else i + 1
@@ -73,7 +73,7 @@ def pieces(K, X, i):
 
 
 def vertices(K, B):
-    """section 4: the vertices of the solid, as triples of planes"""
+    """section 5: the vertices of the solid, as triples of planes"""
     V = []
     for X in range(4):
         k, b = K[X], B[X]

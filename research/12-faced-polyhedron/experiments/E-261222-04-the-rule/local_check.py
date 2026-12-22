@@ -1,7 +1,7 @@
-"""The local statements of PROOF.md, section 4, by complete enumeration over the states (no geometry).
+"""The local statements of PROOF.md, section 5, by complete enumeration over the states (no geometry).
 
 (1) No line on two sheets has a diagonal pattern: solid and empty cells never alternate around it.
-(2) Every triple point that section 4 lists has the number of edges stated there: 3 for a vertex, 0 or 2 otherwise, and its solid octants and
+(2) Every triple point that section 5 lists has the number of edges stated there: 3 for a vertex, 0 or 2 otherwise, and its solid octants and
     its empty octants are both connected."""
 import itertools
 
