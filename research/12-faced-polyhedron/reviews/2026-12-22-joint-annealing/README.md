@@ -28,6 +28,7 @@ A line holds n, the n planes and the solid cells as sign masks. Positive control
 | `classify.py`, `cls11.py`, `enumcls.py`, `gen.py` | exact check and type of solids; 11-face family; genus of hits |
 | `nmchk.py`, `nmclass.py`, `par10.py`, `sw.py`, `gpar.py`, `missing2.py` | near-misses: embedding, genus, missing pairs, multiplicities, parity relations |
 | `links2cells.py`, `polish_sym.py`, `roundsym.py`, `tocand.py`, `sol2lk.py`, `regroup.py` | conversions, polishing and rounding |
+| `note-draft-11-faces.md`, `check_note.py` | draft note with exact tables; a check that reads only the note (78 altered copies with recomputed vertices were all rejected) |
 | `reviewer/` | the separate checker of the 11-face solid, written from `SPEC.md` alone, with its controls and transcripts |
 
 ## Solver tests on fixed planes (CaDiCaL; answers without proofs)

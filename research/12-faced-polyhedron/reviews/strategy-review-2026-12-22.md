@@ -84,7 +84,7 @@ before was genus 3 with 48 pairs. They are not S0 objects: four pairs are missin
 
 | # | Item | Kill rule | Next if it works | Budget | Model |
 |---|---|---|---|---|---|
-| 1 | **E-261222-01, the 11-face solid as a short note**: planes, 50 vertices (denominators at most 145), face cycles, figure, a check a reader can do by hand, fresh novelty search | a failed check, or an earlier publication | the owner chooses the reviewer and the place | 2 sessions | Opus high / Codex gpt-6-astra high |
+| 1 | **E-261222-01, the 11-face solid as a short note**, from the [draft](2026-12-22-joint-annealing/note-draft-11-faces.md) with all exact coordinates: figure, human check, fresh novelty search | a failed check, or an earlier publication | the owner chooses the reviewer and the place | 2 sessions | Opus high / Codex gpt-6-astra high |
 | 2 | **E-261222-02, 10 and 9 faces**, half-turn, two of ten processes on 11 faces as the live control | control below 2 hits: run invalid. No target hit after one night each: park with the measured bound | `candidate-check`, then flips and polishing | 2 nights | Sonnet medium (SAT or hit: high) / Codex gpt-6.1-sol medium |
 | 3 | **E-261222-03, 16 faces (D2, centre inside and outside; S4), 15 faces (D3)**, 12 faces as the live control | no hit after two nights: park | `candidate-check`, then 19 and 20 | 2 nights | Sonnet medium (hit: high) / Codex gpt-6.1-sol medium |
 | 4 | **E-261222-04, the rule behind 11 and 12**: describe both families by hand, find the step to 15 or 16 | no rule after two sessions | build the next solid directly | 2 sessions | Opus high / Codex gpt-6-astra high |
