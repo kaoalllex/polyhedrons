@@ -5629,6 +5629,18 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261223-11",
+   "kind": "idea",
+   "title": "Planes through one point - almost all planes of the known solids can be moved through one point",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-11-planes-through-one-point.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -9837,6 +9849,11 @@ window.GRAPH = {
   {
    "from": "I-261223-10",
    "to": "E-261223-07",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-10",
+   "to": "I-261223-11",
    "kind": "origin"
   },
   {

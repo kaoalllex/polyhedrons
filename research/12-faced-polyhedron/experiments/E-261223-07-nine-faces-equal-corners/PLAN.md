@@ -27,3 +27,5 @@ nine faces 3+3: two words complete without a solution (++-+-- in 18 s, +++--- at
 * **Budget**: stage 1 at most 50 min wall on 6 cores (5 core-hours). Stage 2 at most 8 h on 8 cores. **Stop rule**: a solution with nine faces, or all units done.
 
 ## Amendments
+
+* 2026-12-23, 14:11 (owner: free two cores): stage 1 goes on with four processes instead of six. The words `9_33_++--+-` and `9_33_-+-++-` were stopped after about 4 min without a result; a free process takes them again.
