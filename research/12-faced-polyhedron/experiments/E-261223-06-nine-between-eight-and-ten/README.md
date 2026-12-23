@@ -2,7 +2,7 @@
 id: E-261223-06
 title: Nine faces between eight and ten, near a tetrahedron with a solid inside
 date: 2026-12-23
-status: planned
+status: running
 origin: [I-261223-09, E-261223-04]
 tests: [H-261123-01, H-261223-03]
 produces: []
