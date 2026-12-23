@@ -2033,6 +2033,19 @@
    "conclusion": ""
   },
   {
+   "id": "E-261223-07",
+   "kind": "experiment",
+   "title": "Nine faces in the pillar form with the same order at two corners",
+   "status": "running",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "experiments/E-261223-07-nine-faces-equal-corners/README.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": "true",
+   "conclusion": ""
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
@@ -5604,6 +5617,18 @@
    "preregistered": ""
   },
   {
+   "id": "I-261223-10",
+   "kind": "idea",
+   "title": "The pillar form - every solid seen from a corner of its convex hull, and a class with two equal corners",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-10-pillar-form.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -8145,9 +8170,19 @@
    "kind": "produces"
   },
   {
+   "from": "E-261223-04",
+   "to": "I-261223-10",
+   "kind": "origin"
+  },
+  {
    "from": "E-261223-05",
    "to": "H-261223-02",
    "kind": "tests"
+  },
+  {
+   "from": "E-261223-06",
+   "to": "E-261223-07",
+   "kind": "origin"
   },
   {
    "from": "E-261223-06",
@@ -8156,6 +8191,16 @@
   },
   {
    "from": "E-261223-06",
+   "to": "H-261223-03",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-07",
+   "to": "H-261123-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-07",
    "to": "H-261223-03",
    "kind": "tests"
   },
@@ -9782,6 +9827,16 @@
   {
    "from": "I-261223-09",
    "to": "E-261223-06",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-09",
+   "to": "I-261223-10",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-10",
+   "to": "E-261223-07",
    "kind": "origin"
   },
   {
