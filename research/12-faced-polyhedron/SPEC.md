@@ -33,7 +33,7 @@ evidence of a solution.
 
 | Id | Target | Status in this project |
 |---|---|---|
-| S1 | **Doubled adjacencies**: every pair of faces adjacent, some pairs share two collinear edges; d doubled pairs raise the genus | the 2026 eight-face objects (Mizhaev, Roest-Vigh) are of this kind; 12-face version untried |
+| S1 | **All faces pairwise adjacent, any number n of faces, genus free** (the spectrum problem): embedded, exactly three faces at every vertex, every face a planar simple polygon, every two faces share at least one edge. A pair may share several edges; they lie on one line. At n = 12 this is S0 with several edges per pair allowed. Success check: `verify_candidate.py FILE --all-pairs` PASS and `witnesses/verify_s1_cells.py FILE` OK | known n: 4 (tetrahedron), 7 (Szilassi), 8 (Mizhaev, Roest-Vigh), 11, 12 (P1 and P2 by fransys-code), 16, 24; n = 5 and 6 excluded (PROVED-1, `STATUS.md` FD12); every other n >= 9 open |
 | S2 | **Polyhedral immersion**: conditions 1-3 plus *local* embeddedness (simple faces, at most one reflex corner per vertex, orientation consistency); global intersections allowed | symmetric case excluded (CERTIFIED); asymmetric open |
 | S3 | **Partial polyhedron**: 12 planar simple faces, embedded, genus g < 6, 30 + 6g adjacent pairs, every adjacency single | genus 3 reached (types 0, 15, 39, 53) |
 | S5 | **Maximal face-neighbourly polyhedron (F, g)**: embedded, cubic, every two of the F faces adjacent (multiple adjacencies allowed: a pair may share two or more collinear edge segments; the multiplicity is reported), and F = F_max(g), the most faces possible at genus g (F (F - 1) / 2 <= E = 3 (F + 2g - 2)): (7, 1) Szilassi, (8, 2), (9, 3), (10, 4), (11, 5); (12, 6) is S0. Success check: `verify_candidate.py FILE --target S5` PASS | (7, 1) known; the 2026 eight-face objects are (8, 3), not maximal; (8, 2) to (11, 5) unknown to us (literature check open); symmetric realizations allowed (FD5 is about S0 only) |
@@ -104,6 +104,9 @@ claims need a human mathematical review outside this chain of agents.
 
 ## Change log
 
+* 2026-12-22 (owner's decision O1, `reviews/strategy-review-2026-12-22.md`; week item 5): §2 S1 covers every number of faces. Before it
+  described doubled adjacencies at 12 faces and called them untried, although P1 and P2 are registered. S0, S5 and S6 are unchanged; no
+  target is weakened.
 * 2026-11-10 (owner-approved, `reviews/strategy-review-2026-11-10.md` §3): §2 adds S6 (face-minimal polyhedra with
   single adjacencies) and its check `--target S6`; S0 is unchanged and not weakened; an S6 object is never a
   solution. The check is built in the E-261110-02 prep; until it exists a (10, 3) candidate is checked by the plain

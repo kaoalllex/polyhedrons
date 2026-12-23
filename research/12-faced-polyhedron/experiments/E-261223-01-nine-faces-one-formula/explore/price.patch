@@ -1,0 +1,49 @@
+1,6c1,2
+< // Exploratory (no certificate): onesat.cpp with any rotation group and three additions that make it 3 to 6 times faster.  Not covered by SOUNDNESS.md.
+< // usage and environment as onesat.cpp, and: GROUP=file (all rotations as permutations of the planes, from groups.py; no symmetry breaking then), OUTWARD=1 (the outward sides of all planes are "above"),
+< //   FIX=file (lines a b c d sign: known determinants), CELLS=file (lines mask state: known cells), CFG, SEED (CaDiCaL), NOUP=1, NOLINKS=1, NOTWO=1 (without one of the additions).
+< // Additions: (up) near a face the solid lies on one side of its plane, the same everywhere, so a solid octant stays solid when it moves to the inner side of a plane; (two) every two faces have two corners on their
+< //   line, so the pair has a corner outside any third plane; (links) the corners of one face form cycles that visit all other planes, so every split of these planes is crossed.
+< //
+---
+> // Exploratory: anygroup.cpp and a price test for nine planes without symmetry.  LINE=1: the planes 2..n-1 are numbered along the line of the planes 0 and 1; AT=list: exactly these have a corner of the solid there;
+> // HALFMIRROR=1: one sign by a reflection; DEPTH=d PATHSEED=s: fix d signs at random (skipping implied ones) and solve the rest.
+14a11
+> #include <random>
+116a114,117
+> static vector<array<int, 2>> cornerclauses() {           // pictures with a corner of the solid: every plane carries something
+>   vector<char> bad(256), free(256); for (int m = 0; m < 256; m++) { free[m] = !allowed(m); bool all = true; for (int k = 0; k < 3; k++) { bool act = false; for (int o = 0; o < 8; o++) if ((m >> o & 1) != (m >> (o ^ 1 << k) & 1)) act = true; if (!act) all = false; } bad[m] = !free[m] && all; }
+>   return cover(bad, free);
+> }
+164c165
+<   vector<array<int, 2>> local = localclauses(), notreal = realclauses();
+---
+>   vector<array<int, 2>> local = localclauses(), notreal = realclauses(), isreal = cornerclauses();
+185c186
+<       v.real = fresh("corner" + str({a, b, c})); for (auto &q : notreal) { vector<int> k = {-v.real}; for (int o = 0; o < 8; o++) if (q[0] >> o & 1) k.push_back(q[1] >> o & 1 ? -v.loc[o] : v.loc[o]); add('b', k); }
+---
+>       v.real = fresh("corner" + str({a, b, c})); for (auto &q : isreal) { vector<int> k = {v.real}; for (int o = 0; o < 8; o++) if (q[0] >> o & 1) k.push_back(q[1] >> o & 1 ? -v.loc[o] : v.loc[o]); add('b', k); } for (auto &q : notreal) { vector<int> k = {-v.real}; for (int o = 0; o < 8; o++) if (q[0] >> o & 1) k.push_back(q[1] >> o & 1 ? -v.loc[o] : v.loc[o]); add('b', k); }
+235a237,242
+>   }
+>   // LINE: the planes 2..n-1 are numbered along the line of 0 and 1; AT=list: exactly these planes have a corner on this line; HALFMIRROR: one sign by reflection
+>   if (getenv("LINE")) {
+>     for (int i = 2; i < n; i++) for (int j = i + 1; j < n; j++) add('g', {-same(side(0, 1, i, j), chi(0, 1, j, INF))});
+>     if (getenv("AT")) { string q = getenv("AT"); for (int i = 2; i < n; i++) { int r = V[vertexid.at({0, 1, i})].real; add('g', {q.find(char('0' + i)) != string::npos ? r : -r}); } }
+>     if (getenv("HALFMIRROR")) add('g', {chi(0, 2, 3, INF), chi(1, 2, 3, INF)});
+236a244,257
+>   double weight = 0; if (getenv("DEPTH")) {
+>     int depth = atoi(getenv("DEPTH")); mt19937_64 rng(atoi(getenv("PATHSEED"))); vector<int> rank(n + 1); for (int i = 0; i <= n; i++) rank[i] = i + 1; rank[n] = 0;
+>     if (getenv("ORDER")) { string q = getenv("ORDER"); int k = 1; for (char c : q) rank[c - '0'] = k++; }
+>     vector<pair<array<int, 4>, int>> o; for (auto &c : chivar) if (abs(c.second) != TRUE) { array<int, 4> r; for (int i = 0; i < 4; i++) r[i] = -rank[c.first[i]]; sort(r.begin(), r.end()); for (int &z : r) z = -z; o.push_back({r, c.second}); } sort(o.begin(), o.end());
+>     vector<int> path; int decided = 0; bool dead = false;
+>     while (decided < depth && !dead) {
+>       for (int l : path) solver.assume(l); if (solver.propagate() == 20) { dead = true; break; } vector<int> imp; solver.implied(imp); set<int> is(imp.begin(), imp.end()); bool found = false;
+>       for (auto &c : o) { int x = c.second; if (is.count(x) || is.count(-x) || find(path.begin(), path.end(), x) != path.end() || find(path.begin(), path.end(), -x) != path.end()) continue; path.push_back(rng() & 1 ? x : -x); decided++; found = true; break; }
+>       if (!found) break;
+>     }
+>     weight = decided; if (dead) { printf("LEAF depth %d dead 0 s\n", decided); return 0; }
+>     for (int l : path) { solver.add(l); solver.add(0); }
+>   }
+>   auto leafstart = seconds();
+276a298
+>   if (getenv("DEPTH")) printf("LEAF depth %d %s %.2f s\n", int(weight), res == 20 ? "refuted" : res == 10 ? "SOLUTION" : "open", seconds() - leafstart);

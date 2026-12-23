@@ -1,0 +1,113 @@
+{
+ "unit_seconds": 1200,
+ "blocks": 24,
+ "lanes": [
+  {
+   "faces": 16,
+   "share": 7,
+   "group": "D2",
+   "orbits": "g,g,g,g",
+   "variants": [
+    {
+     "name": "box.3-T.5",
+     "sched": [
+      ".5",
+      ".4",
+      "1000000"
+     ],
+     "env": {
+      "T2A": ".35",
+      "T2B": ".48",
+      "BASES": "pppp",
+      "DL": ".3"
+     }
+    },
+    {
+     "name": "box.3-T.6",
+     "sched": [
+      ".6",
+      ".45",
+      "1000000"
+     ],
+     "env": {
+      "T2A": ".35",
+      "T2B": ".48",
+      "BASES": "pppp",
+      "DL": ".3"
+     }
+    },
+    {
+     "name": "box.1-T.5",
+     "sched": [
+      ".5",
+      ".4",
+      "1000000"
+     ],
+     "env": {
+      "T2A": ".35",
+      "T2B": ".48",
+      "BASES": "pppp",
+      "DL": ".1"
+     }
+    },
+    {
+     "name": "box.1-T.6",
+     "sched": [
+      ".6",
+      ".45",
+      "1000000"
+     ],
+     "env": {
+      "T2A": ".35",
+      "T2B": ".48",
+      "BASES": "pppp",
+      "DL": ".1"
+     }
+    }
+   ]
+  },
+  {
+   "faces": 15,
+   "share": 2,
+   "group": "C2",
+   "orbits": "g,g,g,g,g,g,g,i",
+   "starts": "reviews/2026-12-22-joint-annealing/families/16-faces-112-solids.txt",
+   "variants": [
+    {
+     "name": "merged",
+     "sched": [
+      ".5",
+      ".4",
+      "1000000"
+     ],
+     "env": {
+      "EM": "9.9",
+      "GD": "1",
+      "GR": ".3"
+     }
+    }
+   ]
+  },
+  {
+   "faces": 11,
+   "share": 1,
+   "group": "C2",
+   "orbits": "g,g,g,g,g,i",
+   "starts": "experiments/E-261222-02-fifteen-faces-by-merging/results/pilot/12-faces-79-solids.txt",
+   "variants": [
+    {
+     "name": "merged",
+     "sched": [
+      ".5",
+      ".4",
+      "1000000"
+     ],
+     "env": {
+      "GD": "1",
+      "GR": ".3"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+2026-12-22T23:16:33Z case C3, nine faces; commit a324cf599e86a2e192072f286020a2ac3c9e6dfd; Darwin arm64; CaDiCaL 3.0.1; onesat.cpp 06e24b2e4d41e9545f55215c2a39ca238214d5a3a4bce10d95eaba0841ff117c
+C3 n = 9: 72 signs, 9192 variables, 106484 clauses, 0.0 s
+C3 n = 9: complete, 0 solutions, 4752 rounds, 32819 lazy clauses, 4784225 conflicts, 446.5 s
+2026-12-22T23:24:00Z cnf sha256 2b15dd9dc3f8bae0d50784b40e6c4bfeb39ed42648491b480e10ec05c905096b p cnf 11891 167126
+2026-12-22T23:34:05Z solver exit 20 (20 = unsatisfiable); c conflicts: 5560791 9200.72 per second; c total process time since initialization: 604.42 seconds
+2026-12-22T23:34:38Z proof sha256 65ba76926aacbaa452188dffdc53789ac9e24b874de23eee3376234935a72699 bytes 17199157342
+2026-12-22T23:37:19Z checker: c VERIFIED 
+2026-12-22T23:37:19Z checker on a damaged proof: c FAILED: multiple literals unassigned in hint 9020993: 341 -343 c FAILED: multiple literals unassigned in hint 9020993: 341 -343 
+C3 C3 variables 11891 clauses 167126 {'g': 10, 'b': 105118, 'p': 1356, 'c': 60642} {'solids': 216, 'non-convex': 169, 'clauses violated': 0, 'wrong sets rejected': 875, 'wrong sets accepted': 28} adjacent pairs 21 to 27 most names tried 1146
+RESULT OK
+2026-12-22T23:38:59Z done

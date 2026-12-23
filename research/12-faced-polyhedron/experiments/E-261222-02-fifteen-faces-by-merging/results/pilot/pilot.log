@@ -1,0 +1,13 @@
+controls {"solids_8": 56, "starts_7": 672, "hits_7": 249, "good": {"faces": 7, "valid": true, "V_E_F_chi": [14, 21, 7, 0], "all_pairs": true, "cells": true, "pass": true}, "damaged": {"faces": 7, "valid": false, "pass": false}, "near_miss_11": {"faces": 11, "valid": true, "V_E_F_chi": [42, 63, 11, -10], "all_pairs": false, "cells": false, "pass": false}, "pass": true}
+start states {'solids_12': 79, '11': 1422, '15': 2688} after 33 s
+unit               runs     steps  hits lost s near/core-h    lowest  runs by best energy
+15-merge-short      926  2.78e+08     0      0           0       2.6  2.6:194 3.0:4 3.2:70 3.6:12 4.2:66 4.6:27
+15-merge-hot        321  3.21e+08     0      0           0       2.6  2.6:2 3.2:1 3.6:11 4.2:33 4.6:4 4.8:24
+15-merge-cold       296  2.95e+08     0      0           0       2.6  2.6:24 3.2:38 3.6:9 4.0:18 4.2:25 4.6:11
+15-random           214  3.33e+08     0      0           0       3.2  3.2:20 3.6:2 4.0:1 4.2:23 4.6:2 4.8:21
+15-two-lines        218  3.25e+08     0      0           0       3.2  3.2:2 3.6:2 4.2:50 4.8:12 5.0:1 5.2:20
+11-merge-a         3019  9.06e+08     1      0       11457       0.0  0.0:1 1.0:457 1.6:1130 2.0:52 2.6:389 3.0:43
+    exact {'faces': 11, 'valid': True, 'V_E_F_chi': (50, 75, 11, -14), 'all_pairs': True, 'cells': True, 'pass': True}
+11-merge-b         3018  9.05e+08     0      0       10771       1.0  1.0:537 1.6:956 2.0:42 2.6:416 3.0:55 3.2:484
+16-two-lines        525  3.51e+08     0      0        1385       1.0  1.0:55 1.6:137 2.0:29 2.6:59 3.0:4 3.2:50
+wall 533 s

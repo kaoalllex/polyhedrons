@@ -4,9 +4,13 @@ Does a polyhedron embedded in R^3 exist with 12 planar simple faces, every two s
 faces per vertex (V = 44, E = 66, genus 6)? Open since Szilassi (1977) found the 7-face one. Exact statement:
 `SPEC.md`.
 
-**State (2026-11-01):** no solution and no impossibility proof. Certified: no symmetric solution. Checked by
-DRAT proofs, write-up pending: not even a symmetric polyhedral immersion. Best exact object: genus 3 (48 of 66 adjacent pairs) on a map that is
-combinatorially completable to a target map. Genus 4 was never reached. Details and verdicts: `STATUS.md`.
+**State (2026-12-23):** no solution and no impossibility proof of our own; a preprint claims that there is none (`STATUS.md` 3bw). Certified: no
+symmetric solution. Checked by DRAT proofs, write-up pending: no polyhedral immersion with a rotational symmetry. Best exact object: genus 3 (48 of
+66 adjacent pairs) on a map that is combinatorially completable to a target map. Genus 4 was never reached.
+
+**Focus since 2026-12-22: the spectrum problem.** For which n is there a polyhedron with n pairwise adjacent faces, if two faces may share several edges?
+There is one for every even n >= 8 (proof not reviewed by a human) and for 4, 7 and 11, none for 5 and 6; 9 and the odd n from 13 on are open. All
+findings in plain words: [main README](../../README.md#what-we-have-found). The proofs: [`/proofs`](../../proofs/README.md). Details and verdicts: `STATUS.md`.
 
 ## Read in this order
 
@@ -29,6 +33,7 @@ https://kaoalllex.github.io/polyhedrons/research/12-faced-polyhedron/map/).
 | `GLOSSARY.md` | the key terms in plain words |
 | `results.md`, `experiment-log.md` | evidence up to 2026-11-01 (frozen); chronology (append-only) |
 | `CONTINUE_PROMPT.md` | hand-over prompt for a new AI session |
+| [`/proofs`](../../proofs/README.md) | the proofs about pairwise adjacent faces, one text per theorem |
 | `theory/` | mathematical model, theory notes (lemmas, Gauss degree), proof roadmap |
 | `proof-no-symmetric-immersion/` | write-up of the symmetric-immersion theorem (ROADMAP E-261101-10) |
 | `code/` | all scripts; registry with status per module: `code/README.md` |

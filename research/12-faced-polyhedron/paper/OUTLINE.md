@@ -37,6 +37,8 @@ is a claim on its own: a line may state only what its source says at its label.
 | C2 | Realized (10, 2) face-minimal objects from the SAT-to-coordinates bridge (16 objects, then 5 more maps) | EXACT per object | E-261113-02, E-261114-02 | decide whether a dataset table belongs in the paper |
 | C3 | 12-face genus-3 objects with 48 of 66 pairs adjacent; one map completable to a target map by 3 handles | EXACT witnesses + certificate | `witnesses/` `lab_type0_genus3`, `lab_solid_genus3`; E-261101-03 | dossier (I-261031-04): second verifier, canonical map form, novelty search |
 | C4 | Any S6 (10, 3), S5 (11, 5) or nine-face object found later | - | E-261116-02, -04, -01 | `candidate-check`; would become the headline |
+| C5 | Pairwise adjacent faces for every even n >= 8, genus (n - 2)(n - 4)/8, by one explicit formula; solids with 11 faces (genus 8) and with 10, 12, 16 and 24 faces | PROVED-1 (family); EXACT (objects) | FD13, STATUS 3bv, 3bx, 3by; [proof](../../../proofs/even-number-of-faces.md), `witnesses/` | human review of the proof; a novelty check by a specialist; would become the headline of the paper |
+| C6 | A polyhedron with nine pairwise adjacent faces has no symmetry, at any genus; no mirror symmetry for five or more faces | computation CERTIFIED (two SAT formulas, verified checker); argument PROVED-1 | FD14, STATUS 3ca; [text](../../../proofs/nine-faces-have-no-symmetry.md) | human review of the argument; proofs were deleted, so make and archive them again |
 | D1 | Known numerical near-misses fail the Gauss class and are not immersions (1005 seeds) | EXACT per instance | FD11, FD7 | short section or appendix |
 | D2 | Normalisation of the OM-SAT formulas (reorientation, mirror) and its effect (13-45x on three known UNSAT (10, 4) maps) | PROVED-1 + NUMERICAL | E-261114-01; `reviews/strategy-review-2026-11-14.md` | methods section; keep the speed-up as an observation |
 | D3 | The (10, 3) S6 status: all 20 normalised Lutz formulas UNSAT-SOLVER; symmetric formulas UNSAT-SOLVER; the T family of Lutz #15 empty | UNSAT-SOLVER / EXACT family scope | STATUS 3af, 3ag, 3am, 3ar, 3as | an open-problem paragraph; checked replay of the 20 CNFs (I-261116-05) for a formula-scope exclusion |
@@ -104,3 +106,5 @@ is a claim on its own: a line may state only what its source says at its label.
   Table 1); our census and decisions are an independent replication there.
 * 2026-12-02: E-261202-01 extends B9 with the C4 and free Klein-four cubic (8, 4) families (112 + 201 classes, EXACT,
   coverage PROVED-1): the plain formula UNSAT-SOLVER on all 313 (formula scope, no proof).
+* 2026-12-23: E-261223-01 adds C6, no symmetry at nine faces (CERTIFIED computation, PROVED-1 argument).
+* 2026-12-23: E-261222-04 adds C5, the rule for every even n >= 8 (PROVED-1, AI author and AI referee), with the solids of 2026-12-22 (EXACT).

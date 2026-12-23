@@ -35,9 +35,9 @@ pairs S = {A, sA, B, sB}: det(s . h_S) = det(A (+) 1) det(h_S) = -det(h_S), whil
 det(h_S) = -det(h_S) = 0. F >= 6 gives p >= 2 or f >= 4. The zero is projective (four planes through a point or parallel
 to a line), so it holds in every chart. (h) **Rotation orbits of size >= 4 force a zero.** For a rotation about the z
 axis the covectors of one orbit are (R^j u, w, d) with u horizontal: they lie in a 3-space, so any four have chi = 0, in
-every chart (Codex §4). (i) **Stabiliser test** (Codex §4): a 4-set S with g(S) = S is a forced zero exactly when
+every chart (Codex §4). (i) **Stabiliser test** (Codex §4): a 4-set S with g(S) = S is a forced zero if
 det(A_g) times the sign of g on S is -1; it must be run over every element, powers included. It finds only these
-stabiliser zeros; (h) is a zero of another kind. A uniformity claim therefore needs a witness (L2), not the test alone.
+stabiliser zeros; (h) is a zero of another kind (corrected 2026-12-23: this read "exactly when"; the converse was not used). A uniformity claim therefore needs a witness (L2), not the test alone.
 
 ## L1 Uniformity for cubic objects (I-261116-07) - PROVED-1
 

@@ -16,7 +16,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..'))
 SITE = os.path.normpath(os.path.join(ROOT, '..', '..', 'index.html'))
-BLOB = 'https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/'
+MAIN = 'https://github.com/kaoalllex/polyhedrons/blob/main/'
+BLOB = MAIN + 'research/12-faced-polyhedron/'
 sys.path.insert(0, os.path.join(ROOT, 'code'))
 sys.path.insert(0, os.path.join(ROOT, 'verification'))
 from verify_candidate import _links, verify_file  # noqa: E402
@@ -60,6 +61,7 @@ def model(w):
     else:
         group = 'Our results: every two faces share an edge' if w['target'] == 'S1' else 'Our partial results'
         links = [['Planes and map', BLOB + w['source']], ['How it was checked', BLOB + 'witnesses/README.md']]
+        links += [['Proof for every even number', MAIN + w['proof']]] if 'proof' in w else []
     return {'label': w['label'], 'group': group, 'title': w['title'], 'text': w['summary'], 'note': w.get('note', ''),
             'links': links, 'vertices': verts, 'faces': faces}
 

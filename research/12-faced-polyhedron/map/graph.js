@@ -1916,9 +1916,111 @@ window.GRAPH = {
    "conclusion": "Verdict: 219/224 UNSAT-SOLVER, 5 UNKNOWN, 0 NOT RUN @0.327 core-h, no hit. The 219 formulas are parked for planning; the registered condition for parking the whole inventory (224 of 224) is not met."
   },
   {
+   "id": "E-261222-02",
+   "kind": "experiment",
+   "title": "15 pairwise adjacent faces by merging, and new 16-face families",
+   "status": "done",
+   "date": "2026-12-22",
+   "concluded": "2026-12-23",
+   "path": "experiments/E-261222-02-fifteen-faces-by-merging/README.md",
+   "direction": [],
+   "verdict": "LOW-YIELD@16 core-h at 15 faces (valid night); 16 faces 5 hits, all in the known family",
+   "preregistered": "true",
+   "conclusion": "Verdict: LOW-YIELD@16 core-h at 15 faces, valid control. By the plan no second night on 15 without the owner."
+  },
+  {
+   "id": "E-261222-03",
+   "kind": "experiment",
+   "title": "9, 10 and 11 pairwise adjacent faces with a half-turn, one night of joint annealing",
+   "status": "killed",
+   "date": "2026-12-22",
+   "concluded": "2026-12-23",
+   "path": "experiments/E-261222-03-nine-to-eleven-faces/README.md",
+   "direction": [],
+   "verdict": "\"killed before any run (owner): 10 faces are known (FD13), nine faces with a half-turn are impossible (FD14)\"",
+   "preregistered": "true",
+   "conclusion": ""
+  },
+  {
+   "id": "E-261222-04",
+   "kind": "experiment",
+   "title": "The rule behind 8, 12 and 16 faces, one corner at a time",
+   "status": "done",
+   "date": "2026-12-22",
+   "concluded": "2026-12-23",
+   "path": "experiments/E-261222-04-the-rule/README.md",
+   "direction": [],
+   "verdict": "a rule for every even number of faces n >= 8, PROVED-1; solids up to 24 faces EXACT",
+   "preregistered": "true",
+   "conclusion": "Verdict: the focus target of STRATEGY §1 is reached in its second form, a rule for infinitely many n. PROVED-1."
+  },
+  {
+   "id": "E-261223-01",
+   "kind": "experiment",
+   "title": "Nine pairwise adjacent faces with a symmetry - planes and cells in one formula, every genus, with checked proofs",
+   "status": "done",
+   "date": "2026-12-23",
+   "concluded": "2026-12-23",
+   "path": "experiments/E-261223-01-nine-faces-one-formula/README.md",
+   "direction": [],
+   "verdict": "no solid with nine pairwise adjacent faces has a symmetry; both formulas CERTIFIED, written argument PROVED-1",
+   "preregistered": "true",
+   "conclusion": "Verdict: symmetric nine faces REFUTED, with proof; this route is closed. The earlier map census (E-261119-02, up to genus 4) is no longer needed for it."
+  },
+  {
+   "id": "E-261223-02",
+   "kind": "experiment",
+   "title": "Growth over two frames - 13, 9 and 15 pairwise adjacent faces from the frames of the known solids",
+   "status": "done",
+   "date": "2026-12-23",
+   "concluded": "2026-12-23",
+   "path": "experiments/E-261223-02-growth-over-two-frames/README.md",
+   "direction": [],
+   "verdict": "LOW-YIELD@12 core-h; no solid with 9, 13 or 15 faces, none excluded; eight faces with two frames completely searched (only the two known solids)",
+   "preregistered": "true",
+   "conclusion": "Verdict: LOW-YIELD@12 core-h. Lesson: test a pattern on random planes before building on it."
+  },
+  {
+   "id": "E-261223-03",
+   "kind": "experiment",
+   "title": "13 pairwise adjacent faces with a rotation by 120 degrees, joint annealing",
+   "status": "running",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "experiments/E-261223-03-thirteen-faces-threefold/README.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": "true",
+   "conclusion": ""
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "STATUS.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "FD13",
+   "kind": "foundation",
+   "title": "For every even n >= 8 there is a closed polyhedron of the kind S1 with n faces, of genus (n - 2)(n - 4)/8",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "STATUS.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "FD14",
+   "kind": "foundation",
+   "title": "No closed polyhedron of the kind S1 with nine faces has a symmetry other than the identity, at any genus. No S1 solid with five or more faces has a mirror symmetry (Lemma M)",
    "status": "",
    "date": "",
    "concluded": "",
@@ -2595,6 +2697,90 @@ window.GRAPH = {
    "date": "2026-12-12",
    "concluded": "",
    "path": "hypotheses/H-261212-04-remaining-orbits.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261222-01",
+   "kind": "hypothesis",
+   "title": "A closed polyhedron with 15 pairwise adjacent faces exists",
+   "status": "open",
+   "date": "2026-12-22",
+   "concluded": "",
+   "path": "hypotheses/H-261222-01-fifteen-faces.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261222-02",
+   "kind": "hypothesis",
+   "title": "There are 16-face solids outside the known family",
+   "status": "open",
+   "date": "2026-12-22",
+   "concluded": "",
+   "path": "hypotheses/H-261222-02-second-sixteen-face-family.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261222-03",
+   "kind": "hypothesis",
+   "title": "A closed polyhedron with 10 pairwise adjacent faces exists",
+   "status": "proved",
+   "date": "2026-12-22",
+   "concluded": "",
+   "path": "hypotheses/H-261222-03-ten-faces.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261222-04",
+   "kind": "hypothesis",
+   "title": "Pairwise adjacent faces exist for infinitely many n",
+   "status": "proved",
+   "date": "2026-12-22",
+   "concluded": "",
+   "path": "hypotheses/H-261222-04-infinitely-many-n.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261222-05",
+   "kind": "hypothesis",
+   "title": "A fan solid exists for every n = 8m",
+   "status": "proved",
+   "date": "2026-12-22",
+   "concluded": "",
+   "path": "hypotheses/H-261222-05-fans-for-every-multiple-of-eight.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261223-01",
+   "kind": "hypothesis",
+   "title": "No closed polyhedron with nine pairwise adjacent faces has a symmetry",
+   "status": "proved",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "hypotheses/H-261223-01-nine-faces-no-symmetry.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261223-02",
+   "kind": "hypothesis",
+   "title": "A closed polyhedron with 13 pairwise adjacent faces exists",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "hypotheses/H-261223-02-thirteen-faces.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -5199,6 +5385,150 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261222-01",
+   "kind": "idea",
+   "title": "Merge two swapped faces of a symmetric solid to lose one face",
+   "status": "open",
+   "date": "2026-12-22",
+   "concluded": "",
+   "path": "ideas/I-261222-01-merge-swapped-faces.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261222-02",
+   "kind": "idea",
+   "title": "One turn per pencil, a rule for n = 4K faces",
+   "status": "tried",
+   "date": "2026-12-22",
+   "concluded": "",
+   "path": "ideas/I-261222-02-one-turn-per-pencil.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261222-03",
+   "kind": "idea",
+   "title": "A second invariant for n = 1, 2 (mod 4) with a half-turn",
+   "status": "open",
+   "date": "2026-12-22",
+   "concluded": "",
+   "path": "ideas/I-261222-03-second-parity-invariant.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261222-04",
+   "kind": "idea",
+   "title": "Describe the smallest solids as a union of few tetrahedra or wedges",
+   "status": "open",
+   "date": "2026-12-22",
+   "concluded": "",
+   "path": "ideas/I-261222-04-few-pieces.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261222-05",
+   "kind": "idea",
+   "title": "Four bundles of planes with one fan of lines each, a rule for n = 8m faces",
+   "status": "tried",
+   "date": "2026-12-22",
+   "concluded": "",
+   "path": "ideas/I-261222-05-fans.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261223-01",
+   "kind": "idea",
+   "title": "An odd number of faces near a tetrahedron, class by class",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-01-odd-bundles-near-a-tetrahedron.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261223-02",
+   "kind": "idea",
+   "title": "From n to n + 1 faces by dividing a face with 2n - 4 edges",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-02-divide-a-large-face.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261223-03",
+   "kind": "idea",
+   "title": "One SAT formula whose unknowns are the types of the planes and the solid cells",
+   "status": "tried",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-03-planes-and-cells-in-one-formula.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261223-04",
+   "kind": "idea",
+   "title": "From n to n + 2 faces - one plane becomes three nearly equal planes",
+   "status": "tried",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-04-one-plane-becomes-three.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261223-05",
+   "kind": "idea",
+   "title": "Put the plane at infinity next to a facet of the convex hull",
+   "status": "tried",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-05-infinity-next-to-the-hull.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261223-06",
+   "kind": "idea",
+   "title": "Two frames - a solid with eight or more faces as 4 + 4 + r",
+   "status": "tried",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-06-two-frames.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261223-07",
+   "kind": "idea",
+   "title": "Formulas around near-misses - annealing finds the region, a solver finds the solid",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-07-formulas-around-near-misses.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -5446,6 +5776,42 @@ window.GRAPH = {
    "date": "",
    "concluded": "",
    "path": "literature/README.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "W:fransys_p1",
+   "kind": "witness",
+   "title": "Fransys P1: 12 faces, every two share an edge",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/external_s1_g11/P1.json",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "W:lab_s1_11_genus8",
+   "kind": "witness",
+   "title": "11 faces, every two share an edge",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/s1_11_genus8_polished.json",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "W:lab_s1_16_genus21",
+   "kind": "witness",
+   "title": "16 faces, every two share an edge",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/s1_16_genus21_polished.json",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -7229,9 +7595,19 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "E-261116-07",
+   "to": "I-261223-03",
+   "kind": "origin"
+  },
+  {
    "from": "E-261116-08",
    "to": "H-261110-03",
    "kind": "tests"
+  },
+  {
+   "from": "E-261116-09",
+   "to": "E-261223-01",
+   "kind": "origin"
   },
   {
    "from": "E-261116-09",
@@ -7335,8 +7711,18 @@ window.GRAPH = {
   },
   {
    "from": "E-261119-02",
+   "to": "E-261223-01",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261119-02",
    "to": "H-261123-01",
    "kind": "tests"
+  },
+  {
+   "from": "E-261119-02",
+   "to": "H-261223-01",
+   "kind": "origin"
   },
   {
    "from": "E-261119-03",
@@ -7427,6 +7813,201 @@ window.GRAPH = {
    "from": "E-261212-03",
    "to": "H-261212-04",
    "kind": "tests"
+  },
+  {
+   "from": "E-261222-02",
+   "to": "E-261223-02",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-02",
+   "to": "E-261223-03",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-02",
+   "to": "H-261222-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261222-02",
+   "to": "H-261222-02",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261222-02",
+   "to": "I-261223-07",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-03",
+   "to": "H-261123-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261222-03",
+   "to": "H-261222-03",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "E-261223-01",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "FD13",
+   "kind": "produces"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "H-261222-02",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "H-261222-03",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "H-261222-04",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "H-261222-05",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "H-261222-05",
+   "kind": "produces"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "H-261222-05",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "I-261222-05",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "I-261222-05",
+   "kind": "produces"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "I-261223-01",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "I-261223-01",
+   "kind": "produces"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "I-261223-02",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "I-261223-02",
+   "kind": "produces"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "I-261223-03",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "I-261223-04",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "I-261223-06",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-01",
+   "to": "E-261223-02",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-01",
+   "to": "FD14",
+   "kind": "produces"
+  },
+  {
+   "from": "E-261223-01",
+   "to": "H-261123-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-01",
+   "to": "H-261223-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-01",
+   "to": "I-261223-04",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-01",
+   "to": "I-261223-04",
+   "kind": "produces"
+  },
+  {
+   "from": "E-261223-01",
+   "to": "I-261223-05",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-01",
+   "to": "I-261223-05",
+   "kind": "produces"
+  },
+  {
+   "from": "E-261223-01",
+   "to": "I-261223-06",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-01",
+   "to": "I-261223-07",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-02",
+   "to": "H-261123-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-02",
+   "to": "H-261222-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-02",
+   "to": "H-261223-02",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-03",
+   "to": "H-261223-02",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-03",
+   "to": "I-261223-07",
+   "kind": "origin"
   },
   {
    "from": "FD2",
@@ -7581,6 +8162,46 @@ window.GRAPH = {
   {
    "from": "H-261103-02",
    "to": "I-261103-06",
+   "kind": "origin"
+  },
+  {
+   "from": "H-261123-01",
+   "to": "E-261222-03",
+   "kind": "origin"
+  },
+  {
+   "from": "H-261123-01",
+   "to": "H-261223-01",
+   "kind": "origin"
+  },
+  {
+   "from": "H-261222-01",
+   "to": "E-261222-02",
+   "kind": "origin"
+  },
+  {
+   "from": "H-261222-02",
+   "to": "E-261222-02",
+   "kind": "origin"
+  },
+  {
+   "from": "H-261222-03",
+   "to": "E-261222-03",
+   "kind": "origin"
+  },
+  {
+   "from": "H-261222-03",
+   "to": "I-261222-03",
+   "kind": "origin"
+  },
+  {
+   "from": "H-261222-04",
+   "to": "E-261222-04",
+   "kind": "origin"
+  },
+  {
+   "from": "H-261223-02",
+   "to": "E-261223-03",
    "kind": "origin"
   },
   {
@@ -8919,6 +9540,61 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261222-01",
+   "to": "E-261222-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261222-01",
+   "to": "H-261222-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261222-02",
+   "to": "E-261222-04",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261222-02",
+   "to": "H-261222-04",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261222-05",
+   "to": "H-261222-05",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261222-05",
+   "to": "I-261223-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-01",
+   "to": "I-261223-03",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-03",
+   "to": "E-261223-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-03",
+   "to": "H-261223-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-06",
+   "to": "E-261223-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-06",
+   "to": "H-261223-02",
+   "kind": "origin"
+  },
+  {
    "from": "L:abs1996",
    "to": "E-261029-01",
    "kind": "origin"
@@ -9304,6 +9980,76 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "W:fransys_p1",
+   "to": "E-261222-04",
+   "kind": "origin"
+  },
+  {
+   "from": "W:fransys_p1",
+   "to": "I-261222-02",
+   "kind": "origin"
+  },
+  {
+   "from": "W:fransys_p1",
+   "to": "I-261222-04",
+   "kind": "origin"
+  },
+  {
+   "from": "W:lab_s1_11_genus8",
+   "to": "E-261222-03",
+   "kind": "origin"
+  },
+  {
+   "from": "W:lab_s1_11_genus8",
+   "to": "H-261222-03",
+   "kind": "origin"
+  },
+  {
+   "from": "W:lab_s1_11_genus8",
+   "to": "I-261222-01",
+   "kind": "origin"
+  },
+  {
+   "from": "W:lab_s1_11_genus8",
+   "to": "I-261222-04",
+   "kind": "origin"
+  },
+  {
+   "from": "W:lab_s1_16_genus21",
+   "to": "E-261222-02",
+   "kind": "origin"
+  },
+  {
+   "from": "W:lab_s1_16_genus21",
+   "to": "E-261222-04",
+   "kind": "origin"
+  },
+  {
+   "from": "W:lab_s1_16_genus21",
+   "to": "H-261222-02",
+   "kind": "origin"
+  },
+  {
+   "from": "W:lab_s1_16_genus21",
+   "to": "H-261222-04",
+   "kind": "origin"
+  },
+  {
+   "from": "W:lab_s1_16_genus21",
+   "to": "I-261222-01",
+   "kind": "origin"
+  },
+  {
+   "from": "W:lab_s1_16_genus21",
+   "to": "I-261222-02",
+   "kind": "origin"
+  },
+  {
+   "from": "W:lab_s1_16_genus21",
+   "to": "I-261222-05",
+   "kind": "origin"
+  },
+  {
    "from": "owner",
    "to": "E-261029-05",
    "kind": "origin"
@@ -9321,6 +10067,11 @@ window.GRAPH = {
   {
    "from": "owner",
    "to": "E-261112-02",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "E-261222-03",
    "kind": "origin"
   },
   {
@@ -9446,6 +10197,11 @@ window.GRAPH = {
   {
    "from": "owner",
    "to": "H-261202-01",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "H-261222-03",
    "kind": "origin"
   },
   {
@@ -9696,6 +10452,26 @@ window.GRAPH = {
   {
    "from": "owner",
    "to": "I-261212-01",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "I-261222-01",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "I-261222-02",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "I-261222-03",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "I-261222-04",
    "kind": "origin"
   }
  ],
