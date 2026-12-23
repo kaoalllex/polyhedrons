@@ -1,5 +1,5 @@
-"""Growth of a solid by two planes: one plane becomes three nearly equal planes (PLAN.md).
-usage: grow.py SHARD SHARDS | grow.py status      units from units.json: seed file, plane, seconds
+"""Growth of a solid: one plane, or two planes that a half-turn exchanges, become three nearly equal planes each (PLAN.md).
+usage: grow.py SHARD SHARDS | grow.py status      units from units.json: seed file, plane (or a list of planes), seconds
 One unit is one formula: all determinants with at most one new sheet and all thick cells are kept, the lines between the sheets, their order and the thin cells are free. Solutions become integer planes (sheets.py) and pass both exact checks.
 Every finished unit adds a record to results/SHARD/results.jsonl; `launch.sh stop` ends the solver within seconds, and an unfinished unit runs again after the next start."""
 import glob
@@ -18,8 +18,8 @@ CADICAL = os.path.expanduser('~/.cache/sat-build/cadical')
 STOP = os.path.join(HERE, 'results', 'stop.requested')
 
 
-def solver():
-    src, patch = os.path.join(EXPLORE, 'anygroup.cpp'), os.path.join(HERE, 'positions.patch')
+def solver(patch):
+    src, patch = os.path.join(EXPLORE, 'anygroup.cpp'), os.path.join(HERE, patch)
     out = os.path.join(WORK, 'grow-' + hashlib.sha256(open(src, 'rb').read() + open(patch, 'rb').read()).hexdigest()[:8])
     if not os.path.exists(out):
         tmp = '%s.%d' % (out, os.getpid())             # shards that start together each build their own copy, the last rename wins
@@ -34,11 +34,44 @@ def records():
 
 
 def todo():
-    done = {(r['seed'], r['plane'], r['seconds']) for r in records()}
-    return [u for u in json.load(open(os.path.join(HERE, 'units.json'))) if tuple(u) not in done]
+    done = [[r['seed'], r['plane'], r['seconds']] for r in records()]
+    return [u for u in json.load(open(os.path.join(HERE, 'units.json'))) if u not in done]
 
 
-def unit(seed, p, seconds, program):
+def solve(program, n, seconds, name, more):
+    """the last line of the solver, or None after a stop"""
+    with open(name + '.sol', 'w') as o, open(name + '.err', 'w') as e:
+        q = subprocess.Popen(['nice', '-n', '5', program, 'G', str(n), str(seconds)], env=dict(os.environ, NOGAUGE='1', **more), stdout=o, stderr=e)
+        while q.poll() is None:
+            time.sleep(1)
+            if os.path.exists(STOP):
+                q.terminate()
+                q.wait()
+                return None
+    return open(name + '.err').read().strip().split('\n')[-1].split(':', 1)[1].strip()
+
+
+def several(seed, planes, seconds):
+    """two planes at once, with the half-turn of the seed; the signs and cells of solutions are kept, planes for them come later"""
+    from prepare import prepare
+    d = json.load(open(os.path.join(HERE, 'seeds', seed + '.json')))
+    name = os.path.join(WORK, '%s_%s' % (seed, '-'.join(map(str, planes))))
+    sizes, n, _ = prepare(d, planes, name)
+    t = time.monotonic()
+    end = solve(solver('sheets.patch'), n, seconds, name, dict(MAX='5', BUNDLES=sizes, BASE=name + '.base', FIX=name + '.fix', CELLS=name + '.cells', **({'GROUP': name + '.grp'} if d.get('turn') else {})))
+    if end is None:
+        return None
+    count = sum(x.startswith('solution') for x in open(name + '.sol'))
+    if count:
+        os.makedirs(os.path.join(HERE, 'results', 'solids'), exist_ok=True)
+        os.replace(name + '.sol', os.path.join(HERE, 'results', 'solids', '%d_from_%s_%s.sol' % (n, seed, '-'.join(map(str, planes)))))
+    return {'seed': seed, 'plane': planes, 'seconds': seconds, 'faces': n, 'solutions': count, 'complete': end.startswith('complete'), 'wall': round(time.monotonic() - t), 'solver': end, 'solid': False}
+
+
+def unit(seed, p, seconds):
+    if isinstance(p, list):
+        return several(seed, p, seconds)
+    program = solver('positions.patch')
     d = json.load(open(os.path.join(HERE, 'seeds', seed + '.json')))
     n, name = len(d['planes']), os.path.join(WORK, '%s_%d' % (seed, p))
     json.dump({'planes': d['planes'], 'cells': d['cells']}, open(name + '.json', 'w'))
@@ -48,17 +81,10 @@ def unit(seed, p, seconds, program):
         for h in d['planes']:
             m = max(abs(float(x)) for x in h[:3])
             f.write(' '.join(repr(float(x) / m) for x in h) + '\n')
-    env = dict(os.environ, NOGAUGE='1', MAX='20', BASE=name + '.base', FIX=name + '.fix', CELLS=name + '.cells')
     t = time.monotonic()
-    with open(name + '.sol', 'w') as o, open(name + '.err', 'w') as e:
-        q = subprocess.Popen(['nice', '-n', '5', program, '1', str(n + 2), str(seconds)], env=env, stdout=o, stderr=e)
-        while q.poll() is None:
-            time.sleep(1)
-            if os.path.exists(STOP):
-                q.terminate()
-                q.wait()
-                return None
-    end = open(name + '.err').read().strip().split('\n')[-1].split(':', 1)[1].strip()
+    end = solve(program, n + 2, seconds, name, dict(MAX='20', BASE=name + '.base', FIX=name + '.fix', CELLS=name + '.cells'))
+    if end is None:
+        return None
     count = sum(x.startswith('solution') for x in open(name + '.sol'))
     rec = {'seed': seed, 'plane': p, 'seconds': seconds, 'faces': n + 2, 'solutions': count, 'complete': end.startswith('complete'), 'wall': round(time.monotonic() - t), 'solver': end, 'solid': False}
     if count:
@@ -73,20 +99,19 @@ def unit(seed, p, seconds, program):
 
 def main(shard, shards):
     os.makedirs(WORK, exist_ok=True)
-    program = solver()
     mine = todo()[shard::shards]
     print('%d units' % len(mine), flush=True)
     for seed, p, seconds in mine:
         if os.path.exists(STOP):
             break
-        print('%s %s plane %d, at most %d s' % (time.strftime('%H:%M'), seed, p, seconds), flush=True)
-        r = unit(seed, p, seconds, program)
+        print('%s %s plane %s, at most %d s' % (time.strftime('%H:%M'), seed, p, seconds), flush=True)
+        r = unit(seed, p, seconds)
         if r is None:
             break
         open(os.path.join(HERE, 'results', str(shard), 'results.jsonl'), 'a').write(json.dumps(r) + '\n')
-        print('%s %s plane %d -> %d faces: %s%s' % (time.strftime('%H:%M'), seed, p, r['faces'], r['solver'], ' | ' + r['planes'] if r['solutions'] else ''), flush=True)
-        if r['solid'] and r['faces'] == 13:
-            print('SOLID WITH 13 FACES, all processes stop', flush=True)
+        print('%s %s plane %s -> %d faces: %s%s' % (time.strftime('%H:%M'), seed, p, r['faces'], r['solver'], ' | ' + r['planes'] if 'planes' in r else ''), flush=True)
+        if r['faces'] in (13, 15) and (r['solid'] or isinstance(p, list) and r['solutions']):
+            print('%s WITH %d FACES, all processes stop' % ('SOLID' if r['solid'] else 'SIGNS OF A SOLID', r['faces']), flush=True)
             open(STOP, 'w').close()
 
 

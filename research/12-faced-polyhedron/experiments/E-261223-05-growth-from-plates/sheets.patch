@@ -1,0 +1,98 @@
+--- anygroup.cpp
++++ sheets.cpp
+@@ -10,7 +10,9 @@
+ #include <chrono>
+ #include <cstdint>
+ #include <cstdio>
++#include <cmath>
+ #include <cstdlib>
++#include <cstring>
+ #include <map>
+ #include <set>
+ #include <string>
+@@ -41,16 +43,18 @@
+ static vector<int> chilist;
+ static int sortsign(array<int, 4> &t) { int s = 1; for (int i = 0; i < 4; i++) for (int j = 0; j + 1 < 4 - i; j++) if (t[j] > t[j + 1]) { swap(t[j], t[j + 1]); s = -s; } return s; }
+ // literal for "det(h_a, h_b, h_c, h_d) > 0", 0 if the rotation forces the determinant to vanish.  A rotation keeps every determinant.
++static vector<int> bundle, lead;                 // BUNDLES=sizes: bundle of every plane (infinity alone), first plane of every bundle
++static array<int, 4> limit(array<int, 4> t) { if (bundle.empty()) return t; array<int, 4> r = t; int alone = 0; for (int i = 0; i < 4; i++) { int k = 0; for (int j = 0; j < 4; j++) k += bundle[t[j]] == bundle[t[i]]; if (k == 1) { alone++; r[i] = lead[bundle[t[i]]]; } } return alone == 4 ? t : r; }
+ static int chi(int a, int b, int c, int d) {
+   array<int, 4> best = {99, 0, 0, 0}; int sign = 0; bool zero = false;
+   for (auto &g : G) {
+-    array<int, 4> t = {g[a], g[b], g[c], g[d]}; int s = sortsign(t);
++    array<int, 4> t = limit({g[a], g[b], g[c], g[d]}); int s = sortsign(t);
+     if (t < best) { best = t; sign = s; zero = false; } else if (t == best && s != sign) zero = true;
+   }
+   if (zero) return 0;
+   int &x = chivar[best];
+   if (!x) {
+-    for (auto &g : G) { array<int, 4> t = {g[best[0]], g[best[1]], g[best[2]], g[best[3]]}; int s = sortsign(t); auto it = fixedsign.find(t); if (it != fixedsign.end()) x = s * it->second > 0 ? TRUE : -TRUE; }
++    for (auto &g : G) { array<int, 4> t = limit({g[best[0]], g[best[1]], g[best[2]], g[best[3]]}); int s = sortsign(t); auto it = fixedsign.find(t); if (it != fixedsign.end()) x = s * it->second > 0 ? TRUE : -TRUE; }
+     if (!x) { x = fresh("chi" + str({best[0], best[1], best[2], best[3]})); chilist.push_back(x); }
+   }
+   return sign * x;
+@@ -75,14 +79,33 @@
+ static int cell(Mask q) { Mask best = q; for (auto &g : G) best = min(best, image(q, g)); int &x = cellvar[best]; if (!x) x = fresh("cell" + str({long(best)})); return x; }
+ 
+ // ---- points: of three planes, or at infinity on the line of two planes
++static vector<array<double, 4>> H0;
++static Mask fill(int o) { Mask q = 0; for (int i = 0; i < n; i++) if (bundle[i] == o) q |= Mask(1) << i; return q; }
++static void cross3(const array<double, 4> &a, const array<double, 4> &b, double *u) { u[0] = a[1] * b[2] - a[2] * b[1]; u[1] = a[2] * b[0] - a[0] * b[2]; u[2] = a[0] * b[1] - a[1] * b[0]; u[3] = 0; }
++static Mask maskat(const double *x, int s, int t) { Mask q = 0; for (int b = 0; b < (int)H0.size(); b++) if (b != s && b != t && H0[b][0] * x[0] + H0[b][1] * x[1] + H0[b][2] * x[2] + H0[b][3] * x[3] > 0) q |= fill(b); return q; }
++static bool meet(int a, int b, int c, double *x) {
++  double m[3][4]; int r[3] = {a, b, c}; for (int i = 0; i < 3; i++) for (int j = 0; j < 4; j++) m[i][j] = j < 3 ? H0[r[i]][j] : -H0[r[i]][3];
++  for (int i = 0; i < 3; i++) { int k = i; for (int j = i; j < 3; j++) if (fabs(m[j][i]) > fabs(m[k][i])) k = j; if (fabs(m[k][i]) < 1e-10) return false; swap(m[i], m[k]); for (int j = 0; j < 3; j++) if (j != i) { double f = m[j][i] / m[i][i]; for (int z = i; z < 4; z++) m[j][z] -= f * m[i][z]; } }
++  for (int i = 0; i < 3; i++) x[i] = m[i][3] / m[i][i]; x[3] = 1; return true; }
++static set<Mask> online(int p, int a) {                // sides of the other old planes along the line of p and a
++  vector<double> t; double d[4], o[4] = {0}; cross3(H0[p], H0[a], d); bool first = true; int k = fabs(d[0]) > fabs(d[1]) ? 0 : 1; if (fabs(d[2]) > fabs(d[k])) k = 2;
++  for (int b = 0; b < (int)H0.size(); b++) if (b != p && b != a) { double x[4]; if (!meet(p, a, b, x)) continue; if (first) { for (int i = 0; i < 4; i++) o[i] = x[i]; first = false; } t.push_back((x[k] - o[k]) / d[k]); }
++  sort(t.begin(), t.end()); set<Mask> r; for (size_t i = 0; i <= t.size(); i++) { double z = i == 0 ? t[0] - 1 : i == t.size() ? t.back() + 1 : (t[i - 1] + t[i]) / 2, x[4]; for (int j = 0; j < 3; j++) x[j] = o[j] + z * d[j]; x[3] = 1; r.insert(maskat(x, p, a)); } return r; }
++static set<Mask> onplane(int p) {                      // cells of the other old planes in p
++  set<Mask> r; for (int a = 0; a < (int)H0.size(); a++) for (int b = a + 1; b < (int)H0.size(); b++) if (a != p && b != p) { double x[4]; if (!meet(p, a, b, x)) continue; Mask q = maskat(x, p, a) & ~fill(b); for (int o = 0; o < 4; o++) r.insert(q | (o & 1 ? fill(a) : 0) | (o & 2 ? fill(b) : 0)); } return r; }
++static set<Mask> ways(int p) {                         // directions in p
++  vector<double> w; double e[4], f[4]; array<double, 4> any = {1, 0, 0, 0}; if (fabs(H0[p][0]) > .8) any = {0, 1, 0, 0}; cross3(H0[p], any, e); array<double, 4> E = {e[0], e[1], e[2], 0}; cross3(H0[p], E, f);
++  for (int b = 0; b < (int)H0.size(); b++) if (b != p) { double x = H0[b][0] * e[0] + H0[b][1] * e[1] + H0[b][2] * e[2], y = H0[b][0] * f[0] + H0[b][1] * f[1] + H0[b][2] * f[2], z = atan2(-x, y); for (int k = 0; k < 2; k++) { double q = z + k * M_PI; while (q < 0) q += 2 * M_PI; while (q >= 2 * M_PI) q -= 2 * M_PI; w.push_back(q); } }
++  sort(w.begin(), w.end()); set<Mask> r; for (size_t i = 0; i < w.size(); i++) { double z = (w[i] + (i + 1 < w.size() ? w[i + 1] : w[0] + 2 * M_PI)) / 2, x[4]; for (int j = 0; j < 3; j++) x[j] = cos(z) * e[j] + sin(z) * f[j]; x[3] = 0; r.insert(maskat(x, p, -1)); } return r; }
+ struct Place { Mask on; vector<pair<int, Mask>> at; };   // on: planes through the place; at: (literal, sides of the other planes), exactly one is true
+-static vector<pair<int, Mask>> sides(const string &name, const vector<int> &lit) {   // lit[e]: side of plane e, 0 for a plane through the place
++static vector<pair<int, Mask>> sides(const string &name, const vector<int> &lit, const set<Mask> *only = nullptr, Mask care = 0) {   // lit[e]: side of plane e, 0 for a plane through the place
+   vector<int> v; for (int x : lit) if (x && abs(x) != TRUE) v.push_back(abs(x));
+   sort(v.begin(), v.end()); v.erase(unique(v.begin(), v.end()), v.end());
+   vector<pair<int, Mask>> r; vector<int> one;
+   for (int y = 0; y < 1 << v.size(); y++) {
+     Mask q = 0;
+     for (int e = 0; e < n; e++) if (lit[e]) { bool up = abs(lit[e]) == TRUE ? lit[e] > 0 : bool(y >> (lower_bound(v.begin(), v.end(), abs(lit[e])) - v.begin()) & 1) == (lit[e] > 0); if (up) q |= Mask(1) << e; }
++    if (only && !only->count(q & care)) continue;
+     int x = TRUE;
+     if (!v.empty()) { x = fresh(name + str({long(q)})); vector<int> back = {x}; for (size_t i = 0; i < v.size(); i++) { int l = y >> i & 1 ? v[i] : -v[i]; add('b', {-x, l}); back.push_back(-l); } add('b', back); }
+     r.push_back({x, q}); one.push_back(x);
+@@ -149,6 +172,8 @@
+   for (int k = 0; k < order; k++) { vector<int> g(n + 1); for (int i = 0; i <= n; i++) g[i] = i < n / order * order ? i / order * order + (i + k) % order : i; G.push_back(g); }
+   if (getenv("GROUP")) { G.clear(); FILE *f = fopen(getenv("GROUP"), "r"); vector<int> g; int x; while (fscanf(f, "%d", &x) == 1) { g.push_back(x); if ((int)g.size() == n) { g.push_back(n); G.push_back(g); g.clear(); } } fclose(f); }
+   if (getenv("FIX")) { FILE *f = fopen(getenv("FIX"), "r"); int a, b, c, d, s; while (fscanf(f, "%d %d %d %d %d", &a, &b, &c, &d, &s) == 5) fixedsign[{a, b, c, d}] = s; fclose(f); }
++  if (getenv("BUNDLES")) { int k = 0; char *q = strdup(getenv("BUNDLES")); for (char *t = strtok(q, ","); t; t = strtok(0, ",")) { lead.push_back(bundle.size()); for (int i = atoi(t); i--;) bundle.push_back(k); k++; } if ((int)bundle.size() != n) { fprintf(stderr, "BUNDLES: wrong sum\n"); return 1; } lead.push_back(n); bundle.push_back(k); }
++  if (getenv("BASE")) { FILE *f = fopen(getenv("BASE"), "r"); int m; if (fscanf(f, "%d", &m) != 1 || m + 1 != (int)lead.size()) { fprintf(stderr, "BASE needs BUNDLES with one size for every old plane\n"); return 1; } H0.resize(m); for (auto &h : H0) if (fscanf(f, "%lf %lf %lf %lf", &h[0], &h[1], &h[2], &h[3]) != 4) return 1; fclose(f); }
+   auto first = [&](int a, int b) { for (auto &g : G) { int y = min(g[a], g[b]), z = max(g[a], g[b]); if (y < a || (y == a && z < b)) return false; } return true; };
+ 
+   // 1. three-term Grassmann-Pluecker relations
+@@ -178,7 +203,10 @@
+     } else {
+       vector<int> lit(n, 0);
+       for (int e = 0; e < n; e++) if (!(v.on >> e & 1)) { lit[e] = side(a, b, c, e); if (!lit[e]) { fprintf(stderr, "forced: four planes %d %d %d %d through a point\n", a, b, c, e); return 1; } }
+-      v.at = sides("at" + str({a, b, c}), lit);
++      { int l[3] = {-1, -2, -3}; if (!H0.empty()) for (int k = 0; k < 3; k++) l[k] = bundle[v.p[k]]; static map<pair<int, int>, set<Mask>> seen;
++        int o = l[0] == l[1] || l[0] == l[2] ? l[0] : l[1] == l[2] ? l[1] : -1, t = o; if (o >= 0) for (int k = 0; k < 3; k++) if (l[k] != o) t = l[k];
++        if (o < 0) v.at = sides("at" + str({a, b, c}), lit);
++        else { if (!seen.count({o, t})) seen[{o, t}] = o == t ? onplane(o) : online(o, t); v.at = sides("at" + str({a, b, c}), lit, &seen[{o, t}], ALL & ~fill(o) & ~fill(t)); } }
+       for (int o = 0; o < 8; o++) { v.loc[o] = fresh("octant" + str({a, b, c, o})); for (auto &t : v.at) { int z = cell(t.second | octant(o)); add('b', {-t.first, -v.loc[o], z}); add('b', {-t.first, v.loc[o], -z}); } }
+       for (auto &q : local) { vector<int> k; for (int o = 0; o < 8; o++) if (q[0] >> o & 1) k.push_back(q[1] >> o & 1 ? -v.loc[o] : v.loc[o]); add('b', k); }
+       if (UP) for (int k = 0; k < 3; k++) for (int o = 0; o < 8; o++) if (!(o >> k & 1)) { int u = up[v.p[k]]; add('b', {-u, -v.loc[o | 1 << k], v.loc[o]}); add('b', {u, -v.loc[o], v.loc[o | 1 << k]}); }
+@@ -190,7 +218,7 @@
+   for (int p = 0; p < n; p++) for (int a = p + 1; a < n; a++) {
+     Place u; u.on = Mask(1) << p | Mask(1) << a; Mask parallel = 0; vector<int> lit(n, 0);
+     for (int e = 0; e < n; e++) if (e != p && e != a) { lit[e] = chi(p, a, INF, e); if (!lit[e]) parallel |= Mask(1) << e; }
+-    u.on |= parallel; u.at = sides("infinity" + str({p, a}), lit);
++    u.on |= parallel; if (!H0.empty() && bundle[p] == bundle[a]) { static map<int, set<Mask>> dirs; int o = bundle[p]; if (!dirs.count(o)) dirs[o] = ways(o); u.at = sides("infinity" + str({p, a}), lit, &dirs[o], ALL & ~fill(o)); } else u.at = sides("infinity" + str({p, a}), lit);
+     if (first(p, a)) for (auto &t : u.at) for (int s = 0; s < 2; s++) { Mask q = (s ? ~t.second : t.second) & ALL & ~u.on; for (Mask z = u.on;; z = (z - 1) & u.on) { add('b', {-t.first, -cell(q | z)}); if (!z) break; } }
+     atinf.push_back(u); infline.push_back({p, a});
+   }

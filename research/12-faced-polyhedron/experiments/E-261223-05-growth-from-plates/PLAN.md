@@ -17,3 +17,9 @@ Pre-registration, written before the run. Seen before it (exploratory): with eig
 * **Stop rule**: a verified solid with 13 faces, or all units done.
 
 ## Amendments
+1. 2026-12-23, 12:00, **first result and a second step**. All ten cases are complete without a solution (82 to 180 s each), the controls gave three solids with 10 faces. So one plane of a plate never becomes three here (UNSAT-SOLVER, thick cells kept).
+   *Why the next step is 15 and not 13*: V/2 = n (mod 2) for every solid ([parity](../../../../proofs/parity.md), Lemma 1). The growth step of the rule adds 2n vertices. For even n that agrees; from 11 faces with 50 vertices it would give 72, which is excluded. Two steps at once give 50 + 22 + 26 = 98 vertices and 15 faces, which agrees.
+   * **Method**: two planes that a half-turn exchanges become three each, with the half-turn in the formula (`prepare.py`, `sheets.patch`; without symmetry and for one plane the program gives the old formulas, same conflicts). Seed: a symmetric position of the face map 64382dbb2b8b with both plates, 4-9 and 5-8. A walk with the half-turn shows such positions in 4 of its 30 classes.
+   * **Units**, one core each: 11 to 15 faces from the planes (4, 5) and (8, 9) of the plates, then (6, 7), (0, 1), (2, 3), at most 2 h each; control 8 to 12 faces from the four pairs of an eight-face solid, at most 30 min each. At most 8 cores, longer than planned by the owner's word (2026-12-23).
+   * **Control passes** if one of the four pairs has a solution (solids with 12 faces and a half-turn are known). **Outcomes** as above; a solution for 15 faces stops the run, planes and both exact checks follow, then `candidate-check`.
+   * **Predictions**: P4 control passes (0.8). P5 the two cases of the plates are decided within 2 h (0.6). P6 signs of a solid with 15 faces (0.12).

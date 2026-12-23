@@ -2,7 +2,7 @@
 id: E-261223-05
 title: Growth from 11 to 13 faces, starting at solids with thin plates
 date: 2026-12-23
-status: planned
+status: running
 origin: [I-261223-08, I-261223-04, E-261223-04]
 tests: [H-261223-02]
 produces: []
