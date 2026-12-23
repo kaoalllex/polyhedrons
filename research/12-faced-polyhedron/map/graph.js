@@ -5789,6 +5789,18 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261224-01",
+   "kind": "idea",
+   "title": "Words on the core edges - all known solids with 8, with 10 and with 11 faces have one and the same order of planes on four edges",
+   "status": "open",
+   "date": "2026-12-24",
+   "concluded": "",
+   "path": "ideas/I-261224-01-words-on-the-core-edges.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -10183,6 +10195,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261223-16",
+   "to": "I-261224-01",
+   "kind": "origin"
+  },
+  {
    "from": "I-261223-17",
    "to": "I-261223-18",
    "kind": "origin"
@@ -10190,6 +10207,11 @@ window.GRAPH = {
   {
    "from": "I-261223-17",
    "to": "I-261223-19",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-17",
+   "to": "I-261224-01",
    "kind": "origin"
   },
   {

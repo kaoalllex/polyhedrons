@@ -1,6 +1,6 @@
 # Fresh look, 2026-12-23 (exploratory, not a pre-registered experiment)
 
-The [survey](SURVEY.md) of the whole project and of the news from outside; findings: [I-261223-17](../../ideas/I-261223-17-repair-plane.md) (repair plane), [I-261223-18](../../ideas/I-261223-18-planes-instead-of-faces.md) (planes instead of faces), [I-261223-19](../../ideas/I-261223-19-one-table-for-all-n.md) (one table for all n).
+The [survey](SURVEY.md) of the whole project and of the news from outside; findings: [I-261223-17](../../ideas/I-261223-17-repair-plane.md) (repair plane), [I-261223-18](../../ideas/I-261223-18-planes-instead-of-faces.md) (planes instead of faces), [I-261223-19](../../ideas/I-261223-19-one-table-for-all-n.md) (one table for all n), [I-261224-01](../../ideas/I-261224-01-words-on-the-core-edges.md) (words on the core edges).
 
 | File | What it does |
 |---|---|
@@ -9,6 +9,7 @@ The [survey](SURVEY.md) of the whole project and of the news from outside; findi
 | `rep.cpp` | n to n + 1: one more plane x for every near-solid: all places with the half-turn (`C2`) or random ones (`1`), all pieces that x can cut off or glue on |
 | `fa.cpp` | the first, slower annealer; `NEAR=m` writes near-solids with at most m missing pairs (orbits). Still the one that feeds `rep` best |
 | `chk.py`, `parts.py`, `cellsjson.py` | exact check; exact list of the pieces of every face; a state as JSON for `witnesses/verify_s1_cells.py` |
+| `words.py`, `wordtest.py` | the order of the planes on the core edges; does a random arrangement with a given order carry a solid |
 | `symm.py`, `lastx.py` | keep the states with a half-turn; move the fixed plane to the end |
 | `start-8-faces.txt` | four solids with 8 faces, the start of everything below |
 | `solids-new-annealer.txt` | 12 faces (four without symmetry, one with the half-turn), 14 faces (one). Line format: n, planes in core coordinates, plane at infinity, solid cells |
@@ -17,8 +18,8 @@ The [survey](SURVEY.md) of the whole project and of the news from outside; findi
 Commands (runs are limited by seconds, so the counts change a little; energy: 1 for a missing pair, 1.6 for an extra piece of a face, with the half-turn both per orbit):
 
     for f in fa fb rep grow; do clang++ -O3 -march=native -std=c++17 -o $f $f.cpp; done
-    NEAR=1 ./fa C2 3 3 0 40 31 300000 .7 .35 .4 near10.txt && ./rep C2 near10.txt 0 1 0 1 > eleven.txt && python chk.py eleven.txt                      # 4 solids with 11 faces
-    EDEF=3.3 PER=10 ./grow 1 start-8-faces.txt 0 1 14 3 0 400 > g.txt; START=g.txt ./fb 1 3 3 0 25 1 100000 .4 .2 .4 ten.txt                          # 11 solids with 10 faces
+    NEAR=1 ./fa C2 3 3 0 40 31 300000 .7 .35 .4 near10.txt && ./rep C2 near10.txt 0 1 0 1 > eleven.txt && python chk.py eleven.txt                      # 4 to 11 solids with 11 faces
+    EDEF=3.3 PER=10 ./grow 1 start-8-faces.txt 0 1 14 3 0 400 > g.txt; START=g.txt ./fb 1 3 3 0 25 1 100000 .4 .2 .4 ten.txt                          # 6 to 11 solids with 10 faces
     EDEF=5.1 PER=4 ./grow 1 ten.txt 0 1 20 5 0 400 > g.txt; START=g.txt ./fb 1 4 4 0 32 2 100000 .35 .15 .4 twelve.txt                               # 3 with 12
     EDEF=6.1 PER=4 ./grow 1 twelve.txt 0 1 20 21 0 400 > g.txt; START=g.txt ./fb 1 5 5 0 32 21 100000 .35 .15 .4 fourteen.txt                         # 1 with 14
     EDEF=8.1 PER=4 ./grow 1 eleven.txt 0 1 25 5 0 400 > g.txt; START=g.txt EMAX=3.7 PER=3 ./fb 1 5 4 0 34 32 100000 .35 .15 .4 thirteen.txt           # none, lowest 3.2

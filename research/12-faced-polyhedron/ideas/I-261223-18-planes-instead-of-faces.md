@@ -16,6 +16,7 @@ origin: [I-261223-17, I-261222-01]
 | 13 | 78 of 78 | 74, 111, 15 and 70, 105, 15 | 12 and 11 | 2 |
 | 15 | 105 of 105 | 94, 141, 19 | 15 | 4, with a half-turn |
 
+For 15 planes the night of [E-261222-02](../experiments/E-261222-02-fifteen-faces-by-merging/CONCLUSION.md) saw runs with a single double plane (NUMERICAL, states not kept).
 These are near-misses, not S1 solids, and say nothing about whether 9, 13 or 15 faces are possible.
 
 **Why it matters**: it is a finer measure than missing pairs, and it has a meaning. Tilt one of two faces that lie in one plane, and n planes with one double plane become n + 1 different planes. So such a solid lies on the edge between n and n + 1 faces, and the merging of [I-261222-01](I-261222-01-merge-swapped-faces.md) is the way back.
