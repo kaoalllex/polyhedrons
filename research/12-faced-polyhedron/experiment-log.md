@@ -1213,3 +1213,5 @@ Next: a runner that alternates both, before any night. See the [README](experime
 
 2026-12-23 — E-261223-03 done (f2525140, bd9ee3da and the commit of this entry; 7.2 core-hours): no solid with 13 faces and a rotation by 120 degrees. Annealing with formulas in turn is 1.9 times as fast as annealing at 8 faces, 3 was asked, so no night. See [CONCLUSION](experiments/E-261223-03-thirteen-faces-threefold/CONCLUSION.md).
 Two new experiments: [E-261223-04](experiments/E-261223-04-odd-bundles/README.md) (344e76a1, running), [E-261223-05](experiments/E-261223-05-growth-from-plates/README.md) (planned): solids with 11 faces have positions with thin plates, a possible seed for 13.
+
+2026-12-23 — E-261223-04 done (344e76a1 and the commit of this entry; 0.63 core-hours): no solid with nine faces in bundles of 3, 2, 2, 2 near a tetrahedron (UNSAT-SOLVER). A regular pattern of outer and inner sheets in all known solids with 7, 8 and 10 faces leaves four natural cases for nine, idea I-261223-09. See [CONCLUSION](experiments/E-261223-04-odd-bundles/CONCLUSION.md).

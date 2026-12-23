@@ -786,6 +786,11 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 
 * End of the experiment: annealing and formulas in turn, 25 min on 8 cores. No solid with 13 faces from 493 states. The control at 8 faces was 1.9 times as fast as annealing where 3 was asked, so there is no night. [CONCLUSION](experiments/E-261223-03-thirteen-faces-threefold/CONCLUSION.md).
 
+## 3cd. Near a tetrahedron: nine faces as 3 + 2 + 2 + 2, and a pattern (2026-12-23, E-261223-04)
+
+* No solid with nine pairwise adjacent faces has its planes in thin generic bundles of 3, 2, 2 and 2 near the faces of a tetrahedron, nor one with eight faces in bundles of 3, 2, 2 and 1 (UNSAT-SOLVER, complete searches, planning only). With 2, 2, 2 and 2 there are exactly the two known face maps with eight faces (the 12 solids EXACT).
+* Pattern in the known solids (exploratory): seen near a suitable tetrahedron of their own planes with a solid inside, all solids looked at with 7, 8 and 10 faces have in every bundle as many outer as inner sheets or one outer sheet more. For nine faces this leaves four natural cases ([CONCLUSION](experiments/E-261223-04-odd-bundles/CONCLUSION.md)).
+
 ## 4. What may and may not be claimed
 
 May: the CERTIFIED and EXACT rows above, with their caveats; "genus-3 exact constructions on 12 faces for

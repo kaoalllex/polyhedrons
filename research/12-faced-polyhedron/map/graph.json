@@ -1997,14 +1997,14 @@
    "id": "E-261223-04",
    "kind": "experiment",
    "title": "Can a thin bundle near a tetrahedron have an odd number of planes?",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-23",
-   "concluded": "",
+   "concluded": "2026-12-23",
    "path": "experiments/E-261223-04-odd-bundles/README.md",
    "direction": [],
-   "verdict": "",
+   "verdict": "no solid with nine faces in bundles of 3, 2, 2, 2 near a tetrahedron (UNSAT-SOLVER, planning only)",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: class (3, 2, 2, 2) closed for planning. The reason why it is empty is not understood; a proof by hand was not found."
   },
   {
    "id": "E-261223-05",
@@ -5579,6 +5579,18 @@
    "preregistered": ""
   },
   {
+   "id": "I-261223-09",
+   "kind": "idea",
+   "title": "Nine faces between eight and ten - the same tetrahedron with the sides of all sheets given",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-09-nine-faces-between-eight-and-ten.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -8105,6 +8117,16 @@
    "kind": "tests"
   },
   {
+   "from": "E-261223-04",
+   "to": "I-261223-09",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-04",
+   "to": "I-261223-09",
+   "kind": "produces"
+  },
+  {
    "from": "E-261223-05",
    "to": "H-261223-02",
    "kind": "tests"
@@ -9690,6 +9712,11 @@
    "kind": "origin"
   },
   {
+   "from": "I-261223-01",
+   "to": "I-261223-09",
+   "kind": "origin"
+  },
+  {
    "from": "I-261223-03",
    "to": "E-261223-01",
    "kind": "origin"
@@ -9702,6 +9729,11 @@
   {
    "from": "I-261223-04",
    "to": "E-261223-05",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-05",
+   "to": "I-261223-09",
    "kind": "origin"
   },
   {
