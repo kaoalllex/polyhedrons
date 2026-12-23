@@ -76,7 +76,7 @@ def integers(K, full, u):
     first = lead + [n]
     u = np.array([v / np.abs(u[lead[label[i]]:lead[label[i]] + K[label[i]]]).max() for i, v in enumerate(u)])
     for inverse in (30, 100, 300, 1000, 10**4, 10**5, 10**6):
-        scale = 10**6
+        scale = 10**12                                 # the fit may put two sheets very close to each other
         L = [[scale * inverse * (y == label[i]) + int(round(scale * u[i][y])) for y in range(4)] for i in range(n)]
         H = [tuple([sum(c[y] * odd.rule.CORNER[y][z] for y in range(4)) for z in range(3)] + [sum(c)]) for c in L]
         G = H + [(0, 0, 0, 1)]

@@ -2020,6 +2020,19 @@ window.GRAPH = {
    "conclusion": ""
   },
   {
+   "id": "E-261223-06",
+   "kind": "experiment",
+   "title": "Nine faces between eight and ten, near a tetrahedron with a solid inside",
+   "status": "planned",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "experiments/E-261223-06-nine-between-eight-and-ten/README.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": "true",
+   "conclusion": ""
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
@@ -8108,6 +8121,11 @@ window.GRAPH = {
   },
   {
    "from": "E-261223-04",
+   "to": "E-261223-06",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-04",
    "to": "H-261123-01",
    "kind": "tests"
   },
@@ -8129,6 +8147,16 @@ window.GRAPH = {
   {
    "from": "E-261223-05",
    "to": "H-261223-02",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-06",
+   "to": "H-261123-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-06",
+   "to": "H-261223-03",
    "kind": "tests"
   },
   {
@@ -9749,6 +9777,11 @@ window.GRAPH = {
   {
    "from": "I-261223-08",
    "to": "E-261223-05",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-09",
+   "to": "E-261223-06",
    "kind": "origin"
   },
   {
