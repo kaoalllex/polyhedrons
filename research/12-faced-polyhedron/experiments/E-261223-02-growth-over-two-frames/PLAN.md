@@ -36,3 +36,12 @@ Pre-registration, written before any run with 9, 13 or 15 faces; the pilot used 
 * **Ledger**: solid: STATUS row and section, witnesses, hypothesis proved. Otherwise a line in the hypotheses, STATUS section, ROADMAP state.
 
 ## Amendments
+
+1. **Nine faces over every pair of frames (2026-12-23, 06:31; before any such run).** Stages 0, 2 and 3 are done: at 11 faces only the types of the known solids have solutions; nine faces have none, with a half-turn (8 cases) and without symmetry
+   (36 cases, cells kept or free), all complete, at most 8 s each. So nine faces are cheap once the frames are given, and the whole class "nine faces, two frames without a common plane, no symmetry, any genus" comes into reach.
+   * New stage 3b. The places of infinity (0 to 2 in both orders, the rest by reversal) and the directions of the planes of one frame relative to the other give 211 patterns with at least one sign type (`twoframes.cpp`, 786,864 types in all; list `patterns.txt`).
+     One formula per pattern (`frame.cpp`): all other signs, the outward sides of the planes, the type of the ninth plane and all cells are free.
+   * Control, done with known numbers only: the same program at eight faces is complete for all 211 patterns (8 core-minutes) and finds exactly two sign types, those of the known solids (the eight solids of E-261223-01 have these two types).
+   * First a time test on 16 patterns, cap 600 s. If the projected total is at most 6 core-hours, all patterns run in this session in batches of at most 50 min on 8 cores; otherwise a night for the owner is prepared.
+   * Prediction P5: no solution with nine faces (0.85). A complete negative is UNSAT-SOLVER and holds for this class only; a solution goes the way of the plan.
+   * Growth controls ended without a decision: 10 to 12 faces (no symmetry, cells kept) and 8 to 12 (half-turn, cells free) are open after 900 s, so an open case at 13 faces says nothing.
