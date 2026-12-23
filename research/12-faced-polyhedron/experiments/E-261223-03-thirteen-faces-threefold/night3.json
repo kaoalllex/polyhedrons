@@ -1,0 +1,10 @@
+{
+ "unit_seconds": 1500,
+ "blocks": 1,
+ "lanes": [
+  {"faces": 8, "share": 1, "group": "C1", "orbits": "g,g,g,g,g,g,g,g", "variants": [{"name": "C1-K32", "K": 32, "cap": 10, "turn": 15, "sched": [".5", ".4", "1000000"], "env": {"ZM": ".15", "T2A": ".35", "T2B": ".48"}}]},
+  {"faces": 10, "share": 1, "group": "C1", "orbits": "g,g,g,g,g,g,g,g,g,g", "variants": [{"name": "C1-K32", "K": 32, "cap": 10, "turn": 120, "sched": [".5", ".4", "1000000"], "env": {"ZM": ".15", "T2A": ".35", "T2B": ".48"}}]},
+  {"faces": 11, "share": 3, "group": "C2", "orbits": "g,g,g,g,g,i", "variants": [{"name": "C2-K24", "K": 24, "cap": 10, "turn": 60, "sched": [".5", ".4", "1000000"], "env": {"ZM": ".15", "T2A": ".35", "T2B": ".48"}}]},
+  {"faces": 13, "share": 3, "group": "C3", "orbits": "g,g,g,g,i", "variants": [{"name": "C3-K32", "K": 32, "cap": 15, "turn": 480, "sched": [".5", ".4", "1000000"], "env": {"ZM": ".15", "T2A": ".35", "T2B": ".48"}}]}
+ ]
+}

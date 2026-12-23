@@ -1,0 +1,26 @@
+# Stage 3 of E-261223-03, 2026-12-23, 10:26 to 11:01: sizing before amendment 4. Exploratory, not counted as a control; K was chosen on these numbers. At most seven cores.
+# "solved" = the formula has a solution; negative answers are UNSAT-SOLVER for one state and one K. Times are core-seconds per formula, solver and set-up.
+# The solver is anygroup.cpp of E-261223-01; free are the K orbits of determinants closest to zero (near_sat.py, later alternate.py with the same choice).
+
+## How far away is the solution of the near-miss that worked in stage 2 (11 faces, half-turn, near-miss 5)?
+all 108 solutions at K = 60: 8 to 14 flips away; the nearest lies within the 22 closest orbits; K = 22 solves it in 1.1 s, K = 21 does not
+
+## 11 faces, half-turn, 250 orbits, states of annealing from merged starts
+409 saved states of the pilot            K 24: 3 solved, 0.87 s
+615 saved states of E-261222-02 night 1  K 12: 0 solved, 0.31 s | K 18: 0 solved, 0.52 s | K 24: 1 solved, 0.90 s
+300 of these 615 states                   K 40: 0 solved, 3.72 s
+
+## 11 faces, half-turn, states of annealing from random starts
+55 recorded clean near-misses (runs 604 and 501 of the review of 2026-12-22)  K 40: 0 solved, 4.0 s | K 60: 0 solved, 39 open at 20 s, 17.7 s
+69 fresh states (seeds 910001 to 910005)                                      K 24: 0 solved, 0.87 s
+annealing alone, all recorded runs from random starts: 3 solids in 333 core-minutes
+
+## 8 faces, no symmetry, 126 signs, random starts (seeds 620001 to 620006, 28 s each, option EVERY)
+the same 140 states                      K 8: 1 solved, 0.11 s | K 16: 1 solved, 0.23 s | K 24: 5 solved, 0.70 s | K 32: 12 solved, 2.29 s | K 40: still running at the commit of the plan, see the last line
+annealing alone made 1 solid in these 168 core-seconds; in all runs of the day 3 in 528
+first test of the loop, K 16, 24 and 32: 4 of 107 states solved, no planes, because real_sym.py took every plane for one across the axis when there is no rotation; repaired
+second test of the loop, K 24, turns of 15 s, 4 processes for 75 s: a solid from the formulas in 5 of 12 turns (84 s of formulas), from annealing in 1 of 12 (180 s); the solids have two face maps
+
+## Yield of states with energy at most 1.6 (option EVERY)
+11 faces, half-turn: 28 in the first minute of one process
+13 faces, rotation by 120 degrees, two processes together, after 1, 2, 3, 4 and 4.5 min: 8, 19, 44, 67, 77. The pool of good states has to grow first, so 13 faces get long turns
