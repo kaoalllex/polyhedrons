@@ -5666,6 +5666,18 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261223-13",
+   "kind": "idea",
+   "title": "The seed of eight planes - every known larger solid contains the arrangement of an eight-face solid",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-13-seed-of-eight-planes.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -9899,6 +9911,11 @@ window.GRAPH = {
   {
    "from": "I-261223-12",
    "to": "E-261223-08",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-12",
+   "to": "I-261223-13",
    "kind": "origin"
   },
   {
