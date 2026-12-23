@@ -17,3 +17,5 @@ not one solver call.
 Cheapest test: seven and eight faces with a half-turn (solids are known), then nine faces with a symmetry ([E-261223-01](../experiments/E-261223-01-nine-faces-one-formula/README.md)).
 E-261116-07 also had cells and no map, but fixed the number of edges, demanded connected faces by eager clauses and had no symmetry; it stopped at eight
 faces without a model. New here: the lazy clauses, the free genus, and the symmetry inside the formula.
+
+2026-12-23: it decides nine faces with a symmetry (none, FD14). Without symmetry nine faces would take more than about 1,500 core-hours ([price](../experiments/E-261223-01-nine-faces-one-formula/explore/README.md)).

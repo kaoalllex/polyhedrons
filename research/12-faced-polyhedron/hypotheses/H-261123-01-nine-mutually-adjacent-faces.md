@@ -30,6 +30,9 @@ Weakening of the (9, 3) case is recorded in H-261101-07 (decided UNSAT-VERIFIED 
   formula run. Both gates closed; the owner parked nine faces on 2026-11-23 (O5). Status stays open, credence
   unchanged (the lead re-scores it).
 
+* E-261223-01 (STATUS 3ca, FD14): such an object has **no symmetry** (every genus; computation CERTIFIED, argument PROVED-1). So only asymmetric objects are left, and every search with a half-turn or
+  a threefold rotation at nine faces is pointless. Exploratory: the same method without symmetry would take more than about 1,500 core-hours. Status stays open; the lead re-scores the credence.
+
 No UNSAT-SOLVER entry is a negative result (SPEC §4); credence history in `ROADMAP.md`.
 
 ## What would move it

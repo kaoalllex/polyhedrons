@@ -127,6 +127,12 @@ def assignment(A, S):
         v[i] = x
     return v
 violated = lambda v: np.flatnonzero(~np.logical_or.reduceat(v[var] == sign, starts))
+clause = lambda i: [int(x) for x in lits[starts[i]:starts[i + 1] if i + 1 < len(starts) else len(lits)]]
+pairorbits = {frozenset(tuple(sorted((g[a], g[b]))) for g in G) for a, b in itertools.combinations(range(n), 2)}; listof = {}         # orbit of pairs: its clause "some edge"
+for i in np.flatnonzero(kinds == b'p'):
+    c = clause(i)
+    if all(x > 0 and names[x][0] == 'edge' for x in c): o = next(o for o in pairorbits if names[c[0]][1:3] in o); assert o not in listof and all(names[x][1:3] in o for x in c); listof[o] = i
+assert set(listof) == pairorbits, 'a pair of planes without its clause'
 gauge = [[int(x) for x in lits[starts[i]:starts[i+1] if i + 1 < len(starts) else len(lits)]] for i in np.flatnonzero(kinds == b'g')]
 
 def named(P, X):                        # all names, orientations and both ways up of the same planes; the first that satisfies the symmetry-breaking clauses
@@ -188,8 +194,6 @@ for trial in range(trials):
         v = assignment(A, S); bad = [i for i in violated(v) if kinds[i] != b'p']; total['solids'] += 1; total['non-convex'] += len(S) > 1; total['clauses violated'] += len(bad)
         for i in bad[:3]: print('VIOLATED', kinds[i], [names[abs(x)] for x in lits[starts[i]:starts[i + 1]]][:6], 'planes', H, 'cells', sorted(S))
         adjacent = adjacency(A, S); pairs.append(len(adjacent))
-        lists = [i for i in np.flatnonzero(kinds == b'p') if all(names[abs(x)][0] == 'edge' for x in lits[starts[i]:starts[i + 1] if i + 1 < len(starts) else len(lits)])]      # one clause for every orbit of pairs
-        have = {names[abs(lits[starts[i]])][1:3] for i in lists if i not in set(violated(v))}
-        if have != {names[abs(lits[starts[i]])][1:3] for i in lists} & adjacent or len([i for i in violated(v) if kinds[i] == b'p']) != len(lists) - len(have): print('ADJACENCY CLAUSES DIFFER'); total['clauses violated'] += 1
+        if {i for i in violated(v) if kinds[i] == b'p'} != {listof[o] for o in pairorbits if not o & adjacent}: print('ADJACENCY CLAUSES DIFFER'); total['clauses violated'] += 1
 print(group, prefix.split('/')[-1], 'variables', len(names) - 1, 'clauses', len(starts), {k.decode(): int((kinds == k).sum()) for k in sorted(set(kinds))}, total, 'wrong sets [rejected, accepted]', wrong, 'adjacent pairs', min(pairs), 'to', max(pairs), 'most names tried', most)
 print('RESULT', 'OK' if not total['clauses violated'] and wrong['infinity'][0] and wrong['point'][0] and not wrong['infinity'][1] and not wrong['point'][1] else 'PROBLEM')

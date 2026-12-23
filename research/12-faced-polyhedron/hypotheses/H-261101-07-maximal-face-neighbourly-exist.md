@@ -150,3 +150,7 @@ UNSAT-VERIFIED, STATUS 3d, 3i, conditional PROVED-1; at (8, 3) the full classifi
 Mizhaev's maps with a SAT plain formula, UNSAT-SOLVER on the other 42120 admissible classes, STATUS 3bo). Genus 4-5
 stay open and are tracked by H-261123-01. The `tests:` link of E-261117-04 is emptied (those of E-261119-02 and E-261119-03 were removed on 2026-11-22); the
 nine-face experiments link to H-261123-01.
+
+## 2026-12-23 E-261223-01 concluded
+
+STATUS FD14: no object with nine pairwise adjacent faces has a symmetry, at any genus (computation CERTIFIED, argument PROVED-1). This covers the symmetric part of (9, 3) again and of every larger genus. Status unchanged.

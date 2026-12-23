@@ -1,0 +1,12 @@
+2026-12-23T01:50:41Z case C3, 9 faces; commit 35297edfeb87d49cfd79fa8641e95d24574a8396; Darwin arm64; CaDiCaL 3.0.1; onesat.cpp 06e24b2e4d41e9545f55215c2a39ca238214d5a3a4bce10d95eaba0841ff117c; cake_lpr 22202c85f6a9e667de0d6c8e5dd470fa5b08477da4e266a33ca0027b69d1f28d
+C3 n = 9: 72 signs, 9192 variables, 106484 clauses, 0.0 s
+C3 n = 9: complete, 0 solutions, 4752 rounds, 32819 lazy clauses, 4784225 conflicts, 439.4 s
+2026-12-23T01:50:41Z cnf sha256 2b15dd9dc3f8bae0d50784b40e6c4bfeb39ed42648491b480e10ec05c905096b p cnf 11891 167126
+2026-12-23T02:01:38Z solver exit 20 (20 = unsatisfiable); c conflicts: 5560791 8471.69 per second; c total process time since initialization: 656.44 seconds
+2026-12-23T02:02:12Z proof sha256 65ba76926aacbaa452188dffdc53789ac9e24b874de23eee3376234935a72699 bytes 17199157342
+2026-12-23T02:08:46Z cake_lpr: s VERIFIED UNSAT 
+2026-12-23T02:08:46Z cake_lpr on a forged proof: c Checking failed at line: 0. Reason: pivot must be non-zero 
+2026-12-23T02:08:47Z cake_lpr on a forged proof: c Checking failed at line: 1999. Reason: clause index unavailable: 9020993 
+C3 C3 variables 11891 clauses 167126 {'b': 105118, 'c': 60642, 'g': 10, 'p': 1356} {'solids': 227, 'non-convex': 172, 'clauses violated': 0} wrong sets [rejected, accepted] {'infinity': [320, 0], 'point': [634, 0], 'disc': [220, 23], 'several surfaces': [0, 0]} adjacent pairs 21 to 27 most names tried 1146
+RESULT OK
+2026-12-23T02:10:57Z done

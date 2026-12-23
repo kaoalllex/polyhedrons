@@ -1958,14 +1958,14 @@
    "id": "E-261223-01",
    "kind": "experiment",
    "title": "Nine pairwise adjacent faces with a symmetry - planes and cells in one formula, every genus, with checked proofs",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-23",
-   "concluded": "",
+   "concluded": "2026-12-23",
    "path": "experiments/E-261223-01-nine-faces-one-formula/README.md",
    "direction": [],
-   "verdict": "",
+   "verdict": "no solid with nine pairwise adjacent faces has a symmetry; both formulas CERTIFIED, written argument PROVED-1",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: symmetric nine faces REFUTED, with proof; this route is closed. The earlier map census (E-261119-02, up to genus 4) is no longer needed for it."
   },
   {
    "id": "FD11",
@@ -1983,6 +1983,18 @@
    "id": "FD13",
    "kind": "foundation",
    "title": "For every even n >= 8 there is a closed polyhedron of the kind S1 with n faces, of genus (n - 2)(n - 4)/8",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "STATUS.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "FD14",
+   "kind": "foundation",
+   "title": "No closed polyhedron of the kind S1 with nine faces has a symmetry other than the identity, at any genus. No S1 solid with five or more faces has a mirror symmetry (Lemma M)",
    "status": "",
    "date": "",
    "concluded": "",
@@ -2727,7 +2739,7 @@
    "id": "H-261223-01",
    "kind": "hypothesis",
    "title": "No closed polyhedron with nine pairwise adjacent faces has a symmetry",
-   "status": "open",
+   "status": "proved",
    "date": "2026-12-23",
    "concluded": "",
    "path": "hypotheses/H-261223-01-nine-faces-no-symmetry.md",
@@ -5431,6 +5443,30 @@
    "preregistered": ""
   },
   {
+   "id": "I-261223-04",
+   "kind": "idea",
+   "title": "From n to n + 2 faces - one plane becomes three nearly equal planes",
+   "status": "tried",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-04-one-plane-becomes-three.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261223-05",
+   "kind": "idea",
+   "title": "Put the plane at infinity next to a facet of the convex hull",
+   "status": "tried",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-05-infinity-next-to-the-hull.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -7812,6 +7848,16 @@
    "kind": "origin"
   },
   {
+   "from": "E-261222-04",
+   "to": "I-261223-04",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-01",
+   "to": "FD14",
+   "kind": "produces"
+  },
+  {
    "from": "E-261223-01",
    "to": "H-261123-01",
    "kind": "tests"
@@ -7820,6 +7866,26 @@
    "from": "E-261223-01",
    "to": "H-261223-01",
    "kind": "tests"
+  },
+  {
+   "from": "E-261223-01",
+   "to": "I-261223-04",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-01",
+   "to": "I-261223-04",
+   "kind": "produces"
+  },
+  {
+   "from": "E-261223-01",
+   "to": "I-261223-05",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-01",
+   "to": "I-261223-05",
+   "kind": "produces"
   },
   {
    "from": "FD2",

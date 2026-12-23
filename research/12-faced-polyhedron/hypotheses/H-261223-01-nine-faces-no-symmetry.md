@@ -2,7 +2,7 @@
 id: H-261223-01
 title: No closed polyhedron with nine pairwise adjacent faces has a symmetry
 date: 2026-12-23
-status: open
+status: proved
 origin: [I-261223-03, H-261123-01, E-261119-02]
 ---
 
@@ -22,3 +22,7 @@ The symmetric census ended at genus 4 (E-261119-02): every formula UNSAT-SOLVER.
 ## What would move it
 
 Both formulas of [E-261223-01](../experiments/E-261223-01-nine-faces-one-formula/README.md) unsatisfiable with checked proofs, plus the argument that they lose no solid. A verified solid refutes it.
+
+## Outcome
+
+2026-12-23: proved ([CONCLUSION](../experiments/E-261223-01-nine-faces-one-formula/CONCLUSION.md), STATUS FD14 and 3ca). Both formulas are CERTIFIED unsatisfiable; the argument that they lose no solid is PROVED-1 (AI author, AI referee, no human).

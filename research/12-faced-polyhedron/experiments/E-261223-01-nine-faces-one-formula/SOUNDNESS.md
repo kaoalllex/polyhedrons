@@ -10,7 +10,7 @@ one side of the face. A **symmetry** is an isometry phi with phi(P) = P; this is
 
 The proof has three parts: which symmetries are possible (1, 2), a formula that every solid with such a symmetry satisfies (3 to 5), and the computation: both formulas are unsatisfiable ([CONCLUSION](CONCLUSION.md)).
 
-The theorem also excludes affine symmetries. Let phi be affine with phi(P) = P. P is not in a plane, so phi is invertible. A face is the part of P in its plane, so phi permutes the faces and the vertices, and a power of phi is the identity.
+The theorem also excludes affine symmetries. Let phi be affine with phi(P) = P. P is not in a plane, so phi is invertible. The other planes meet a face plane H only in lines, so the face in H is the closure of the interior (in H) of P cap H. So phi permutes the faces and the vertices, and a power of phi is the identity.
 So phi fixes the centroid of the vertices, and it keeps an inner product (the average over its powers). In coordinates in which this product is the standard one phi is an isometry; all conditions on P are affine.
 The theorem says nothing about symmetries of the face map alone.
 
@@ -55,27 +55,28 @@ So a solid with nine faces and a symmetry other than the identity has one of the
 
 *General position.* The axis is the z axis. A plane n x + d = 0 has the vector h = (n, d), and R acts by R(n, d) = (R n, d). The families with h_(RX) = R h_X form a linear space: one free vector for every free orbit, (0, 0, c, d) for the fixed face.
 Every small change of the planes inside this space gives a solid with the same face map (L1, part 2) and with the symmetry R; other symmetries may disappear. Let h_9 = (0, 0, 0, 1). There are 210 determinants of four of the vectors h_0, ..., h_9.
-Those of {p, Rp, X, 9} vanish on the whole space, because the line p cap Rp is horizontal: none for C3, four for C2. The other ones, 210 and 206, are polynomials that are not identically zero: [forced.py](forced.py) has one integer example for each case in which
+Those of {p, Rp, X, 9} vanish on the whole space: h_p + h_(Rp), h_X and h_9 have only the last two coordinates, so they are dependent. These are four for C2, and there is no fixed face for C3. The other ones, 210 and 206, are polynomials that are not identically zero: [forced.py](forced.py) has one integer example for each case in which
 none of them is 0. So their product is not zero either, and we may assume that only the four forced determinants vanish. Then no four planes have a common point, no three contain a line, and three planes are parallel to a line only for {p, Rp, X}.
 
 ## 3. The variables
 
 Planes 0..8 with vectors h_i and h_(Ri) = R h_i; the sign of one vector of every orbit is free. A point x is *above* plane i, and plane i is *below* x, if n_i x + d_i > 0. [abcd] is the determinant of h_a, h_b, h_c, h_d. The signs + and - are the values true and false.
 A **cell** is a component of the complement of the planes; it is convex and given by the set q of the planes below it. A **region** (p, q) is a component of plane p minus the other planes, q the set of the other planes below it.
-S is a union of closed cells, and the face in p is a union of closed regions of p. Given a solid as in section 2, the variables of `onesat.cpp` get these values (names as in the file `.names`; all sets q are allowed, also those of no cell or region):
+S is a union of closed cells, and the face in p is a union of closed regions of p; the set q of a region of p does not contain p. Given a solid as in section 2, the variables of `onesat.cpp` get these values (names as in the file `.names`; all sets q are allowed, also those of no cell or region):
 
-* `chi a b c d`: the sign of [abcd]. R acts with determinant 1 and fixes h_9, so the determinants of an orbit of 4-sets are equal up to the sign of the order: one variable for the orbit. If the order changes by an odd permutation, the determinant is a forced zero; terms with it are omitted.
-* `same x y`: the variables x and y are equal, that is the product of the two signs is +.
-* *side of plane e at the point v of a, b, c*: (v, 1) = w / [abc9], where w h_e = [abce] for all e. So plane e is below v exactly if [abce] and [abc9] have the same sign: a variable `same`.
+* `chi a b c d`: the sign of [abcd]. R acts with determinant 1 and fixes h_9, so the determinants of an orbit of 4-sets are equal up to the sign of the order: one variable for the orbit. If a power of R maps the 4-set to itself by an odd permutation, the determinant is a forced zero; terms with it are omitted.
+* `true`: variable 1, always true. `same x y`: the variables x and y are equal, that is the product of the two signs is +.
+* *side of plane e at the point v of a, b, c*: (v, 1) = w / [abc9], where w h_e = [abce] for all e. So plane e is below v exactly if [abce] and [abc9] have the same sign: a variable `same`, its negation or a constant.
 * `cell q`: the cell q exists and lies in S. One variable for an orbit, since R(S) = S.
 * `at a b c q`: q is the set of planes below the point of a, b, c (a, b, c themselves not counted).
 * `octant a b c o`: the cell in the octant o at this point lies in S; bit k of o means "above the k-th plane of the point". This cell always exists.
-* `edge a b c s`: of the four octants at the point of a, b, c that lie on the side s of plane c, an odd number lies in S.
-* `infinity p a q`: q is the set of planes e with n_e u > 0 for the direction u = n_a x n_p of the line p cap a; planes parallel to u are not counted. The sign of n_e u is that of [pa9e]. The opposite direction has the complement.
+* `edge a b c s`: of the four octants at the point of a, b, c that lie on the side s of plane c (1: above, 0: below), an odd number lies in S.
+* `infinity p a q`: q is the set of planes e with n_e u > 0 for the direction u = n_a x n_p of the line p cap a; planes parallel to u are not counted. The sign of n_e u is that of [pa9e]. The opposite direction has the complement among the planes that are counted.
 * `exists p q`: (p, q) is a region. `active p q`: exactly one of the variables `cell` of q and of q with p is true (also if there is no region). `face` = exists and active: the region is a part of the face in p. `hole` = exists and not active: it is not.
 * `unbounded p q`: (p, q) is an unbounded region.
 
-Variables of the images under R are shared: R moves the plane p and the set q together. All values above are invariant under this.
+All values above are invariant under R. Cells and regions have one variable for an orbit; R moves the plane p and the set q together. The points of an orbit share the variables of one of them: the program moves the sets q back and renames the octants. The variables `infinity` are made for
+every pair p < a separately (if R changes the order of the pair, u changes its sign).
 
 ## 4. Every clause holds
 
@@ -86,17 +87,17 @@ Variables of the images under R are shared: R moves the plane p and the set q to
 3. *Infinity.* Let u be a direction of p cap a, and q a set that agrees with u at all planes that are not parallel to u. If the cell q exists, it contains with a point x the ray x + tu, because a plane parallel to u keeps its side. S is compact, so the cell is not in S.
    If it does not exist, the variable is false anyway.
 4. *Adjacency.* The faces a and b share an edge. It lies on the line a cap b and is bounded, so it ends at a vertex, a point of a, b and a third plane c. On one side s of c, next to the vertex, one or three of the four cells around the line are solid: the faces a and b lie in
-   different planes, and an edge has two faces. So some variable `edge` of the pair is true. The other clauses define `edge`.
-5. *Regions.* The other planes meet p in lines that are not all parallel (p contains a polygon with edges on them), so the closure of a region contains no line and has a corner. This is the point of p and exactly two other planes, and all four quadrants of p there are regions. So a region exists exactly if it is a quadrant at some
-   point of p and two other planes: the clauses for `exists`. An unbounded region has a cone of directions that contains no line; an end ray of this cone is a direction u of some line p cap a, and the sides of the region agree with u at all planes that are not
+   different planes, and an edge has two faces. So some variable `edge` of the pair is true. The other clauses say that a true `edge` has an odd number of solid octants.
+5. *Regions.* The other planes meet p in lines that are not all parallel (p contains a polygon with edges on them), so the closure of a region contains no line and has a corner. This is the point of p and exactly two other planes, and each of the four quadrants of p at this point lies in one region. So a region exists exactly if it contains a quadrant at
+   some point of p and two other planes: the clauses for `exists`. An unbounded region has a cone of directions that contains no line; an end ray of this cone is a direction u of some line p cap a, and the sides of the region agree with u at all planes that are not
    parallel to u. So `unbounded` implies one of these variables `infinity`: the only clause for `unbounded`.
-6. *Lazy clauses.* Let K be any set of sets q for the plane p, and N(K) the sets that differ from one in K by one plane other than p and are not in K. Let X be the face in p, a closed disc and the only face in p. No line lies in three planes, so a path in p that avoids the
-   points of three planes changes q by one plane at a time; the points can be avoided inside every open set of p.
+6. *Lazy clauses.* Let K be any set of sets q for the plane p, and N(K) the sets that differ from one in K by one plane other than p and are not in K. Let X be the face in p, a closed disc and the only face in p. No line lies in three planes, so a polygonal path in p that
+   crosses the lines and avoids the points of three planes changes q by one plane at a time; in a connected open set of p there is such a path between any two points off the lines.
    * x in K, y not in K: *`face x` and `face y` imply `face z` for some z in N(K)*. The interior of X is connected. A path in it from x to y runs through regions of X; the first one outside K is in N(K).
    * x in K: *`hole x` implies `hole z` for some z in N(K), or `unbounded z` for some z in K*. The complement of X in the plane is open, connected and unbounded, and an unbounded region is never in X. A path in this complement from x to an unbounded region runs through regions
      outside X. Either it leaves K, and the first region outside K is in N(K), or its last region is in K.
 
-   So these clauses hold for every solid and every K, whatever model of the solver led to them. The program takes for K one connected part of the regions of p in the model, for x up to three of its members, and for y a member of the largest part of the face.
+   So these clauses hold for every solid and every K, whatever model of the solver led to them. The program takes for K one connected part of the regions of p in the model, for x up to three of its members, and in the clauses of the first kind for y a member of the largest part of the face.
 
 ## 5. Symmetry breaking
 
@@ -115,9 +116,9 @@ is negative at the point of orbit k < l. Last, for l = 1, 2 let x, y, z be the s
 
 ## 6. Checks of the program against this text
 
-* With a half-turn, the complete formula has two solutions (types of planes with one set of cells each, under the conditions of section 5) for seven faces, the solid of Szilassi and its mirror image, and eight for eight faces; all are realized by integer planes and pass
+* With a half-turn, the complete formula has two solutions (assignments of signs under the conditions of section 5, with one set of cells for each) for seven faces, the solid of Szilassi and its mirror image, and eight for eight faces; all are realized by integer planes and pass
   `witnesses/verify_s1_cells.py`.
 * [evaluate.py](evaluate.py): random real solids with nine faces and the symmetry (exact integers, convex and not) satisfy all clauses of the two formulas, the lazy ones included, except exactly the adjacency clauses of the pairs that share no edge; some names and signs always
   satisfy section 5. Sets of cells that are wrong at a point of three planes or at infinity violate a clause. (A set that is wrong only in the number of polygons in a plane may pass: the lazy clauses in the file are not all possible ones.)
 * A second program by another AI system, written from the definitions alone, gives the same answers, and the same system refereed this text and checked the clauses against its own list of local pictures, of adjacency clauses and of names ([REVIEW](REVIEW.md)).
-* `onesat.cpp` is the version of the certificates (SHA-256 in `results/*.log`); its comment "section 4" at the symmetry breaking means section 5 here.
+* `onesat.cpp` is the version of the certificates (SHA-256 in `results/run2/*.log`); its comment "section 4" at the symmetry breaking means section 5 here.
