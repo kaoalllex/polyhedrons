@@ -2,7 +2,8 @@
 usage: evaluate.py GROUP PREFIX TRIALS SEED     (GROUP C2 or C3; PREFIX.cnf and PREFIX.names from onesat)
 Exact integers.  The solids: a random convex polytope with n faces, or a polytope with a pit, then random steps that add or remove one or two orbits of cells; a separate test
 (function valid) decides which sets of cells are such solids.  Every variable gets the value that its name says, computed from the planes, and every clause is evaluated.  The names and the orientation of the planes are
-searched by brute force until the symmetry-breaking clauses hold.  Controls: sets of cells that are no such solids must violate some clause."""
+searched by brute force until the symmetry-breaking clauses hold.  Controls: a set of cells that is wrong at a point of three planes or at infinity must violate some clause; a set that
+is wrong only in the number of polygons in a plane may pass, since the lazy clauses are necessary conditions and not all of them are in the file."""
 import sys, itertools, random
 import numpy as np
 group, prefix, trials, seed = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); rng = random.Random(seed)
@@ -54,8 +55,8 @@ class Arrangement:
                     if all((1 if q >> e & 1 else -1) * z * sum(x * y for x, y in zip(s.H[e], u)) >= 0 for e in range(n) if e != p): return True
         return False
 
-def valid(A, S):                        # one closed surface with simple faces, three at a vertex, one polygon in every plane
-    if S & A.farcells: return False
+def fault(A, S):                        # '' for one closed surface with simple faces, three at a vertex, one polygon in every plane; else what is wrong first
+    if S & A.farcells: return 'infinity'
     for t, q in A.vertex.items():
         st = [q | sum(1 << t[k] for k in range(3) if o >> k & 1) in S for o in range(8)]
         arcs = [(o, k) for o in range(8) for k in range(3) if not o >> k & 1 and st[o] != st[o | 1 << k]]          # quadrant of plane t[k]
@@ -66,7 +67,7 @@ def valid(A, S):                        # one closed surface with simple faces, 
         for (o, k) in arcs:
             for m in range(3):
                 if m != k: at.setdefault((m, o >> m & 1), []).append((o, k))
-        if any(len(x) != 2 for x in at.values()): return False
+        if any(len(x) != 2 for x in at.values()): return 'point'
         seen, todo = {arcs[0]}, [arcs[0]]
         while todo:
             o, k = todo.pop()
@@ -74,10 +75,10 @@ def valid(A, S):                        # one closed surface with simple faces, 
                 if m != k:
                     for y in at[(m, o >> m & 1)]:
                         if y not in seen: seen.add(y); todo.append(y)
-        if len(seen) != len(arcs): return False
+        if len(seen) != len(arcs): return 'point'
         for k in range(3):
             mine = [o for o, j in arcs if j == k]
-            if len(mine) == 2 and bin(mine[0] ^ mine[1]).count('1') == 2: return False
+            if len(mine) == 2 and bin(mine[0] ^ mine[1]).count('1') == 2: return 'point'
     for p in range(n):
         act = {q for q in A.region[p] if (q in S) != ((q | 1 << p) in S)}
         def component(start, pool):
@@ -88,10 +89,21 @@ def valid(A, S):                        # one closed surface with simple faces, 
                     z = q ^ 1 << e
                     if e != p and z in pool and z not in seen: seen.add(z); todo.append(z)
             return seen
-        if not act or component([next(iter(act))], act) != act: return False
+        if not act or component([next(iter(act))], act) != act: return 'disc'
         rest = A.region[p] - act
-        if component(A.far[p], rest) != rest: return False
-    return True
+        if component(A.far[p], rest) != rest: return 'disc'
+    near = adjacency(A, S); seen, todo = {0}, [0]
+    while todo:
+        p = todo.pop()
+        for a, b in near:
+            for x, y in ((a, b), (b, a)):
+                if x == p and y not in seen: seen.add(y); todo.append(y)
+    return '' if len(seen) == n else 'several surfaces'
+valid = lambda A, S: not fault(A, S)
+def adjacency(A, S):                    # pairs of planes with a common edge
+    return {(a, b) for a, b in itertools.combinations(range(n), 2) for t, q in A.vertex.items() if a in t and b in t for c in t if c not in (a, b) for z in (0, 1)
+            if sum((q | (y & 1) << a | (y >> 1) << b | z << c) in S for y in range(4)) % 2}
+
 
 def assignment(A, S):
     v = np.zeros(len(names), dtype=bool); st = lambda q: q in S
@@ -140,7 +152,7 @@ def named(P, X):                        # all names, orientations and both ways 
                     if all(any(lit(H, x) for x in c) for c in gauge): return H, tried
     raise SystemExit('no names satisfy the symmetry-breaking clauses: ' + str(P))
 
-total = {'solids': 0, 'non-convex': 0, 'clauses violated': 0, 'wrong sets rejected': 0, 'wrong sets accepted': 0}; pairs = []; most = 0
+total = {'solids': 0, 'non-convex': 0, 'clauses violated': 0}; wrong = {w: [0, 0] for w in ('infinity', 'point', 'disc', 'several surfaces')}; pairs = []; most = 0       # wrong sets: [rejected, accepted]
 for trial in range(trials):
     while True:                         # planes near a sphere; solid: the polytope of all planes, or the polytope of some orbits minus a pit bounded by the other orbits
         P = []; pit = [rng.random() < .4 for _ in range(n // order)] if trial % 3 else [False] * (n // order)
@@ -163,20 +175,21 @@ for trial in range(trials):
     assert None not in rows
     back = lambda q: sum(1 << rows[i][0] for i in range(n) if (q >> i & 1) == (rows[i][1] > 0))
     S = {q for q in A.cells if solid(back(q))}; assert valid(A, S)
-    pool = sorted({orbit(q) for q in A.cells - A.farcells}, key=sorted); states = [frozenset(S)]
+    pool = sorted({orbit(q) for q in A.cells - A.farcells}, key=sorted); far = sorted({orbit(q) for q in A.farcells}, key=sorted); states = [frozenset(S)]
     for step in range(600):
         T = S ^ set(rng.choice(pool))
         if rng.random() < .5: T = T ^ set(rng.choice(pool))
-        if valid(A, T): S = T; states.append(frozenset(S))
-        elif rng.random() < .02:        # control: a set of cells that is no such solid
-            bad = len([i for i in violated(assignment(A, T)) if kinds[i] != b'p']); total['wrong sets rejected' if bad else 'wrong sets accepted'] += 1
+        if step % 150 == 0: T = T | set(rng.choice(far))
+        why = fault(A, T)
+        if not why: S = T; states.append(frozenset(S))
+        elif rng.random() < .02 or step % 150 == 0: bad = [i for i in violated(assignment(A, T)) if kinds[i] != b'p']; wrong[why][0 if bad else 1] += 1
     distinct = sorted(set(states), key=sorted)
     for S in {states[0], *rng.sample(distinct, min(4, len(distinct)))}:
         v = assignment(A, S); bad = [i for i in violated(v) if kinds[i] != b'p']; total['solids'] += 1; total['non-convex'] += len(S) > 1; total['clauses violated'] += len(bad)
         for i in bad[:3]: print('VIOLATED', kinds[i], [names[abs(x)] for x in lits[starts[i]:starts[i + 1]]][:6], 'planes', H, 'cells', sorted(S))
-        adjacent = {(a, b) for a, b in itertools.combinations(range(n), 2) for t, q in A.vertex.items() if a in t and b in t for c in t if c not in (a, b) for z in (0, 1)
-                    if sum((q | (y & 1) << a | (y >> 1) << b | z << c) in S for y in range(4)) % 2}
-        pairs.append(len(adjacent)); big = [i for i in violated(v) if kinds[i] == b'p']; missing = {frozenset(tuple(sorted((g[a], g[b]))) for g in G) for a, b in itertools.combinations(range(n), 2) if (a, b) not in adjacent}
-        if len(big) != len(missing): print('ADJACENCY CLAUSES DIFFER', len(big), len(missing)); total['clauses violated'] += 1
-print(group, prefix.split('/')[-1], 'variables', len(names) - 1, 'clauses', len(starts), {k.decode(): int((kinds == k).sum()) for k in set(kinds)}, total, 'adjacent pairs', min(pairs), 'to', max(pairs), 'most names tried', most)
-print('RESULT', 'OK' if not total['clauses violated'] and total['wrong sets rejected'] else 'PROBLEM')
+        adjacent = adjacency(A, S); pairs.append(len(adjacent))
+        lists = [i for i in np.flatnonzero(kinds == b'p') if all(names[abs(x)][0] == 'edge' for x in lits[starts[i]:starts[i + 1] if i + 1 < len(starts) else len(lits)])]      # one clause for every orbit of pairs
+        have = {names[abs(lits[starts[i]])][1:3] for i in lists if i not in set(violated(v))}
+        if have != {names[abs(lits[starts[i]])][1:3] for i in lists} & adjacent or len([i for i in violated(v) if kinds[i] == b'p']) != len(lists) - len(have): print('ADJACENCY CLAUSES DIFFER'); total['clauses violated'] += 1
+print(group, prefix.split('/')[-1], 'variables', len(names) - 1, 'clauses', len(starts), {k.decode(): int((kinds == k).sum()) for k in sorted(set(kinds))}, total, 'wrong sets [rejected, accepted]', wrong, 'adjacent pairs', min(pairs), 'to', max(pairs), 'most names tried', most)
+print('RESULT', 'OK' if not total['clauses violated'] and wrong['infinity'][0] and wrong['point'][0] and not wrong['infinity'][1] and not wrong['point'][1] else 'PROBLEM')

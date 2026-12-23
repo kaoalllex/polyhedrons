@@ -1,22 +1,27 @@
 #!/bin/bash
-# The pre-registered run of PLAN.md: certify.sh C3|C2 OUTDIR [WORKDIR]
-# Builds the formula with all lazy clauses, solves it again with an LRAT proof, checks the proof, tests the checker on a damaged proof, records hashes, deletes the big files.
+# Certificate for one case: certify.sh C3|C2 OUTDIR [WORKDIR] [N, default 9]
+# Compiles the program, builds the formula with all lazy clauses in a clean environment (or takes WORKDIR/C3.cnf if it is there), solves it again with an LRAT proof, checks the proof with cake_lpr
+# (formally verified; not with lrat-check of drat-trim, which accepts an empty clause without a conflict), tests the checker on two forged proofs and the formula on real solids (evaluate.py; PY = a Python
+# with numpy), records hashes.  Only if every step is as expected the big files are deleted; otherwise it stops with an error and keeps them.
 set -eu
-HERE=$(cd "$(dirname "$0")" && pwd); G=$1; OUT=$2; W=${3:-$(mktemp -d)}; CADICAL=${CADICAL:-$HOME/.cache/sat-build/cadical}; CHECK=${CHECK:-$HOME/.cache/sat-build/drat-trim/lrat-check}
+HERE=$(cd "$(dirname "$0")" && pwd); G=$1; OUT=$2; W=${3:-$(mktemp -d)}; N=${4:-9}; TOOLS=$HOME/.cache/sat-build; CADICAL=${CADICAL:-$TOOLS/cadical}; CAKE=${CAKE:-$TOOLS/cake_lpr/cake_lpr}; PY=${PY:-python3}
 mkdir -p "$OUT" "$W"; L="$OUT/$G.log"
 say() { echo "$(date -u +%FT%TZ) $*" | tee -a "$L"; }
-say "case $G, nine faces; commit $(git -C "$HERE" rev-parse HEAD); $(uname -sm); CaDiCaL $("$CADICAL/build/cadical" --version); onesat.cpp $(shasum -a 256 "$HERE/onesat.cpp" | cut -c1-64)"
-"$HERE/onesat" "$G" 9 2400 "$W/$G" > "$OUT/$G.solutions" 2>> "$L"
-say "cnf sha256 $(shasum -a 256 "$W/$G.cnf" | cut -c1-64) $(head -1 "$W/$G.cnf")"
+stop() { say "STOPPED: $*; files kept in the work folder"; exit 1; }
+hash() { shasum -a 256 "$1" | cut -c1-64; }
+check() { "$CAKE" --CML_HEAP_SIZE=8192 "$W/$G.cnf" "$1" 2>&1 | tail -n 2 | tr '\n' ' '; }
+say "case $G, $N faces; commit $(git -C "$HERE" rev-parse HEAD); $(uname -sm); CaDiCaL $("$CADICAL/build/cadical" --version); onesat.cpp $(hash "$HERE/onesat.cpp"); cake_lpr $(hash "$CAKE")"
+if [ ! -f "$W/$G.cnf" ]; then CADICAL="$CADICAL" "$HERE/build.sh"; env -i "$HERE/onesat" "$G" "$N" 2400 "$W/$G" > "$W/$G.solutions" 2> "$W/$G.err"; fi
+cat "$W/$G.err" >> "$L"; tail -1 "$W/$G.err" | grep -q "complete, 0 solutions" || stop "the search is not complete without a solution"
+say "cnf sha256 $(hash "$W/$G.cnf") $(head -1 "$W/$G.cnf")"
 rc=0; "$CADICAL/build/cadical" --lrat --no-binary -t 2400 "$W/$G.cnf" "$W/$G.lrat" > "$W/$G.solver" 2>&1 || rc=$?
 say "solver exit $rc (20 = unsatisfiable); $(grep -E '^c conflicts:' "$W/$G.solver" | tr -s ' '); $(grep -E '^c total process time' "$W/$G.solver" | tr -s ' ')"
-[ $rc = 20 ] || exit 1
-say "proof sha256 $(shasum -a 256 "$W/$G.lrat" | cut -c1-64) bytes $(stat -f %z "$W/$G.lrat")"
-"$CHECK" "$W/$G.cnf" "$W/$G.lrat" > "$OUT/$G.checker.log" 2>&1 || true
-say "checker: $(grep -E '^s |VERIFIED|FAILED|error' "$OUT/$G.checker.log" | head -3 | tr '\n' ' ')"
-# control: the first 2000 steps with one hint removed must not be accepted
-head -2000 "$W/$G.lrat" > "$W/$G.bad"; tail -1 "$W/$G.lrat" | awk '{for (i = 1; i <= NF; i++) if (i != NF - 1) printf "%s ", $i; print ""}' >> "$W/$G.bad"
-"$CHECK" "$W/$G.cnf" "$W/$G.bad" > "$W/$G.badlog" 2>&1 || true
-say "checker on a damaged proof: $(grep -E '^s |VERIFIED|FAILED|error' "$W/$G.badlog" | head -2 | tr '\n' ' ')"
-if [ -n "${PY:-}" ]; then "$PY" "$HERE/evaluate.py" "$G" "$W/$G" "${TRIALS:-80}" 7 | tee -a "$L"; fi
-rm -f "$W/$G.lrat" "$W/$G.bad" "$W/$G.cnf" "$W/$G.names"; say "done"
+[ $rc = 20 ] || stop "the solver did not prove the formula unsatisfiable"
+say "proof sha256 $(hash "$W/$G.lrat") bytes $(stat -f %z "$W/$G.lrat")"
+R=$(check "$W/$G.lrat"); say "cake_lpr: $R"; [ "$R" = "s VERIFIED UNSAT " ] || stop "the proof was not accepted"
+# controls: the last step alone without hints, and the proof with one hint of the last step removed (at most 2000 steps before it)
+echo "$(tail -1 "$W/$G.lrat" | cut -d' ' -f1) 0 0" > "$W/$G.bad1"
+head -2000 "$W/$G.lrat" | sed '$d' > "$W/$G.bad2"; tail -1 "$W/$G.lrat" | awk '{for (i = 1; i <= NF; i++) if (i != NF - 1) printf "%s ", $i; print ""}' >> "$W/$G.bad2"
+for b in bad1 bad2; do R=$(check "$W/$G.$b"); say "cake_lpr on a forged proof: $R"; case "$R" in *VERIFIED*) stop "the checker accepted a forged proof";; esac; done
+if [ "$N" = 9 ]; then "$PY" "$HERE/evaluate.py" "$G" "$W/$G" "${TRIALS:-80}" 7 | tee -a "$L"; tail -1 "$L" | grep -q "RESULT OK" || stop "evaluate.py"; fi
+rm -f "$W/$G.lrat" "$W/$G".bad? "$W/$G.cnf" "$W/$G.names"; say "done"

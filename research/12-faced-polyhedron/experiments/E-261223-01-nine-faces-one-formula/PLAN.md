@@ -33,3 +33,9 @@ Pre-registration. Written after an exploratory pilot (section Pilot) and before 
 * **Ledger**: UNSAT: STATUS FD14 and a section, H-261223-01 proved (PROVED-1 with certificates), a line in H-261123-01, H-261101-07; SAT: STATUS, witnesses, H-261123-01 proved.
 
 ## Amendments
+
+1. **The checker (2026-12-23, 04:50; before any claim was recorded).** `lrat-check` of the drat-trim repository (commit 2e3b2dc, also its current master) accepts a last step whose hints give no conflict: for the satisfiable formula (1 2)(-1 2) it prints VERIFIED for the
+   proof `3 0 0`. So the two VERIFIED of the run of 02:16 to 02:45 ([results/run1](results/run1)) prove nothing by themselves. The proofs are made again (the solver is deterministic, so the same SHA-256 is expected) and checked by `cake_lpr` (formally verified in HOL4, repository commit
+   2f20b148), which rejects such forged proofs. The claim needs `s VERIFIED UNSAT` for both cases. Extra budget 50 min wall, two processes.
+2. **The negative control.** The referee (a second AI system) found it badly stated: the lazy clauses are necessary conditions, and only those that were needed are in the file, so a set of cells that is wrong only in the number of polygons in a plane may pass. New criterion: every
+   set of cells that is wrong at a point of three planes or at infinity violates a clause; adjacency clauses fail exactly for the pairs without a common edge. `evaluate.py` is repeated in this form on the rebuilt formulas.
