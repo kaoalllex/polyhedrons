@@ -21,7 +21,7 @@ The question: a polyhedron with flat faces that does not pass through itself, th
 | 11 | **yes** | 8 | **this project**: [model](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8) |
 | 12 | yes | 11, now **10** | [fransys-code](https://github.com/fransys-code/math-computations) (2026) with 11 holes; **this project** with 10: [model](https://kaoalllex.github.io/polyhedrons/#lab_s1_12_genus10) |
 | 14, 16, 18, … | **yes, every even number** | (n − 2)(n − 4)/8 | **this project**: [proof](proofs/even-number-of-faces.md), models with [14](https://kaoalllex.github.io/polyhedrons/#lab_s1_14_genus15) and [16 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_16_genus21), [planes of one with 24 faces](research/12-faced-polyhedron/witnesses/s1_24_genus55.json) |
-| 13, 15, 17, … | **open** | | this project: our closest attempt with 13 faces has [75 of the 78 pairs](research/12-faced-polyhedron/experiments/E-261223-03-thirteen-faces-threefold/results/near-misses-13.txt) |
+| 13, 15, 17, … | **open** | | not found yet; in [our closest attempt with 13 faces](research/12-faced-polyhedron/experiments/E-261223-03-thirteen-faces-threefold/results/near-misses-13.txt), 3 of the 78 pairs of faces share no edge |
 
 The proofs were written by an AI system and no mathematician has reviewed them yet. The solids with 10, 11, 12, 14 and 16 faces do not depend on them, and the formula for even numbers is also checked directly up to 24 faces.
 
