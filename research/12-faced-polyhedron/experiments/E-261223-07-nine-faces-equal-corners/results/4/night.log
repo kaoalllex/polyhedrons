@@ -1,0 +1,16 @@
+=== 2026-12-23 14:06:48 launch.sh start, shard 4
+50 units left
+14:06 7_22_+--+, at most 60 s
+14:06 7_22_+--+: 7 faces, complete, 0 solutions, 26 rounds, 129 lazy clauses, 4073 conflicts, 0.2 s
+14:06 7_22_-+-+, at most 60 s
+14:06 7_22_-+-+: 7 faces, complete, 0 solutions, 62 rounds, 304 lazy clauses, 12533 conflicts, 0.4 s
+14:06 7_31_-+++, at most 60 s
+14:06 7_31_-+++: 7 faces, complete, 0 solutions, 39 rounds, 179 lazy clauses, 5144 conflicts, 0.2 s
+14:06 8_32_++-+-, at most 900 s
+14:06 8_32_++-+-: 8 faces, complete, 0 solutions, 36 rounds, 348 lazy clauses, 15674 conflicts, 1.0 s
+14:06 8_32_-++-+, at most 900 s
+14:07 8_32_-++-+: 8 faces, complete, 0 solutions, 369 rounds, 3357 lazy clauses, 505466 conflicts, 31.2 s
+14:07 8_23_--+-+, at most 900 s
+14:07 8_23_--+-+: 8 faces, complete, 0 solutions, 392 rounds, 3570 lazy clauses, 533974 conflicts, 30.1 s
+14:07 9_33_++--+-, at most 2400 s
+research/12-faced-polyhedron/experiments/E-261223-07-nine-faces-equal-corners/run.sh: line 40:  3385 Terminated: 15          python3 -u "$HERE/equal.py" "$SHARD" "$SHARDS"

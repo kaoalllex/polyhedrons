@@ -58,7 +58,7 @@ int main(int c,char**v){ FILE*f=fopen(v[1],"r"); if(fscanf(f,"%d %d",&n,&nb)!=2)
   for(int X=0;X<n;X++){ int m=L[X].size(); for(int i=0;i<m;i++) F[X].push_back(S(X,L[X][i],L[X][(i+1)%m])); } nv=tri.size(); V.resize(nv);
   map<pair<int,int>,int> eid; for(int X=0;X<n;X++){ int m=F[X].size(); for(int i=0;i<m;i++){ int a=F[X][(i+m-1)%m],b=F[X][i]; auto k=minmax(a,b); if(!eid.count(k)){ eid[k]=ed.size(); ed.push_back({a,b,X,L[X][i]}); } } } ne=ed.size();
   auto gv=[&](const vector<int>&p,int a){ I3 t={p[tri[a][0]],p[tri[a][1]],p[tri[a][2]]}; sort(t.begin(),t.end()); return id.at(t); };
-  auto erep=[&](int e){ for(auto&p:perm){ auto k=minmax(gv(p,ed[e][0]),gv(p,ed[e][1])); if(eid.at(k)<e) return false; } return true; }; auto vrep=[&](int a){ for(auto&p:perm) if(gv(p,a)<a) return false; return true; };
+  auto erep=[&](int e){ for(auto&p:perm){ pair<int,int> k=minmax(gv(p,ed[e][0]),gv(p,ed[e][1])); if(eid.at(k)<e) return false; } return true; }; auto vrep=[&](int a){ for(auto&p:perm) if(gv(p,a)<a) return false; return true; };
   for(int a=0;a<ne;a++) if(erep(a)) for(int b=0;b<ne;b++) if(b!=a&&ed[a][0]!=ed[b][0]&&ed[a][0]!=ed[b][1]&&ed[a][1]!=ed[b][0]&&ed[a][1]!=ed[b][1]&&!(erep(b)&&b<a)) ee.push_back({a,b});
   auto on=[&](int a,int X){ return tri[a][0]==X||tri[a][1]==X||tri[a][2]==X; }; for(int a=0;a<nv;a++) if(vrep(a)) for(int X=0;X<n;X++) if(!on(a,X)) vf.push_back({a,X});
   for(int e=0;e<ne;e++) if(erep(e)) for(int X=0;X<n;X++) if(!on(ed[e][0],X)&&!on(ed[e][1],X)) ef.push_back({e,X});

@@ -1,7 +1,7 @@
 """How the faces of a solid near the two pencils are cut by the middle plane z=0: number of pieces of every face towards the axis of its own pencil and towards the other axis, and where the pairs meet."""
 import sys, os, math, itertools, collections
 import numpy as np
-D='/Users/a.konyaev/src/my/polyhedrons/research/12-faced-polyhedron/reviews/2026-12-22-joint-annealing'
+D=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def verts(H,L):
     V={}
     for X,l in L.items():

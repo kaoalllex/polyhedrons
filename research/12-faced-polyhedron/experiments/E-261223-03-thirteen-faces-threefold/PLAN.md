@@ -48,3 +48,21 @@ Pre-registration, written before any run of this experiment.
    * Predictions: P6 the control turns at least one of 20 near-misses into a solid (0.5). P7 a solid from the two near-misses with 13 faces (0.05). An UNSAT holds for one near-miss and one K only.
 3. 2026-12-23, 08:31, **control of stage 2 passed** (P6 yes): with K = 60 one of 16 near-misses with 11 faces has solutions (20 s each on one core), 108 of them; most become planes, and the first 12 of these pass the exact check (11 faces, genus 8, all 55 pairs).
    So the second block of the pilot is stopped after half of its time, its records count, and the eight cores go to stage 2: all saved states with 13 faces and C3 (energy up to 3.3), K = 60, at most 60 s each, until 08:41. A solid: both exact checks, then `candidate-check`.
+4. 2026-12-23, 11:00, **stage 3: annealing and formulas in turn** ([alternate.py](alternate.py), units in [night3.json](night3.json), started by `launch.sh` as before). One turn: the engine starts from new random planes with an empty pool, runs for a fixed time and saves the best state of the second
+   half of every run with energy at most 1.6 (new option `EVERY` of `an19.cpp`; without it the engine does the same as before). Every such state gets one formula with K free orbits; solutions become planes (`real_sym.py`, repaired for solids without rotation) and pass both exact checks.
+   This is the fourth amendment; the limit of two is exceeded because the owner's hand-over names this stage as the next step.
+   * **Sizing** (exploratory, not a control; [log](results/stage3-sizing.log)): on the same 140 states with 8 faces and no symmetry K = 8, 16, 24, 32 solve 1, 1, 5, 12, for 0.1 to 2.3 s each. At 11 faces from merged starts K = 24 solves 4 of 1,024 states (0.9 s each), K = 40 none of 300 (3.7 s each). So many formulas with small K beat a few with K = 60; K = 32 at 13 faces is a guess between.
+   * **Review before the run**: Codex, gpt-6.3-astra, effort high ([report](reviewer/report.md)). Taken over: the unit of the statistics is a turn, not a state; at 11 faces the pilot can show only a very large gain; a rung with frequent solids is needed.
+   * **Run**, 8 processes for 25 min, 3.3 core-hours, new seeds from 300000:
+
+| Faces | Symmetry | K | Turn | Processes | Purpose |
+|---|---|---|---|---|---|
+| 8 | none | 32 | 15 s | 1 | control with frequent solids |
+| 10 | none | 32 | 120 s | 1 | solids exist (FD13); a random search without symmetry was never tried here, with a half-turn 91,641 annealing runs gave none |
+| 11 | half-turn | 24 | 60 s | 3 | control; annealing alone: 3 solids in 333 core-minutes |
+| 13 | 120 degrees | 32 | 480 s | 3 | the question |
+
+   * **Control passes** if at 8 faces at least 8 turns give a solid by formula, and these turns are at least three times as frequent per core-minute of formulas as turns with a solid from annealing per core-minute of annealing. Negative control: every solution goes through both exact checks; a planted
+     state that needs K = 22 stays unsolved at K = 21 (done). At 11 faces four independent turns in 75 core-minutes would show a gain over annealing alone at the 5 % level (exact test); fewer decide nothing.
+   * **Decision**: control passed and at least five states per core-minute at 13 faces: `night4.json` goes to the owner. Control failed: no night with this program. A new solid with 13 faces: stop, `candidate-check`, tell the owner at once.
+   * **Predictions**: P8 control passed (0.9). P9 a solid by formula at 11 faces (0.6), at 10 faces (0.15), at 13 faces (0.02). An unsolved state says nothing about 13 faces.

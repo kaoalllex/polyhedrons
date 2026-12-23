@@ -44,7 +44,7 @@ def write_json(path, value):
 
 def reuse_feasibility_controls(out, result, save):
     baseline = HERE / 'results/submap-feasibility-audit'
-    assert digest(baseline / 'manifest.json') == '11c8599ce486b981d52810678035d843bbb5ba1502b0e5e0e8fb23f1a4f164af'
+    assert digest(baseline / 'manifest.json') == '36bceaf9a3d1801cecb39741c1588d88ee084a58ea818adc548ae56cd7510853'
     assert digest(baseline / 'feasibility.json') == 'd647563830d257468da5f7b07c5786c6bdd29dff61f11b0929107fd28e624db4'
     recorded = json.loads((baseline / 'manifest.json').read_text())
     current = json.loads((out / 'manifest.json').read_text())
@@ -187,8 +187,8 @@ def descendant_units(out, deadline, result, save, solve, progress):
     reuse_feasibility_controls(out, result, save)
     baseline = HERE / 'results/mizhaev-first-step-audit'
     pinned = {
-        'manifest.json': '2aec3c82e688520992d6c94c594e384628b2339afc9ecc56232f855a7cef585c',
-        'alternatives.json': 'b5ae33fe7e016b2baa0d7d6c795797225e0cd8565a0aa4d54eae9bfe5abfef0f',
+        'manifest.json': '65ed868c7c0e1136a1b465d055f29552a666aba131cb897c5c4d28c5f669c482',
+        'alternatives.json': 'f2404705ce9871253cb835ec12438d0104a5b3920fb59d5841b42a62a5f37f69',
         'mizhaev-alt-00-try1.model.json': '9c13c565f88d897b40c2a78f9fb96dc2bab144a0be0a54917c2938cdf5ec5fb4',
         'mizhaev-alt-00-try1.result.json': 'e8f4e06a3ad702cfc4b63f27f7f0776daa4338a6c79bbc1d06cc973d78d5323b',
     }
@@ -447,7 +447,7 @@ def feasibility_worker(out, deadline, alternatives=False, descendants=False):
             assert digest(saved / filename) == expected, filename
         exports = json.loads((saved / 'recovery.json').read_text())['exports']
         review = HERE / 'results/recovery-review'
-        assert digest(review / 'report.json') == '96123d22ee993888d42a6fc29a4619c064987f4621e8c218e9808bccc9e5e573'
+        assert digest(review / 'report.json') == '54a4adf94e60d137ba7d137a39ec57a53af9d50f4de1666bbad82396189ebfb1'
         assert digest(review / 'check-saved.txt.gz') == '52c5a7a6b9d52a1a52af86e858967004526678c2b08a978259fdaeee8da9d65c'
 
         def fixture(filename):
@@ -752,9 +752,9 @@ def om_realization(out, continuation=False):
             manifest[key] = subprocess.check_output(command, cwd=ROOT, text=True,
                                                     timeout=remaining(10)).strip()
         baseline_names = [
-            ('submap-feasibility-audit', '11c8599ce486b981d52810678035d843bbb5ba1502b0e5e0e8fb23f1a4f164af'),
-            ('mizhaev-first-step-audit', '2aec3c82e688520992d6c94c594e384628b2339afc9ecc56232f855a7cef585c'),
-            ('mizhaev-descendant-audit', 'cfa6cabad2397840456f949f13d545349d34c1553c3eea5403da546ed136dd1d')]
+            ('submap-feasibility-audit', '36bceaf9a3d1801cecb39741c1588d88ee084a58ea818adc548ae56cd7510853'),
+            ('mizhaev-first-step-audit', '65ed868c7c0e1136a1b465d055f29552a666aba131cb897c5c4d28c5f669c482'),
+            ('mizhaev-descendant-audit', '23a16915e897753892e1710520c8e080d01eb99a93d5b292a9242332e210ebb3')]
         baselines = {}
         for name, expected in baseline_names:
             folder = HERE / 'results' / name
@@ -793,7 +793,7 @@ def om_realization(out, continuation=False):
         descendants = json.loads((HERE / 'results/mizhaev-descendant-audit/descendants.json').read_text())
         assert descendants['chain_pass'] and descendants['stop_reason'] == 'CHAIN-PASS'
         assert digest(HERE / 'results/mizhaev-descendant-audit/descendants.json') == \
-            'b3421714a16e086ec0eda0fc5ad87bc0e55bc2ea018cfd20aa58f7d8b836aaf1'
+            '75d4bd6139075f86d1e5ae8c34817dfd1cbf2264bb22ccd1a599e9aabc740855'
         alternatives = json.loads((HERE / 'results/mizhaev-first-step-audit/alternatives.json').read_text())
         top_planes, _ = roest_build()
         published = json.loads((ROOT / 'literature/mizhaev2026-planes.json').read_text())

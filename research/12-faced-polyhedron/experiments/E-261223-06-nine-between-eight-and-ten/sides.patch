@@ -1,0 +1,48 @@
+--- anygroup.cpp
++++ link.cpp
+@@ -11,6 +11,7 @@
+ #include <cstdint>
+ #include <cstdio>
+ #include <cstdlib>
++#include <cstring>
+ #include <map>
+ #include <set>
+ #include <string>
+@@ -41,16 +42,18 @@
+ static vector<int> chilist;
+ static int sortsign(array<int, 4> &t) { int s = 1; for (int i = 0; i < 4; i++) for (int j = 0; j + 1 < 4 - i; j++) if (t[j] > t[j + 1]) { swap(t[j], t[j + 1]); s = -s; } return s; }
+ // literal for "det(h_a, h_b, h_c, h_d) > 0", 0 if the rotation forces the determinant to vanish.  A rotation keeps every determinant.
++static vector<int> bundle, lead;                 // BUNDLES=sizes: bundle of every plane (infinity alone), first plane of every bundle
++static array<int, 4> limit(array<int, 4> t) { if (bundle.empty()) return t; array<int, 4> r = t; for (int i = 0; i < 4; i++) { int k = 0; for (int j = 0; j < 4; j++) k += bundle[t[j]] == bundle[t[i]]; if (k == 1) r[i] = lead[bundle[t[i]]]; } return r; }
+ static int chi(int a, int b, int c, int d) {
+   array<int, 4> best = {99, 0, 0, 0}; int sign = 0; bool zero = false;
+   for (auto &g : G) {
+-    array<int, 4> t = {g[a], g[b], g[c], g[d]}; int s = sortsign(t);
++    array<int, 4> t = limit({g[a], g[b], g[c], g[d]}); int s = sortsign(t);
+     if (t < best) { best = t; sign = s; zero = false; } else if (t == best && s != sign) zero = true;
+   }
+   if (zero) return 0;
+   int &x = chivar[best];
+   if (!x) {
+-    for (auto &g : G) { array<int, 4> t = {g[best[0]], g[best[1]], g[best[2]], g[best[3]]}; int s = sortsign(t); auto it = fixedsign.find(t); if (it != fixedsign.end()) x = s * it->second > 0 ? TRUE : -TRUE; }
++    for (auto &g : G) { array<int, 4> t = limit({g[best[0]], g[best[1]], g[best[2]], g[best[3]]}); int s = sortsign(t); auto it = fixedsign.find(t); if (it != fixedsign.end()) x = s * it->second > 0 ? TRUE : -TRUE; }
+     if (!x) { x = fresh("chi" + str({best[0], best[1], best[2], best[3]})); chilist.push_back(x); }
+   }
+   return sign * x;
+@@ -149,6 +152,7 @@
+   for (int k = 0; k < order; k++) { vector<int> g(n + 1); for (int i = 0; i <= n; i++) g[i] = i < n / order * order ? i / order * order + (i + k) % order : i; G.push_back(g); }
+   if (getenv("GROUP")) { G.clear(); FILE *f = fopen(getenv("GROUP"), "r"); vector<int> g; int x; while (fscanf(f, "%d", &x) == 1) { g.push_back(x); if ((int)g.size() == n) { g.push_back(n); G.push_back(g); g.clear(); } } fclose(f); }
+   if (getenv("FIX")) { FILE *f = fopen(getenv("FIX"), "r"); int a, b, c, d, s; while (fscanf(f, "%d %d %d %d %d", &a, &b, &c, &d, &s) == 5) fixedsign[{a, b, c, d}] = s; fclose(f); }
++  if (getenv("BUNDLES")) { int k = 0; char *q = strdup(getenv("BUNDLES")); for (char *t = strtok(q, ","); t; t = strtok(0, ",")) { lead.push_back(bundle.size()); for (int i = atoi(t); i--;) bundle.push_back(k); k++; } if ((int)bundle.size() != n) { fprintf(stderr, "BUNDLES: wrong sum\n"); return 1; } lead.push_back(n); bundle.push_back(k); }
+   auto first = [&](int a, int b) { for (auto &g : G) { int y = min(g[a], g[b]), z = max(g[a], g[b]); if (y < a || (y == a && z < b)) return false; } return true; };
+ 
+   // 1. three-term Grassmann-Pluecker relations
+@@ -163,7 +167,7 @@
+   // 2. points of three planes
+   vector<array<int, 2>> local = localclauses(), notreal = realclauses();
+   bool UP = !getenv("NOUP"), LINKS = !getenv("NOLINKS"), TWO = !getenv("NOTWO"); vector<int> up(n, 0);
+-  for (int p = 0; p < n; p++) { int f = p; for (auto &g : G) f = min(f, g[p]); up[p] = f < p ? up[f] : getenv("OUTWARD") ? TRUE : fresh("up" + str({p})); }
++  for (int p = 0; p < n; p++) { int f = p; for (auto &g : G) f = min(f, g[p]); const char *w = getenv("SIDES"); up[p] = f < p ? up[f] : getenv("OUTWARD") ? TRUE : w ? (w[p] == '-' ? TRUE : -TRUE) : fresh("up" + str({p})); }      // SIDES=string: + solid on the positive side of the plane, - on the negative side
+   for (int a = 0; a < n; a++) for (int b = a + 1; b < n; b++) for (int c = b + 1; c < n; c++) {
+     int finite = chi(a, b, c, INF); if (!finite) continue;
+     Vertex v; v.p[0] = a; v.p[1] = b; v.p[2] = c; v.on = Mask(1) << a | Mask(1) << b | Mask(1) << c;

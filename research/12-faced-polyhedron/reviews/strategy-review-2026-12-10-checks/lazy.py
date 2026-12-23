@@ -4,7 +4,7 @@ lazy.py P.json EDGES MODE(eq|le) CAP WORKERS [connect]"""
 import json, sys, time
 from pathlib import Path
 
-REPO = Path('/Users/a.konyaev/src/my/polyhedrons/research/12-faced-polyhedron')
+REPO = Path(__file__).resolve().parents[2]
 CHK = REPO / 'experiments/E-261209-01-genus-reduction-patches'
 sys.path.insert(0, str(CHK))
 import planted as PL                                    # noqa: E402  (exact import and planted selection helpers; identical to the 12-09 review copy apart from REPO and main's return)

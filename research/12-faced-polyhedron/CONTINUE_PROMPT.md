@@ -9,14 +9,17 @@ Continue the 12-face research in `research/12-faced-polyhedron/`.
 
 Use the handover below and follow `PROTOCOL.md` §8 to choose and carry out the current stage.
 
-## Hand-over (2026-12-23 morning, every even n, nine faces without symmetry, a new tool for 13)
+## Hand-over (2026-12-23 evening, nine faces: the night waits for its start)
 
-* Open `lab/2026-12-22` (pushed 2026-12-23; [PR #22](https://github.com/kaoalllex/polyhedrons/pull/22) into `main` is open). Nothing is running. Order of work: [week plan](ROADMAP.md#week-plan-for-new-face-counts-2026-12-22); items 1, 2, 4 and 5 are done, item 3 (E-261222-03) is cancelled (owner, 2026-12-23).
-* **Done on 2026-12-23**: a solid for every even n >= 8 (FD13, [STATUS 3by](STATUS.md)); night 1 without 15 faces (3bz); nine faces have no symmetry (FD14, 3ca); growth over two frames, nothing at 9, 13, 15 (3cb); pilot at 13 faces with a rotation by 120 degrees (3cc).
-* **Next session: [E-261223-03](experiments/E-261223-03-thirteen-faces-threefold/README.md), stage 3.** A runner that alternates annealing and formulas around its near-misses ([I-261223-07](ideas/I-261223-07-formulas-around-near-misses.md), `near.sh`, `near_sat.py`, `real_sym.py`): amendment, control with 11 faces from random starts, 10 min pilot,
-  `night2.json`, then the owner's night (`launch.sh 1223-03 start 8`). Without the runner `start` does only the 1.4 core-hours left of the pilot.
-* **Published at the owner's word (2026-12-23)**: 10 and 12 faces in the viewer, the proof texts in [`/proofs`](../../proofs/README.md), the main README with all findings. By day: polish 14 and 24 faces (ROADMAP 4c).
-* **Owner decides**: merging PR #22 (only then the live page changes; afterwards open the two new models there); the letter to fransys-code (item 6, its draft predates the even series).
-* **Not checked**: no human has read the texts in `/proofs`. The full `verify_all.py` runs in the PR (quick: ALL PASS on 2026-12-23 with the new viewer and proofs).
-* For the lead: STRATEGY §1, `CLAUDE.md` and `AGENTS.md` list old known n and the cancelled night and do not name `/proofs` (n now 4, 7, 11 and every even n >= 8; open 9 and odd n >= 13). The owner asked on 2026-12-23 about going back to 12 faces, genus 6: the even series gives genus 10 there and says nothing about S0;
-  options are the encoding comparison E-261101-09 with arXiv:2612.22739 or 12 faces with genus 7 to 9 (lowest known 10). `lrat-check` of drat-trim accepts an empty clause without a conflict: report it upstream?
+* Open `lab/2026-12-23` (published on 2026-12-23 at the owner's word, PR into `main`; the work goes on in the same branch). Order of work: this block, then the [week plan](ROADMAP.md#week-plan-for-new-face-counts-2026-12-22).
+* **[E-261223-10](experiments/E-261223-10-all-arrangements-of-nine-planes/README.md), all 9,276,595 arrangements of nine planes**: the owner stopped it at 18:12 to free the laptop. Done: 860,000 (9.3 %) and all 16,621 that contain an eight-face solid, none; about 50 core-hours left. **The owner starts it again**: `launch.sh 1223-10 start 8` (6.5 h) or `start 4` (13 h).
+  The launcher refuses a working tree with uncommitted changes, so commit before every pause.
+* **When it is COMPLETE** (`python3 run_all.py check`): conclude it (`experiment-conclude`).
+  * *Stopped with a solution*: `candidate-check` first. Signs and cells are in `results/*/results.jsonl`; `realize.py` of E-261223-09 makes integer planes from signs (it needs the signs with infinity too: `Extender::possible` in `arrangements.hpp` finds one). Tell the owner at once.
+  * *None*: no solid with nine faces, one program, UNSAT-SOLVER level. Then the owner decides about a second night with the reviewer's independent program (`reviewer/check.cpp`, about 45 core-hours, needs a small reader for the binary list) and about a note.
+* **Then the strategy review** (own session, strongest model). Material: the finite method ([I-261223-15](ideas/I-261223-15-search-made-for-one-arrangement.md)), now a tool for given planes: [`on_planes.py`](reviews/2026-12-22-joint-annealing/README.md#shape-of-a-known-solid); seeds ([I-261223-13](ideas/I-261223-13-seed-of-eight-planes.md)); few convex pieces ([I-261223-14](ideas/I-261223-14-few-convex-pieces.md));
+  **the core tetrahedron ([I-261223-16](ideas/I-261223-16-core-tetrahedron.md)), the best lead for 13 and 15 faces**. Open: 13, 15 and larger odd n; 12 faces with genus 7 to 9 or S0 (owner's question); the [pilot in Lean](ROADMAP.md#week-plan-for-new-face-counts-2026-12-22) is item 6 of the plan, not now (owner).
+* **By day, minutes on one core** (ROADMAP 4c): 14 faces are in the viewer. Next 16 faces as (6, 2, 6, 2), 24 as (10, 2, 10, 2) or (8, 4, 8, 4), integers for the rounder solid with 10 faces.
+* **Owner decides**: the letter to fransys-code (item 6), checked proofs for the list with eight faces. **On hold**: the night of E-261223-07.
+* **Not checked**: no human has read the texts in `/proofs`; Codex has read all of them, the parity text three times. `verify_all.py --quick` was not run after the entry of the 14-face solid, only its own checks.
+* For the lead: STRATEGY §1, `CLAUDE.md` and `AGENTS.md` list old known n and the cancelled night and do not name `/proofs` (n now 4, 7, 11 and every even n >= 8; open 9 and odd n >= 13). `lrat-check` of drat-trim accepts an empty clause without a conflict: report it upstream?

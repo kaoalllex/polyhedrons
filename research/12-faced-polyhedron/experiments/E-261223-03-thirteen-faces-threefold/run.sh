@@ -37,4 +37,4 @@ trap finish EXIT
 
 # ---- the experiment ----
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMBA_NUM_THREADS=1
-python3 -u "$ROOT/experiments/E-261222-02-fifteen-faces-by-merging/night.py" "$HERE" "$SHARD" "$SHARDS"
+python3 -u "$HERE/alternate.py" "$SHARD" "$SHARDS"

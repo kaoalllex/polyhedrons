@@ -1210,3 +1210,24 @@ Next: a runner that alternates both, before any night. See the [README](experime
 2026-12-23 — E-261222-03 (9, 10 and 11 faces, one night) cancelled by the owner before any run: 10 faces are known (FD13), nine faces with a half-turn are impossible (FD14).
 
 2026-12-23 — Publication, at the owner's word: the solids with 10 and 12 faces are in the viewer; the four proof texts (every even n, nine faces, five and six faces, parity) moved to [`/proofs`](../../proofs/README.md), pointers stay in the old places; the main README lists all findings. Polishing of 14 and 24 faces planned (ROADMAP 4c).
+
+2026-12-23 — E-261223-03 done (f2525140, bd9ee3da and the commit of this entry; 7.2 core-hours): no solid with 13 faces and a rotation by 120 degrees. Annealing with formulas in turn is 1.9 times as fast as annealing at 8 faces, 3 was asked, so no night. See [CONCLUSION](experiments/E-261223-03-thirteen-faces-threefold/CONCLUSION.md).
+Two new experiments: [E-261223-04](experiments/E-261223-04-odd-bundles/README.md) (344e76a1, running), [E-261223-05](experiments/E-261223-05-growth-from-plates/README.md) (planned): solids with 11 faces have positions with thin plates, a possible seed for 13.
+
+2026-12-23 — E-261223-04 done (344e76a1 and the commit of this entry; 0.63 core-hours): no solid with nine faces in bundles of 3, 2, 2, 2 near a tetrahedron (UNSAT-SOLVER). A regular pattern of outer and inner sheets in all known solids with 7, 8 and 10 faces leaves four natural cases for nine, idea I-261223-09. See [CONCLUSION](experiments/E-261223-04-odd-bundles/CONCLUSION.md).
+
+2026-12-23 — E-261223-05 done (968164d3, 1adecaf0 and the commit of this entry; 1.9 core-hours): no growth from solids with 11 faces and thin plates to 13 faces (10 cases) or 15 faces (5 cases), all complete (UNSAT-SOLVER), controls passed. See [CONCLUSION](experiments/E-261223-05-growth-from-plates/CONCLUSION.md).
+E-261223-06 pre-registered (002c94b9): nine faces in the empty place between the known solids with 8 and 10 faces. It waits for the owner's permission.
+
+2026-12-23 — E-261223-06 done (ca147239 and the commit of this entry; 3.5 core-hours): no solid with nine faces near a tetrahedron with a solid inside in 38 complete cases (UNSAT-SOLVER), one case open, controls with 8 and 10 faces passed. See [CONCLUSION](experiments/E-261223-06-nine-between-eight-and-ten/CONCLUSION.md).
+E-261223-07 pre-registered (c17a9a1d) and started: nine faces in the pillar form with the same order of the planes at two edges ([I-261223-10](ideas/I-261223-10-pillar-form.md)).
+
+2026-12-23 — E-261223-08 done (6b76c7a9, 4c9c0683 and the commit of this entry; 1.9 core-hours): exactly two solids with eight pairwise adjacent faces and one with seven, for every genus, by going through all 2,628 and 11 simple arrangements (UNSAT-SOLVER for the rest). See [CONCLUSION](experiments/E-261223-08-all-solids-with-eight-faces/CONCLUSION.md).
+
+2026-12-23 — Cleaning (owner): the home folder of the laptop stood in 1,442 tracked files (command lines and logs of earlier runs), it is now written as `~`. Nothing else in these files changed. The checksums that were recorded for them were replaced by the new ones, 1,093 places in all; [old and new checksums](verification/checksums-2026-12-23.json). Nine source files now find the repository by themselves. The files as they were written by the runs are in the git history up to 895dfbae and 594f6de7.
+
+2026-12-23 — E-261223-09 done (594f6de7 and the commit of this entry; 6.5 core-hours): nine faces as a union of five tetrahedra, 561 of 975 systems empty, 414 open after 45 s, no solid. Replaced by E-261223-10, which goes through all 9,276,595 arrangements of nine planes. See [CONCLUSION](experiments/E-261223-09-nine-faces-from-few-pieces/CONCLUSION.md).
+
+2026-12-23 — E-261223-10 stage 1 (17:27 to 17:42, 6 processes): 220,000 of 9,276,595 arrangements of nine planes and all 16,621 that contain an arrangement with an eight-face solid, no solid with nine faces; reviewed by Codex before the night. A fresh session found that every known solid with 8 or more faces has exactly one core tetrahedron ([I-261223-16](ideas/I-261223-16-core-tetrahedron.md)).
+
+2026-12-23 — Session after the start of E-261223-10 (stopped by the owner at 860,000 of 9,276,595 arrangements, no solution so far). [Parity text](../../proofs/parity.md#correction): Lemma 3 was false as written, found by Codex; Lemmas 2 to 5 rewritten and accepted by it, no result changes. Solid with 14 faces, genus 15, polished and in the viewer (ROADMAP 4c, STATUS 3by). The viewer got a flight through the holes (owner's idea).

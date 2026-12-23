@@ -1,7 +1,7 @@
 # Status ledger (single source of truth for "where are we")
 
 As of **2026-12-23** ([owner's decisions of 2026-12-22](reviews/strategy-review-2026-12-22.md#owners-decisions-2026-12-22)).
-Latest completed experiment E-261223-02 (3cb). Latest results: S1 solids for every even number of faces from 8 on (FD13, PROVED-1); a solid with nine faces has no symmetry (FD14).
+Latest completed experiment E-261223-09 (3ch). Latest results: S1 solids for every even number of faces from 8 on (FD13, PROVED-1); a solid with nine faces has no symmetry (FD14).
 Next step: the week plan in `ROADMAP.md`. See `SPEC.md` for definitions,
 `STRATEGY.md` for targets, `ROADMAP.md` for next steps and `experiment-log.md` for chronology.
 
@@ -754,6 +754,7 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
   PROVED-1: written by an AI session, [read in three rounds by a second AI system](experiments/E-261222-04-the-rule/REVIEW.md), by no human. It replaces the CONJECTURE of 3bx. S1 only, not S0, S5 or S6.
 * EXACT: all 81 sizes from 2, 4, 6 with 8 to 24 faces (`rule.py battery 24`), 625 sizes in the program of the second system. `verify_all.py` runs the sizes with 8 to 14 faces and two larger ones.
 * Registered with polished copies: 10 faces, genus 6, and 12 faces, genus 10 ([witnesses](witnesses/README.md#s1-with-10-and-12-faces-from-the-rule-provenance-and-scope)). Added to the viewer on 2026-12-23. Genus 10 at twelve faces is the old target "at most ten"; before, 11 was the lowest known.
+  Later the same day 14 faces, genus 15 ([witness](witnesses/README.md#s1-with-14-faces-from-the-rule-provenance-and-scope), EXACT), in the viewer. The 24-face solid stays out: its narrowest gap does not grow above 2.3e-6 of the diameter (NUMERICAL).
 * Literature: four web searches (2026-12-23) found no infinite family and no other solid with 10 or more than 12 faces. This is no proof of novelty.
   The author of P1 and P2 reports ([site](https://totocaedres.fransys.io/en/totocaedres), read 2026-12-23, CLAIMED) searches from 5 to 16 faces with hits at 7, 8 and 12 only; the two solids with 10 faces (4 and 5 holes) there are listed under "most holes", not as face-neighbourly.
 * Odd n stays open from 9 and 13 on. [Exploratory tests](experiments/E-261222-04-the-rule/README.md#odd-numbers-of-faces-exploratory) had no hit; two short arguments there say why the rule stays even (PROVED-1).
@@ -783,6 +784,35 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 
 * No solid. Two near-misses are EXACT: closed, embedded, genus 11, 13 faces, 75 of 78 pairs adjacent ([file](experiments/E-261223-03-thirteen-faces-threefold/results/near-misses-13.txt)). They are no evidence for a solid with 13 faces.
 * New tool: the one-formula program applied around a near-miss. At 11 faces one near-miss gave 72 solids (both exact checks passed, three known face maps). At 13 faces none was found around the 151 saved states (K = 60: 141 complete without a solution, 10 open after 60 s; UNSAT-SOLVER, single cases); around the two clean near-misses also with K = 80 (2 of 2 complete); none around 5 states with a half-turn (4 complete). [README](experiments/E-261223-03-thirteen-faces-threefold/README.md).
+
+* End of the experiment: annealing and formulas in turn, 25 min on 8 cores. No solid with 13 faces from 493 states. The control at 8 faces was 1.9 times as fast as annealing where 3 was asked, so there is no night. [CONCLUSION](experiments/E-261223-03-thirteen-faces-threefold/CONCLUSION.md).
+
+## 3cd. Near a tetrahedron: nine faces as 3 + 2 + 2 + 2, and a pattern (2026-12-23, E-261223-04)
+
+* No solid with nine pairwise adjacent faces has its planes in thin generic bundles of 3, 2, 2 and 2 near the faces of a tetrahedron, nor one with eight faces in bundles of 3, 2, 2 and 1 (UNSAT-SOLVER, complete searches, planning only). With 2, 2, 2 and 2 there are exactly the two known face maps with eight faces (the 12 solids EXACT).
+* Pattern in the known solids (exploratory): seen near a suitable tetrahedron of their own planes with a solid inside, all solids looked at with 7, 8 and 10 faces have in every bundle as many outer as inner sheets or one outer sheet more. For nine faces this leaves four natural cases ([CONCLUSION](experiments/E-261223-04-odd-bundles/CONCLUSION.md)).
+
+## 3ce. Growth from 11 faces (2026-12-23, E-261223-05)
+
+* Four of the ten known face maps with 11 faces have positions with a thin plate (EXACT). Turning one plane of a plate into three nearly equal planes gives no solid with 13 faces (10 cases), turning two planes at once, with the half-turn, none with 15 (5 cases). All complete, UNSAT-SOLVER, each for its seed with the thick cells kept.
+  The same steps lead from 8 to 10 faces (EXACT) and from 8 to 12 (signs only). [CONCLUSION](experiments/E-261223-05-growth-from-plates/CONCLUSION.md).
+
+## 3cf. Nine faces between eight and ten (2026-12-23, E-261223-06)
+
+* No solid with nine pairwise adjacent faces has its planes in thin generic bundles 2+2, 1+1, 1+1, 1+0 (outer + inner sheets) near the faces of a tetrahedron with a solid inside: complete for this class, UNSAT-SOLVER. Two corner patterns of 2+2, 2+1, 1+0, 1+0 are empty too, the one tried pattern of 3+2, 1+1, 1+0, 1+0 is open after 2 h.
+  The same program found solids with 8 and 10 faces (EXACT). [CONCLUSION](experiments/E-261223-06-nine-between-eight-and-ten/CONCLUSION.md).
+
+## 3cg. All solids with seven and eight faces (2026-12-23, E-261223-08)
+
+* Every simple arrangement of 7 and 8 planes was tested once (11 and 2,628 types). Exactly one carries a solid with seven pairwise adjacent faces, the Szilassi polyhedron, and exactly two carry one with eight, the two known maps of genus 3; no other genus occurs. The solids are EXACT; that there are no others is UNSAT-SOLVER, with an argument for completeness that is PROVED-1 at most.
+  [CONCLUSION](experiments/E-261223-08-all-solids-with-eight-faces/CONCLUSION.md).
+* Observation (exploratory): all known solids with 10 to 16 faces that were looked at contain eight planes that lie as in one of these two solids ([I-261223-13](ideas/I-261223-13-seed-of-eight-planes.md)).
+* Two more programs, the search of E-261223-10 and an independent one by the Codex reviewer, went through both lists later on the same day and kept exactly the same arrangements.
+
+## 3ch. Nine faces as a union of five tetrahedra (2026-12-23, E-261223-09)
+
+* Known solids are unions of few convex pieces: three for seven faces, four tetrahedra for eight ([I-261223-14](ideas/I-261223-14-few-convex-pieces.md)). Of the 975 ways to cut five tetrahedra out of nine planes 561 give no solid with nine pairwise adjacent faces (UNSAT-SOLVER), 414 were open after 45 s, none gave a solution.
+  [CONCLUSION](experiments/E-261223-09-nine-faces-from-few-pieces/CONCLUSION.md).
 
 ## 4. What may and may not be claimed
 

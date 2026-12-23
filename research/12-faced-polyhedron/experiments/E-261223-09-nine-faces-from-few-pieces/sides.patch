@@ -1,0 +1,72 @@
+--- anygroup.cpp
++++ anygroup.cpp
+@@ -11,6 +11,7 @@
+ #include <cstdint>
+ #include <cstdio>
+ #include <cstdlib>
++#include <cstring>
+ #include <map>
+ #include <set>
+ #include <string>
+@@ -41,16 +42,18 @@
+ static vector<int> chilist;
+ static int sortsign(array<int, 4> &t) { int s = 1; for (int i = 0; i < 4; i++) for (int j = 0; j + 1 < 4 - i; j++) if (t[j] > t[j + 1]) { swap(t[j], t[j + 1]); s = -s; } return s; }
+ // literal for "det(h_a, h_b, h_c, h_d) > 0", 0 if the rotation forces the determinant to vanish.  A rotation keeps every determinant.
++static vector<int> bundle, lead;                 // BUNDLES=sizes: bundle of every plane (infinity alone), first plane of every bundle
++static array<int, 4> limit(array<int, 4> t) { if (bundle.empty()) return t; array<int, 4> r = t; for (int i = 0; i < 4; i++) { int k = 0; for (int j = 0; j < 4; j++) k += bundle[t[j]] == bundle[t[i]]; if (k == 1) r[i] = lead[bundle[t[i]]]; } return r; }
+ static int chi(int a, int b, int c, int d) {
+   array<int, 4> best = {99, 0, 0, 0}; int sign = 0; bool zero = false;
+   for (auto &g : G) {
+-    array<int, 4> t = {g[a], g[b], g[c], g[d]}; int s = sortsign(t);
++    array<int, 4> t = limit({g[a], g[b], g[c], g[d]}); int s = sortsign(t);
+     if (t < best) { best = t; sign = s; zero = false; } else if (t == best && s != sign) zero = true;
+   }
+   if (zero) return 0;
+   int &x = chivar[best];
+   if (!x) {
+-    for (auto &g : G) { array<int, 4> t = {g[best[0]], g[best[1]], g[best[2]], g[best[3]]}; int s = sortsign(t); auto it = fixedsign.find(t); if (it != fixedsign.end()) x = s * it->second > 0 ? TRUE : -TRUE; }
++    for (auto &g : G) { array<int, 4> t = limit({g[best[0]], g[best[1]], g[best[2]], g[best[3]]}); int s = sortsign(t); auto it = fixedsign.find(t); if (it != fixedsign.end()) x = s * it->second > 0 ? TRUE : -TRUE; }
+     if (!x) { x = fresh("chi" + str({best[0], best[1], best[2], best[3]})); chilist.push_back(x); }
+   }
+   return sign * x;
+@@ -149,6 +152,7 @@
+   for (int k = 0; k < order; k++) { vector<int> g(n + 1); for (int i = 0; i <= n; i++) g[i] = i < n / order * order ? i / order * order + (i + k) % order : i; G.push_back(g); }
+   if (getenv("GROUP")) { G.clear(); FILE *f = fopen(getenv("GROUP"), "r"); vector<int> g; int x; while (fscanf(f, "%d", &x) == 1) { g.push_back(x); if ((int)g.size() == n) { g.push_back(n); G.push_back(g); g.clear(); } } fclose(f); }
+   if (getenv("FIX")) { FILE *f = fopen(getenv("FIX"), "r"); int a, b, c, d, s; while (fscanf(f, "%d %d %d %d %d", &a, &b, &c, &d, &s) == 5) fixedsign[{a, b, c, d}] = s; fclose(f); }
++  if (getenv("BUNDLES")) { int k = 0; char *q = strdup(getenv("BUNDLES")); for (char *t = strtok(q, ","); t; t = strtok(0, ",")) { lead.push_back(bundle.size()); for (int i = atoi(t); i--;) bundle.push_back(k); k++; } if ((int)bundle.size() != n) { fprintf(stderr, "BUNDLES: wrong sum\n"); return 1; } lead.push_back(n); bundle.push_back(k); }
+   auto first = [&](int a, int b) { for (auto &g : G) { int y = min(g[a], g[b]), z = max(g[a], g[b]); if (y < a || (y == a && z < b)) return false; } return true; };
+ 
+   // 1. three-term Grassmann-Pluecker relations
+@@ -163,7 +167,7 @@
+   // 2. points of three planes
+   vector<array<int, 2>> local = localclauses(), notreal = realclauses();
+   bool UP = !getenv("NOUP"), LINKS = !getenv("NOLINKS"), TWO = !getenv("NOTWO"); vector<int> up(n, 0);
+-  for (int p = 0; p < n; p++) { int f = p; for (auto &g : G) f = min(f, g[p]); up[p] = f < p ? up[f] : getenv("OUTWARD") ? TRUE : fresh("up" + str({p})); }
++  for (int p = 0; p < n; p++) { int f = p; for (auto &g : G) f = min(f, g[p]); const char *w = getenv("SIDES"); up[p] = f < p ? up[f] : getenv("OUTWARD") ? TRUE : w ? (w[p] == '-' ? TRUE : -TRUE) : fresh("up" + str({p})); }      // SIDES=string: + solid on the positive side of the plane, - on the negative side
+   for (int a = 0; a < n; a++) for (int b = a + 1; b < n; b++) for (int c = b + 1; c < n; c++) {
+     int finite = chi(a, b, c, INF); if (!finite) continue;
+     Vertex v; v.p[0] = a; v.p[1] = b; v.p[2] = c; v.on = Mask(1) << a | Mask(1) << b | Mask(1) << c;
+@@ -234,6 +238,23 @@
+     if (LINKS) for (int p = 0; p < n; p++) { bool rep = true; for (auto &g : G) if (g[p] < p) rep = false; if (!rep) continue; vector<int> o; for (int e = 0; e < n; e++) if (e != p) o.push_back(e);
+       for (int y = 1; y < 1 << (n - 2); y++) { vector<int> k; for (size_t i = 0; i < o.size(); i++) for (size_t j = i + 1; j < o.size(); j++) if ((y >> i & 1) != (y >> j & 1) && corner(p, o[i], o[j])) k.push_back(corner(p, o[i], o[j])); add('p', k); } }
+   }
++  // MONO=1: crossing a plane towards its solid side never leaves the solid, so the solid cells form a monotone set of sign vectors; this holds for all sign vectors, realized or not
++  if (getenv("MONO")) for (int p = 0; p < n; p++) for (Mask q = 0; q <= ALL; q++) if (!(q >> p & 1)) { int a = cell(q), b = cell(q | Mask(1) << p); add('b', {-up[p], -b, a}); add('b', {up[p], -a, b}); }
++  // TERMS=m (SIDES all +): the solid is the union of m convex pieces, each cut out by at most BIG (default 5) and at least 4 of its own face planes; piece 0 is the tetrahedron of the planes 0..3 (its signs come with FIX)
++  if (getenv("TERMS")) {
++    int m = atoi(getenv("TERMS")), big = getenv("BIG") ? atoi(getenv("BIG")) : 5; vector<vector<int>> t(m, vector<int>(n));
++    for (int k = 0; k < m; k++) for (int p = 0; p < n; p++) t[k][p] = k ? fresh("piece" + str({k, p})) : p < 4 ? TRUE : -TRUE;
++    for (Mask q = 0; q <= ALL; q++) { vector<int> any = {-cell(q)}; for (int k = 0; k < m; k++) { int y = fresh("in" + str({k, long(q)})); vector<int> c = {y}; for (int p = 0; p < n; p++) if (!(q >> p & 1)) { add('b', {-y, -t[k][p]}); c.push_back(t[k][p]); } add('b', c); add('b', {-y, cell(q)}); any.push_back(y); } add('b', any); }
++    vector<vector<int>> count(m); for (int k = 1; k < m; k++) {       // number of planes of piece k: count[k][j] = at least j + 1
++      vector<int> r; for (int p = 0; p < n; p++) { vector<int> z; for (int j = 0; j <= min(p, big); j++) z.push_back(fresh("size" + str({k, p, j})));
++        for (int j = 0; j < (int)z.size(); j++) { int before = j < (int)r.size() ? r[j] : -TRUE, less = j ? r[j - 1] : TRUE; add('b', {-before, z[j]}); add('b', {-less, -t[k][p], z[j]}); add('b', {-z[j], before, less}); add('b', {-z[j], before, t[k][p]}); } r = z; }
++      add('b', {r[3]}); if ((int)r.size() > big) add('b', {-r[big]}); count[k] = r; }
++    for (int p = 4; p < n; p++) { vector<int> c; for (int k = 1; k < m; k++) c.push_back(t[k][p]); add('b', c); }                                  // every plane is needed
++    for (int k = 1; k < m; k++) for (int l = 0; l < m; l++) if (l != k) { vector<int> c; for (int p = 0; p < n; p++) { int d = fresh("not" + str({k, l, p})); add('b', {-d, t[k][p]}); add('b', {-d, -t[l][p]}); c.push_back(d); } add('b', c); }      // no piece inside another one
++    if (!getenv("PIECES")) for (int k = 2; k < m; k++) for (int j = 4; j < big; j++) add('g', {-count[k - 1][j], count[k][j]});                                          // sizes do not fall
++    if (getenv("PIECES")) { char *q = strdup(getenv("PIECES")); int k = 0; for (char *w = strtok(q, ","); w; w = strtok(0, ","), k++) if (k) for (int p = 0; p < n; p++) add('b', {strchr(w, '0' + p) ? t[k][p] : -t[k][p]}); }      // PIECES=0123,0245,...: the pieces are given
++    else for (int p = 4; p + 1 < n; p++) for (int k = 1; k < m; k++) { vector<int> c = {-t[k][p + 1]}; for (int l = 1; l <= k; l++) c.push_back(t[l][p]); add('g', c); }      // the planes 4, 5, ... are named by the first piece that has them
++  }
+   // 6. solve; while some plane carries more or less than one disc, add clauses that forbid this for every type of arrangement
+   struct Limit : CaDiCaL::Terminator { double end; chrono::steady_clock::time_point t0; bool terminate() override { return chrono::duration<double>(chrono::steady_clock::now() - t0).count() > end; } } stop;
+   stop.end = limit; stop.t0 = start; solver.connect_terminator(&stop);

@@ -42,3 +42,11 @@ No UNSAT-SOLVER entry is a negative result (SPEC §4); credence history in `ROAD
 
 An `--all-pairs` PASS with nine faces (then `candidate-check`) proves it. Checked replays of the formula-scope UNSATs
 with census coverage would weaken it for those slices.
+
+2026-12-23, [E-261223-04](../experiments/E-261223-04-odd-bundles/CONCLUSION.md): no solid with the planes in bundles of 3, 2, 2 and 2 near a tetrahedron (UNSAT-SOLVER, no weight against existence). The known solids with 7, 8 and 10 faces share a pattern that leaves four natural cases for nine ([I-261223-09](../ideas/I-261223-09-nine-faces-between-eight-and-ten.md)).
+
+2026-12-23, [E-261223-06](../experiments/E-261223-06-nine-between-eight-and-ten/CONCLUSION.md): the closest cases between the solids with eight and ten faces are empty (38 complete, UNSAT-SOLVER, one open). A small weight against existence near a tetrahedron, none in general.
+
+2026-12-23, [E-261223-08](../experiments/E-261223-08-all-solids-with-eight-faces/CONCLUSION.md): with eight faces there are exactly two solids, in 2 of 2,628 arrangements (UNSAT-SOLVER for the rest). All known larger solids contain one of these two arrangements of eight planes, so the natural place for nine faces is one of them and one more plane ([I-261223-13](../ideas/I-261223-13-seed-of-eight-planes.md)). No weight for or against existence.
+
+2026-12-23, [E-261223-09](../experiments/E-261223-09-nine-faces-from-few-pieces/CONCLUSION.md): no solid is the union of five tetrahedra in 561 of 975 systems (UNSAT-SOLVER), 414 open. The whole question is now one night: [E-261223-10](../experiments/E-261223-10-all-arrangements-of-nine-planes/README.md).

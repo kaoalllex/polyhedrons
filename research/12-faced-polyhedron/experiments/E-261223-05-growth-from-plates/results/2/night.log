@@ -1,0 +1,10 @@
+=== 2026-12-23 11:49:58 launch.sh start, shard 2
+2 units
+11:50 8_control plane 5, at most 120 s
+11:50 8_control plane 5 -> 10 faces: complete, 1 solutions, 254 rounds, 2769 lazy clauses, 340613 conflicts, 27.2 s | solution 1: 10 faces, planes with 1/eps = 10, V E F chi (40, 60, 10, -10), both exact checks PASSED
+11:50 11_4d30afc299e8 plane 5, at most 1200 s
+11:53 11_4d30afc299e8 plane 5 -> 13 faces: complete, 0 solutions, 369 rounds, 7392 lazy clauses, 1215672 conflicts, 179.6 s
+=== 2026-12-23 11:59:29 launch.sh start, shard 2
+1 units
+11:59 8_turn plane [0, 1], at most 1800 s
+12:02 8_turn plane [0, 1] -> 12 faces: complete, 0 solutions, 1450 rounds, 22434 lazy clauses, 1561002 conflicts, 162.5 s

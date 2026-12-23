@@ -21,7 +21,7 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
   }
 }
@@ -91,6 +91,29 @@
 
   #caption { position: fixed; z-index: 2; left: var(--free-center, 50%); top: var(--free-bottom, 50%); transform: translate(-50%, calc(-100% - 14px)); width: max-content; max-width: min(460px, calc(var(--free-width, 100vw) - 24px)); display: flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); text-align: center; pointer-events: none; }
   #caption button { padding: 4px; margin-right: -8px; border: 0; background: none; pointer-events: auto; }
+  #caption #fly { margin: -2px 0; padding: 4px 12px; border: 1px solid var(--accent); border-radius: 99px; color: var(--accent); white-space: nowrap; }
+  .hole input { border-width: 3px; border-radius: 50%; }
+
+  #scene { transition: opacity .35s; }
+  .leaping #scene { opacity: 0; }
+  #seat { position: fixed; inset: 0; z-index: 1; cursor: grab; touch-action: none; }
+  .aboard :is(#brand, #toolbar, #panel) { display: none; }
+  .aboard #caption { left: 50%; top: 100%; max-width: calc(100vw - 24px); }
+  #bridge { position: fixed; z-index: 3; top: calc(12px + env(safe-area-inset-top)); right: calc(14px + env(safe-area-inset-right)); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  #bridge button, #thrust button { background: var(--panel); }
+  #keys, #chart { position: fixed; z-index: 3; left: calc(14px + env(safe-area-inset-left)); }
+  #keys { top: calc(12px + env(safe-area-inset-top)); padding: 5px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  #keys dl { display: grid; grid-template-columns: auto auto; gap: 2px 14px; margin: 0; }
+  #keys dt { font-weight: 650; }
+  #keys dd { margin: 0; color: var(--muted); }
+  #chart { bottom: calc(14px + env(safe-area-inset-bottom)); width: 270px; }
+  #around { grid-template-columns: repeat(4, 1fr); margin: 0 0 8px; }
+  #around .face { background: var(--panel); }
+  #around i { border-radius: 4px; background: var(--face); }
+  #map { height: 230px; border: 1px solid var(--line); border-radius: 4px; cursor: grab; touch-action: none; }
+  #tag { position: fixed; z-index: 4; padding: 3px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); pointer-events: none; transform: translate(14px, 16px); white-space: nowrap; }
+  #thrust { position: fixed; z-index: 3; right: calc(18px + env(safe-area-inset-right)); bottom: calc(84px + env(safe-area-inset-bottom)); display: grid; gap: 12px; }
+  #thrust button { width: 64px; height: 64px; border-radius: 50%; font-size: 22px; touch-action: none; user-select: none; -webkit-user-select: none; }
   dialog { width: min(480px, calc(100vw - 24px)); padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--background); color: var(--text); font-size: 14px; }
   dialog::backdrop { background: rgba(0,0,0,.55); }
   dialog h2 { margin-bottom: 10px; font-size: 18px; }
@@ -103,6 +126,11 @@
     #panel-toggle[aria-expanded="false"] svg { transform: none; }
     #toolbar { flex-direction: column; }
     #toolbar button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    #bridge { left: calc(14px + env(safe-area-inset-left)); }
+    #keys { top: calc(62px + env(safe-area-inset-top)); }
+    #chart { bottom: calc(84px + env(safe-area-inset-bottom)); width: 190px; }
+    #around { grid-template-columns: repeat(3, 1fr); }
+    #map { height: 160px; }
   }
   @media (pointer: coarse) {
     .panel-head button { width: 42px; height: 42px; }
@@ -118,6 +146,7 @@
 </head>
 <body>
 <canvas id="scene" role="img" aria-label="3D model of the polyhedron"></canvas>
+<div id="seat" hidden></div>
 
 <header id="brand">
   <h1>Every face touches every face</h1>
@@ -128,6 +157,22 @@
   <button id="rotate-toggle" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.6 3.8M12 1v3.2H8.8"/></svg><span>Rotate</span></button>
   <button id="holes-toggle" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v4.2M8 10.3v4.2M8 5.7c3.4 0 6 1 6 2.3s-2.6 2.3-6 2.3S2 9.3 2 8s2.6-2.3 6-2.3"/></svg><span>Holes</span></button>
   <button id="reset-view" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span>Reset view</span></button>
+</div>
+
+<div id="bridge" hidden>
+  <button id="engines" type="button" title="Space"></button>
+  <button id="helm" type="button"></button>
+  <button id="leave" type="button" title="Escape">Leave the ship</button>
+</div>
+<details id="keys" open hidden><summary>Controls</summary><dl></dl></details>
+<div id="chart" hidden>
+  <div id="around" class="face-list" aria-label="Faces in view"></div>
+  <div id="map" role="img" aria-label="Map: the whole solid and the ship"></div>
+</div>
+<div id="tag" hidden></div>
+<div id="thrust" hidden>
+  <button type="button" value="KeyW" aria-label="Forward">▲</button>
+  <button type="button" value="KeyS" aria-label="Back">▼</button>
 </div>
 
 <main id="panel">
@@ -152,8 +197,8 @@
       <p id="adjacency"></p>
     </section>
     <section id="holes" hidden>
-      <h3>Holes</h3>
-      <p class="muted">A closed loop of light runs through each hole and cannot be taken off the solid. Set the face opacity to 0 to see only the loops and the edges.</p>
+      <div class="row"><h3>Holes</h3><label class="row">Fly through all <input id="holes-all" type="checkbox" checked></label></div>
+      <p class="muted">A closed loop of light runs through each hole and cannot be taken off the solid. A spaceship can fly through the ticked holes. Set the face opacity to 0 to see only the loops and the edges.</p>
       <div id="hole-list" class="face-list"></div>
     </section>
     <section id="faces">
@@ -190,13 +235,13 @@
   </div>
 </main>
 
-<div id="caption" role="status"><span id="caption-text">Loading the 3D model…</span><button id="caption-clear" type="button" aria-label="Clear the selection" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button></div>
+<div id="caption" role="status"><span id="caption-text">Loading the 3D model…</span><button id="fly" type="button" hidden></button><button id="caption-clear" type="button" aria-label="Clear the selection" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button></div>
 
 <dialog id="about" aria-labelledby="about-title">
   <h2 id="about-title">Can every face touch every other face?</h2>
   <p>In most solids a face meets only a few others: the top of a cube never meets its bottom. In the solids here, every two faces share an edge. With more than four faces this is possible only if the solid has holes, like a ring.</p>
   <p>Such solids exist with 4, 7 and 11 faces and with every even number of faces from 8 on. The solids with 10 and 11 faces and the rule for the even numbers were found in this project in December 2026; no mathematician has reviewed the proof yet. With 5 or 6 faces there are none. Whether 9, 13 or a larger odd number of faces is possible is an open question.</p>
-  <p class="muted">Drag to turn the model and scroll or pinch to zoom. Move it with the right mouse button or with two fingers. Pick a face to see which faces it touches. The Holes button switches the lights off and draws a loop of light through every hole.</p>
+  <p class="muted">Drag to turn the model and scroll or pinch to zoom. Move it with the right mouse button or with two fingers. Pick a face to see which faces it touches. The Holes button switches the lights off and draws a loop of light through every hole. From there you can fly through the holes in a spaceship, with the autopilot or by hand.</p>
   <form method="dialog">
     <span><a href="https://github.com/kaoalllex/polyhedrons#why-these-polyhedra-are-special" target="_blank" rel="noopener">Read more</a> · <a href="https://github.com/kaoalllex/polyhedrons/tree/main/proofs" target="_blank" rel="noopener">Proofs</a> · <a href="research/12-faced-polyhedron/map/" target="_blank" rel="noopener">Research map</a></span>
     <button>Close</button>
@@ -231,6 +276,7 @@ import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 const MODELS = {
   // LAB-MODELS-BEGIN (generated by research/12-faced-polyhedron/witnesses/export_site.py)
   lab_s1_16_genus21: {"label":"16 faces, 21 holes","group":"Our results: every two faces share an edge","title":"16 faces, every two share an edge","text":"Found in this project in December 2026. We know of no earlier solid of this kind with more than 12 faces. Three independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.","note":"102 of the 120 pairs of faces share one edge; the others share two, three or five. The solid has three half-turn symmetries, and its sixteen planes have integer coefficients of at most 196 (the smallest version found has at most 35). Solids with this property and more than 12 faces were not found in the searched literature (2026-12-22). The planes were moved, with the map unchanged, to open its slits; some of them stay very thin. It is not a solution of the strict 12-face problem.","links":[["Planes and map","https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/s1_16_genus21_polished.json"],["How it was checked","https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/README.md"]],"vertices":[[0.998734,-6.928715,-1.291262],[-0.767683,6.429348,-1.462687],[0.049903,4.662306,-2.069283],[-0.21519,3.936709,-1.670886],[0.086634,4.582921,-2.096535],[7.875,-12.25,-7.875],[-5.95,-8.341667,6.416667],[-5.936377,-8.3125,6.397455],[5.936377,-8.3125,-6.397455],[3.550199,-8.202723,-3.842995],[-1.191515,-7.746184,1.196089],[-1.198198,-7.359815,1.143272],[-1.198198,7.359815,-1.143272],[-1.169105,7.296936,-1.164858],[-1.193556,-0.375456,0.053321],[-1.152835,7.261772,-1.176929],[-1.111243,7.17188,-1.207788],[-0.52146,3.280976,-1.238966],[-0.505651,3.314824,-1.261261],[-1.061888,7.06521,-1.244406],[-0.998734,6.928715,-1.291262],[0.767683,-6.429348,-1.462687],[-0.049903,-4.662306,-2.069283],[0.21519,-3.936709,-1.670886],[-0.086634,-4.582921,-2.096535],[-7.875,12.25,-7.875],[5.95,8.341667,6.416667],[5.936377,8.3125,6.397455],[-5.936377,8.3125,-6.397455],[-3.550199,8.202723,-3.842995],[1.191515,7.746184,1.196089],[1.198198,7.359815,1.143272],[1.198198,-7.359815,-1.143272],[1.169105,-7.296936,-1.164858],[1.193556,0.375456,0.053321],[1.152835,-7.261772,-1.176929],[1.111243,-7.17188,-1.207788],[0.52146,-3.280976,-1.238966],[0.505651,-3.314824,-1.261261],[1.061888,-7.06521,-1.244406],[-1.169105,-7.296936,1.164858],[-1.193556,0.375456,-0.053321],[-1.152835,-7.261772,1.176929],[-1.111243,-7.17188,1.207788],[-0.52146,-3.280976,1.238966],[-0.505651,-3.314824,1.261261],[-1.061888,-7.06521,1.244406],[-0.998734,-6.928715,1.291262],[0.998734,6.928715,1.291262],[-0.767683,-6.429348,1.462687],[0.049903,-4.662306,2.069283],[-0.21519,-3.936709,1.670886],[0.086634,-4.582921,2.096535],[7.875,12.25,7.875],[-5.95,8.341667,-6.416667],[3.550199,8.202723,3.842995],[-1.191515,7.746184,-1.196089],[-3.550199,-8.202723,3.842995],[1.191515,-7.746184,-1.196089],[1.169105,7.296936,1.164858],[1.193556,-0.375456,-0.053321],[1.152835,7.261772,1.176929],[1.111243,7.17188,1.207788],[0.52146,3.280976,1.238966],[0.505651,3.314824,1.261261],[1.061888,7.06521,1.244406],[0.767683,6.429348,1.462687],[-0.049903,4.662306,2.069283],[0.21519,3.936709,1.670886],[-0.086634,4.582921,2.096535],[-7.875,-12.25,7.875],[5.95,-8.341667,-6.416667],[-0.365148,3.390862,-1.422955],[-0.475806,2.988065,-1.24],[-1.184713,0.407643,-0.067941],[-1.186441,-0.401356,0.065085],[-1.186441,0.401356,-0.065085],[-1.318683,-0.080007,0.153556],[-3.340659,-7.44,3.496557],[3.433455,-7.777778,-3.64998],[-3.433455,-7.777778,3.64998],[11.5,-12.25,-11.5],[0.475806,-2.988065,-1.24],[1.184713,-0.407643,-0.067941],[1.186441,0.401356,0.065085],[1.186441,-0.401356,-0.065085],[1.318683,0.080007,0.153556],[3.340659,7.44,3.496557],[-3.433455,7.777778,-3.64998],[3.433455,7.777778,3.64998],[-11.5,12.25,-11.5],[0.365148,-3.390862,-1.422955],[-1.318683,0.080007,-0.153556],[-3.340659,7.44,-3.496557],[11.5,12.25,11.5],[-0.365148,-3.390862,1.422955],[-0.475806,-2.988065,1.24],[-1.184713,-0.407643,0.067941],[-11.5,-12.25,11.5],[0.365148,3.390862,1.422955],[0.475806,2.988065,1.24],[1.184713,0.407643,0.067941],[1.318683,-0.080007,-0.153556],[3.340659,-7.44,-3.496557],[17.178571,-12.25,-17.178571],[1.462687,-9.686261,-1.156568],[-17.178571,12.25,-17.178571],[-1.462687,9.686261,-1.156568],[17.178571,12.25,17.178571],[1.462687,9.686261,1.156568],[-17.178571,-12.25,17.178571],[-1.462687,-9.686261,1.156568]],"faces":[[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21],[22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,1,21],[41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,29,28,56,57,13,12],[8,58,59,33,32,60,61,62,63,64,65,66,49,48,67,68,69,70,71,72,9],[4,73,40,39,19,18,74,75,76,77,42,41,78,79,80,81,58,8,7,82,5],[19,39,38,83,84,85,86,61,60,87,88,89,90,56,28,27,91,25,24,92,20],[14,93,94,90,89,30,29,55,95,53,52,96,66,65,46,45,97,98,77,76,15],[72,99,70,69,100,47,46,65,64,101,102,86,85,35,34,103,104,81,80,10,9],[3,105,106,59,58,81,104,79,78,43,42,77,98,75,74,83,38,37,73,4],[17,92,24,23,107,108,57,56,90,94,88,87,62,61,86,102,84,83,74,18],[15,76,75,98,97,101,64,63,96,52,51,109,110,31,30,89,88,94,93,16],[10,80,79,104,103,36,35,85,84,102,101,97,45,44,100,69,68,111,112,11],[5,82,105,3,2,22,21,20,92,17,16,93,14,13,57,108,112,111,99,72,71,6],[40,73,37,36,103,34,33,59,106,110,109,95,55,54,26,25,91,107,23,22,2,1],[11,112,108,107,91,27,26,54,53,95,109,51,50,67,48,47,100,44,43,78,41,12],[6,71,70,99,111,68,67,50,49,66,96,63,62,87,60,32,31,110,106,105,82,7]]},
+  lab_s1_14_genus15: {"label":"14 faces, 15 holes","group":"Our results: every two faces share an edge","title":"14 faces, every two share an edge","text":"Found in this project in December 2026. We know of no earlier solid of this kind with 14 faces. Three independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.","note":"76 of the 91 pairs of faces share one edge; the others share two to six. It is a member of a series with one solid of this kind for every even number of faces from 8 on; the proof was written by an AI system and no mathematician has read it yet. Its fourteen planes have integer coefficients of at most 100. Solids with this property and more than 12 faces were not found in the searched literature (2026-12-22). It is not a solution of the strict 12-face problem.","links":[["Planes and map","https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/s1_14_genus15_polished.json"],["How it was checked","https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/README.md"],["Proof for every even number","https://github.com/kaoalllex/polyhedrons/blob/main/proofs/even-number-of-faces.md"]],"vertices":[[-0.828082,0.369571,-0.886594],[3.693134,-1.630399,-3.837026],[4.044206,-1.109248,-5.123078],[-0.847202,0.380273,-0.877624],[-0.885295,0.401596,-0.859754],[4.457479,-0.495763,-6.636984],[5.256791,0.69078,-9.565032],[-0.956717,0.441576,-0.826248],[-2.272435,1.178063,-0.209014],[-0.608065,-0.249933,-0.214267],[-2.337237,1.214336,-0.178614],[-2.387663,1.242563,-0.154957],[-2.535907,1.382571,-0.174517],[-4.706438,3.220586,-0.129764],[1.397963,-2.325724,0.333557],[0.714796,-6.051611,7.073259],[1.020294,-5.598113,5.954157],[1.602336,-1.105302,-1.847979],[1.257247,-5.246366,5.086146],[3.43346,-2.015874,-2.885783],[1.655284,-0.913967,2.796601],[1.619808,-0.895631,2.743986],[1.611901,-0.990527,-1.771462],[1.540401,-0.854589,2.626212],[1.465726,-0.815993,2.515459],[1.552344,-0.91369,0.2357],[-0.128586,0.008033,0.150861],[-0.185805,0.037607,0.065997],[-0.377969,0.136928,-0.219011],[-0.383971,0.14003,-0.227912],[-0.576664,0.239624,-0.513704],[-0.641679,0.273227,-0.61013],[-0.706977,0.306977,-0.706977],[-0.453488,0.180233,-0.453488],[-0.395349,0.151163,-0.395349],[-0.229747,0.068362,-0.229747],[-0.222222,0.064599,-0.222222],[0.092146,-0.092584,0.092146],[1.566623,-0.78308,0.226648],[1.631995,-0.749392,-1.610706],[2.12991,-1.018091,1.237652],[1.628967,-0.785726,0.909726],[1.649092,-0.54423,-1.473931],[1.582679,-0.764255,0.879424],[1.543846,-0.746242,0.854004],[1.57649,-0.69284,0.220394],[0.510881,-0.267095,0.177805],[0.425329,-0.227411,0.121801],[-0.10393,0.018088,-0.224661],[-0.114079,0.022796,-0.231305],[-0.271008,0.095588,-0.334034],[0.002462,-0.017971,-0.232989],[0.018185,-0.024501,-0.227179],[1.125697,-0.4844,0.182037],[1.581079,-0.650861,0.217485],[1.660591,-0.406241,-1.381939],[2.570329,-0.831007,-0.271985],[1.64949,-0.539452,-0.258001],[1.671127,-0.27981,-1.297651],[1.626851,-0.532284,-0.257657],[1.614326,-0.528318,-0.257467],[1.582306,-0.639639,0.216707],[1.506854,-0.614778,0.214065],[1.131593,-0.375476,-0.250136],[-10.686084,0.477346,-0.006472],[3.739303,10.614105,-0.552298],[2.239806,3.071861,-0.037545],[2.137855,5.320931,-0.197503],[1.839769,1.743897,0.051487],[1.813972,1.479285,0.069862],[1.680536,0.258815,0.154443],[1.813131,1.469697,0.065657],[1.83908,1.735632,0.045977],[2.142704,5.379114,-0.226594],[2.022039,8.246247,-0.461517],[2.120143,5.915191,-0.270518],[1.949735,3.063492,0.931217],[1.957037,3.151111,0.887407],[2.150128,5.468199,-0.271137],[1.7958,1.216265,-0.300268],[1.800343,1.27078,-0.263925],[1.888889,2.333333,0.444444],[1.747433,0.720739,-0.262834],[1.626906,-0.41122,-0.260349]],"faces":[[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],[21,22,23,24,25,26,27,28,12,11,29,30,9,8,31,32,5,4,33,1,20],[1,33,34,32,31,35,36,30,29,37,38,28,27,39,25,24,40,22,21,2],[41,42,43,44,45,46,47,48,38,37,49,50,36,35,51,34,33,4,3],[5,32,34,51,52,50,49,53,54,48,47,55,45,44,56,42,41,6],[57,58,59,60,61,62,63,54,53,64,52,51,35,31,8,7],[14,65,66,67,68,69,70,71,63,62,55,47,46,39,27,26,15],[28,38,48,54,63,71,72,73,74,67,66,75,76,13,12],[6,41,3,2,21,20,19,77,17,16,78,68,67,74,79,76,75,57,7],[23,22,40,43,42,56,59,58,80,81,79,74,73,69,68,78,82,77,19,18],[17,77,82,70,69,73,72,83,81,80,60,59,56,44,43,40,24,23,18],[26,25,39,46,45,55,62,61,84,83,72,71,70,82,78,16,15],[30,36,50,52,64,84,61,60,80,58,57,75,66,65,10,9],[13,76,79,81,83,84,64,53,49,37,29,11,10,65,14]]},
   lab_s1_12_genus10: {"label":"12 faces, 10 holes","group":"Our results: every two faces share an edge","title":"12 faces, every two share an edge","text":"Found in this project in December 2026. The solids of this kind with 12 faces published before, Fransys P1 and P2, have 11 holes; this one has 10. Three independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.","note":"53 of the 66 pairs of faces share one edge, 6 share two, 5 share three and 2 share five. It is a member of a series with one solid of this kind for every even number of faces from 8 on; the proof was written by an AI system and no mathematician has read it yet. The solid has a half-turn symmetry, and its twelve planes have integer coefficients of at most 59. The strict 12-face problem asks for 6 holes and exactly one edge per pair, so this solid does not solve it.","links":[["Planes and map","https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/s1_12_genus10_polished.json"],["How it was checked","https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/README.md"],["Proof for every even number","https://github.com/kaoalllex/polyhedrons/blob/main/proofs/even-number-of-faces.md"]],"vertices":[[1.02593,5.636643,-4.083589],[7.596468,-5.9,0.271302],[13.801183,-5.9,0.492899],[0.986865,5.743117,-4.123011],[0.44005,7.233522,-4.674827],[0.521739,3.925121,-3.490338],[0.366563,7.433818,-4.748986],[0.304464,7.603076,-4.811654],[0.341523,8.0,-4.952088],[0.166503,11.957395,-6.371694],[-0.563036,-2.038239,-1.399309],[-13.801183,-5.9,-0.492899],[-7.596468,-5.9,-0.271302],[2.895575,-0.722554,-1.745674],[-5.258613,-5.9,-0.187808],[5.258613,-5.9,0.187808],[0.75475,5.196891,-3.680484],[0.481558,4.753878,-3.274388],[0.449985,4.702678,-3.227455],[-0.128905,3.763938,-2.366943],[-0.32625,3.44392,-2.073593],[-0.538764,0.008687,0.016549],[-2.213247,0.383923,0.731404],[-2.479365,-0.047619,1.126984],[2.748387,-0.483871,-1.526882],[-2.748387,-0.483871,1.526882],[-2.895575,-0.722554,1.745674],[0.487179,4.358974,-3.025641],[0.461005,4.277008,-2.961583],[-0.373648,1.663225,-0.918879],[-0.537052,0.153058,0.116411],[2.479365,-0.047619,-1.126984],[0.521739,1.444444,-1.009662],[-0.521739,0.42,-0.014783],[-0.536553,0.195122,0.145506],[0.536553,0.195122,-0.145506],[0.537052,0.153058,-0.116411],[2.213247,0.383923,-0.731404],[0.538764,0.008687,-0.016549],[0.563036,-2.038239,1.399309],[0.521739,14.0,-13.565217],[-0.521739,14.0,13.565217],[-0.521739,3.925121,3.490338],[-0.44005,7.233522,4.674827],[-0.481558,4.753878,3.274388],[-0.487179,4.358974,3.025641],[-0.521739,1.444444,1.009662],[-0.341523,8.0,4.952088],[-0.166503,11.957395,6.371694],[-0.366563,7.433818,4.748986],[-0.449985,4.702678,3.227455],[-0.461005,4.277008,2.961583],[-1.02593,5.636643,4.083589],[-0.986865,5.743117,4.123011],[-0.304464,7.603076,4.811654],[-0.75475,5.196891,3.680484],[0.128905,3.763938,2.366943],[0.32625,3.44392,2.073593],[0.373648,1.663225,0.918879],[0.521739,0.42,0.014783]],"faces":[[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],[1,17,4,5,18,19,7,8,20,21,22,23,24,25,26,27,16],[1,17,28,18,19,29,30,20,21,31,23,24,32,26,27,2],[4,17,28,33,29,30,34,35,36,37,38,39,40,3],[10,41,42,43,44,45,46,47,34,35,31,21,22,11],[9,48,49,42,43,50,51,52,47,34,30,20,8],[2,27,16,15,53,13,12,54,44,43,50,55,48,49,40,3],[15,53,56,54,44,45,51,50,55,57,58,39,38,32,26,25,14],[13,53,56,46,45,51,52,59,57,58,37,38,32,24,25,14],[12,54,56,46,47,52,59,60,36,35,31,23,22,11],[6,41,42,49,40,39,58,37,36,60,33,28,18,5],[9,48,55,57,59,60,33,29,19,7,6,41,10]]},
   lab_s1_11_genus8: {"label":"11 faces, 8 holes","group":"Our results: every two faces share an edge","title":"11 faces, every two share an edge","text":"Found in this project in December 2026. We know of no earlier solid of this kind with 11 faces. Three independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.","note":"38 of the 55 pairs of faces share one edge, 14 share two and 3 share three. The solid has a half-turn symmetry, and its eleven planes have integer coefficients of at most 40 (the smallest version found has at most 5). Solids with this property and exactly 11 faces were not found in the searched literature (2026-12-22). It is not a solution of the strict 12-face problem.","links":[["Planes and map","https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/s1_11_genus8_polished.json"],["How it was checked","https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/README.md"]],"vertices":[[-1.0,1.0,-1.0],[-0.659898,0.593909,-1.116751],[-0.455314,0.172705,-1.5],[-3.677145,2.621297,-2.868039],[-1.659017,1.768413,-0.806452],[1.020236,-0.91084,-0.806452],[0.824887,0.665232,1.636364],[1.000706,0.630222,1.885489],[1.711902,-1.44915,-0.53513],[1.516455,-1.325839,-0.662757],[1.178043,-1.068646,-0.806452],[1.2964,-1.187003,-0.806452],[1.0,-1.0,-1.0],[0.659898,-0.593909,-1.116751],[0.455314,-0.172705,-1.5],[3.677145,-2.621297,-2.868039],[1.659017,-1.768413,-0.806452],[-1.020236,0.91084,-0.806452],[-0.824887,-0.665232,1.636364],[-1.000706,-0.630222,1.885489],[-1.711902,1.44915,-0.53513],[-1.516455,1.325839,-0.662757],[-1.178043,1.068646,-0.806452],[-1.2964,1.187003,-0.806452],[-0.937632,0.977456,-0.806452],[1.563911,1.684263,1.040256],[2.034702,1.717033,1.52907],[1.801312,1.452671,1.636364],[2.13804,1.724225,1.636364],[2.506962,1.749905,2.019409],[1.217477,0.79136,1.904762],[-2.697325,-3.642942,3.704458],[-2.363519,-1.87059,1.586378],[-2.125853,-1.69392,1.607509],[-2.13804,-1.724225,1.636364],[-1.801312,-1.452671,1.636364],[0.937632,-0.977456,-0.806452],[-1.563911,-1.684263,1.040256],[-2.034702,-1.717033,1.52907],[-2.506962,-1.749905,2.019409],[-1.217477,-0.79136,1.904762],[2.697325,3.642942,3.704458],[2.363519,1.87059,1.586378],[2.125853,1.69392,1.607509],[1.245344,-1.094174,-0.806452],[2.161615,-1.441725,-0.806452],[0.031155,-0.056645,-1.45],[-0.031155,0.056645,-1.45],[-1.245344,1.094174,-0.806452],[-2.161615,1.441725,-0.806452]],"faces":[[1,2,3,4,5,6,7,8,9,10,11,12,13],[14,15,16,17,18,19,20,21,22,23,24,1,13],[19,18,25,26,27,28,29,30,31,32,33,34,35,36,8,7],[6,37,38,39,36,35,40,41,42,43,44,29,28,20,19,7],[45,46,33,32,4,3,15,14,47,38,37,11,10],[2,48,26,25,23,22,49,50,43,42,16,15,3],[4,32,31,41,40,21,20,28,27,44,43,50,5],[8,36,39,34,33,46,17,16,42,41,31,30,9],[24,49,22,21,40,35,34,39,38,47,48,2,1],[12,45,10,9,30,29,44,27,26,48,47,14,13],[50,49,24,23,25,18,17,46,45,12,11,37,6,5]]},
   lab_s1_10_genus6: {"label":"10 faces, 6 holes","group":"Our results: every two faces share an edge","title":"10 faces, every two share an edge","text":"Found in this project in December 2026. We know of no earlier solid of this kind with 10 faces. Three independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.","note":"34 of the 45 pairs of faces share one edge, 8 share two, 2 share three and 1 shares four. It is a member of a series with one solid of this kind for every even number of faces from 8 on; the proof was written by an AI system and no mathematician has read it yet. Its ten planes have integer coefficients of at most 29. Solids with this property and exactly 10 faces were not found in the searched literature (2026-12-23). It is not a solution of the strict 12-face problem.","links":[["Planes and map","https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/s1_10_genus6_polished.json"],["How it was checked","https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/README.md"],["Proof for every even number","https://github.com/kaoalllex/polyhedrons/blob/main/proofs/even-number-of-faces.md"]],"vertices":[[0.236559,0.455914,-1.692473],[8.449008,0.915811,-0.181383],[11.804422,4.602041,-1.221088],[0.160059,0.472834,-1.716593],[-1.135098,0.759292,-2.124949],[0.352694,-0.571728,-1.181246],[-1.395618,0.816913,-2.207089],[-1.566207,0.854643,-2.260875],[-1.694964,1.054676,-2.382734],[-3.119612,2.18624,-3.218664],[1.888258,-4.361364,0.937121],[-2.920833,-11.575,3.341667],[6.724237,-0.979008,0.353053],[0.083333,0.333333,-1.416667],[-0.073879,0.207564,-1.133685],[-0.095813,0.190016,-1.094203],[-0.457516,-0.099346,-0.443137],[-0.544444,-0.168889,-0.286667],[0.530303,-0.921212,1.118182],[-1.811111,-1.182222,1.993333],[-1.868421,-1.22807,2.096491],[0.074864,0.163942,-0.96778],[0.073909,0.144854,-0.917196],[0.046799,-0.397351,0.519647],[0.397436,-0.584615,1.135897],[0.891304,0.082298,0.069099],[0.248611,-0.479167,0.942361],[0.367336,-0.508361,1.139911],[1.400112,0.031417,0.715285],[1.812133,-0.009785,1.238552],[-4.229167,-6.135417,-11.817708],[-3.733333,11.466667,2.933333],[-0.844444,2.8,1.488889],[-1.97619,5.428571,1.452381],[-0.333333,1.266667,1.233333],[-2.280556,6.325,1.423611],[-3.255172,8.717241,1.37931],[-1.968889,5.56,1.437778],[-1.954106,5.826087,1.408213],[1.186992,0.441347,0.755517]],"faces":[[1,2,3,4,5,6,7,8,9,10,11,12,13],[1,14,4,5,15,16,7,8,17,18,19,20,21,13],[1,14,22,15,16,23,24,17,18,25,20,21,2],[4,14,22,26,23,24,27,28,29,30,3],[10,31,32,33,34,35,27,28,25,18,19,11],[9,36,37,32,33,38,35,27,24,17,8],[2,21,13,12,34,33,38,39,36,37,30,3],[12,34,35,38,39,40,29,28,25,20,19,11],[6,31,32,37,30,29,40,26,22,15,5],[9,36,39,40,26,23,16,7,6,31,10]]},
@@ -523,7 +569,7 @@ function buildSolid(model) {
     shared.set(key, (shared.get(key) ?? 0) + 1);
   }
   const triangles = triangulated.map(t => t.triangles);
-  return { model, vertices, faces, edges, planes, shared, euler, problems, triangles: triangles.flat(), pieces: cutFaces(triangles, planes) };
+  return { model, vertices, faces, edges, planes, shared, euler, problems, triangles: triangles.flat(), owners: triangles.flatMap((list, face) => list.map(() => face)), pieces: cutFaces(triangles, planes) };
 }
 
 const sharedEdges = (a, b) => solid.shared.get(pairKey(a, b)) ?? 0;
@@ -560,8 +606,8 @@ let sortedFor = ''; // the sides of the face planes on which the viewer was when
 let drawnFaces = []; // the face of every triangle, in drawing order
 
 // Of two pieces on different sides of a face plane, the one on the viewer's side is drawn later.
-function sortPieces() {
-  const eye = modelGroup.worldToLocal(camera.position.clone());
+function sortPieces(view = camera) {
+  const eye = modelGroup.worldToLocal(view.position.clone());
   const sides = solid.planes.map(plane => plane.distanceToPoint(eye) < 0 ? -1 : 1);
   if (sides.join() === sortedFor) return;
   sortedFor = sides.join();
@@ -581,13 +627,13 @@ function sortPieces() {
 }
 
 function updateLook() {
-  const opacity = $('opacity-range').value / 100, light = $('theme-toggle').checked && !lightsOff;
+  const opacity = ship ? .6 : $('opacity-range').value / 100, light = $('theme-toggle').checked && !lightsOff, dark = lightsOff && !ship; // on board the map shows the usual view
   $('opacity-value').textContent = `${$('opacity-range').value}%`;
   document.documentElement.dataset.theme = light ? 'light' : 'dark';
-  scene.background.set(lightsOff ? 0x010204 : light ? 0xeef2f7 : 0x080c13);
-  ambient.intensity = lightsOff ? .06 : 2;
-  headlight.intensity = lightsOff ? .14 : 2;
-  loopGroup.visible = lightsOff;
+  scene.background.set(dark ? 0x010204 : light ? 0xeef2f7 : 0x080c13);
+  ambient.intensity = dark ? .06 : 2;
+  headlight.intensity = dark ? .14 : 2;
+  loopGroup.visible = dark;
   depthMesh.visible = opacity > 0;
 
   const { color } = faceMesh.geometry.attributes;
@@ -602,7 +648,8 @@ function updateLook() {
   faceMaterial.transparent = seeThrough;
   faceMaterial.depthWrite = !seeThrough;
 
-  edgeLines.material.color.set(lightsOff ? 0x2c3a4c : light ? 0x1b2635 : 0xe7f4ff);
+  edgeLines.material.linewidth = ship ? .7 : 1.4;
+  edgeLines.material.color.set(dark ? 0x2c3a4c : light ? 0x1b2635 : 0xe7f4ff);
   const [face, other] = picked;
   const at = (edge, f) => edge.uses.some(use => use.face === f);
   setSegments(edgeLines, edgePositions(solid.edges.filter(edge => !picked.length || picked.some(f => at(edge, f)))));
@@ -712,60 +759,77 @@ function findHoles({ planes, pieces }) {
     door.mark = relations[i] ? closing.slice(0, i).reduce((mark, other) => relations[i] & other.bit ? mark ^ other.mark : mark, 0n) : 1n << BigInt(holes++);
   });
 
-  // The shortest loop with every mark: from a room to both sides of a door.
-  const open = new Set(outside.flatMap(room => room.doors)), best = new Map();
-  for (const door of open) door.length = door.rooms.reduce((sum, room) => sum + room.center.distanceTo(door.center), 0);
-  for (const root of outside) {
-    const start = { room: root, length: 0, mark: 0n }, ways = new Map([[root, start]]), waiting = new Set([start]);
-    while (waiting.size) {
-      let way = null;
-      for (const other of waiting) if (!way || other.length < way.length) way = other;
-      waiting.delete(way);
-      for (const door of way.room.doors) {
-        const room = door.rooms.find(other => other !== way.room), known = ways.get(room), length = way.length + door.length;
-        if (known?.length <= length) continue;
-        waiting.delete(known);
-        ways.set(room, { room, length, mark: way.mark ^ door.mark, door, back: way });
-        waiting.add(ways.get(room));
-      }
-    }
-    for (const door of open) {
-      const [a, b] = door.rooms.map(room => ways.get(room)), mark = a.mark ^ door.mark ^ b.mark, length = a.length + door.length + b.length;
-      if (mark && !(best.get(mark)?.length <= length)) best.set(mark, { mark, length, door, a, b });
-    }
-  }
+  solid.rooms = outside;
+  solid.roomAt = point => rooms.get(sidesOf(point, planes).join());
   const chosen = [], basis = [];
-  for (const { mark, door, a, b } of [...best.values()].sort((p, q) => p.length - q.length)) {
+  for (const { mark, doors } of [...shortestLoops(door => door.rooms.reduce((sum, room) => sum + room.center.distanceTo(door.center), 0)).values()].sort((p, q) => p.length - q.length)) {
     const rest = basis.reduce((sum, row) => (sum ^ row) < sum ? sum ^ row : sum, mark);
     if (!rest) continue;
     basis.push(rest);
     basis.sort((p, q) => q > p ? 1 : -1);
-    const walk = way => way.door ? [...walk(way.back), way.door] : [];
-    chosen.push([...walk(a), door, ...walk(b).reverse()]);
+    chosen.push({ mark, doors: doors() });
   }
   return chosen;
 }
 
-// Pull a loop tight like a rubber band that keeps off the frames of its doors, and round its corners.
-function tightLoop(doors) {
+// The shortest ways from a room to all others.
+function waysFrom(root) {
+  const start = { room: root, length: 0, mark: 0n }, ways = new Map([[root, start]]), waiting = new Set([start]);
+  while (waiting.size) {
+    let way = null;
+    for (const other of waiting) if (!way || other.length < way.length) way = other;
+    waiting.delete(way);
+    for (const door of way.room.doors) {
+      const room = door.rooms.find(other => other !== way.room), known = ways.get(room), length = way.length + door.length;
+      if (known?.length <= length) continue;
+      waiting.delete(known);
+      ways.set(room, { room, length, mark: way.mark ^ door.mark, door, back: way });
+      waiting.add(ways.get(room));
+    }
+  }
+  return ways;
+}
+const doorsOf = way => way.door ? [...doorsOf(way.back), way.door] : [];
+
+// The shortest loop with every mark: from a room to both sides of a door. The measure gives the length of the way through a door.
+function shortestLoops(measure) {
+  const open = new Set(solid.rooms.flatMap(room => room.doors)), best = new Map();
+  for (const door of open) door.length = measure(door);
+  for (const root of solid.rooms) {
+    const ways = waysFrom(root);
+    for (const door of open) {
+      const [a, b] = door.rooms.map(room => ways.get(room)), mark = a.mark ^ door.mark ^ b.mark, length = a.length + door.length + b.length;
+      if (mark && !(best.get(mark)?.length <= length)) best.set(mark, { mark, length, doors: () => [...doorsOf(a), door, ...doorsOf(b).reverse()] });
+    }
+  }
+  return best;
+}
+
+// Pull a way through doors tight like a rubber band that keeps off the frames of the doors, and round its corners. It is a loop
+// if it has no ends.
+function tighten(doors, reach, ends = []) {
   const nearest = (points, p) => points.slice(2).map((c, i) => new THREE.Triangle(points[0], points[i + 1], c).closestPointToPoint(p, new THREE.Vector3()))
     .reduce((a, b) => b.distanceTo(p) < a.distanceTo(p) ? b : a);
-  const frames = doors.map(({ points, center }) => points.map(p => center.clone().lerp(p, .7)));
-  const row = doors.map(door => door.center);
-  for (let round = 0; round < 80; round++) frames.forEach((frame, i) => { row[i] = nearest(frame, row.at(i - 1).clone().lerp(row[(i + 1) % row.length], .5)); });
+  const frames = doors.map(({ points, center }) => points.map(p => center.clone().lerp(p, reach)));
+  const row = doors.map(door => door.center), before = i => i ? row[i - 1] : ends[0] ?? row.at(-1), after = i => row[i + 1] ?? ends[1] ?? row[0];
+  for (let round = 0; round < 80; round++) frames.forEach((frame, i) => { row[i] = nearest(frame, before(i).clone().lerp(after(i), .5)); });
 
-  const path = row.flatMap((p, i) => {
+  return row.flatMap((p, i) => {
     const plane = solid.planes[doors[i].face];
     for (let size = .5; ; size *= .7) {
-      const a = p.clone().lerp(row.at(i - 1), size), b = p.clone().lerp(row[(i + 1) % row.length], size);
+      const a = p.clone().lerp(before(i), size), b = p.clone().lerp(after(i), size);
       const h = plane.distanceToPoint(a), k = plane.distanceToPoint(b), crossing = h === k ? p : a.clone().lerp(b, h / (h - k));
       // The rounded corner stays between a, p and b. It keeps to the two rooms if the line from a to b goes through the door.
-      if (size < .01 || nearest(doors[i].points, crossing).distanceTo(crossing) < EPSILON) return new THREE.QuadraticBezierCurve3(a, p, b).getPoints(8);
+      if (size < .01 || nearest(doors[i].points, crossing).distanceTo(crossing) < EPSILON) return new THREE.QuadraticBezierCurve3(a, p, b).getPoints(8).map(q => Object.assign(q, { door: i }));
     }
   }).filter((p, i, all) => p.distanceTo(all.at(i - 1)) > EPSILON);
+}
+
+function tightLoop({ mark, doors }) {
+  const path = tighten(doors, .7);
   const steps = path.map((p, i) => p.distanceTo(path[(i + 1) % path.length]));
   const center = new THREE.Box3().setFromPoints(path).getCenter(new THREE.Vector3());
-  return { path, steps, length: steps.reduce((sum, step) => sum + step, 0), center, size: Math.max(...path.map(p => p.distanceTo(center))) };
+  return { mark, doors, chosen: true, path, steps, length: steps.reduce((sum, step) => sum + step, 0), center, size: Math.max(...path.map(p => p.distanceTo(center))) };
 }
 
 function setLights(on) {
@@ -783,24 +847,32 @@ function showHoles() {
   if (!loops) {
     loops = findHoles(solid).map(tightLoop).sort((p, q) => q.length - p.length);
     $('hole-list').replaceChildren(...loops.map((_, i) => {
-      const item = document.createElement('div'), button = document.createElement('button');
-      item.className = 'face';
+      const item = document.createElement('div'), box = document.createElement('input'), button = document.createElement('button');
+      item.className = 'face hole';
       item.style.setProperty('--face', `#${faceColor(i).getHexString()}`);
+      box.type = 'checkbox';
+      box.ariaLabel = `Fly through hole ${i + 1}`;
+      box.addEventListener('change', () => { loops[i].chosen = box.checked; showHoles(); });
       button.type = 'button';
       button.ariaLabel = `Hole ${i + 1}`;
       button.append(i + 1);
       button.addEventListener('click', () => pickHole(i));
-      item.append(document.createElement('i'), button);
+      item.append(box, button);
       return item;
     }));
   }
-  [...$('hole-list').children].forEach((item, i) => item.lastChild.setAttribute('aria-pressed', i === hole));
+  [...$('hole-list').children].forEach((item, i) => { item.firstChild.checked = loops[i].chosen; item.lastChild.setAttribute('aria-pressed', i === hole); });
+  const chosen = loops.filter(loop => loop.chosen).length;
+  $('holes-all').checked = chosen === loops.length;
+  $('holes-all').indeterminate = chosen > 0 && chosen < loops.length;
   $('caption-clear').hidden = hole === undefined;
+  $('fly').hidden = !(hole !== undefined || chosen);
+  $('fly').textContent = hole !== undefined || loops.length === 1 ? 'Fly through' : chosen === loops.length ? 'Fly through all' : `Fly through ${chosen}`;
   $('caption-text').textContent = hole !== undefined ? `Hole ${hole + 1} of ${loops.length}. Drag to look at it from all sides.`
     : loops.length > 1 ? `${loops.length} loops of light, one through each hole. ${PICK} a loop to look closer.`
     : loops.length ? 'The loop of light runs through the only hole.' : 'This solid has no holes.';
 
-  const dim = i => hole === undefined || hole === i ? 1 : .1;
+  const dim = i => (hole === undefined ? loops[i].chosen : hole === i) ? 1 : .1;
   const positions = loops.flatMap(({ path }) => path.flatMap((p, i) => [...p, ...path[(i + 1) % path.length]]));
   const colors = loops.flatMap(({ path }, i) => path.flatMap(() => [...faceColor(i), ...faceColor(i)].map(value => value * dim(i))));
   setSegments(loopLines, positions, colors);
@@ -879,6 +951,634 @@ function holeAt({ clientX, clientY }) {
   });
   return best;
 }
+
+/* Flight through the holes */
+
+// The solid becomes an asteroid 1000 km across: one unit is a kilometre. A ship comes from space, joins a round trip through the
+// chosen holes and can be steered by hand. The passages can be a few metres wide, so everything is computed relative to the ship.
+let ship = null;
+const TICKS = 30; // steps of a timetable in a second
+const nearby = new THREE.Vector3();
+
+// The distance to the nearest wall, and the place where it is, with its face.
+function gapAt(p, foot) {
+  solid.walls ??= solid.triangles.map((points, i) => ({ face: solid.owners[i], triangle: new THREE.Triangle(...points), ball: new THREE.Box3().setFromPoints(points).getBoundingSphere(new THREE.Sphere()) }));
+  let gap = Infinity;
+  for (const { face, triangle, ball } of solid.walls) {
+    if (p.distanceTo(ball.center) - ball.radius >= gap) continue;
+    const distance = triangle.closestPointToPoint(p, nearby).distanceTo(p);
+    if (distance < gap) { gap = distance; if (foot) foot.copy(nearby).face = face; }
+  }
+  return gap;
+}
+
+// The first wall in a direction.
+function lookAhead(p, direction) {
+  const ray = new THREE.Ray(p, direction), found = { distance: Infinity };
+  for (const { face, triangle: { a, b, c } } of solid.walls) {
+    if (!ray.intersectTriangle(a, b, c, false, nearby)) continue;
+    const distance = nearby.distanceTo(p);
+    if (distance < found.distance) Object.assign(found, { distance, face });
+  }
+  return found;
+}
+const wallAhead = (p, direction) => lookAhead(p, direction).distance;
+
+// A round trip through the holes as a row of doors. Of all loops through a hole the widest is taken, and from every loop the
+// ship goes on to the nearest one that is left.
+function roundTrip(holes, start) {
+  solid.wide ??= shortestLoops(door => {
+    door.gap ??= gapAt(door.center);
+    return door.rooms.reduce((sum, room) => sum + room.center.distanceTo(door.center), 0) / Math.sqrt(door.gap);
+  });
+  const left = new Map(holes.map(i => [i, solid.wide.get(loops[i].mark)?.doors() ?? loops[i].doors])), row = [];
+  let here = start, first;
+  while (left.size) {
+    const ways = waysFrom(here);
+    let best;
+    for (const [i, loop] of left) loop.forEach((door, k) => {
+      const room = door.rooms.find(room => loop.at(k - 1).rooms.includes(room)), { length } = ways.get(room);
+      if (!(best?.length <= length)) best = { i, loop, k, room, length };
+    });
+    if (first) for (const door of doorsOf(ways.get(best.room))) row.push({ door, hole: best.i });
+    for (const door of [...best.loop.slice(best.k), ...best.loop.slice(0, best.k)]) row.push({ door, hole: best.i });
+    first ??= best.room;
+    here = best.room;
+    left.delete(best.i);
+  }
+  for (const door of doorsOf(waysFrom(here).get(first))) row.push({ door, hole: row.at(-1).hole });
+  // To go through a door and at once back again is of no use.
+  const trip = [];
+  for (const step of row) if (trip.at(-1)?.door === step.door) trip.pop(); else trip.push(step);
+  while (trip.length > 1 && trip[0].door === trip.at(-1).door) { trip.pop(); trip.shift(); }
+  return tighten(trip.map(({ door }) => door), .35).map(p => Object.assign(p, { hole: trip[p.door].hole }));
+}
+
+// From a place outside the solid to the round trip and a few seconds along it.
+function approach(place, gaze, up) {
+  const { trip } = ship, reach = Math.max(...place.toArray().map(Math.abs)), gate = place.clone().multiplyScalar(Math.min(1, RADIUS * 1.09 / reach));
+  let start = solid.roomAt(gate);
+  while (!start) start = solid.roomAt(gate.addScaledVector(new THREE.Vector3().randomDirection(), gapAt(gate) * .1)); // on the plane of a face
+  const ways = waysFrom(start);
+  let best;
+  for (let i = 0; i < trip.length; i += 5) {
+    const way = ways.get(solid.roomAt(trip[i].place)), length = way && way.length + trip[i].place.distanceTo(way.door?.center ?? gate) / Math.sqrt(trip[i].gap);
+    if (way && !(best?.length <= length)) best = { i, way, length };
+  }
+  const after = Array.from({ length: TICKS * 4 }, (_, k) => trip[(best.i + k) % trip.length].place.clone());
+  const doors = doorsOf(best.way), route = [place.clone(), ...(gate.distanceTo(place) > EPSILON ? [gate] : []), ...(doors.length ? tighten(doors, .35, [gate, after[0]]) : []), ...after];
+  for (const p of route) p.hole = trip[best.i].hole;
+  return { ticks: timetable(route, { pace: trip.pace, gaze, up }), next: best.i + after.length - 1 };
+}
+
+// Where the ship is at every tick. It slows down in narrow places and in bends. The way is a round trip if it does not begin with a gaze.
+function timetable(route, { gaze, up = new THREE.Vector3(0, 1, 0), pace, most = Infinity }) {
+  const round = !gaze, at = (list, i) => round ? list.at(i % list.length) : list[THREE.MathUtils.clamp(i, 0, list.length - 1)];
+  route = route.filter((p, i) => !i || p.distanceTo(route[i - 1]) > 1e-9);
+  const gaps = route.map(p => gapAt(p));
+  let points = route.flatMap((p, i) => {
+    const q = at(route, i + 1), parts = THREE.MathUtils.clamp(Math.ceil(p.distanceTo(q) / Math.min(gaps[i], at(gaps, i + 1)) * 3), 1, 16);
+    return Array.from({ length: parts }, (_, k) => p.clone().lerp(q, k / parts)).map(place => ({ place, gap: gapAt(place), hole: p.hole }));
+  });
+  // Every place is replaced by the mean of the way around it. The ball around the ship that has no wall inside is convex, so
+  // this rounds the corners and cannot run into a wall.
+  for (let turn = 0; turn < 3; turn++) points = points.map(({ place, gap, hole }, i) => {
+    const sum = new THREE.Vector3(), reach = round ? gap * .6 : Math.min(gap * .6, place.distanceTo(points[0].place), place.distanceTo(points.at(-1).place));
+    let total = 0;
+    for (const by of [-1, 1]) for (let k = i, rest = reach; rest > 0; k += by) {
+      const a = at(points, k).place, b = at(points, k + by).place, length = a.distanceTo(b), part = Math.min(length, rest);
+      if (part) sum.addScaledVector(a, part * (1 - part / length / 2)).addScaledVector(b, part * part / length / 2);
+      total += part;
+      rest -= length || rest;
+    }
+    if (total) place = sum.divideScalar(total);
+    return { place, gap: gapAt(place), hole };
+  });
+
+  const steps = points.map(({ place }, i) => at(points, i + 1).place.clone().sub(place)), times = [0];
+  const lengths = steps.map((step, i) => step.length() / Math.sqrt((points[i].gap + at(points, i + 1).gap) / 2 * RADIUS)), total = lengths.reduce((sum, length) => sum + length, 0);
+  pace ??= Math.min(1.3, most / total);
+  steps.forEach((step, i) => {
+    const next = at(steps, i + 1);
+    times.push(times[i] + lengths[i] * pace + (step.lengthSq() && next.lengthSq() ? step.angleTo(next) / 1.5 : 0));
+  });
+
+  const count = Math.max(Math.round(times.at(-1) * TICKS), 2), ticks = [];
+  for (let tick = 0, i = 0; tick < count; tick++) {
+    const time = times.at(-1) * tick / (count - !round);
+    while (i < points.length - 1 && times[i + 1] < time) i++;
+    const part = (time - times[i]) / (times[i + 1] - times[i] || 1), { place, gap, hole } = points[i], next = at(points, i + 1);
+    ticks.push({ place: place.clone().lerp(next.place, part), gap: gap + (next.gap - gap) * part, hole });
+  }
+  ticks.pace = pace;
+  ticks.forEach((tick, i) => { tick.low = tick.gap; for (let k = -8; k <= 8; k++) tick.low = Math.min(tick.low, at(ticks, i + k).gap); });
+  const mean = (i, from, to, value) => { const sum = new THREE.Vector3(); for (let k = from; k <= to; k++) sum.add(value(at(ticks, i + k))); return sum.divideScalar(to - from + 1); };
+  const roof = up.clone();
+  ticks.forEach((tick, i) => {
+    tick.step = at(ticks, i + 1).place.clone().sub(at(ticks, i - 1).place);
+    tick.way = tick.step.clone().normalize();
+    tick.roof = roof.addScaledVector(tick.way, -roof.dot(tick.way)).normalize().clone();
+  });
+  if (round) { // The roof comes back turned after one lap. Every tick takes its part of this turn.
+    const { way, roof: before } = ticks[0], after = roof.addScaledVector(way, -roof.dot(way)).normalize(), twist = Math.atan2(before.clone().cross(after).dot(way), before.dot(after));
+    ticks.forEach((tick, i) => tick.roof.applyAxisAngle(tick.way, -twist * i / count));
+  }
+
+  // The pilot looks along the way, but in the open at the next narrow place, or back at the last one. The head turns smoothly.
+  const whole = gaze?.clone(), head = gaze?.clone() ?? ticks[0].way.clone(), top = up.clone();
+  for (const tick of ticks) tick.sight = null;
+  for (let lap = 0; lap <= round; lap++) ticks.forEach((tick, i) => {
+    if (!tick.sight) {
+      const goal = new THREE.Vector3();
+      for (let k = -120; k <= 120; k += 6) { const { place, gap } = at(ticks, i + k); goal.addScaledVector(place.clone().sub(tick.place), (k > 0 ? 4 : 1) / gap ** 2); }
+      tick.sight = mean(i, 0, 22, ({ way }) => way).normalize().lerp(goal.normalize(), THREE.MathUtils.smoothstep(tick.gap, 5, 40)).normalize();
+      if (whole) tick.sight.lerp(whole, 1 - THREE.MathUtils.smoothstep(i, 25, 80)).normalize();
+    }
+    head.applyQuaternion(new THREE.Quaternion().slerp(new THREE.Quaternion().setFromUnitVectors(head, tick.sight), Math.min(.12, 2.2 / TICKS / (head.angleTo(tick.sight) || 1)))).normalize();
+    tick.gaze = head.clone();
+  });
+  ticks.forEach((tick, i) => { tick.ahead = mean(i, -7, 7, ({ gaze }) => gaze).normalize(); });
+  for (let lap = 0; lap <= round; lap++) ticks.forEach((tick, i) => {
+    const { ahead, roof } = tick, side = ahead.clone().cross(top).normalize(), bend = at(ticks, i + 6).ahead.clone().sub(at(ticks, i - 6).ahead).dot(side);
+    top.addScaledVector(roof, .08).addScaledVector(ahead, -top.dot(ahead)).normalize();
+    const lean = top.clone().addScaledVector(side, THREE.MathUtils.clamp(bend * .8, -.6, .6));
+    tick.turn = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(new THREE.Vector3(), ahead, lean));
+  });
+  return ticks;
+}
+
+/* The view from the ship */
+
+// First the face at every pixel is found, with a logarithmic depth that is exact from metres to thousands of kilometres. Then
+// every pixel is shaded once. The craters have all sizes: a pixel shows those that are neither too small to see nor too fast.
+const DEPTH = 'float deep(float w) { return log2(max(w, 1e-4) / 1e-4) / 30.; }';
+const faceIds = defines => new THREE.ShaderMaterial({
+  defines, side: THREE.DoubleSide,
+  vertexShader: 'attribute float face; flat varying float vFace; varying float vDeep; void main() { vFace = face; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); vDeep = gl_Position.w; }',
+  fragmentShader: `flat varying float vFace; varying float vDeep; ${DEPTH} void main() { gl_FragColor = vec4(vFace / 255., 0., 0., 1.); gl_FragDepth = gl_FragCoord.z;
+    #ifdef FAR
+      gl_FragDepth = deep(vDeep);
+    #endif
+  }`
+});
+const SHADE = Math.min(4096, renderer.capabilities.maxTextureSize), LEVELS = 24, MOST_FACES = 24;
+const ONE_BYTE = { format: THREE.RedFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter };
+const cockpit = new THREE.PerspectiveCamera(60, 1, 1e-4, 1e5);
+const sunView = new THREE.OrthographicCamera(-RADIUS, RADIUS, RADIUS, -RADIUS, 0, RADIUS * 4);
+const idTarget = new THREE.WebGLRenderTarget(1, 1, { ...ONE_BYTE, depthTexture: new THREE.DepthTexture(1, 1) });
+const sunTarget = new THREE.WebGLRenderTarget(SHADE, SHADE, ONE_BYTE);
+const rocks = new THREE.Mesh(new THREE.BufferGeometry(), faceIds({ FAR: '' })), shadeRocks = new THREE.Mesh(new THREE.BufferGeometry(), faceIds({}));
+rocks.frustumCulled = shadeRocks.frustumCulled = false;
+const outlook = new THREE.ShaderMaterial({
+  depthTest: false, depthWrite: false,
+  uniforms: {
+    ids: { value: idTarget.texture }, shade: { value: sunTarget.texture }, planes: { value: Array.from({ length: MOST_FACES }, () => new THREE.Vector4()) }, tints: { value: Array.from({ length: MOST_FACES }, () => new THREE.Color()) },
+    grid: { value: Array.from({ length: LEVELS }, () => new THREE.Vector3()) }, eye: { value: new THREE.Vector3() }, sun: { value: new THREE.Vector3() }, fromSun: { value: new THREE.Matrix4() }, turn: { value: new THREE.Matrix3() },
+    lens: { value: new THREE.Vector2() }, size: { value: new THREE.Vector2() }, gap: { value: 1 }, stride: { value: 0 }, picked: { value: 0 }
+  },
+  vertexShader: 'void main() { gl_Position = vec4(position.xy, 0., 1.); }',
+  fragmentShader: `
+    uniform sampler2D ids, shade; uniform vec4 planes[${MOST_FACES}]; uniform vec3 tints[${MOST_FACES}], grid[${LEVELS}], eye, sun; uniform mat4 fromSun; uniform mat3 turn; uniform vec2 lens, size; uniform float gap, stride; uniform int picked;
+    int faceAt(sampler2D map, ivec2 at) { return int(texelFetch(map, at, 0).r * 255. + .5); }
+    vec4 chance(ivec3 cell, int salt) {
+      uvec4 v = uvec4(cell & 63, salt + 99) * 1664525u + 1013904223u;
+      v.x += v.y * v.w; v.y += v.z * v.x; v.z += v.x * v.y; v.w += v.y * v.z; v ^= v >> 16u;
+      v.x += v.y * v.w; v.y += v.z * v.x; v.z += v.x * v.y; v.w += v.y * v.z;
+      return vec4(v >> 8u) / 16777216.;
+    }
+    // Space is a grid with a ball in every cell. Where a face cuts a ball there is a crater. Every face has its own grid, so that no
+    // crater goes on behind an edge. Returns the slope of the ground.
+    vec3 crater(vec3 p, vec3 n, int face, int level, float weight, inout float tone) {
+      vec3 q = grid[level + 14] + p / exp2(float(level)) + float(face) * vec3(7.31, 13.17, 5.73), cell = floor(q);
+      vec4 dice = chance(ivec3(cell), level);
+      float ball = mix(.16, .49, dice.w * dice.w), up;
+      vec3 d = q - cell - mix(vec3(ball), vec3(1. - ball), dice.xyz);
+      up = dot(d, n); d -= up * n;
+      float x = length(d) / sqrt(max(ball * ball - up * up, 1e-6));
+      tone += weight * (.05 * dice.x - .025);
+      if (x >= 1.) return vec3(0.);
+      tone += weight * (x < .72 ? -.13 : .1 * (1. - x) / .28);
+      return d / max(length(d), 1e-6) * weight * (x < .72 ? .95 * smoothstep(.15, .7, x) : -.55 * (1. - x) / .28);
+    }
+    // The sun shines on a place if the face that the sun sees there is the face of the place. This is exact in the thinnest slit.
+    float sunlight(vec3 p, int face) {
+      vec2 at = ((fromSun * vec4(eye + p, 1.)).xy * .5 + .5) * ${SHADE}. - .5, part = fract(at); ivec2 k = ivec2(floor(at)); float sum = 0.;
+      for (int y = -1; y < 3; y++) for (int x = -1; x < 3; x++) if (faceAt(shade, k + ivec2(x, y)) == face) {
+        vec2 off = max(1. - abs(vec2(x, y) - part) / 2., 0.); sum += off.x * off.y / 4.;
+      }
+      return sum;
+    }
+    vec3 ground(int face, vec3 ray) {
+      vec4 plane = planes[face - 1]; vec3 n = plane.w < 0. ? -plane.xyz : plane.xyz;
+      float slant = max(-dot(n, ray), 1e-5), far = min(abs(plane.w) / slant, 4000.), tone = 1.; vec3 p = ray * far, slope = vec3(0.);
+      float smallest = clamp(log2(max(far * lens.y * 2. / size.y * 6. / max(sqrt(slant), .12), stride)), -13., 2.), part = fract(smallest); int level = int(floor(smallest));
+      for (int i = 0; i < 7; i++) slope += crater(p, n, face, level + i, i == 0 ? 1. - part : i == 6 ? part : 1., tone);
+      vec3 bumpy = normalize(n - slope);
+      float day = dot(n, sun) > 0. ? sunlight(p, face) * max(dot(bumpy, sun), 0.) : 0., lamp = max(-dot(bumpy, ray), 0.) / (1. + pow(far / (7. * gap), 2.)) / (1. + gap / 25.);
+      vec3 light = mix(vec3(.3, .28, .26), tints[face - 1], .42) * max(tone, .3) * (day * vec3(2.2, 2.05, 1.8) + lamp * vec3(.7, .8, 1.) + .03);
+      return picked == 0 ? light : face == picked ? light * 1.2 + tints[face - 1] * .1 : light * .55;
+    }
+    vec3 space(vec3 ray) {
+      float s = max(dot(ray, sun), 0.);
+      vec3 light = vec3(1., .93, .8) * (smoothstep(.99988, .99992, s) * 6. + pow(s, 1500.) * 1.2 + pow(s, 90.) * .07);
+      for (int i = 0; i < 2; i++) {
+        vec3 q = ray * (31. + 32. * float(i)), cell = floor(q); vec4 dice = chance(ivec3(cell), 60 + i);
+        vec3 star = normalize(cell + dice.xyz); float off = length(cross(ray, star)) / (lens.y * 2. / size.y);
+        star = abs(star * length(q) - cell - .5);
+        if (dice.w > .8 && max(star.x, max(star.y, star.z)) < .4) light += pow((dice.w - .8) / .2, 5.) * 1.6 * mix(vec3(1., .8, .65), vec3(.7, .85, 1.), dice.x) * exp(-off * off * .8);
+      }
+      return light;
+    }
+    vec3 look(int face, vec3 ray) { return face == 0 ? space(ray) : ground(face, ray); }
+    void main() {
+      vec3 ray = normalize(turn * vec3((gl_FragCoord.xy / size * 2. - 1.) * lens, -1.)); ivec2 at = ivec2(gl_FragCoord.xy);
+      int face = faceAt(ids, at), other = face, beside = face;
+      for (int i = 0; i < 4; i++) { int next = faceAt(ids, clamp(at + ivec2(i == 0 ? 1 : i == 2 ? -1 : 0, i == 1 ? 1 : i == 3 ? -1 : 0), ivec2(0), ivec2(size) - 1)); if (next != face) { beside = next; if (i < 2) other = next; } }
+      vec3 light = look(face, ray); if (other != face) light = mix(light, look(other, ray), .5);
+      if (beside != face) light += picked > 0 && (face == picked || beside == picked) ? tints[picked - 1] * .8 + .2 : vec3(.09, .11, .13); // the edges
+      gl_FragColor = vec4(pow(1. - exp(-light * 1.25), vec3(.4545)), 1.);
+    }`
+});
+const windshield = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), outlook);
+windshield.frustumCulled = false;
+// The way of the ship is a road of light below it, in the colours of the holes, with three dashes for every second.
+const roadLight = new THREE.ShaderMaterial({
+  side: THREE.DoubleSide, transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: { depth: { value: idTarget.depthTexture }, size: outlook.uniforms.size },
+  vertexShader: 'attribute vec2 lane; attribute vec3 tint; varying vec2 vLane; varying vec3 vTint; varying float vDeep; void main() { vLane = lane; vTint = tint; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); vDeep = gl_Position.w; }',
+  fragmentShader: `uniform sampler2D depth; uniform vec2 size; varying vec2 vLane; varying vec3 vTint; varying float vDeep; ${DEPTH}
+    void main() {
+      if (texture2D(depth, gl_FragCoord.xy / size).x < deep(vDeep)) discard;
+      float x = abs(vLane.x), blur = fwidth(vLane.y), dash = mix(smoothstep(.5 + blur, .5 - blur, abs(fract(vLane.y) * 2. - 1.)), .5, min(blur, 1.));
+      gl_FragColor = vec4((vTint * (.25 + dash) + .5 * dash * smoothstep(.5, .1, x)) * smoothstep(1., .3, x), 1.);
+    }`
+});
+const tripRoad = new THREE.Mesh(new THREE.BufferGeometry(), roadLight), wayRoad = new THREE.Mesh(new THREE.BufferGeometry(), roadLight);
+tripRoad.frustumCulled = wayRoad.frustumCulled = false;
+const cabin = new THREE.Scene();
+cabin.add(windshield, tripRoad, wayRoad);
+windshield.renderOrder = -1;
+
+function layRoad(road, ticks, round) {
+  const count = ticks.length, dashes = round ? Math.max(Math.round(count / 10), 1) / count : .1, points = [], lanes = [], tints = [], strip = [];
+  for (let i = 0; i < count + round; i++) {
+    const { place, way, roof, hole } = ticks[i % count], near = [-6, -4, -2, 0, 2, 4, 6].map(k => ticks.at((i + k) % count).low), low = Math.min(ticks[i % count].gap, near.reduce((sum, gap) => sum + gap, 0) / near.length);
+    const width = Math.min(low * .06, 1.5), middle = place.clone().addScaledVector(roof, -low * .35), side = way.clone().cross(roof);
+    for (const hand of [-1, 1]) {
+      points.push(...middle.clone().addScaledVector(side, hand * width));
+      lanes.push(hand, i * dashes);
+      tints.push(...faceColor(hole));
+    }
+    if (i) strip.push(2 * i - 2, 2 * i - 1, 2 * i, 2 * i, 2 * i - 1, 2 * i + 1);
+  }
+  setGeometry(road, points, { lane: [lanes, 2], tint: [tints, 3] }).setIndex(strip);
+}
+
+// The points stay exact here. The graphics card gets their places relative to the ship, anew for every picture.
+function setGeometry(mesh, points, attributes) {
+  mesh.geometry.dispose();
+  mesh.geometry = new THREE.BufferGeometry();
+  mesh.userData.points = points;
+  mesh.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(points), 3));
+  for (const [name, [values, size]] of Object.entries(attributes)) mesh.geometry.setAttribute(name, new THREE.BufferAttribute(new Float32Array(values), size));
+  return mesh.geometry;
+}
+
+/* The map */
+
+// The whole solid in a corner, drawn as on the page, with the round trip and an arrow for the ship.
+const mapView = new THREE.PerspectiveCamera(35, 1, RADIUS / 100, RADIUS * 60), mapFrom = new THREE.Spherical();
+const onTop = { depthTest: false, depthWrite: false, transparent: true, toneMapped: false };
+const mapTrip = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ ...onTop, vertexColors: true, opacity: .6 }));
+const arrow = new THREE.Mesh(new THREE.ConeGeometry(RADIUS * .05, RADIUS * .19, 16).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ ...onTop, color: 0xffffff }));
+const halo = new THREE.Mesh(new THREE.RingGeometry(RADIUS * .13, RADIUS * .155, 40), new THREE.MeshBasicMaterial({ ...onTop, color: 0xffffff, side: THREE.DoubleSide }));
+const mapSigns = new THREE.Group();
+mapTrip.renderOrder = 4;
+arrow.renderOrder = halo.renderOrder = 5;
+mapSigns.visible = mapTrip.frustumCulled = false;
+mapSigns.add(mapTrip, arrow, halo);
+modelGroup.add(mapSigns);
+scene.add(mapView);
+
+function openMap(on) {
+  mapSigns.visible = on;
+  (on ? mapView : camera).add(headlight, headlight.target);
+  sortedFor = '';
+  if (!on) return;
+  mapFrom.setFromVector3(camera.position.clone().sub(orbit.target));
+  mapTrip.geometry.dispose();
+  mapTrip.geometry = new THREE.BufferGeometry().setFromPoints([...ship.trip, ship.trip[0]].map(({ place }) => place));
+  mapTrip.geometry.setAttribute('color', new THREE.Float32BufferAttribute([...ship.trip, ship.trip[0]].flatMap(({ hole }) => [...faceColor(hole)]), 3));
+}
+
+function drawMap(now) {
+  const { left, bottom, width, height } = ship.map, frame = [left, innerHeight - bottom, width, height];
+  mapView.aspect = width / height;
+  mapView.updateProjectionMatrix();
+  mapFrom.radius = RADIUS * .98 / Math.sin(THREE.MathUtils.degToRad(mapView.fov / 2)) / Math.min(1, mapView.aspect);
+  mapView.position.setFromSpherical(mapFrom);
+  mapView.lookAt(0, 0, 0);
+  arrow.position.copy(ship.place).clampLength(0, RADIUS * 1.15);
+  arrow.quaternion.copy(cockpit.quaternion);
+  halo.position.copy(arrow.position);
+  halo.quaternion.copy(modelGroup.quaternion).invert().multiply(mapView.quaternion);
+  halo.scale.setScalar(1 + .15 * Math.sin(now / 200));
+  sortPieces(mapView);
+  renderer.setScissorTest(true);
+  renderer.setScissor(...frame);
+  renderer.setViewport(...frame);
+  renderer.render(scene, mapView);
+  renderer.setScissorTest(false);
+  renderer.setViewport(0, 0, innerWidth, innerHeight);
+}
+
+/* On board */
+
+// The picture fades out and comes back as another one.
+const leap = change => {
+  document.body.classList.add('leaping');
+  setTimeout(() => { change(); document.body.classList.remove('leaping'); }, 380);
+};
+
+function boardShip() {
+  const holes = hole !== undefined ? [hole] : loops.flatMap(({ chosen }, i) => chosen ? [i] : []);
+  $('caption-text').textContent = 'Getting the ship ready…';
+  $('fly').hidden = $('caption-clear').hidden = true;
+  leap(() => {
+    if (!loops?.[holes[0]] || !lightsOff) return; // another solid or view was chosen meanwhile
+    const start = camera.position.clone().sub(orbit.target).applyAxisAngle(camera.up, -modelGroup.rotation.y).setLength(RADIUS * 2.5), home = start.clone().negate().normalize();
+    const trip = timetable(roundTrip(holes, solid.rooms[0]), { most: 24 * holes.length });
+    ship = { trip, time: 0, rate: 1, engines: true, byHand: false, place: start.clone(), turn: new THREE.Quaternion(), velocity: new THREE.Vector3(), spin: new THREE.Vector3(), yaw: 0, pitch: 0, keys: new Set(), last: performance.now(), since: performance.now() };
+    layRoad(tripRoad, trip, true);
+    setCourse(home, new THREE.Vector3(0, 1, 0));
+    ship.turn.copy(ship.way[0].turn);
+
+    const corners = [], faces = [];
+    for (const { face, points } of solid.pieces) for (let i = 1; i < points.length - 1; i++) for (const p of [points[0], points[i], points[i + 1]]) { corners.push(p.x, p.y, p.z); faces.push(face + 1); }
+    setGeometry(rocks, corners, { face: [faces, 1] });
+    setGeometry(shadeRocks, corners, { face: [faces, 1] });
+    const { sun, fromSun, tints } = outlook.uniforms, right = new THREE.Vector3(0, 1, 0).cross(start).normalize();
+    sun.value.copy(start).normalize().multiplyScalar(.75).addScaledVector(right, .75).add(new THREE.Vector3(0, .55, 0)).normalize();
+    sunView.position.copy(sun.value).multiplyScalar(RADIUS * 2);
+    sunView.lookAt(0, 0, 0);
+    sunView.updateMatrixWorld();
+    fromSun.value.multiplyMatrices(sunView.projectionMatrix, sunView.matrixWorldInverse);
+    solid.faces.forEach((_, face) => tints.value[face]?.copy(faceColor(face)));
+    renderer.setRenderTarget(sunTarget);
+    renderer.render(shadeRocks, sunView);
+    renderer.setRenderTarget(null);
+    document.body.classList.add('aboard');
+    for (const id of ['seat', 'bridge', 'keys', 'chart']) $(id).hidden = false;
+    showBridge();
+    fitShip();
+    openMap(true);
+    pointOut();
+  });
+}
+
+function leaveShip(now) {
+  if (ship.leaving && !now) return;
+  ship.leaving = true;
+  const change = () => {
+    openMap(false);
+    ship = null;
+    picked = [];
+    for (const id of ['seat', 'bridge', 'keys', 'chart', 'tag', 'thrust']) $(id).hidden = true;
+    document.body.classList.remove('aboard');
+    updateFrame();
+    if (!now) showHoles();
+  };
+  now ? change() : leap(change);
+}
+
+function fitShip() {
+  const { lens, size } = outlook.uniforms;
+  idTarget.setSize(canvas.width, canvas.height);
+  size.value.set(canvas.width, canvas.height);
+  lens.value.set(Math.sqrt(canvas.width / canvas.height), Math.sqrt(canvas.height / canvas.width)).multiplyScalar(.78);
+  cockpit.projectionMatrix.makePerspective(-lens.value.x * 1e-4, lens.value.x * 1e-4, lens.value.y * 1e-4, -lens.value.y * 1e-4, 1e-4, 1e5);
+  cockpit.projectionMatrixInverse.copy(cockpit.projectionMatrix).invert();
+  ship.map = $('map').getBoundingClientRect();
+}
+
+// The autopilot finds the way from the ship to the round trip.
+function setCourse(gaze, up) {
+  const { ticks, next } = approach(ship.place, gaze, up);
+  Object.assign(ship, { way: ticks, next, time: 0, rate: 0, engines: true, byHand: false });
+  layRoad(wayRoad, ticks, false);
+}
+
+function showBridge() {
+  $('engines').hidden = ship.byHand;
+  $('engines').textContent = ship.engines ? 'Stop the engines' : 'Start the engines';
+  $('helm').textContent = ship.byHand ? 'Autopilot' : 'Take the controls';
+  $('thrust').hidden = !ship.byHand || !FINGERS;
+  $('keys').lastChild.replaceChildren(...KEYS[FINGERS ? 'fingers' : 'keyboard'][ship.byHand ? 1 : 0].flatMap(([key, what]) => [Object.assign(document.createElement('dt'), { textContent: key }), Object.assign(document.createElement('dd'), { textContent: what })]));
+}
+
+function switchEngines() {
+  ship.engines = !ship.engines;
+  showBridge();
+}
+
+const headTurn = () => new THREE.Quaternion().setFromEuler(new THREE.Euler(ship.pitch, ship.yaw, 0, 'YXZ'));
+const direction = (x, y, z) => new THREE.Vector3(x, y, z).applyQuaternion(ship.turn);
+
+function switchPilot() {
+  if (ship.byHand) setCourse(direction(0, 0, -1), direction(0, 1, 0));
+  else {
+    ship.turn.multiply(headTurn());
+    ship.byHand = true;
+    ship.yaw = ship.pitch = 0;
+    ship.velocity.multiplyScalar(ship.rate);
+  }
+  showBridge();
+}
+
+function followRoute(step) {
+  ship.rate += (ship.engines - ship.rate) * (1 - Math.exp(-step * 3));
+  ship.time += step * ship.rate * TICKS;
+  if (ship.way && ship.time >= ship.way.length - 1) { ship.time += ship.next - ship.way.length + 1; ship.way = null; }
+  const ticks = ship.way ?? ship.trip, i = Math.floor(ship.time) % ticks.length, part = ship.time % 1, from = ticks[i], to = ticks[(i + 1) % ticks.length];
+  ship.place.lerpVectors(from.place, to.place, part);
+  ship.velocity.copy(from.step).multiplyScalar(TICKS / 2 * ship.rate);
+  ship.hole = from.hole;
+  ship.turn.slerp(from.turn.clone().slerp(to.turn, part), 1 - Math.exp(-step * 8));
+  if (ship.engines && !ship.held) for (const turn of ['yaw', 'pitch']) ship[turn] *= Math.exp(-step * 1.5);
+}
+
+// By hand the ship is fast where the walls are far. No step is longer than half of the way to the wall ahead or ends within half
+// a metre of a wall, so it cannot crash, and in a slit it keeps to the middle.
+const TOUCH = 5e-4;
+function steer(step) {
+  const { place, velocity } = ship, on = (...keys) => Number(keys.some(key => ship.keys.has(key))), ease = rate => 1 - Math.exp(-step * rate);
+  ship.spin.lerp(new THREE.Vector3(on('ArrowUp') - on('ArrowDown'), on('ArrowLeft') - on('ArrowRight'), on('KeyQ') - on('KeyE')), ease(6));
+  ship.turn.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...ship.spin.clone().multiplyScalar(step * 1.3)))).normalize();
+  const foot = new THREE.Vector3(), gap = gapAt(place, foot), away = place.clone().sub(foot).divideScalar(gap), top = Math.sqrt(gap * RADIUS) * (on('ShiftLeft', 'ShiftRight') ? 1.2 : .4);
+  velocity.lerp(direction(on('KeyD') - on('KeyA'), on('KeyR') - on('KeyF'), on('KeyS') - on('KeyW')).normalize().multiplyScalar(top), ease(2.5)).clampLength(0, top);
+  const into = velocity.dot(away), slide = gap < TOUCH * 3 ? 1 : 1 - Math.min(gap / (velocity.length() * .4 + 1e-9), 1);
+  if (into < 0) velocity.addScaledVector(away, -into * slide); // along the wall instead of into it
+  const move = (way, length) => {
+    const next = place.clone().addScaledVector(way, Math.min(length, wallAhead(place, way) / 2));
+    if (length > 1e-9 && gapAt(next) > Math.min(TOUCH, gapAt(place))) place.copy(next);
+  };
+  move(velocity.clone().normalize(), velocity.length() * step);
+  if (velocity.length() > top * .02) {
+    const here = gapAt(place, foot), side = place.clone().sub(foot).divideScalar(here), across = wallAhead(place, side);
+    if (across < 5) move(side, (across - here) / 2 * ease(3));
+  }
+  if (place.length() > RADIUS * 5) place.setLength(RADIUS * 5);
+}
+
+const inKilometres = km => km >= 10 ? `${Math.round(km)} km` : km >= 1 ? `${km.toFixed(1)} km` : km >= .01 ? `${Math.round(km * 1000)} m` : `${(km * 1000).toFixed(1)} m`;
+
+function sail(now) {
+  const step = THREE.MathUtils.clamp(now - ship.last, 0, 100) / 1000;
+  ship.last = now;
+  if (ship.byHand) steer(step); else followRoute(step);
+  const { place, velocity } = ship, gap = gapAt(place);
+  cockpit.quaternion.copy(ship.turn).multiply(headTurn());
+  cockpit.updateMatrixWorld();
+
+  for (const { geometry, userData: { points } } of [rocks, tripRoad, wayRoad]) {
+    const { position } = geometry.attributes;
+    for (let k = 0; k < points.length; k++) position.array[k] = points[k] - place.getComponent(k % 3);
+    position.needsUpdate = true;
+  }
+  const { planes, grid, turn, stride, gap: width, eye } = outlook.uniforms;
+  solid.planes.forEach((plane, face) => planes.value[face]?.set(...plane.normal, plane.distanceToPoint(place)));
+  grid.value.forEach((offset, level) => offset.set(...place.toArray().map(x => { const y = x * 2 ** (14 - level); return y - Math.floor(y / 64) * 64; })));
+  eye.value.copy(place);
+  turn.value.setFromMatrix4(cockpit.matrixWorld);
+  width.value = gap;
+  stride.value = velocity.length() * .1;
+
+  renderer.setRenderTarget(idTarget);
+  renderer.render(rocks, cockpit);
+  renderer.setRenderTarget(null);
+  renderer.render(cabin, cockpit);
+  drawMap(now);
+  if (ship.leaving) return;
+  if (!(ship.told > now - 150)) { ship.told = now; $('caption-text').textContent = report(now); }
+  if (!(ship.looked > now - 400)) { ship.looked = now; showAround(); }
+}
+
+const FINGERS = matchMedia('(pointer: coarse)').matches;
+// What the controls do: with the autopilot and by hand.
+const KEYS = {
+  keyboard: [
+    [['Space', 'stop, start'], ['Drag', 'look around'], ['Click', 'light a face'], ['W A S D', 'fly by hand'], ['Esc', 'leave the ship']],
+    [['W S', 'forward, back'], ['A D', 'left, right'], ['R F', 'up, down'], ['Arrows, drag', 'turn'], ['Q E', 'roll'], ['Shift', 'faster'], ['Space', 'stop'], ['Click', 'light a face'], ['Esc', 'leave the ship']]
+  ],
+  fingers: [[['Drag', 'look around'], ['Tap', 'light a face']], [['Drag', 'turn'], ['▲ ▼', 'forward, back'], ['Tap', 'light a face']]]
+};
+
+// Many faces of a solid are nearly parallel. Where two of them cross, the ground looks like one plane in two colours.
+function flatAngle(face, other) {
+  const angle = THREE.MathUtils.radToDeg(Math.acos(Math.min(1, Math.abs(solid.planes[face].normal.dot(solid.planes[other].normal)))));
+  return face !== other && angle < 5 ? `${angle.toFixed(1)}° to face ${other + 1}` : '';
+}
+
+function report(now) {
+  const { place, velocity } = ship, foot = new THREE.Vector3(), gap = gapAt(place, foot), across = lookAhead(place, place.clone().sub(foot).normalize()), speed = velocity.length();
+  if (now - ship.since < 6000 && !picked.length) return 'The solid is now an asteroid 1000 km across.';
+  const flat = picked.length ? flatAngle(picked[0], foot.face) : '';
+  return (picked.length ? `Face ${picked[0] + 1} is lit${flat ? `, it lies at ${flat}` : ''} · ` : '')
+    + (across.distance < 100 ? `between face ${foot.face + 1} (${inKilometres(gap)}) and face ${across.face + 1} (${inKilometres(across.distance)})` : `nearest is face ${foot.face + 1}, ${inKilometres(gap)} away`)
+    + (speed < 1e-5 ? ' · standing still' : ` · ${inKilometres(speed)} per second`);
+}
+
+const lineOfSight = (x, y) => new THREE.Vector3((x * 2 - 1) * outlook.uniforms.lens.value.x, (1 - y * 2) * outlook.uniforms.lens.value.y, -1).normalize().applyQuaternion(cockpit.quaternion);
+const faceUnder = ({ clientX, clientY }) => lookAhead(ship.place, lineOfSight(clientX / innerWidth, clientY / innerHeight)).face;
+
+// Light a face in the view and on the map, or none.
+function pointOut(face) {
+  picked = face === undefined || picked[0] === face ? [] : [face];
+  outlook.uniforms.picked.value = picked.length ? face + 1 : 0;
+  updateLook();
+  showAround();
+  ship.told = 0;
+}
+
+// The faces that fill most of the view, as buttons.
+function showAround() {
+  const seen = new Map();
+  for (let x = .5; x < 16; x++) for (let y = .5; y < 9; y++) {
+    const { face } = lookAhead(ship.place, lineOfSight(x / 16, y / 9));
+    if (face !== undefined) seen.set(face, (seen.get(face) ?? 0) + 1);
+  }
+  const faces = [...seen].sort(([, a], [, b]) => b - a).slice(0, 8).map(([face]) => face).sort((a, b) => a - b);
+  if (faces.join() !== ship.around) $('around').replaceChildren(...faces.map(face => {
+    const item = document.createElement('div'), button = document.createElement('button');
+    item.className = 'face';
+    item.style.setProperty('--face', `#${faceColor(face).getHexString()}`);
+    button.type = 'button';
+    button.ariaLabel = `Light face ${face + 1}`;
+    button.append(face + 1);
+    button.addEventListener('click', () => pointOut(face));
+    item.append(document.createElement('i'), button);
+    return item;
+  }));
+  ship.around = faces.join();
+  faces.forEach((face, i) => $('around').children[i].lastChild.setAttribute('aria-pressed', picked.includes(face)));
+}
+
+$('fly').addEventListener('click', boardShip);
+$('engines').addEventListener('click', switchEngines);
+$('helm').addEventListener('click', switchPilot);
+$('leave').addEventListener('click', () => leaveShip());
+$('seat').addEventListener('pointerdown', event => {
+  $('seat').setPointerCapture(event.pointerId);
+  $('tag').hidden = true;
+  if (ship) ship.held = { x: event.clientX, y: event.clientY };
+});
+$('seat').addEventListener('pointermove', event => {
+  if (!ship) return;
+  if (!ship.held) {
+    const face = event.pointerType === 'mouse' ? faceUnder(event) : undefined, foot = new THREE.Vector3();
+    $('tag').hidden = face === undefined;
+    if (face === undefined) return;
+    if (!picked.length) gapAt(ship.place, foot);
+    const flat = flatAngle(face, picked[0] ?? foot.face);
+    $('tag').textContent = `Face ${face + 1}${flat ? ` · ${flat}` : ''}`;
+    $('tag').style.left = `${event.clientX}px`;
+    $('tag').style.top = `${event.clientY}px`;
+    return;
+  }
+  const [yaw, pitch] = [event.movementX, event.movementY].map(way => way * 2.2 / innerHeight);
+  if (ship.byHand) ship.turn.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch, yaw, 0))).normalize();
+  else {
+    ship.yaw += yaw;
+    ship.pitch = THREE.MathUtils.clamp(ship.pitch + pitch, -1.5, 1.5);
+  }
+});
+$('seat').addEventListener('pointerup', event => {
+  if (ship?.held && Math.hypot(event.clientX - ship.held.x, event.clientY - ship.held.y) < 6) pointOut(faceUnder(event));
+});
+$('seat').addEventListener('pointerleave', () => { $('tag').hidden = true; });
+for (const type of ['pointerup', 'pointercancel']) $('seat').addEventListener(type, () => { if (ship) ship.held = null; });
+$('map').addEventListener('pointerdown', event => $('map').setPointerCapture(event.pointerId));
+$('map').addEventListener('pointermove', event => {
+  if (!event.buttons) return;
+  mapFrom.theta -= event.movementX * .012;
+  mapFrom.phi = THREE.MathUtils.clamp(mapFrom.phi - event.movementY * .012, .05, 3.09);
+});
+const FLIGHT_KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'KeyR', 'KeyF', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
+// Places of the keys, not letters, so that any keyboard layout works. A key of the steering takes the controls.
+function flightKey({ code, type, repeat, metaKey, ctrlKey }) {
+  if (metaKey || ctrlKey) return false;
+  if (type === 'keyup') return ship.keys.delete(code) || code === 'Space'; // also keeps a focused button from being pressed
+  if (code === 'Escape') leaveShip();
+  else if (code === 'Space') { if (ship.byHand) ship.velocity.set(0, 0, 0); else if (!repeat) switchEngines(); }
+  else if (code.startsWith('Shift')) ship.keys.add(code);
+  else if (FLIGHT_KEYS.includes(code)) {
+    if (!ship.byHand) switchPilot();
+    ship.keys.add(code);
+  } else return false;
+  return true;
+}
+for (const button of $('thrust').children) for (const type of ['pointerdown', 'pointerup', 'pointercancel', 'pointerleave']) button.addEventListener(type, () => ship?.keys[type === 'pointerdown' ? 'add' : 'delete'](button.value));
+addEventListener('blur', () => ship?.keys.clear());
 
 /* Camera */
 
@@ -959,6 +1659,7 @@ function resetView() {
 /* Panel */
 
 function showModel(id) {
+  if (ship) leaveShip(true);
   if (!Object.hasOwn(MODELS, id)) id = Object.keys(MODELS)[0];
   const model = MODELS[id];
   solid = buildSolid(model);
@@ -1055,6 +1756,7 @@ function showPicked() {
   $('face-hint').textContent = face === undefined ? `${PICK} a number to see what the face touches. Untick a box to hide the face.`
     : `×2 means two edges shared with face ${face + 1}.`;
   $('caption-clear').hidden = face === undefined;
+  $('fly').hidden = true;
   if (face === undefined) {
     $('caption-text').textContent = `${PICK} a face to see which faces it touches`;
   } else if (other === undefined) {
@@ -1150,10 +1852,13 @@ $('reset-view').addEventListener('click', () => {
   release();
   resetView();
 });
+$('holes-all').addEventListener('change', event => { for (const loop of loops) loop.chosen = event.target.checked; showHoles(); });
 $('faces-all').addEventListener('change', event => { shown.fill(event.target.checked); showVisibility(); });
 const release = () => lightsOff ? pickHole() : pick();
 $('caption-clear').addEventListener('click', release);
+for (const type of ['keydown', 'keyup']) addEventListener(type, event => { if (ship && flightKey(event)) event.preventDefault(); });
 addEventListener('keydown', event => {
+  if (ship) return;
   if (event.key !== 'Escape' || $('about').open) return;
   if (lightsOff && hole === undefined) setLights(true);
   else release();
@@ -1166,7 +1871,7 @@ $('theme-toggle').addEventListener('change', () => {
 });
 $('about-open').addEventListener('click', () => $('about').showModal());
 $('about').addEventListener('click', event => { if (event.target === $('about')) $('about').close(); });
-addEventListener('resize', updateFrame);
+addEventListener('resize', () => { updateFrame(); if (ship) fitShip(); });
 narrow.addEventListener('change', () => togglePanel(!narrow.matches));
 
 /* Start */
@@ -1180,6 +1885,7 @@ started = true;
 
 let lastFrame = 0;
 renderer.setAnimationLoop(time => {
+  if (ship) return sail(performance.now());
   if (flight) continueFlight();
   else if (rotating) {
     // The view follows its centre, so the model turns around the point that the camera looks at.

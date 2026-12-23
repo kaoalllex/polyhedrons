@@ -9,7 +9,7 @@ def rot(t): return np.array([[math.cos(t), -math.sin(t), 0, 0], [math.sin(t), ma
 R = []
 for g in G: R.append(min((rot(2 * math.pi * k / m) for k in range(m)), key=lambda r: np.abs(F @ r.T - F[g[:n]]).max()))
 size = np.median([np.linalg.norm(np.linalg.solve(F[list(t), :3], -F[list(t), 3])) for t in itertools.combinations(range(n), 3) if abs(np.linalg.det(F[list(t), :3])) > 1e-6]); A = F * [1, 1, 1, 1 / size]; A /= np.linalg.norm(A, axis=1)[:, None]
-gen = [i for i in range(n) if all(g[i] >= i for g in G)]; fix = [i for i in gen if all(g[i] == i for g in G)]
+gen = [i for i in range(n) if all(g[i] >= i for g in G)]; fix = [i for i in gen if m > 1 and all(g[i] == i for g in G)]      # planes across the axis
 def spread(X):                       # generators -> all planes
     H = np.zeros((n, 4))
     for r, i in zip(X, gen):

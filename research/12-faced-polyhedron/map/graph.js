@@ -1984,10 +1984,101 @@ window.GRAPH = {
    "id": "E-261223-03",
    "kind": "experiment",
    "title": "13 pairwise adjacent faces with a rotation by 120 degrees, joint annealing",
+   "status": "done",
+   "date": "2026-12-23",
+   "concluded": "2026-12-23",
+   "path": "experiments/E-261223-03-thirteen-faces-threefold/README.md",
+   "direction": [],
+   "verdict": "LOW-YIELD@7 core-h, no solid with 13 faces; the control of the combined search missed its threshold, no night",
+   "preregistered": "true",
+   "conclusion": "Verdict: LOW-YIELD@7 core-h for 13 faces with this symmetry; the combined search is no reason for a night."
+  },
+  {
+   "id": "E-261223-04",
+   "kind": "experiment",
+   "title": "Can a thin bundle near a tetrahedron have an odd number of planes?",
+   "status": "done",
+   "date": "2026-12-23",
+   "concluded": "2026-12-23",
+   "path": "experiments/E-261223-04-odd-bundles/README.md",
+   "direction": [],
+   "verdict": "no solid with nine faces in bundles of 3, 2, 2, 2 near a tetrahedron (UNSAT-SOLVER, planning only)",
+   "preregistered": "true",
+   "conclusion": "Verdict: class (3, 2, 2, 2) closed for planning. The reason why it is empty is not understood; a proof by hand was not found."
+  },
+  {
+   "id": "E-261223-05",
+   "kind": "experiment",
+   "title": "Growth from 11 to 13 faces, starting at solids with thin plates",
+   "status": "done",
+   "date": "2026-12-23",
+   "concluded": "2026-12-23",
+   "path": "experiments/E-261223-05-growth-from-plates/README.md",
+   "direction": [],
+   "verdict": "LOW-YIELD@1.9 core-h, no growth from 11 faces to 13 or 15 in 15 complete cases",
+   "preregistered": "true",
+   "conclusion": "Verdict: LOW-YIELD@1.9 core-h, growth from plates closed for planning. No night for the remaining planes and positions: a plate alone does not make a solid grow. In the solids that grow all planes lie in bundles of at least two; here seven of eleven planes have no partner."
+  },
+  {
+   "id": "E-261223-06",
+   "kind": "experiment",
+   "title": "Nine faces between eight and ten, near a tetrahedron with a solid inside",
+   "status": "done",
+   "date": "2026-12-23",
+   "concluded": "2026-12-23",
+   "path": "experiments/E-261223-06-nine-between-eight-and-ten/README.md",
+   "direction": [],
+   "verdict": "LOW-YIELD@3.5 core-h; no solid with nine faces in 38 complete cases, one case open; controls with 8 and 10 faces passed",
+   "preregistered": "true",
+   "conclusion": "Verdict: LOW-YIELD@3.5 core-h. No longer run for 9B and 9C: every solid has the pillar form with six roofs and three walls ([I-261223-10](../../ideas/I-261223-10-pillar-form.md)), so these cases are parts of one question that can be asked directly."
+  },
+  {
+   "id": "E-261223-07",
+   "kind": "experiment",
+   "title": "Nine faces in the pillar form with the same order at two corners",
    "status": "running",
    "date": "2026-12-23",
    "concluded": "",
-   "path": "experiments/E-261223-03-thirteen-faces-threefold/README.md",
+   "path": "experiments/E-261223-07-nine-faces-equal-corners/README.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": "true",
+   "conclusion": ""
+  },
+  {
+   "id": "E-261223-08",
+   "kind": "experiment",
+   "title": "All solids with eight pairwise adjacent faces, every genus",
+   "status": "done",
+   "date": "2026-12-23",
+   "concluded": "2026-12-23",
+   "path": "experiments/E-261223-08-all-solids-with-eight-faces/README.md",
+   "direction": [],
+   "verdict": "exactly two solids with eight faces and one with seven, every genus; UNSAT-SOLVER for all other arrangements",
+   "preregistered": "true",
+   "conclusion": "Verdict: the list is complete for planning. With checked proofs it would be a clean statement for a note: about 2,640 formulas of 3 s, at the owner's word."
+  },
+  {
+   "id": "E-261223-09",
+   "kind": "experiment",
+   "title": "Nine faces as a union of a few convex pieces",
+   "status": "done",
+   "date": "2026-12-23",
+   "concluded": "2026-12-23",
+   "path": "experiments/E-261223-09-nine-faces-from-few-pieces/README.md",
+   "direction": [],
+   "verdict": "no solid; 561 of 975 systems of five tetrahedra empty (UNSAT-SOLVER), 414 open after 45 s; replaced by E-261223-10",
+   "preregistered": "true",
+   "conclusion": "Verdict: LOW-YIELD at 6.5 core-hours. No second stage: [E-261223-10](../E-261223-10-all-arrangements-of-nine-planes/README.md) decides all arrangements of nine planes and covers every number of pieces."
+  },
+  {
+   "id": "E-261223-10",
+   "kind": "experiment",
+   "title": "All arrangements of nine planes",
+   "status": "running",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "experiments/E-261223-10-all-arrangements-of-nine-planes/README.md",
    "direction": [],
    "verdict": "",
    "preregistered": "true",
@@ -2781,6 +2872,18 @@ window.GRAPH = {
    "date": "2026-12-23",
    "concluded": "",
    "path": "hypotheses/H-261223-02-thirteen-faces.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261223-03",
+   "kind": "hypothesis",
+   "title": "There is a solid with an odd number of pairwise adjacent faces near a tetrahedron",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "hypotheses/H-261223-03-odd-bundle-near-a-tetrahedron.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -5520,10 +5623,118 @@ window.GRAPH = {
    "id": "I-261223-07",
    "kind": "idea",
    "title": "Formulas around near-misses - annealing finds the region, a solver finds the solid",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-23",
    "concluded": "",
    "path": "ideas/I-261223-07-formulas-around-near-misses.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261223-08",
+   "kind": "idea",
+   "title": "Solids with 11 faces that have thin plates - a seed for larger odd numbers",
+   "status": "tried",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-08-eleven-faces-with-plates.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261223-09",
+   "kind": "idea",
+   "title": "Nine faces between eight and ten - the same tetrahedron with the sides of all sheets given",
+   "status": "tried",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-09-nine-faces-between-eight-and-ten.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261223-10",
+   "kind": "idea",
+   "title": "The pillar form - every solid seen from a corner of its convex hull, and a class with two equal corners",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-10-pillar-form.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261223-11",
+   "kind": "idea",
+   "title": "Planes through one point - almost all planes of the known solids can be moved through one point",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-11-planes-through-one-point.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261223-12",
+   "kind": "idea",
+   "title": "Go through all arrangements of planes instead of all positions",
+   "status": "tried",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-12-all-arrangements.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261223-13",
+   "kind": "idea",
+   "title": "The seed of eight planes - every known larger solid contains the arrangement of an eight-face solid",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-13-seed-of-eight-planes.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261223-14",
+   "kind": "idea",
+   "title": "Few convex pieces - every known solid is a union of a few small convex pieces of its own half-spaces",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-14-few-convex-pieces.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261223-15",
+   "kind": "idea",
+   "title": "A search made for one arrangement of planes - a thousand times faster than the formula",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-15-search-made-for-one-arrangement.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261223-16",
+   "kind": "idea",
+   "title": "Core tetrahedron - every known solid with 8 or more faces is built around one tetrahedron of its own planes",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-16-core-tetrahedron.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -7856,6 +8067,11 @@ window.GRAPH = {
   },
   {
    "from": "E-261222-04",
+   "to": "E-261223-04",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-04",
    "to": "FD13",
    "kind": "produces"
   },
@@ -7888,6 +8104,11 @@ window.GRAPH = {
    "from": "E-261222-04",
    "to": "H-261222-05",
    "kind": "tests"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "H-261223-03",
+   "kind": "origin"
   },
   {
    "from": "E-261222-04",
@@ -7935,8 +8156,18 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "E-261222-04",
+   "to": "I-261223-08",
+   "kind": "origin"
+  },
+  {
    "from": "E-261223-01",
    "to": "E-261223-02",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-01",
+   "to": "E-261223-04",
    "kind": "origin"
   },
   {
@@ -8008,6 +8239,106 @@ window.GRAPH = {
    "from": "E-261223-03",
    "to": "I-261223-07",
    "kind": "origin"
+  },
+  {
+   "from": "E-261223-03",
+   "to": "I-261223-07",
+   "kind": "produces"
+  },
+  {
+   "from": "E-261223-03",
+   "to": "I-261223-08",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-04",
+   "to": "E-261223-05",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-04",
+   "to": "E-261223-06",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-04",
+   "to": "H-261123-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-04",
+   "to": "H-261223-03",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-04",
+   "to": "I-261223-09",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-04",
+   "to": "I-261223-09",
+   "kind": "produces"
+  },
+  {
+   "from": "E-261223-04",
+   "to": "I-261223-10",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-05",
+   "to": "H-261223-02",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-06",
+   "to": "E-261223-07",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-06",
+   "to": "H-261123-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-06",
+   "to": "H-261223-03",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-07",
+   "to": "H-261123-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-07",
+   "to": "H-261223-03",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-08",
+   "to": "E-261223-09",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-08",
+   "to": "E-261223-10",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-08",
+   "to": "H-261123-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-09",
+   "to": "H-261123-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-10",
+   "to": "H-261123-01",
+   "kind": "tests"
   },
   {
    "from": "FD2",
@@ -8202,6 +8533,11 @@ window.GRAPH = {
   {
    "from": "H-261223-02",
    "to": "E-261223-03",
+   "kind": "origin"
+  },
+  {
+   "from": "H-261223-03",
+   "to": "I-261223-08",
    "kind": "origin"
   },
   {
@@ -9571,7 +9907,22 @@ window.GRAPH = {
   },
   {
    "from": "I-261223-01",
+   "to": "E-261223-04",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-01",
+   "to": "H-261223-03",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-01",
    "to": "I-261223-03",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-01",
+   "to": "I-261223-09",
    "kind": "origin"
   },
   {
@@ -9585,6 +9936,16 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261223-04",
+   "to": "E-261223-05",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-05",
+   "to": "I-261223-09",
+   "kind": "origin"
+  },
+  {
    "from": "I-261223-06",
    "to": "E-261223-02",
    "kind": "origin"
@@ -9592,6 +9953,91 @@ window.GRAPH = {
   {
    "from": "I-261223-06",
    "to": "H-261223-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-08",
+   "to": "E-261223-05",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-09",
+   "to": "E-261223-06",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-09",
+   "to": "I-261223-10",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-10",
+   "to": "E-261223-07",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-10",
+   "to": "E-261223-08",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-10",
+   "to": "I-261223-11",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-10",
+   "to": "I-261223-12",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-12",
+   "to": "E-261223-08",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-12",
+   "to": "I-261223-13",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-12",
+   "to": "I-261223-14",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-12",
+   "to": "I-261223-15",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-13",
+   "to": "I-261223-14",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-13",
+   "to": "I-261223-16",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-14",
+   "to": "E-261223-09",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-14",
+   "to": "I-261223-15",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-15",
+   "to": "E-261223-10",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-15",
+   "to": "I-261223-16",
    "kind": "origin"
   },
   {

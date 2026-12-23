@@ -425,7 +425,7 @@ The exports file `recovery.json` has SHA-256
 `57bf8ce5247aef6cb515f7265375a145d2b9cce554c9d522d013ff3a86e119cd`.
 Reuse the parents' saved exact acceptance and independent two-scale acceptance:
 `results/recovery-review/report.json`, SHA-256
-`96123d22ee993888d42a6fc29a4619c064987f4621e8c218e9808bccc9e5e573`,
+`54a4adf94e60d137ba7d137a39ec57a53af9d50f4de1666bbad82396189ebfb1`,
 and successful `check-saved.txt.gz`, SHA-256
 `52c5a7a6b9d52a1a52af86e858967004526678c2b08a978259fdaeee8da9d65c`.
 A hash, labelled-link or pairing mismatch is ERROR; do not regenerate an input.
@@ -574,7 +574,7 @@ first-step census. A smaller complete queue does not justify filling a night.
 
 **Controls and representation gates.** Reuse the just-passed positive/negative
 submap controls and certificates from `results/submap-feasibility-audit`:
-manifest SHA-256 `11c8599ce486b981d52810678035d843bbb5ba1502b0e5e0e8fb23f1a4f164af`,
+manifest SHA-256 `36bceaf9a3d1801cecb39741c1588d88ee084a58ea818adc548ae56cd7510853`,
 summary SHA-256 `d647563830d257468da5f7b07c5786c6bdd29dff61f11b0929107fd28e624db4`.
 Check their saved output hashes, successful statuses, relevant unchanged core
 source/input hashes, Python/dependency/tool identities and thread limits. The
@@ -638,9 +638,9 @@ formula construction. No geometry, focus search or night is authorized.
 `cfcddf639ecbc6e834985732af94405b24abc80bbed425feb03830349bf3dd3c`
 from `results/mizhaev-first-step-audit/alternatives.json`, retaining its original
 `labelled_map`, `step` and exported links. Pin that JSON's SHA-256 to
-`b5ae33fe7e016b2baa0d7d6c795797225e0cd8565a0aa4d54eae9bfe5abfef0f`
+`f2404705ce9871253cb835ec12438d0104a5b3920fb59d5841b42a62a5f37f69`
 and its manifest to
-`2aec3c82e688520992d6c94c594e384628b2339afc9ecc56232f855a7cef585c`.
+`65ed868c7c0e1136a1b465d055f29552a666aba131cb897c5c4d28c5f669c482`.
 The saved SAT model `mizhaev-alt-00-try1.model.json` has SHA-256
 `9c13c565f88d897b40c2a78f9fb96dc2bab144a0be0a54917c2938cdf5ec5fb4`;
 its result JSON has SHA-256
@@ -757,11 +757,11 @@ their already accepted complete SAT assignments:
 | Alternative Mizhaev g2 | `mizhaev-first-step-audit` | `mizhaev-alt-00-try1` | `descendants.json`, ascending chain export at genus 2 |
 
 Pin these directories' manifests respectively to SHA-256
-`11c8599ce486b981d52810678035d843bbb5ba1502b0e5e0e8fb23f1a4f164af`,
-`cfa6cabad2397840456f949f13d545349d34c1553c3eea5403da546ed136dd1d`,
-`2aec3c82e688520992d6c94c594e384628b2339afc9ecc56232f855a7cef585c`.
+`36bceaf9a3d1801cecb39741c1588d88ee084a58ea818adc548ae56cd7510853`,
+`23a16915e897753892e1710520c8e080d01eb99a93d5b292a9242332e210ebb3`,
+`65ed868c7c0e1136a1b465d055f29552a666aba131cb897c5c4d28c5f669c482`.
 Pin `descendants.json` to
-`b3421714a16e086ec0eda0fc5ad87bc0e55bc2ea018cfd20aa58f7d8b836aaf1`.
+`75d4bd6139075f86d1e5ae8c34817dfd1cbf2264bb22ccd1a599e9aabc740855`.
 Validate recorded output hashes and accepted statuses before use. Reconstruct
 each unchanged plain `submap=True`, `ALL_OPTS` formula without solving it,
 require the exact saved DIMACS clause sequence and variable numbering, and

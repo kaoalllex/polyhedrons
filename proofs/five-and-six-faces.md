@@ -1,6 +1,6 @@
 # Five and six pairwise adjacent faces do not exist
 
-**Statement** (PROVED-1, [what this means](README.md#how-sure-is-this): one written argument by an AI session, unreviewed, plus the exact computation of [`planes56.py`](../research/12-faced-polyhedron/reviews/2026-12-22-joint-annealing/planes56.py)). No closed polyhedral surface
+**Statement** (PROVED-1, [what this means](README.md#how-sure-is-this): one written argument by an AI session, read and accepted by a second AI system (Codex, gpt-6.3-astra), by no person, plus the exact computation of [`planes56.py`](../research/12-faced-polyhedron/reviews/2026-12-22-joint-annealing/planes56.py)). No closed polyhedral surface
 of the kind S1 (embedded, planar simple faces, exactly three faces at every vertex, no straight angles, every two faces share at least one
 edge) has 5 or 6 faces. So the numbers 5 and 6 are excluded in the spectrum problem.
 
