@@ -2046,6 +2046,19 @@ window.GRAPH = {
    "conclusion": ""
   },
   {
+   "id": "E-261223-08",
+   "kind": "experiment",
+   "title": "All solids with eight pairwise adjacent faces, every genus",
+   "status": "running",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "experiments/E-261223-08-all-solids-with-eight-faces/README.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": "true",
+   "conclusion": ""
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
@@ -5641,6 +5654,18 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261223-12",
+   "kind": "idea",
+   "title": "Go through all arrangements of planes instead of all positions",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-12-all-arrangements.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -8217,6 +8242,11 @@ window.GRAPH = {
    "kind": "tests"
   },
   {
+   "from": "E-261223-08",
+   "to": "H-261123-01",
+   "kind": "tests"
+  },
+  {
    "from": "FD2",
    "to": "I-261101-18",
    "kind": "origin"
@@ -9853,7 +9883,22 @@ window.GRAPH = {
   },
   {
    "from": "I-261223-10",
+   "to": "E-261223-08",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-10",
    "to": "I-261223-11",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-10",
+   "to": "I-261223-12",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-12",
+   "to": "E-261223-08",
    "kind": "origin"
   },
   {
