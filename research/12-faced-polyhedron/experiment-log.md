@@ -1223,3 +1223,5 @@ E-261223-06 pre-registered (002c94b9): nine faces in the empty place between the
 E-261223-07 pre-registered (c17a9a1d) and started: nine faces in the pillar form with the same order of the planes at two edges ([I-261223-10](ideas/I-261223-10-pillar-form.md)).
 
 2026-12-23 — E-261223-08 done (6b76c7a9, 4c9c0683 and the commit of this entry; 1.9 core-hours): exactly two solids with eight pairwise adjacent faces and one with seven, for every genus, by going through all 2,628 and 11 simple arrangements (UNSAT-SOLVER for the rest). See [CONCLUSION](experiments/E-261223-08-all-solids-with-eight-faces/CONCLUSION.md).
+
+2026-12-23 — Cleaning (owner): the home folder of the laptop stood in 1,442 tracked files (command lines and logs of earlier runs), it is now written as `~`. Nothing else in these files changed. The checksums that were recorded for them were replaced by the new ones, 1,093 places in all; [old and new checksums](verification/checksums-2026-12-23.json). Nine source files now find the repository by themselves. The files as they were written by the runs are in the git history up to 895dfbae and 594f6de7.

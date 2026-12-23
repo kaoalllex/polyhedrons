@@ -5,7 +5,7 @@ import itertools, json, sys, time
 from fractions import Fraction as Fr
 from pathlib import Path
 
-REPO = Path('/Users/a.konyaev/src/my/polyhedrons/research/12-faced-polyhedron')
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / 'code'))
 sys.path.insert(0, str(REPO / 'experiments/E-261103-05-s5-symmetric-solid-first'))
 import pilot as base                                   # noqa: E402

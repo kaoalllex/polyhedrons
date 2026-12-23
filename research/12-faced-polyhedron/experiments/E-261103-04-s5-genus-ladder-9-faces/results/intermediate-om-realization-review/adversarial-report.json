@@ -141,12 +141,12 @@
   "ladder_exact_imported": false,
   "provenance": {
     "original_execution": "python3 - with the exact stdin source now saved as adversarial-check.py",
-    "working_directory": "/Users/a.konyaev/src/my/polyhedrons/research/12-faced-polyhedron",
-    "activated_environment": "/Users/a.konyaev/.venvs/polyhedra",
+    "working_directory": "~/src/my/polyhedrons/research/12-faced-polyhedron",
+    "activated_environment": "~/.venvs/polyhedra",
     "exit_status": 0,
     "replayed": false,
     "persistence": "Retained original tool output serialized without rerunning verification.",
-    "reproduction_command": "source /Users/a.konyaev/.venvs/polyhedra/bin/activate && python3 experiments/E-261103-04-s5-genus-ladder-9-faces/results/intermediate-om-realization-review/adversarial-check.py",
+    "reproduction_command": "source ~/.venvs/polyhedra/bin/activate && python3 experiments/E-261103-04-s5-genus-ladder-9-faces/results/intermediate-om-realization-review/adversarial-check.py",
     "script_sha256": "f68714b84377ab979d9d6ce8dbbf16e22d3be4674fc1d26e0dedba197a26f11c"
   }
 }

@@ -1,7 +1,7 @@
 // Solid-first SAT (CaDiCaL, incremental, lazy connectivity cuts) for one arrangement of N planes: every plane carries exactly
 // one disk, all pairs of planes share an edge.  Cells = sign masks.
 #pragma once
-#include "/Users/a.konyaev/.cache/sat-build/cadical/src/cadical.hpp"
+#include "cadical.hpp"      // -I ~/.cache/sat-build/cadical/src
 #include <cstdio>
 #include <cstdlib>
 #include <cmath>

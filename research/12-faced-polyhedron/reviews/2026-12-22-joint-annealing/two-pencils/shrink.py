@@ -1,7 +1,7 @@
 """Does the 11-face solid survive when its planes are pushed towards two pencils?  Pair k = (r cos f, r sin f, 1, -z) and its half-turn image: direction f, height z, slope r.
 Two clusters of pairs are shrunk in f and z by the factor t (two factors: t1 for cluster 1, t2 for cluster 2).  The type stays fixed; exact embedding check."""
-import json, sys, itertools, math
-R='/Users/a.konyaev/src/my/polyhedrons/research/12-faced-polyhedron/'
+import json, os, sys, itertools, math
+R=os.path.abspath(__file__).split('reviews')[0]
 sys.path.insert(0, R+'code')
 from ladder_exact import verify
 W=json.load(open(R+'witnesses/s1_11_genus8.json')); L={int(k):v for k,v in W['links'].items()}; P=W['planes']

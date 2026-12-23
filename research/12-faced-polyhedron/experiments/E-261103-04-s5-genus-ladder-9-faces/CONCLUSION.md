@@ -537,7 +537,7 @@ running, with no active process or owner launch pending.
 Pre-registration `5a2efef`. The actual `STAGE=alternatives .../run.sh 0`
 completed normally on one worker. Evidence is retained in
 `results/mizhaev-first-step-audit/`; manifest SHA-256 is
-`2aec3c82e688520992d6c94c594e384628b2339afc9ecc56232f855a7cef585c`.
+`65ed868c7c0e1136a1b465d055f29552a666aba131cb897c5c4d28c5f669c482`.
 The generating implementation is uncommitted and source-hash-bound. Unchanged
 submap controls, solver/checker/environment identities and saved acceptance were
 validated and reused; no first-audit control or prior recovery was rerun.
@@ -599,9 +599,9 @@ Pre-registration `d90b404`. The actual `STAGE=descendants .../run.sh 0`
 completed once on one worker, with unchanged controls and environment acceptance
 validated and reused. No earlier audit, recovery or proof check was rerun.
 Evidence is `results/mizhaev-descendant-audit/`: manifest SHA-256
-`cfa6cabad2397840456f949f13d545349d34c1553c3eea5403da546ed136dd1d`,
+`23a16915e897753892e1710520c8e080d01eb99a93d5b292a9242332e210ebb3`,
 `descendants.json` SHA-256
-`b3421714a16e086ec0eda0fc5ad87bc0e55bc2ea018cfd20aa58f7d8b836aaf1`.
+`75d4bd6139075f86d1e5ae8c34817dfd1cbf2264bb22ccd1a599e9aabc740855`.
 The implementation is uncommitted and source-hash-bound in the manifest.
 
 The frozen alternative SAT genus-two parent yielded 255 connected candidates
@@ -680,7 +680,7 @@ STAGE=om-realization bash research/12-faced-polyhedron/experiments/E-261103-04-s
 ```
 
 The source-hash-bound attempt is `results/intermediate-om-realization/`, manifest
-SHA-256 `7221dc8014a55444444bfc7ceb1f8149080af33cc83985e3591912289286ea72`.
+SHA-256 `b2d6dbbaf44562e672110c1f1af6a3063e5c9cb64b1988456caf60ab2eefda08`.
 All recorded output hashes were validated. The sandbox printed
 `nice: setpriority: Operation not permitted`; execution continued at inherited
 priority. Thread limits and time caps remained in effect. No sleep telemetry
@@ -734,7 +734,7 @@ simple faces, cubic connected orientable topology and no extra intersections.
 `adversarial-check.py` preserves the executed code (SHA-256
 `f68714b84377ab979d9d6ce8dbbf16e22d3be4674fc1d26e0dedba197a26f11c`);
 `adversarial-report.json` preserves acceptance, exact margins and provenance
-(SHA-256 `ab1a497155388da98bde9c17b951caa4919175d412e4290c2e679e949a55c7f7`).
+(SHA-256 `5acfbd38b50121f268198d67ae50cf5c03817a5c5c46145bba33b9e24de9167c`).
 No checker was replayed merely to persist its output. This agent is not a human
 mathematical reviewer.
 
