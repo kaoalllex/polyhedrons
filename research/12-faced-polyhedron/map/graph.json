@@ -5728,6 +5728,18 @@
    "preregistered": ""
   },
   {
+   "id": "I-261223-16",
+   "kind": "idea",
+   "title": "Core tetrahedron - every known solid with 8 or more faces is built around one tetrahedron of its own planes",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-16-core-tetrahedron.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -10004,6 +10016,11 @@
    "kind": "origin"
   },
   {
+   "from": "I-261223-13",
+   "to": "I-261223-16",
+   "kind": "origin"
+  },
+  {
    "from": "I-261223-14",
    "to": "E-261223-09",
    "kind": "origin"
@@ -10016,6 +10033,11 @@
   {
    "from": "I-261223-15",
    "to": "E-261223-10",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-15",
+   "to": "I-261223-16",
    "kind": "origin"
   },
   {

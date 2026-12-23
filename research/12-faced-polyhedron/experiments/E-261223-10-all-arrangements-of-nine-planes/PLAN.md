@@ -17,4 +17,4 @@ Pre-registration. Seen before it (exploratory): seven planes: 1 of 11 arrangemen
 
 ## Amendments
 
-* 2026-12-23, 17:40, after stage 1 and before the night. Stage 1 ran on 6 processes from 17:27: all 16,621 `seed` arrangements and the first pieces of `all`, no solution, all controls right, 21.5 ms for one arrangement. After the [review](reviewer/search-review.md) the driver stops on a short read or a wrong control, and `run_all.py check` was added; the search itself is unchanged, so the finished pieces stay valid.
+* 2026-12-23, 17:40, after stage 1 and before the night. Stage 1 ran on 6 processes from 17:27: all 16,621 `seed` arrangements and the first pieces of `all`, no solution, all controls right, 21.5 ms for one arrangement. After the [review](reviewer/search-review.md) the driver stops on a short read or a wrong control, and `run_all.py check` was added; the search itself is unchanged, so the finished pieces stay valid. One more positive control before the night: on the planes of the stored near-miss with nine faces (`near-misses/9-faces-C1-35-of-36.txt`) the search with one open pair finds it, 35 pairs, 26 vertices, genus 3, and one more solution.
