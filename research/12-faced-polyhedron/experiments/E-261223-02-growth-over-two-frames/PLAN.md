@@ -45,3 +45,8 @@ Pre-registration, written before any run with 9, 13 or 15 faces; the pilot used 
    * First a time test on 16 patterns, cap 600 s. If the projected total is at most 6 core-hours, all patterns run in this session in batches of at most 50 min on 8 cores; otherwise a night for the owner is prepared.
    * Prediction P5: no solution with nine faces (0.85). A complete negative is UNSAT-SOLVER and holds for this class only; a solution goes the way of the plan.
    * Growth controls ended without a decision: 10 to 12 faces (no symmetry, cells kept) and 8 to 12 (half-turn, cells free) are open after 900 s, so an open case at 13 faces says nothing.
+2. **Growth inside bundles (2026-12-23, 06:41; before any such run with 9 or 13 faces).** Stage 1: the four most natural cases with 13 faces are open after 900 s each, so with only the frames kept 13 faces are too large for this program. New stage 5, `bundle.py`:
+   every plane of a known solid stays, so all old signs are fixed; two new planes join bundles B1 and B2 of old planes. Where all planes of B lie on one side of a point of three other planes, the new plane does too; cells outside the bundle keep their state. "One plane becomes three"
+   (I-261223-04) is the case B1 = B2 = one plane; new are two planes that become two each, and larger bundles.
+   * 11 to 13 faces with the half-turn (B2 = image of B1), solids A, B, C: all B1 with at most four planes; then all sign solutions of stage 0 as starting points. 7 to 9 faces without symmetry: both types of Szilassi's solid, all pairs of bundles with at most three planes. Cap 60 s per case.
+   * Control: 8 to 10 faces with B1 = B2 = one plane of `r8_1`: found for 4 of 8 planes within seconds. Prediction P6: no solution with 9 (0.9) or 13 faces (0.7).
