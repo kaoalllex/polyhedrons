@@ -10,6 +10,17 @@
     "note": "102 of the 120 pairs of faces share one edge; the others share two, three or five. The solid has three half-turn symmetries, and its sixteen planes have integer coefficients of at most 196 (the smallest version found has at most 35). Solids with this property and more than 12 faces were not found in the searched literature (2026-12-22). The planes were moved, with the map unchanged, to open its slits; some of them stay very thin. It is not a solution of the strict 12-face problem."
   },
   {
+    "id": "lab_s1_14_genus15",
+    "label": "14 faces, 15 holes",
+    "title": "14 faces, every two share an edge",
+    "source": "witnesses/s1_14_genus15_polished.json",
+    "target": "S1",
+    "genus": 15,
+    "proof": "proofs/even-number-of-faces.md",
+    "summary": "Found in this project in December 2026. We know of no earlier solid of this kind with 14 faces. Three independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.",
+    "note": "76 of the 91 pairs of faces share one edge; the others share two to six. It is a member of a series with one solid of this kind for every even number of faces from 8 on; the proof was written by an AI system and no mathematician has read it yet. Its fourteen planes have integer coefficients of at most 100. Solids with this property and more than 12 faces were not found in the searched literature (2026-12-22). It is not a solution of the strict 12-face problem."
+  },
+  {
     "id": "lab_s1_12_genus10",
     "label": "12 faces, 10 holes",
     "title": "12 faces, every two share an edge",

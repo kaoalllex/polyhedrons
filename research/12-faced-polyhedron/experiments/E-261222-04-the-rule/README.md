@@ -94,6 +94,6 @@ cells for up to 64 planes. `odd/`: small programs for odd n, built with `clang++
 
 ## Next
 
-1. Viewer: the polished solids with 10 and 12 faces are in it since 2026-12-23. Next to polish: 14 faces (ROADMAP item 4c).
-2. The 24-face solid stays too thin to show: polishing with three half-turns stops at 2.3e-6 of the diameter (from [a thicker start](results/candidate-24-thicker.json), 45 s), the one of the rule did not start at all.
+1. Viewer: the polished solids with 10, 12 and 14 faces are in it since 2026-12-23. [What was learned about the sizes](../../reviews/2026-12-22-joint-annealing/README.md#shape-of-a-known-solid).
+2. The 24-face solid stays too thin to show: polishing with three half-turns stops at 2.3e-6 of the diameter (from [a thicker start](results/candidate-24-thicker.json); three runs of 40 to 50 s, two seeds and two temperatures, the same value), the one of the rule did not start at all. Not tried: the sizes (10, 2, 10, 2) and (8, 4, 8, 4).
 3. Odd n: [I-261223-01](../../ideas/I-261223-01-odd-bundles-near-a-tetrahedron.md), [I-261223-02](../../ideas/I-261223-02-divide-a-large-face.md).

@@ -41,9 +41,22 @@ The control for the second command is 12 -> 11 faces: the same options with `C2 
 |---|---|
 | `shape.cpp`, `shape_io.py`, `expand.py`, `mkpol.py` | make the smallest feature of a given map as large as possible, then find small integers; the polished witnesses come from here |
 | `active.py` | the tightest places of a solid |
+| `from_rule.py` | a solid of the rule for any four even sizes as a start for `shape.cpp` |
+| `on_planes.py`, `on_planes.cpp` | all solids on the planes of a given solid, with the search of E-261223-10 (10 planes: 0.2 s) |
 | `flat.cpp`, `axes.py`, `mergecheck.py` | can two swapped faces be made flat, and is the merged solid valid |
 
     python shape_io.py to SOLID.json in.txt D2 && ./shape in.txt out.txt 25 5 .2 .002 1 && python shape_io.py back SOLID.json out.txt result.json
+
+The solid with 14 faces of the viewer, about three minutes on one core (each `back` is followed by `to` for the next step):
+
+    python from_rule.py 6,2,4,2 14 5 a.json a.txt C1 && ./shape a.txt b.txt 50 2 .25 .002 1        # narrowest gap 4.1e-4
+    ./shape b2.txt c.txt 20 3 .1 .003 1 .8                                                          # balance, gap 3.3e-4
+    TI=45 SHARE=.85 ./shape c2.txt d.txt 2 5 .01 .003 1 .9 100 > d.log                               # integers up to 100, gap 2.0e-4
+
+**The order of the sizes decides how thin a solid is.** 14 faces, best gap after at most two minutes: 4.1e-4 for (6, 2, 4, 2), 1.1e-4 for (4, 4, 4, 2), 9.7e-5 for (6, 2, 2, 4), 5.1e-5 for (6, 4, 2, 2); (8, 2, 2, 2) did not start in double precision.
+So the two large bundles belong at X and X^2, as in the solid with 12 faces (4, 2, 4, 2). The solid with 16 faces of the viewer is of the type (4, 4, 4, 4); (6, 2, 6, 2) and, for 24 faces, (10, 2, 10, 2) or (8, 4, 8, 4) have not been polished yet.
+On the ten planes of `s1_10_genus6.json` there are 16 solids, that one is number 1. After 6 s each the best gaps lie between 1.6e-3 and 2.2e-3. Number 3 is the most compact one: balance 1.5e-3 at a gap of 1.3e-3, the model of the site has 0.8e-3 at 1.4e-3
+([start](families/10-faces-rounder-start.json), rounding to integers not done).
 
 ## Exact checks (activated research environment)
 

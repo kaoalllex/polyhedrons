@@ -20,10 +20,10 @@ The question: a polyhedron with flat faces that does not pass through itself, th
 | 10 | **yes** | 6 | **this project**: [model](https://kaoalllex.github.io/polyhedrons/#lab_s1_10_genus6) |
 | 11 | **yes** | 8 | **this project**: [model](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8) |
 | 12 | yes | 11, now **10** | [fransys-code](https://github.com/fransys-code/math-computations) (2026) with 11 holes; **this project** with 10: [model](https://kaoalllex.github.io/polyhedrons/#lab_s1_12_genus10) |
-| 14, 16, 18, … | **yes, every even number** | (n − 2)(n − 4)/8 | **this project**: [proof](proofs/even-number-of-faces.md), [model with 16 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_16_genus21), [planes of one with 24 faces](research/12-faced-polyhedron/witnesses/s1_24_genus55.json) |
+| 14, 16, 18, … | **yes, every even number** | (n − 2)(n − 4)/8 | **this project**: [proof](proofs/even-number-of-faces.md), models with [14](https://kaoalllex.github.io/polyhedrons/#lab_s1_14_genus15) and [16 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_16_genus21), [planes of one with 24 faces](research/12-faced-polyhedron/witnesses/s1_24_genus55.json) |
 | 13, 15, 17, … | **open** | | this project: our closest attempt with 13 faces has [75 of the 78 pairs](research/12-faced-polyhedron/experiments/E-261223-03-thirteen-faces-threefold/results/near-misses-13.txt) |
 
-The proofs were written by an AI system and no mathematician has reviewed them yet. The solids with 10, 11, 12 and 16 faces do not depend on them, and the formula for even numbers is also checked directly up to 24 faces.
+The proofs were written by an AI system and no mathematician has reviewed them yet. The solids with 10, 11, 12, 14 and 16 faces do not depend on them, and the formula for even numbers is also checked directly up to 24 faces.
 
 ### Theorems
 
@@ -55,13 +55,13 @@ This project began with a harder question: 12 faces, and every two share **exact
 ### How sure is this?
 
 - **The solids** are exact: whole-number planes, checked without rounding by three programs that share no code. Planes, face lists and checks are in the [witness list](research/12-faced-polyhedron/witnesses/README.md).
-- **The proofs** were written by an AI system. A second AI system has read the two long ones. No mathematician has reviewed them yet; corrections are welcome as [issues](https://github.com/kaoalllex/polyhedrons/issues).
+- **The proofs** were written by an AI system. A second AI system has read them. No mathematician has reviewed them yet; corrections are welcome as [issues](https://github.com/kaoalllex/polyhedrons/issues).
 - **New** means that our searches of the literature (December 2026) found nothing earlier. That is no proof of novelty.
 
 ## Models in the viewer
 
-- **Our own results**, every two faces share an edge: [10 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_10_genus6), [11 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8), [12 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_12_genus10) and
-  [16 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_16_genus21)
+- **Our own results**, every two faces share an edge: [10 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_10_genus6), [11 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8), [12 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_12_genus10),
+  [14 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_14_genus15) and [16 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_16_genus21)
 - Tetrahedron
 - Császár polyhedron (1949): the dual case, where every vertex is joined to every other vertex
 - Szilassi polyhedron (1977): 7 faces, genus 1

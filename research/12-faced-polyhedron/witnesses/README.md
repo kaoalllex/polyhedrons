@@ -8,6 +8,7 @@ The [solid with 24 faces](#s1-with-24-faces-genus-55-provenance-and-scope) is de
 |---|---|---|---|---|
 | `lab_s1_16_genus21` | 16 faces, genus 21, all 120 pairs adjacent (102 pairs share one edge, 4 two, 6 three, 8 five) | S1 | `s1_16_genus21_polished.json` (shown), `s1_16_genus21.json` | every two faces share an edge; the largest such face count in the searched literature is 12 (2026-12-22); since the same day we also have 24 faces, see below |
 | `lab_s1_11_genus8` | 11 faces, genus 8, all 55 pairs adjacent (38 pairs share one edge, 14 two, 3 three) | S1 | `s1_11_genus8_polished.json` (shown), `s1_11_genus8.json` | every two faces share an edge; the searched literature (2026-12-22) has such solids with 4, 7, 8 and 12 faces only |
+| `lab_s1_14_genus15` | 14 faces, genus 15, all 91 pairs adjacent (76 pairs share one edge, 6 two, 3 three, 3 four, 1 five, 2 six) | S1 | `s1_14_genus15_polished.json` (shown), `s1_14_genus15.json` | we know of no earlier solid with 14 pairwise adjacent faces; a member of the series for every even number of faces |
 | `lab_s1_12_genus10` | 12 faces, genus 10, all 66 pairs adjacent (53 pairs share one edge, 6 two, 5 three, 2 five) | S1 | `s1_12_genus10_polished.json` (shown), `s1_12_genus10.json` | the lowest genus known to us for 12 pairwise adjacent faces (P1 and P2 have 11); a member of the series for every even number of faces |
 | `lab_s1_10_genus6` | 10 faces, genus 6, all 45 pairs adjacent (34 pairs share one edge, 8 two, 2 three, 1 four) | S1 | `s1_10_genus6_polished.json` (shown), `s1_10_genus6.json` | we know of no earlier solid with 10 pairwise adjacent faces (search of 2026-12-23); a member of the same series |
 | `lab_type0_genus3` | 12 faces, genus 3, 48 of 66 pairs adjacent, all adjacencies single | S3 | `experiments/E-261030-03-genus-ladder-type0-genus3/results/type0_genus3_extendable_polished.json` | the best exact object: its map can be completed combinatorially to target type 0 by 3 handles (`verification/certificates/type0_handle_completion/`); the subject of ROADMAP E-261101-03 |
@@ -83,6 +84,18 @@ Written down on 2026-12-23 in E-261222-04 without any search: `rule.py` with the
   by a separate AI agent accepted the two solids with the planes of the rule. No human has reviewed them.
 * Twelve faces were known at genus 11 only (P1, P2 above); this one has genus 10. It is no S0 solution: that needs genus 6 and exactly one edge per pair.
 * Scope: S1 objects, not S0, S5 or S6. We know of no earlier solid of this kind with 10 faces; this rests on searches that found nothing, not on a proof.
+
+## S1 with 14 faces from the rule: provenance and scope
+
+Written down on 2026-12-23 without any search: `rule.py` with the sizes (6, 2, 4, 2), the same series as the solids with 10 and 12 faces.
+
+* Counts: V=84, E=126, F=14, chi=-28, genus 15. Face sizes: 15 (two faces), 16 (two), 17 (two), 18, 19 (three), 20 (three), 21.
+* `s1_14_genus15.json` has the planes of the rule (eps = delta = 1/100). `s1_14_genus15_polished.json` is the same map with the planes moved to open the gaps
+  ([commands](../reviews/2026-12-22-joint-annealing/README.md#shape-of-a-known-solid)): integers up to 100, shortest edge 5.4e-4 and narrowest gap 2.0e-4 of the diameter, ten times the gap of the 16-face solid. The site shows it.
+* Exact checks as for the 11-face solid, both files in `verify_all.py`, so the label is EXACT. The checker of fransys-code accepts both and rejects broken copies; a [checker written from the definition](../experiments/E-261222-04-the-rule/reviewer/check.py)
+  by a separate AI agent accepts both. No human has reviewed them.
+* Degeneracies: no four planes through a point, no three planes with parallel intersection lines, no parallel planes.
+* Scope: an S1 object, not S0, S5 or S6. Novelty rests on searches that found nothing, not on a proof.
 
 ## S6 (10,2): provenance and scope
 
