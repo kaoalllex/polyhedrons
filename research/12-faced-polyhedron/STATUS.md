@@ -755,6 +755,7 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 * EXACT: all 81 sizes from 2, 4, 6 with 8 to 24 faces (`rule.py battery 24`), 625 sizes in the program of the second system. `verify_all.py` runs the sizes with 8 to 14 faces and two larger ones.
 * Registered with polished copies: 10 faces, genus 6, and 12 faces, genus 10 ([witnesses](witnesses/README.md#s1-with-10-and-12-faces-from-the-rule-provenance-and-scope)). Not in the viewer yet. Genus 10 at twelve faces is the old target "at most ten"; before, 11 was the lowest known.
 * Literature: four web searches (2026-12-23) found no infinite family and no other solid with 10 or more than 12 faces. This is no proof of novelty.
+  The author of P1 and P2 reports ([site](https://totocaedres.fransys.io/en/totocaedres), read 2026-12-23, CLAIMED) searches from 5 to 16 faces with hits at 7, 8 and 12 only; the two solids with 10 faces (4 and 5 holes) there are listed under "most holes", not as face-neighbourly.
 * Odd n stays open from 9 and 13 on. [Exploratory tests](experiments/E-261222-04-the-rule/README.md#odd-numbers-of-faces-exploratory) had no hit; two short arguments there say why the rule stays even (PROVED-1).
 
 ## 3bz. E-261222-02 night 1: no solid with 15 faces, one family with 16 (2026-12-23)

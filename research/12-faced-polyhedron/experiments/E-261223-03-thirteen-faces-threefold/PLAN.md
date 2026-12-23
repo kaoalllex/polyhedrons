@@ -38,4 +38,8 @@ Pre-registration, written before any run of this experiment.
 
 ## Amendments
 
-none
+1. 2026-12-23, 08:06, while the pilot runs and before its first record (due 08:21): **a stricter rule for the night.** [energies.py](energies.py) tabulates the best energies of all recorded runs. The number of near-misses up to 1.6 predicts little: the half-turn and the
+   rotation by 120 degrees at nine faces, both excluded by now (FD14), have 17,427 and 6,770 of them. States at energy 1.0 (one orbit of missing pairs or of bad vertices, all else right) say more. Every class with a symmetry that gave solids shows them (except the three half-turns at 8 faces,
+   where every run ends in a solid), with one solid per 1,000 (11 faces, merged) to 8,000 (16 faces) such states. Those two excluded classes never show them, nor does C3 at 10, 12 and 13 faces so far. They are no proof of a solid: D3 at nine faces (excluded) has 1,430, C2 at ten faces 30,186.
+   * New rule: a night is proposed only for a class with 13 faces that shows energy 1.0 in the pilot. With none, the night would give fewer than 0.04 solids at the best known rate (95 % bound), so none is proposed.
+   * Prediction P5: energy 1.0 appears in the lane C3 (0.25), in the lane C2 (0.3).
