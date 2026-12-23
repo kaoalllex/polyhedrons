@@ -11,11 +11,11 @@ Use the handover below and follow `PROTOCOL.md` §8 to choose and carry out the 
 
 ## Hand-over (2026-12-23 morning, every even n, nine faces without symmetry, a new tool for 13)
 
-* Open `lab/2026-12-22` (local commits, not pushed since the evening of 2026-12-22). Nothing is running. Order of work: [week plan](ROADMAP.md#week-plan-for-new-face-counts-2026-12-22); items 1, 2, 4 and 5 are done.
+* Open `lab/2026-12-22` (local commits, not pushed since the evening of 2026-12-22). Nothing is running. Order of work: [week plan](ROADMAP.md#week-plan-for-new-face-counts-2026-12-22); items 1, 2, 4 and 5 are done, item 3 (E-261222-03) is cancelled (owner, 2026-12-23).
 * **Done on 2026-12-23**: a solid for every even n >= 8 (FD13, [STATUS 3by](STATUS.md)); night 1 without 15 faces (3bz); nine faces have no symmetry (FD14, 3ca); growth over two frames, nothing at 9, 13, 15 (3cb); pilot at 13 faces with a rotation by 120 degrees (3cc).
 * **Next session: [E-261223-03](experiments/E-261223-03-thirteen-faces-threefold/README.md), stage 3.** A runner that alternates annealing and formulas around its near-misses ([I-261223-07](ideas/I-261223-07-formulas-around-near-misses.md), `near.sh`, `near_sat.py`, `real_sym.py`): amendment, control with 11 faces from random starts, 10 min pilot,
   `night2.json`, then the owner's night (`launch.sh 1223-03 start 8`). Without the runner `start` does only the 1.4 core-hours left of the pilot.
-* **Owner decides**: drop item 3 (E-261222-03, its question is answered); the viewer page with 10 and 12 faces (4b, polished, waits for a yes); push and PR; the letter to fransys-code (item 6, its draft predates the even series).
+* **Owner decides**: the viewer page with 10 and 12 faces (4b, polished, waits for a yes); push and PR; the letter to fransys-code (item 6, its draft predates the even series).
 * **Not checked**: no human has read [PROOF.md](experiments/E-261222-04-the-rule/PROOF.md) or [SOUNDNESS.md](experiments/E-261223-01-nine-faces-one-formula/SOUNDNESS.md). The full `verify_all.py` was not run on 2026-12-23 (quick: ALL PASS before 7d5c53e4); it runs in the PR.
-* For the lead: STRATEGY §1, `CLAUDE.md` and `AGENTS.md` list old known n (now 4, 7, 11 and every even n >= 8; open 9 and odd n >= 13). The owner asked on 2026-12-23 about going back to 12 faces, genus 6: the even series gives genus 10 there and says nothing about S0;
+* For the lead: STRATEGY §1, `CLAUDE.md` and `AGENTS.md` list old known n and the cancelled night (now 4, 7, 11 and every even n >= 8; open 9 and odd n >= 13). The owner asked on 2026-12-23 about going back to 12 faces, genus 6: the even series gives genus 10 there and says nothing about S0;
   options are the encoding comparison E-261101-09 with arXiv:2612.22739 or 12 faces with genus 7 to 9 (lowest known 10). `lrat-check` of drat-trim accepts an empty clause without a conflict: report it upstream?

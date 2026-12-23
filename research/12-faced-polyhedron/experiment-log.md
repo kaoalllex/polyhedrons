@@ -1206,3 +1206,5 @@ Nine faces with two frames as a whole: at least 1,100 core-hours, not proposed. 
 
 2026-12-23 — E-261223-03 pilot (17189540, 774d6feb, 8acaeb37, 93a910c7 and the commit of this entry; 3.9 core-hours of annealing and about 99 core-minutes of formulas): no solid with 13 faces and a rotation by 120 degrees; two exact near-misses with 75 of 78 pairs adjacent. Formulas around near-misses give solids at 11 faces (72 from one near-miss, known face maps).
 Next: a runner that alternates both, before any night. See the [README](experiments/E-261223-03-thirteen-faces-threefold/README.md), STATUS 3cc, idea I-261223-07.
+
+2026-12-23 — E-261222-03 (9, 10 and 11 faces, one night) cancelled by the owner before any run: 10 faces are known (FD13), nine faces with a half-turn are impossible (FD14).
