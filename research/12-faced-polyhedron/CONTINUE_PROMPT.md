@@ -11,7 +11,7 @@ Use the handover below and follow `PROTOCOL.md` §8 to choose and carry out the 
 
 ## Hand-over (2026-12-23 morning, every even n, nine faces without symmetry, a new tool for 13)
 
-* Open `lab/2026-12-22` ([PR #22](https://github.com/kaoalllex/polyhedrons/pull/22) merged into `main` on 2026-12-23; the branch goes on). Nothing is running. Order of work: [week plan](ROADMAP.md#week-plan-for-new-face-counts-2026-12-22); items 1, 2, 4 and 5 are done, item 3 (E-261222-03) is cancelled (owner, 2026-12-23).
+* Open `lab/2026-12-23` (new, local, from `main` after [PR #22](https://github.com/kaoalllex/polyhedrons/pull/22) was merged; `lab/2026-12-22` is finished). Nothing is running. Order of work: [week plan](ROADMAP.md#week-plan-for-new-face-counts-2026-12-22); items 1, 2, 4 and 5 are done, item 3 (E-261222-03) is cancelled (owner, 2026-12-23).
 * **Done on 2026-12-23**: a solid for every even n >= 8 (FD13, [STATUS 3by](STATUS.md)); night 1 without 15 faces (3bz); nine faces have no symmetry (FD14, 3ca); growth over two frames, nothing at 9, 13, 15 (3cb); pilot at 13 faces with a rotation by 120 degrees (3cc).
 * **Next session: [E-261223-03](experiments/E-261223-03-thirteen-faces-threefold/README.md), stage 3.** A runner that alternates annealing and formulas around its near-misses ([I-261223-07](ideas/I-261223-07-formulas-around-near-misses.md), `near.sh`, `near_sat.py`, `real_sym.py`): amendment, control with 11 faces from random starts, 10 min pilot,
   `night2.json`, then the owner's night (`launch.sh 1223-03 start 8`). Without the runner `start` does only the 1.4 core-hours left of the pilot.
