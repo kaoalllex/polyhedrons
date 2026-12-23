@@ -2,13 +2,14 @@
 
 This is a curated list of exact objects worth showing or citing: the ones this project built, then four by another
 author. It is one entry per object in `witnesses.json`; the data stays in its source file, so nothing is copied twice.
-The [solid with 24 faces](#s1-with-24-faces-genus-55-provenance-and-scope) and the [solids with 10 and 12 faces](#s1-with-10-and-12-faces-from-the-rule-provenance-and-scope)
-are described below and not in `witnesses.json` yet: the first is too thin to show, the other two wait for the owner's yes.
+The [solid with 24 faces](#s1-with-24-faces-genus-55-provenance-and-scope) is described below and not in `witnesses.json` yet: it is too thin to show.
 
 | id | Object | Target | Source | Why it matters |
 |---|---|---|---|---|
 | `lab_s1_16_genus21` | 16 faces, genus 21, all 120 pairs adjacent (102 pairs share one edge, 4 two, 6 three, 8 five) | S1 | `s1_16_genus21_polished.json` (shown), `s1_16_genus21.json` | every two faces share an edge; the largest such face count in the searched literature is 12 (2026-12-22); since the same day we also have 24 faces, see below |
 | `lab_s1_11_genus8` | 11 faces, genus 8, all 55 pairs adjacent (38 pairs share one edge, 14 two, 3 three) | S1 | `s1_11_genus8_polished.json` (shown), `s1_11_genus8.json` | every two faces share an edge; the searched literature (2026-12-22) has such solids with 4, 7, 8 and 12 faces only |
+| `lab_s1_12_genus10` | 12 faces, genus 10, all 66 pairs adjacent (53 pairs share one edge, 6 two, 5 three, 2 five) | S1 | `s1_12_genus10_polished.json` (shown), `s1_12_genus10.json` | the lowest genus known to us for 12 pairwise adjacent faces (P1 and P2 have 11); a member of the series for every even number of faces |
+| `lab_s1_10_genus6` | 10 faces, genus 6, all 45 pairs adjacent (34 pairs share one edge, 8 two, 2 three, 1 four) | S1 | `s1_10_genus6_polished.json` (shown), `s1_10_genus6.json` | we know of no earlier solid with 10 pairwise adjacent faces (search of 2026-12-23); a member of the same series |
 | `lab_type0_genus3` | 12 faces, genus 3, 48 of 66 pairs adjacent, all adjacencies single | S3 | `experiments/E-261030-03-genus-ladder-type0-genus3/results/type0_genus3_extendable_polished.json` | the best exact object: its map can be completed combinatorially to target type 0 by 3 handles (`verification/certificates/type0_handle_completion/`); the subject of ROADMAP E-261101-03 |
 | `lab_solid_genus3` | 12 faces, genus 3, 48 of 66 pairs, another map | S3 | `experiments/E-261030-02-solid-first-exact-inner-n12/results/genus3_12faces_48pairs_polished.json` | found from random planes without a given map (solid-first); a dead-end map |
 | `lab_s6_10_genus2` | 10 faces, genus 2, 36 of 45 pairs, single adjacencies | S6 (10,2) | `s6_10_2_polished.json` (polished copy of `s6_10_2.json`) | face-minimal in SPEC's cubic single-adjacency class; a positive control on 10 planes; literature novelty not established |
@@ -69,7 +70,7 @@ half-turns), cells by annealing, integers of size at most 6,570,816 with the sam
 
 ## S1 with 10 and 12 faces from the rule: provenance and scope
 
-Written down on 2026-12-23 in E-261222-04 without any search: `rule.py` with the sizes (4, 2, 2, 2) and (4, 2, 4, 2). The [proof](../experiments/E-261222-04-the-rule/PROOF.md)
+Written down on 2026-12-23 in E-261222-04 without any search: `rule.py` with the sizes (4, 2, 2, 2) and (4, 2, 4, 2). The [proof](../../../proofs/even-number-of-faces.md)
 (PROVED-1) gives such a solid for every even number of faces from 8 on; these two are the examples we can also show.
 
 | File | V, E, F | Genus | Face sizes | Edges per pair | Integers up to | Shortest edge, narrowest gap |
