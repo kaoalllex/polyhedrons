@@ -1984,14 +1984,14 @@ window.GRAPH = {
    "id": "E-261223-03",
    "kind": "experiment",
    "title": "13 pairwise adjacent faces with a rotation by 120 degrees, joint annealing",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-23",
-   "concluded": "",
+   "concluded": "2026-12-23",
    "path": "experiments/E-261223-03-thirteen-faces-threefold/README.md",
    "direction": [],
-   "verdict": "",
+   "verdict": "LOW-YIELD@7 core-h, no solid with 13 faces; the control of the combined search missed its threshold, no night",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: LOW-YIELD@7 core-h for 13 faces with this symmetry; the combined search is no reason for a night."
   },
   {
    "id": "E-261223-04",
@@ -2001,6 +2001,19 @@ window.GRAPH = {
    "date": "2026-12-23",
    "concluded": "",
    "path": "experiments/E-261223-04-odd-bundles/README.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": "true",
+   "conclusion": ""
+  },
+  {
+   "id": "E-261223-05",
+   "kind": "experiment",
+   "title": "Growth from 11 to 13 faces, starting at solids with thin plates",
+   "status": "planned",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "experiments/E-261223-05-growth-from-plates/README.md",
    "direction": [],
    "verdict": "",
    "preregistered": "true",
@@ -5545,10 +5558,22 @@ window.GRAPH = {
    "id": "I-261223-07",
    "kind": "idea",
    "title": "Formulas around near-misses - annealing finds the region, a solver finds the solid",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-23",
    "concluded": "",
    "path": "ideas/I-261223-07-formulas-around-near-misses.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261223-08",
+   "kind": "idea",
+   "title": "Solids with 11 faces that have thin plates - a seed for larger odd numbers",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-08-eleven-faces-with-plates.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -7970,6 +7995,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "E-261222-04",
+   "to": "I-261223-08",
+   "kind": "origin"
+  },
+  {
    "from": "E-261223-01",
    "to": "E-261223-02",
    "kind": "origin"
@@ -8050,6 +8080,21 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "E-261223-03",
+   "to": "I-261223-07",
+   "kind": "produces"
+  },
+  {
+   "from": "E-261223-03",
+   "to": "I-261223-08",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-04",
+   "to": "E-261223-05",
+   "kind": "origin"
+  },
+  {
    "from": "E-261223-04",
    "to": "H-261123-01",
    "kind": "tests"
@@ -8057,6 +8102,11 @@ window.GRAPH = {
   {
    "from": "E-261223-04",
    "to": "H-261223-03",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-05",
+   "to": "H-261223-02",
    "kind": "tests"
   },
   {
@@ -8252,6 +8302,11 @@ window.GRAPH = {
   {
    "from": "H-261223-02",
    "to": "E-261223-03",
+   "kind": "origin"
+  },
+  {
+   "from": "H-261223-03",
+   "to": "I-261223-08",
    "kind": "origin"
   },
   {
@@ -9645,6 +9700,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261223-04",
+   "to": "E-261223-05",
+   "kind": "origin"
+  },
+  {
    "from": "I-261223-06",
    "to": "E-261223-02",
    "kind": "origin"
@@ -9652,6 +9712,11 @@ window.GRAPH = {
   {
    "from": "I-261223-06",
    "to": "H-261223-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-08",
+   "to": "E-261223-05",
    "kind": "origin"
   },
   {

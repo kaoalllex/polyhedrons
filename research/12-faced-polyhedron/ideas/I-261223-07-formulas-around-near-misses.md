@@ -2,7 +2,7 @@
 id: I-261223-07
 title: Formulas around near-misses - annealing finds the region, a solver finds the solid
 date: 2026-12-23
-status: open
+status: tried
 origin: [E-261223-03, E-261223-01, E-261222-02]
 ---
 
@@ -18,3 +18,5 @@ K = 8, 16, 24, 32 solve 1, 1, 5, 12 at 0.1 to 2.3 core-seconds each. So one shou
 
 **Next.** A runner that alternates both steps for 13 faces (rotation by 120 degrees and half-turn), 15 faces and 9 faces without symmetry; the control with 11 faces from random starts beside it. Free also the best choice of K, and near-misses of higher energy as starts.
 **What would kill it**: no gain over annealing at 11 faces from random starts.
+
+2026-12-23, control run of 25 min ([conclusion](../experiments/E-261223-03-thirteen-faces-threefold/CONCLUSION.md)): at 8 faces the formulas are 1.9 times as fast as annealing (3 was asked), at 11 faces one solid each, at 10 and 13 none. Useful as a tool, no reason for a night.

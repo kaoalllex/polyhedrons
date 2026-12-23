@@ -2,11 +2,13 @@
 id: E-261223-03
 title: 13 pairwise adjacent faces with a rotation by 120 degrees, joint annealing
 date: 2026-12-23
-status: running
+status: done
 origin: [H-261223-02, E-261222-02]
 tests: [H-261223-02]
-produces: []
+produces: [I-261223-07]
 preregistered: true
+concluded: 2026-12-23
+verdict: LOW-YIELD@7 core-h, no solid with 13 faces; the control of the combined search missed its threshold, no night
 ---
 
 > Scores T D F G R: 2 2 2 1 2, J 2, explore | budget: 40 min on 8 cores in a session (pilot), then one owner night of 8 h on 8 cores.
@@ -37,5 +39,6 @@ Pre-registered in [PLAN](PLAN.md). Runner and engine are those of [E-261222-02](
 
 ## Stage 3, annealing and formulas in turn (2026-12-23)
 
-[alternate.py](alternate.py) runs both steps in one loop: `start` takes the units of [night3.json](night3.json), a control and pilot run of 25 min on 8 cores ([amendment 4](PLAN.md#amendments)). It waits for the owner's permission; no night is prepared before it has passed.
+[alternate.py](alternate.py) runs both steps in one loop; [night3.json](night3.json) was a control and pilot run of 25 min on 8 cores ([amendment 4](PLAN.md#amendments)). Formulas gave a solid with 8 faces in 24 of 32 turns, annealing in 6, but per core-minute this is a factor of 1.9 and 3 was asked.
+So the control did not pass and there is no night ([CONCLUSION](CONCLUSION.md)).
 Sizing before the plan ([log](results/stage3-sizing.log), exploratory): with 8 faces and no symmetry the formulas gave a solid in 5 of 12 turns, annealing in 1 of 12. Review of the design: [Codex](reviewer/report.md).

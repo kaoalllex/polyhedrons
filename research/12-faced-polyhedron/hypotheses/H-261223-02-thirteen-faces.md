@@ -17,3 +17,5 @@ Hardly searched: annealing with a rotation by 120 degrees made 1.6e9 steps with 
 ([I-261222-03](../ideas/I-261222-03-second-parity-invariant.md)); nine faces have none (FD14).
 
 A verified solid proves it. Misses and UNSAT results for single frames never refute it.
+
+2026-12-23, end of E-261223-03: 493 more near-misses with a rotation by 120 degrees, each with its own formula, no solid; no weight against existence. New way: solids with 11 faces that have thin plates ([I-261223-08](../ideas/I-261223-08-eleven-faces-with-plates.md)).

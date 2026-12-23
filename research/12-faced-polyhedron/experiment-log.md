@@ -1210,3 +1210,6 @@ Next: a runner that alternates both, before any night. See the [README](experime
 2026-12-23 — E-261222-03 (9, 10 and 11 faces, one night) cancelled by the owner before any run: 10 faces are known (FD13), nine faces with a half-turn are impossible (FD14).
 
 2026-12-23 — Publication, at the owner's word: the solids with 10 and 12 faces are in the viewer; the four proof texts (every even n, nine faces, five and six faces, parity) moved to [`/proofs`](../../proofs/README.md), pointers stay in the old places; the main README lists all findings. Polishing of 14 and 24 faces planned (ROADMAP 4c).
+
+2026-12-23 — E-261223-03 done (f2525140, bd9ee3da and the commit of this entry; 7.2 core-hours): no solid with 13 faces and a rotation by 120 degrees. Annealing with formulas in turn is 1.9 times as fast as annealing at 8 faces, 3 was asked, so no night. See [CONCLUSION](experiments/E-261223-03-thirteen-faces-threefold/CONCLUSION.md).
+Two new experiments: [E-261223-04](experiments/E-261223-04-odd-bundles/README.md) (344e76a1, running), [E-261223-05](experiments/E-261223-05-growth-from-plates/README.md) (planned): solids with 11 faces have positions with thin plates, a possible seed for 13.

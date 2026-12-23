@@ -784,6 +784,8 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 * No solid. Two near-misses are EXACT: closed, embedded, genus 11, 13 faces, 75 of 78 pairs adjacent ([file](experiments/E-261223-03-thirteen-faces-threefold/results/near-misses-13.txt)). They are no evidence for a solid with 13 faces.
 * New tool: the one-formula program applied around a near-miss. At 11 faces one near-miss gave 72 solids (both exact checks passed, three known face maps). At 13 faces none was found around the 151 saved states (K = 60: 141 complete without a solution, 10 open after 60 s; UNSAT-SOLVER, single cases); around the two clean near-misses also with K = 80 (2 of 2 complete); none around 5 states with a half-turn (4 complete). [README](experiments/E-261223-03-thirteen-faces-threefold/README.md).
 
+* End of the experiment: annealing and formulas in turn, 25 min on 8 cores. No solid with 13 faces from 493 states. The control at 8 faces was 1.9 times as fast as annealing where 3 was asked, so there is no night. [CONCLUSION](experiments/E-261223-03-thirteen-faces-threefold/CONCLUSION.md).
+
 ## 4. What may and may not be claimed
 
 May: the CERTIFIED and EXACT rows above, with their caveats; "genus-3 exact constructions on 12 faces for
