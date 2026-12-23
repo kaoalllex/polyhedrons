@@ -21,7 +21,7 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
   }
 }
@@ -91,6 +91,18 @@
 
   #caption { position: fixed; z-index: 2; left: var(--free-center, 50%); top: var(--free-bottom, 50%); transform: translate(-50%, calc(-100% - 14px)); width: max-content; max-width: min(460px, calc(var(--free-width, 100vw) - 24px)); display: flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); text-align: center; pointer-events: none; }
   #caption button { padding: 4px; margin-right: -8px; border: 0; background: none; pointer-events: auto; }
+  #caption #fly { margin: -2px 0; padding: 4px 12px; border: 1px solid var(--accent); border-radius: 99px; color: var(--accent); white-space: nowrap; }
+  .hole input { border-width: 3px; border-radius: 50%; }
+
+  #scene { transition: opacity .35s; }
+  .leaping #scene { opacity: 0; }
+  #seat { position: fixed; inset: 0; z-index: 1; cursor: grab; touch-action: none; }
+  .aboard :is(#brand, #toolbar, #panel) { display: none; }
+  .aboard #caption { left: 50%; top: 100%; max-width: calc(100vw - 24px); }
+  #bridge { position: fixed; z-index: 3; top: calc(12px + env(safe-area-inset-top)); right: calc(14px + env(safe-area-inset-right)); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  #bridge button, #thrust button { background: var(--panel); }
+  #thrust { position: fixed; z-index: 3; right: calc(18px + env(safe-area-inset-right)); bottom: calc(84px + env(safe-area-inset-bottom)); display: grid; gap: 12px; }
+  #thrust button { width: 64px; height: 64px; border-radius: 50%; font-size: 22px; touch-action: none; user-select: none; -webkit-user-select: none; }
   dialog { width: min(480px, calc(100vw - 24px)); padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--background); color: var(--text); font-size: 14px; }
   dialog::backdrop { background: rgba(0,0,0,.55); }
   dialog h2 { margin-bottom: 10px; font-size: 18px; }
@@ -118,6 +130,7 @@
 </head>
 <body>
 <canvas id="scene" role="img" aria-label="3D model of the polyhedron"></canvas>
+<div id="seat" hidden></div>
 
 <header id="brand">
   <h1>Every face touches every face</h1>
@@ -128,6 +141,16 @@
   <button id="rotate-toggle" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.6 3.8M12 1v3.2H8.8"/></svg><span>Rotate</span></button>
   <button id="holes-toggle" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v4.2M8 10.3v4.2M8 5.7c3.4 0 6 1 6 2.3s-2.6 2.3-6 2.3S2 9.3 2 8s2.6-2.3 6-2.3"/></svg><span>Holes</span></button>
   <button id="reset-view" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span>Reset view</span></button>
+</div>
+
+<div id="bridge" hidden>
+  <button id="engines" type="button" title="Space"></button>
+  <button id="helm" type="button"></button>
+  <button id="leave" type="button" title="Escape">Leave the ship</button>
+</div>
+<div id="thrust" hidden>
+  <button type="button" value="KeyW" aria-label="Forward">▲</button>
+  <button type="button" value="KeyS" aria-label="Back">▼</button>
 </div>
 
 <main id="panel">
@@ -152,8 +175,8 @@
       <p id="adjacency"></p>
     </section>
     <section id="holes" hidden>
-      <h3>Holes</h3>
-      <p class="muted">A closed loop of light runs through each hole and cannot be taken off the solid. Set the face opacity to 0 to see only the loops and the edges.</p>
+      <div class="row"><h3>Holes</h3><label class="row">Fly through all <input id="holes-all" type="checkbox" checked></label></div>
+      <p class="muted">A closed loop of light runs through each hole and cannot be taken off the solid. A spaceship can fly through the ticked holes. Set the face opacity to 0 to see only the loops and the edges.</p>
       <div id="hole-list" class="face-list"></div>
     </section>
     <section id="faces">
@@ -190,13 +213,13 @@
   </div>
 </main>
 
-<div id="caption" role="status"><span id="caption-text">Loading the 3D model…</span><button id="caption-clear" type="button" aria-label="Clear the selection" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button></div>
+<div id="caption" role="status"><span id="caption-text">Loading the 3D model…</span><button id="fly" type="button" hidden></button><button id="caption-clear" type="button" aria-label="Clear the selection" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button></div>
 
 <dialog id="about" aria-labelledby="about-title">
   <h2 id="about-title">Can every face touch every other face?</h2>
   <p>In most solids a face meets only a few others: the top of a cube never meets its bottom. In the solids here, every two faces share an edge. With more than four faces this is possible only if the solid has holes, like a ring.</p>
   <p>Such solids exist with 4, 7 and 11 faces and with every even number of faces from 8 on. The solids with 10 and 11 faces and the rule for the even numbers were found in this project in December 2026; no mathematician has reviewed the proof yet. With 5 or 6 faces there are none. Whether 9, 13 or a larger odd number of faces is possible is an open question.</p>
-  <p class="muted">Drag to turn the model and scroll or pinch to zoom. Move it with the right mouse button or with two fingers. Pick a face to see which faces it touches. The Holes button switches the lights off and draws a loop of light through every hole.</p>
+  <p class="muted">Drag to turn the model and scroll or pinch to zoom. Move it with the right mouse button or with two fingers. Pick a face to see which faces it touches. The Holes button switches the lights off and draws a loop of light through every hole. From there you can fly through the holes in a spaceship, with the autopilot or by hand.</p>
   <form method="dialog">
     <span><a href="https://github.com/kaoalllex/polyhedrons#why-these-polyhedra-are-special" target="_blank" rel="noopener">Read more</a> · <a href="https://github.com/kaoalllex/polyhedrons/tree/main/proofs" target="_blank" rel="noopener">Proofs</a> · <a href="research/12-faced-polyhedron/map/" target="_blank" rel="noopener">Research map</a></span>
     <button>Close</button>
@@ -713,60 +736,77 @@ function findHoles({ planes, pieces }) {
     door.mark = relations[i] ? closing.slice(0, i).reduce((mark, other) => relations[i] & other.bit ? mark ^ other.mark : mark, 0n) : 1n << BigInt(holes++);
   });
 
-  // The shortest loop with every mark: from a room to both sides of a door.
-  const open = new Set(outside.flatMap(room => room.doors)), best = new Map();
-  for (const door of open) door.length = door.rooms.reduce((sum, room) => sum + room.center.distanceTo(door.center), 0);
-  for (const root of outside) {
-    const start = { room: root, length: 0, mark: 0n }, ways = new Map([[root, start]]), waiting = new Set([start]);
-    while (waiting.size) {
-      let way = null;
-      for (const other of waiting) if (!way || other.length < way.length) way = other;
-      waiting.delete(way);
-      for (const door of way.room.doors) {
-        const room = door.rooms.find(other => other !== way.room), known = ways.get(room), length = way.length + door.length;
-        if (known?.length <= length) continue;
-        waiting.delete(known);
-        ways.set(room, { room, length, mark: way.mark ^ door.mark, door, back: way });
-        waiting.add(ways.get(room));
-      }
-    }
-    for (const door of open) {
-      const [a, b] = door.rooms.map(room => ways.get(room)), mark = a.mark ^ door.mark ^ b.mark, length = a.length + door.length + b.length;
-      if (mark && !(best.get(mark)?.length <= length)) best.set(mark, { mark, length, door, a, b });
-    }
-  }
+  solid.rooms = outside;
+  solid.roomAt = point => rooms.get(sidesOf(point, planes).join());
   const chosen = [], basis = [];
-  for (const { mark, door, a, b } of [...best.values()].sort((p, q) => p.length - q.length)) {
+  for (const { mark, doors } of [...shortestLoops(door => door.rooms.reduce((sum, room) => sum + room.center.distanceTo(door.center), 0)).values()].sort((p, q) => p.length - q.length)) {
     const rest = basis.reduce((sum, row) => (sum ^ row) < sum ? sum ^ row : sum, mark);
     if (!rest) continue;
     basis.push(rest);
     basis.sort((p, q) => q > p ? 1 : -1);
-    const walk = way => way.door ? [...walk(way.back), way.door] : [];
-    chosen.push([...walk(a), door, ...walk(b).reverse()]);
+    chosen.push({ mark, doors: doors() });
   }
   return chosen;
 }
 
-// Pull a loop tight like a rubber band that keeps off the frames of its doors, and round its corners.
-function tightLoop(doors) {
+// The shortest ways from a room to all others.
+function waysFrom(root) {
+  const start = { room: root, length: 0, mark: 0n }, ways = new Map([[root, start]]), waiting = new Set([start]);
+  while (waiting.size) {
+    let way = null;
+    for (const other of waiting) if (!way || other.length < way.length) way = other;
+    waiting.delete(way);
+    for (const door of way.room.doors) {
+      const room = door.rooms.find(other => other !== way.room), known = ways.get(room), length = way.length + door.length;
+      if (known?.length <= length) continue;
+      waiting.delete(known);
+      ways.set(room, { room, length, mark: way.mark ^ door.mark, door, back: way });
+      waiting.add(ways.get(room));
+    }
+  }
+  return ways;
+}
+const doorsOf = way => way.door ? [...doorsOf(way.back), way.door] : [];
+
+// The shortest loop with every mark: from a room to both sides of a door. The measure gives the length of the way through a door.
+function shortestLoops(measure) {
+  const open = new Set(solid.rooms.flatMap(room => room.doors)), best = new Map();
+  for (const door of open) door.length = measure(door);
+  for (const root of solid.rooms) {
+    const ways = waysFrom(root);
+    for (const door of open) {
+      const [a, b] = door.rooms.map(room => ways.get(room)), mark = a.mark ^ door.mark ^ b.mark, length = a.length + door.length + b.length;
+      if (mark && !(best.get(mark)?.length <= length)) best.set(mark, { mark, length, doors: () => [...doorsOf(a), door, ...doorsOf(b).reverse()] });
+    }
+  }
+  return best;
+}
+
+// Pull a way through doors tight like a rubber band that keeps off the frames of the doors, and round its corners. It is a loop
+// if it has no ends.
+function tighten(doors, reach, ends = []) {
   const nearest = (points, p) => points.slice(2).map((c, i) => new THREE.Triangle(points[0], points[i + 1], c).closestPointToPoint(p, new THREE.Vector3()))
     .reduce((a, b) => b.distanceTo(p) < a.distanceTo(p) ? b : a);
-  const frames = doors.map(({ points, center }) => points.map(p => center.clone().lerp(p, .7)));
-  const row = doors.map(door => door.center);
-  for (let round = 0; round < 80; round++) frames.forEach((frame, i) => { row[i] = nearest(frame, row.at(i - 1).clone().lerp(row[(i + 1) % row.length], .5)); });
+  const frames = doors.map(({ points, center }) => points.map(p => center.clone().lerp(p, reach)));
+  const row = doors.map(door => door.center), before = i => i ? row[i - 1] : ends[0] ?? row.at(-1), after = i => row[i + 1] ?? ends[1] ?? row[0];
+  for (let round = 0; round < 80; round++) frames.forEach((frame, i) => { row[i] = nearest(frame, before(i).clone().lerp(after(i), .5)); });
 
-  const path = row.flatMap((p, i) => {
+  return row.flatMap((p, i) => {
     const plane = solid.planes[doors[i].face];
     for (let size = .5; ; size *= .7) {
-      const a = p.clone().lerp(row.at(i - 1), size), b = p.clone().lerp(row[(i + 1) % row.length], size);
+      const a = p.clone().lerp(before(i), size), b = p.clone().lerp(after(i), size);
       const h = plane.distanceToPoint(a), k = plane.distanceToPoint(b), crossing = h === k ? p : a.clone().lerp(b, h / (h - k));
       // The rounded corner stays between a, p and b. It keeps to the two rooms if the line from a to b goes through the door.
-      if (size < .01 || nearest(doors[i].points, crossing).distanceTo(crossing) < EPSILON) return new THREE.QuadraticBezierCurve3(a, p, b).getPoints(8);
+      if (size < .01 || nearest(doors[i].points, crossing).distanceTo(crossing) < EPSILON) return new THREE.QuadraticBezierCurve3(a, p, b).getPoints(8).map(q => Object.assign(q, { door: i }));
     }
   }).filter((p, i, all) => p.distanceTo(all.at(i - 1)) > EPSILON);
+}
+
+function tightLoop({ mark, doors }) {
+  const path = tighten(doors, .7);
   const steps = path.map((p, i) => p.distanceTo(path[(i + 1) % path.length]));
   const center = new THREE.Box3().setFromPoints(path).getCenter(new THREE.Vector3());
-  return { path, steps, length: steps.reduce((sum, step) => sum + step, 0), center, size: Math.max(...path.map(p => p.distanceTo(center))) };
+  return { mark, doors, chosen: true, path, steps, length: steps.reduce((sum, step) => sum + step, 0), center, size: Math.max(...path.map(p => p.distanceTo(center))) };
 }
 
 function setLights(on) {
@@ -784,24 +824,32 @@ function showHoles() {
   if (!loops) {
     loops = findHoles(solid).map(tightLoop).sort((p, q) => q.length - p.length);
     $('hole-list').replaceChildren(...loops.map((_, i) => {
-      const item = document.createElement('div'), button = document.createElement('button');
-      item.className = 'face';
+      const item = document.createElement('div'), box = document.createElement('input'), button = document.createElement('button');
+      item.className = 'face hole';
       item.style.setProperty('--face', `#${faceColor(i).getHexString()}`);
+      box.type = 'checkbox';
+      box.ariaLabel = `Fly through hole ${i + 1}`;
+      box.addEventListener('change', () => { loops[i].chosen = box.checked; showHoles(); });
       button.type = 'button';
       button.ariaLabel = `Hole ${i + 1}`;
       button.append(i + 1);
       button.addEventListener('click', () => pickHole(i));
-      item.append(document.createElement('i'), button);
+      item.append(box, button);
       return item;
     }));
   }
-  [...$('hole-list').children].forEach((item, i) => item.lastChild.setAttribute('aria-pressed', i === hole));
+  [...$('hole-list').children].forEach((item, i) => { item.firstChild.checked = loops[i].chosen; item.lastChild.setAttribute('aria-pressed', i === hole); });
+  const chosen = loops.filter(loop => loop.chosen).length;
+  $('holes-all').checked = chosen === loops.length;
+  $('holes-all').indeterminate = chosen > 0 && chosen < loops.length;
   $('caption-clear').hidden = hole === undefined;
+  $('fly').hidden = !(hole !== undefined || chosen);
+  $('fly').textContent = hole !== undefined || loops.length === 1 ? 'Fly through' : chosen === loops.length ? 'Fly through all' : `Fly through ${chosen}`;
   $('caption-text').textContent = hole !== undefined ? `Hole ${hole + 1} of ${loops.length}. Drag to look at it from all sides.`
     : loops.length > 1 ? `${loops.length} loops of light, one through each hole. ${PICK} a loop to look closer.`
     : loops.length ? 'The loop of light runs through the only hole.' : 'This solid has no holes.';
 
-  const dim = i => hole === undefined || hole === i ? 1 : .1;
+  const dim = i => (hole === undefined ? loops[i].chosen : hole === i) ? 1 : .1;
   const positions = loops.flatMap(({ path }) => path.flatMap((p, i) => [...p, ...path[(i + 1) % path.length]]));
   const colors = loops.flatMap(({ path }, i) => path.flatMap(() => [...faceColor(i), ...faceColor(i)].map(value => value * dim(i))));
   setSegments(loopLines, positions, colors);
@@ -880,6 +928,490 @@ function holeAt({ clientX, clientY }) {
   });
   return best;
 }
+
+/* Flight through the holes */
+
+// The solid becomes an asteroid 1000 km across: one unit is a kilometre. A ship comes from space, joins a round trip through the
+// chosen holes and can be steered by hand. The passages can be a few metres wide, so everything is computed relative to the ship.
+let ship = null;
+const TICKS = 30; // steps of a timetable in a second
+const nearby = new THREE.Vector3();
+
+// The distance to the nearest wall, and the place where it is.
+function gapAt(p, foot) {
+  solid.walls ??= solid.triangles.map(points => ({ triangle: new THREE.Triangle(...points), ball: new THREE.Box3().setFromPoints(points).getBoundingSphere(new THREE.Sphere()) }));
+  let gap = Infinity;
+  for (const { triangle, ball } of solid.walls) {
+    if (p.distanceTo(ball.center) - ball.radius >= gap) continue;
+    const distance = triangle.closestPointToPoint(p, nearby).distanceTo(p);
+    if (distance < gap) { gap = distance; foot?.copy(nearby); }
+  }
+  return gap;
+}
+
+// The distance to the first wall in a direction.
+function wallAhead(p, direction) {
+  const ray = new THREE.Ray(p, direction);
+  let distance = Infinity;
+  for (const { triangle: { a, b, c } } of solid.walls) if (ray.intersectTriangle(a, b, c, false, nearby)) distance = Math.min(distance, nearby.distanceTo(p));
+  return distance;
+}
+
+// A round trip through the holes as a row of doors. Of all loops through a hole the widest is taken, and from every loop the
+// ship goes on to the nearest one that is left.
+function roundTrip(holes, start) {
+  solid.wide ??= shortestLoops(door => {
+    door.gap ??= gapAt(door.center);
+    return door.rooms.reduce((sum, room) => sum + room.center.distanceTo(door.center), 0) / Math.sqrt(door.gap);
+  });
+  const left = new Map(holes.map(i => [i, solid.wide.get(loops[i].mark)?.doors() ?? loops[i].doors])), row = [];
+  let here = start, first;
+  while (left.size) {
+    const ways = waysFrom(here);
+    let best;
+    for (const [i, loop] of left) loop.forEach((door, k) => {
+      const room = door.rooms.find(room => loop.at(k - 1).rooms.includes(room)), { length } = ways.get(room);
+      if (!(best?.length <= length)) best = { i, loop, k, room, length };
+    });
+    if (first) for (const door of doorsOf(ways.get(best.room))) row.push({ door, hole: best.i });
+    for (const door of [...best.loop.slice(best.k), ...best.loop.slice(0, best.k)]) row.push({ door, hole: best.i });
+    first ??= best.room;
+    here = best.room;
+    left.delete(best.i);
+  }
+  for (const door of doorsOf(waysFrom(here).get(first))) row.push({ door, hole: row.at(-1).hole });
+  // To go through a door and at once back again is of no use.
+  const trip = [];
+  for (const step of row) if (trip.at(-1)?.door === step.door) trip.pop(); else trip.push(step);
+  while (trip.length > 1 && trip[0].door === trip.at(-1).door) { trip.pop(); trip.shift(); }
+  return tighten(trip.map(({ door }) => door), .35).map(p => Object.assign(p, { hole: trip[p.door].hole }));
+}
+
+// From a place outside the solid to the round trip and a few seconds along it.
+function approach(place, gaze, up) {
+  const { trip } = ship, reach = Math.max(...place.toArray().map(Math.abs)), gate = place.clone().multiplyScalar(Math.min(1, RADIUS * 1.09 / reach));
+  let start = solid.roomAt(gate);
+  while (!start) start = solid.roomAt(gate.addScaledVector(new THREE.Vector3().randomDirection(), gapAt(gate) * .1)); // on the plane of a face
+  const ways = waysFrom(start);
+  let best;
+  for (let i = 0; i < trip.length; i += 5) {
+    const way = ways.get(solid.roomAt(trip[i].place)), length = way && way.length + trip[i].place.distanceTo(way.door?.center ?? gate) / Math.sqrt(trip[i].gap);
+    if (way && !(best?.length <= length)) best = { i, way, length };
+  }
+  const after = Array.from({ length: TICKS * 4 }, (_, k) => trip[(best.i + k) % trip.length].place.clone());
+  const doors = doorsOf(best.way), route = [place.clone(), ...(gate.distanceTo(place) > EPSILON ? [gate] : []), ...(doors.length ? tighten(doors, .35, [gate, after[0]]) : []), ...after];
+  for (const p of route) p.hole = trip[best.i].hole;
+  return { ticks: timetable(route, { pace: trip.pace, gaze, up }), next: best.i + after.length - 1 };
+}
+
+// Where the ship is at every tick. It slows down in narrow places and in bends. The way is a round trip if it does not begin with a gaze.
+function timetable(route, { gaze, up = new THREE.Vector3(0, 1, 0), pace, most = Infinity }) {
+  const round = !gaze, at = (list, i) => round ? list.at(i % list.length) : list[THREE.MathUtils.clamp(i, 0, list.length - 1)];
+  route = route.filter((p, i) => !i || p.distanceTo(route[i - 1]) > 1e-9);
+  const gaps = route.map(p => gapAt(p));
+  let points = route.flatMap((p, i) => {
+    const q = at(route, i + 1), parts = THREE.MathUtils.clamp(Math.ceil(p.distanceTo(q) / Math.min(gaps[i], at(gaps, i + 1)) * 3), 1, 16);
+    return Array.from({ length: parts }, (_, k) => p.clone().lerp(q, k / parts)).map(place => ({ place, gap: gapAt(place), hole: p.hole }));
+  });
+  // Every place is replaced by the mean of the way around it. The ball around the ship that has no wall inside is convex, so
+  // this rounds the corners and cannot run into a wall.
+  for (let turn = 0; turn < 3; turn++) points = points.map(({ place, gap, hole }, i) => {
+    const sum = new THREE.Vector3(), reach = round ? gap * .6 : Math.min(gap * .6, place.distanceTo(points[0].place), place.distanceTo(points.at(-1).place));
+    let total = 0;
+    for (const by of [-1, 1]) for (let k = i, rest = reach; rest > 0; k += by) {
+      const a = at(points, k).place, b = at(points, k + by).place, length = a.distanceTo(b), part = Math.min(length, rest);
+      if (part) sum.addScaledVector(a, part * (1 - part / length / 2)).addScaledVector(b, part * part / length / 2);
+      total += part;
+      rest -= length || rest;
+    }
+    if (total) place = sum.divideScalar(total);
+    return { place, gap: gapAt(place), hole };
+  });
+
+  const steps = points.map(({ place }, i) => at(points, i + 1).place.clone().sub(place)), times = [0];
+  const lengths = steps.map((step, i) => step.length() / Math.sqrt((points[i].gap + at(points, i + 1).gap) / 2 * RADIUS)), total = lengths.reduce((sum, length) => sum + length, 0);
+  pace ??= Math.min(1.3, most / total);
+  steps.forEach((step, i) => {
+    const next = at(steps, i + 1);
+    times.push(times[i] + lengths[i] * pace + (step.lengthSq() && next.lengthSq() ? step.angleTo(next) / 1.5 : 0));
+  });
+
+  const count = Math.max(Math.round(times.at(-1) * TICKS), 2), ticks = [];
+  for (let tick = 0, i = 0; tick < count; tick++) {
+    const time = times.at(-1) * tick / (count - !round);
+    while (i < points.length - 1 && times[i + 1] < time) i++;
+    const part = (time - times[i]) / (times[i + 1] - times[i] || 1), { place, gap, hole } = points[i], next = at(points, i + 1);
+    ticks.push({ place: place.clone().lerp(next.place, part), gap: gap + (next.gap - gap) * part, hole });
+  }
+  ticks.pace = pace;
+  ticks.forEach((tick, i) => { tick.low = tick.gap; for (let k = -8; k <= 8; k++) tick.low = Math.min(tick.low, at(ticks, i + k).gap); });
+  const mean = (i, from, to, value) => { const sum = new THREE.Vector3(); for (let k = from; k <= to; k++) sum.add(value(at(ticks, i + k))); return sum.divideScalar(to - from + 1); };
+  const roof = up.clone();
+  ticks.forEach((tick, i) => {
+    tick.step = at(ticks, i + 1).place.clone().sub(at(ticks, i - 1).place);
+    tick.way = tick.step.clone().normalize();
+    tick.roof = roof.addScaledVector(tick.way, -roof.dot(tick.way)).normalize().clone();
+  });
+  if (round) { // The roof comes back turned after one lap. Every tick takes its part of this turn.
+    const { way, roof: before } = ticks[0], after = roof.addScaledVector(way, -roof.dot(way)).normalize(), twist = Math.atan2(before.clone().cross(after).dot(way), before.dot(after));
+    ticks.forEach((tick, i) => tick.roof.applyAxisAngle(tick.way, -twist * i / count));
+  }
+
+  // The pilot looks along the way, but in the open at the next narrow place, or back at the last one. The head turns smoothly.
+  const whole = gaze?.clone(), head = gaze?.clone() ?? ticks[0].way.clone(), top = up.clone();
+  for (const tick of ticks) tick.sight = null;
+  for (let lap = 0; lap <= round; lap++) ticks.forEach((tick, i) => {
+    if (!tick.sight) {
+      const goal = new THREE.Vector3();
+      for (let k = -120; k <= 120; k += 6) { const { place, gap } = at(ticks, i + k); goal.addScaledVector(place.clone().sub(tick.place), (k > 0 ? 4 : 1) / gap ** 2); }
+      tick.sight = mean(i, 0, 22, ({ way }) => way).normalize().lerp(goal.normalize(), THREE.MathUtils.smoothstep(tick.gap, 5, 40)).normalize();
+      if (whole) tick.sight.lerp(whole, 1 - THREE.MathUtils.smoothstep(i, 25, 80)).normalize();
+    }
+    head.applyQuaternion(new THREE.Quaternion().slerp(new THREE.Quaternion().setFromUnitVectors(head, tick.sight), Math.min(.12, 2.2 / TICKS / (head.angleTo(tick.sight) || 1)))).normalize();
+    tick.gaze = head.clone();
+  });
+  ticks.forEach((tick, i) => { tick.ahead = mean(i, -7, 7, ({ gaze }) => gaze).normalize(); });
+  for (let lap = 0; lap <= round; lap++) ticks.forEach((tick, i) => {
+    const { ahead, roof } = tick, side = ahead.clone().cross(top).normalize(), bend = at(ticks, i + 6).ahead.clone().sub(at(ticks, i - 6).ahead).dot(side);
+    top.addScaledVector(roof, .08).addScaledVector(ahead, -top.dot(ahead)).normalize();
+    const lean = top.clone().addScaledVector(side, THREE.MathUtils.clamp(bend * .8, -.6, .6));
+    tick.turn = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(new THREE.Vector3(), ahead, lean));
+  });
+  return ticks;
+}
+
+/* The view from the ship */
+
+// First the face at every pixel is found, with a logarithmic depth that is exact from metres to thousands of kilometres. Then
+// every pixel is shaded once. The craters have all sizes: a pixel shows those that are neither too small to see nor too fast.
+const DEPTH = 'float deep(float w) { return log2(max(w, 1e-4) / 1e-4) / 30.; }';
+const faceIds = defines => new THREE.ShaderMaterial({
+  defines, side: THREE.DoubleSide,
+  vertexShader: 'attribute float face; flat varying float vFace; varying float vDeep; void main() { vFace = face; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); vDeep = gl_Position.w; }',
+  fragmentShader: `flat varying float vFace; varying float vDeep; ${DEPTH} void main() { gl_FragColor = vec4(vFace / 255., 0., 0., 1.); gl_FragDepth = gl_FragCoord.z;
+    #ifdef FAR
+      gl_FragDepth = deep(vDeep);
+    #endif
+  }`
+});
+const SHADE = Math.min(4096, renderer.capabilities.maxTextureSize), LEVELS = 24, MOST_FACES = 24;
+const ONE_BYTE = { format: THREE.RedFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter };
+const cockpit = new THREE.PerspectiveCamera(60, 1, 1e-4, 1e5);
+const sunView = new THREE.OrthographicCamera(-RADIUS, RADIUS, RADIUS, -RADIUS, 0, RADIUS * 4);
+const idTarget = new THREE.WebGLRenderTarget(1, 1, { ...ONE_BYTE, depthTexture: new THREE.DepthTexture(1, 1) });
+const sunTarget = new THREE.WebGLRenderTarget(SHADE, SHADE, ONE_BYTE);
+const rocks = new THREE.Mesh(new THREE.BufferGeometry(), faceIds({ FAR: '' })), shadeRocks = new THREE.Mesh(new THREE.BufferGeometry(), faceIds({}));
+rocks.frustumCulled = shadeRocks.frustumCulled = false;
+const outlook = new THREE.ShaderMaterial({
+  depthTest: false, depthWrite: false,
+  uniforms: {
+    ids: { value: idTarget.texture }, shade: { value: sunTarget.texture }, planes: { value: Array.from({ length: MOST_FACES }, () => new THREE.Vector4()) }, tints: { value: Array.from({ length: MOST_FACES }, () => new THREE.Color()) },
+    grid: { value: Array.from({ length: LEVELS }, () => new THREE.Vector3()) }, eye: { value: new THREE.Vector3() }, sun: { value: new THREE.Vector3() }, fromSun: { value: new THREE.Matrix4() }, turn: { value: new THREE.Matrix3() },
+    lens: { value: new THREE.Vector2() }, size: { value: new THREE.Vector2() }, gap: { value: 1 }, stride: { value: 0 }
+  },
+  vertexShader: 'void main() { gl_Position = vec4(position.xy, 0., 1.); }',
+  fragmentShader: `
+    uniform sampler2D ids, shade; uniform vec4 planes[${MOST_FACES}]; uniform vec3 tints[${MOST_FACES}], grid[${LEVELS}], eye, sun; uniform mat4 fromSun; uniform mat3 turn; uniform vec2 lens, size; uniform float gap, stride;
+    int faceAt(sampler2D map, ivec2 at) { return int(texelFetch(map, at, 0).r * 255. + .5); }
+    vec4 chance(ivec3 cell, int salt) {
+      uvec4 v = uvec4(cell & 63, salt + 99) * 1664525u + 1013904223u;
+      v.x += v.y * v.w; v.y += v.z * v.x; v.z += v.x * v.y; v.w += v.y * v.z; v ^= v >> 16u;
+      v.x += v.y * v.w; v.y += v.z * v.x; v.z += v.x * v.y; v.w += v.y * v.z;
+      return vec4(v >> 8u) / 16777216.;
+    }
+    // Space is a grid with a ball in every cell. Where a face cuts a ball there is a crater. Returns the slope of the ground.
+    vec3 crater(vec3 p, vec3 n, int level, float weight, inout float tone) {
+      vec3 q = grid[level + 14] + p / exp2(float(level)), cell = floor(q);
+      vec4 dice = chance(ivec3(cell), level);
+      float ball = mix(.16, .49, dice.w * dice.w), up;
+      vec3 d = q - cell - mix(vec3(ball), vec3(1. - ball), dice.xyz);
+      up = dot(d, n); d -= up * n;
+      float x = length(d) / sqrt(max(ball * ball - up * up, 1e-6));
+      tone += weight * (.05 * dice.x - .025);
+      if (x >= 1.) return vec3(0.);
+      tone += weight * (x < .72 ? -.13 : .1 * (1. - x) / .28);
+      return d / max(length(d), 1e-6) * weight * (x < .72 ? .95 * smoothstep(.15, .7, x) : -.55 * (1. - x) / .28);
+    }
+    // The sun shines on a place if the face that the sun sees there is the face of the place. This is exact in the thinnest slit.
+    float sunlight(vec3 p, int face) {
+      vec2 at = ((fromSun * vec4(eye + p, 1.)).xy * .5 + .5) * ${SHADE}. - .5, part = fract(at); ivec2 k = ivec2(floor(at)); float sum = 0.;
+      for (int y = -1; y < 3; y++) for (int x = -1; x < 3; x++) if (faceAt(shade, k + ivec2(x, y)) == face) {
+        vec2 off = max(1. - abs(vec2(x, y) - part) / 2., 0.); sum += off.x * off.y / 4.;
+      }
+      return sum;
+    }
+    vec3 ground(int face, vec3 ray) {
+      vec4 plane = planes[face - 1]; vec3 n = plane.w < 0. ? -plane.xyz : plane.xyz;
+      float slant = max(-dot(n, ray), 1e-5), far = min(abs(plane.w) / slant, 4000.), tone = 1.; vec3 p = ray * far, slope = vec3(0.);
+      float smallest = clamp(log2(max(far * lens.y * 2. / size.y * 6. / max(sqrt(slant), .12), stride)), -13., 2.), part = fract(smallest); int level = int(floor(smallest));
+      for (int i = 0; i < 7; i++) slope += crater(p, n, level + i, i == 0 ? 1. - part : i == 6 ? part : 1., tone);
+      vec3 bumpy = normalize(n - slope);
+      float day = dot(n, sun) > 0. ? sunlight(p, face) * max(dot(bumpy, sun), 0.) : 0., lamp = max(-dot(bumpy, ray), 0.) / (1. + pow(far / (7. * gap), 2.)) / (1. + gap / 25.);
+      return mix(vec3(.3, .28, .26), tints[face - 1], .3) * max(tone, .3) * (day * vec3(2.2, 2.05, 1.8) + lamp * vec3(.7, .8, 1.) + .03);
+    }
+    vec3 space(vec3 ray) {
+      float s = max(dot(ray, sun), 0.);
+      vec3 light = vec3(1., .93, .8) * (smoothstep(.99988, .99992, s) * 6. + pow(s, 1500.) * 1.2 + pow(s, 90.) * .07);
+      for (int i = 0; i < 2; i++) {
+        vec3 q = ray * (31. + 32. * float(i)), cell = floor(q); vec4 dice = chance(ivec3(cell), 60 + i);
+        vec3 star = normalize(cell + dice.xyz); float off = length(cross(ray, star)) / (lens.y * 2. / size.y);
+        star = abs(star * length(q) - cell - .5);
+        if (dice.w > .8 && max(star.x, max(star.y, star.z)) < .4) light += pow((dice.w - .8) / .2, 5.) * 1.6 * mix(vec3(1., .8, .65), vec3(.7, .85, 1.), dice.x) * exp(-off * off * .8);
+      }
+      return light;
+    }
+    vec3 look(int face, vec3 ray) { return face == 0 ? space(ray) : ground(face, ray); }
+    void main() {
+      vec3 ray = normalize(turn * vec3((gl_FragCoord.xy / size * 2. - 1.) * lens, -1.)); ivec2 at = ivec2(gl_FragCoord.xy);
+      int face = faceAt(ids, at), other = faceAt(ids, at + ivec2(1, 0)); if (other == face) other = faceAt(ids, at + ivec2(0, 1));
+      vec3 light = look(face, ray); if (other != face) light = mix(light, look(other, ray), .5);
+      gl_FragColor = vec4(pow(1. - exp(-light * 1.25), vec3(.4545)), 1.);
+    }`
+});
+const windshield = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), outlook);
+windshield.frustumCulled = false;
+// The way of the ship is a road of light below it, in the colours of the holes, with three dashes for every second.
+const roadLight = new THREE.ShaderMaterial({
+  side: THREE.DoubleSide, transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: { depth: { value: idTarget.depthTexture }, size: outlook.uniforms.size },
+  vertexShader: 'attribute vec2 lane; attribute vec3 tint; varying vec2 vLane; varying vec3 vTint; varying float vDeep; void main() { vLane = lane; vTint = tint; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); vDeep = gl_Position.w; }',
+  fragmentShader: `uniform sampler2D depth; uniform vec2 size; varying vec2 vLane; varying vec3 vTint; varying float vDeep; ${DEPTH}
+    void main() {
+      if (texture2D(depth, gl_FragCoord.xy / size).x < deep(vDeep)) discard;
+      float x = abs(vLane.x), blur = fwidth(vLane.y), dash = mix(smoothstep(.5 + blur, .5 - blur, abs(fract(vLane.y) * 2. - 1.)), .5, min(blur, 1.));
+      gl_FragColor = vec4((vTint * (.25 + dash) + .5 * dash * smoothstep(.5, .1, x)) * smoothstep(1., .3, x), 1.);
+    }`
+});
+const tripRoad = new THREE.Mesh(new THREE.BufferGeometry(), roadLight), wayRoad = new THREE.Mesh(new THREE.BufferGeometry(), roadLight);
+tripRoad.frustumCulled = wayRoad.frustumCulled = false;
+const cabin = new THREE.Scene();
+cabin.add(windshield, tripRoad, wayRoad);
+windshield.renderOrder = -1;
+
+function layRoad(road, ticks, round) {
+  const count = ticks.length, dashes = round ? Math.max(Math.round(count / 10), 1) / count : .1, points = [], lanes = [], tints = [], strip = [];
+  for (let i = 0; i < count + round; i++) {
+    const { place, way, roof, hole } = ticks[i % count], near = [-6, -4, -2, 0, 2, 4, 6].map(k => ticks.at((i + k) % count).low), low = Math.min(ticks[i % count].gap, near.reduce((sum, gap) => sum + gap, 0) / near.length);
+    const width = Math.min(low * .06, 1.5), middle = place.clone().addScaledVector(roof, -low * .35), side = way.clone().cross(roof);
+    for (const hand of [-1, 1]) {
+      points.push(...middle.clone().addScaledVector(side, hand * width));
+      lanes.push(hand, i * dashes);
+      tints.push(...faceColor(hole));
+    }
+    if (i) strip.push(2 * i - 2, 2 * i - 1, 2 * i, 2 * i, 2 * i - 1, 2 * i + 1);
+  }
+  setGeometry(road, points, { lane: [lanes, 2], tint: [tints, 3] }).setIndex(strip);
+}
+
+// The points stay exact here. The graphics card gets their places relative to the ship, anew for every picture.
+function setGeometry(mesh, points, attributes) {
+  mesh.geometry.dispose();
+  mesh.geometry = new THREE.BufferGeometry();
+  mesh.userData.points = points;
+  mesh.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(points), 3));
+  for (const [name, [values, size]] of Object.entries(attributes)) mesh.geometry.setAttribute(name, new THREE.BufferAttribute(new Float32Array(values), size));
+  return mesh.geometry;
+}
+
+/* On board */
+
+// The picture fades out and comes back as another one.
+const leap = change => {
+  document.body.classList.add('leaping');
+  setTimeout(() => { change(); document.body.classList.remove('leaping'); }, 380);
+};
+
+function boardShip() {
+  const holes = hole !== undefined ? [hole] : loops.flatMap(({ chosen }, i) => chosen ? [i] : []);
+  $('caption-text').textContent = 'Getting the ship ready…';
+  $('fly').hidden = $('caption-clear').hidden = true;
+  leap(() => {
+    if (!loops?.[holes[0]] || !lightsOff) return; // another solid or view was chosen meanwhile
+    const start = camera.position.clone().sub(orbit.target).applyAxisAngle(camera.up, -modelGroup.rotation.y).setLength(RADIUS * 2.5), home = start.clone().negate().normalize();
+    const trip = timetable(roundTrip(holes, solid.rooms[0]), { most: 24 * holes.length });
+    ship = { trip, time: 0, rate: 1, engines: true, byHand: false, place: start.clone(), turn: new THREE.Quaternion(), velocity: new THREE.Vector3(), spin: new THREE.Vector3(), yaw: 0, pitch: 0, keys: new Set(), last: performance.now(), since: performance.now() };
+    layRoad(tripRoad, trip, true);
+    setCourse(home, new THREE.Vector3(0, 1, 0));
+    ship.turn.copy(ship.way[0].turn);
+
+    const corners = [], faces = [];
+    for (const { face, points } of solid.pieces) for (let i = 1; i < points.length - 1; i++) for (const p of [points[0], points[i], points[i + 1]]) { corners.push(p.x, p.y, p.z); faces.push(face + 1); }
+    setGeometry(rocks, corners, { face: [faces, 1] });
+    setGeometry(shadeRocks, corners, { face: [faces, 1] });
+    const { sun, fromSun, tints } = outlook.uniforms, right = new THREE.Vector3(0, 1, 0).cross(start).normalize();
+    sun.value.copy(start).normalize().multiplyScalar(.75).addScaledVector(right, .75).add(new THREE.Vector3(0, .55, 0)).normalize();
+    sunView.position.copy(sun.value).multiplyScalar(RADIUS * 2);
+    sunView.lookAt(0, 0, 0);
+    sunView.updateMatrixWorld();
+    fromSun.value.multiplyMatrices(sunView.projectionMatrix, sunView.matrixWorldInverse);
+    solid.faces.forEach((_, face) => tints.value[face]?.copy(faceColor(face)));
+    fitShip();
+    renderer.setRenderTarget(sunTarget);
+    renderer.render(shadeRocks, sunView);
+    renderer.setRenderTarget(null);
+    document.body.classList.add('aboard');
+    $('seat').hidden = $('bridge').hidden = false;
+    showBridge();
+  });
+}
+
+function leaveShip(now) {
+  if (ship.leaving && !now) return;
+  ship.leaving = true;
+  const change = () => {
+    ship = null;
+    $('seat').hidden = $('bridge').hidden = $('thrust').hidden = true;
+    document.body.classList.remove('aboard');
+    updateFrame();
+    if (!now) showHoles();
+  };
+  now ? change() : leap(change);
+}
+
+function fitShip() {
+  const { lens, size } = outlook.uniforms;
+  idTarget.setSize(canvas.width, canvas.height);
+  size.value.set(canvas.width, canvas.height);
+  lens.value.set(Math.sqrt(canvas.width / canvas.height), Math.sqrt(canvas.height / canvas.width)).multiplyScalar(.78);
+  cockpit.projectionMatrix.makePerspective(-lens.value.x * 1e-4, lens.value.x * 1e-4, lens.value.y * 1e-4, -lens.value.y * 1e-4, 1e-4, 1e5);
+  cockpit.projectionMatrixInverse.copy(cockpit.projectionMatrix).invert();
+}
+
+// The autopilot finds the way from the ship to the round trip.
+function setCourse(gaze, up) {
+  const { ticks, next } = approach(ship.place, gaze, up);
+  Object.assign(ship, { way: ticks, next, time: 0, rate: 0, engines: true, byHand: false });
+  layRoad(wayRoad, ticks, false);
+}
+
+function showBridge() {
+  $('engines').hidden = ship.byHand;
+  $('engines').textContent = ship.engines ? 'Stop the engines' : 'Start the engines';
+  $('helm').textContent = ship.byHand ? 'Autopilot' : 'Take the controls';
+  $('thrust').hidden = !ship.byHand || !matchMedia('(pointer: coarse)').matches;
+  ship.since = performance.now();
+}
+
+function switchEngines() {
+  ship.engines = !ship.engines;
+  showBridge();
+}
+
+const headTurn = () => new THREE.Quaternion().setFromEuler(new THREE.Euler(ship.pitch, ship.yaw, 0, 'YXZ'));
+const direction = (x, y, z) => new THREE.Vector3(x, y, z).applyQuaternion(ship.turn);
+
+function switchPilot() {
+  if (ship.byHand) setCourse(direction(0, 0, -1), direction(0, 1, 0));
+  else {
+    ship.turn.multiply(headTurn());
+    ship.byHand = true;
+    ship.yaw = ship.pitch = 0;
+    ship.velocity.multiplyScalar(ship.rate);
+  }
+  showBridge();
+}
+
+function followRoute(step) {
+  ship.rate += (ship.engines - ship.rate) * (1 - Math.exp(-step * 3));
+  ship.time += step * ship.rate * TICKS;
+  if (ship.way && ship.time >= ship.way.length - 1) { ship.time += ship.next - ship.way.length + 1; ship.way = null; }
+  const ticks = ship.way ?? ship.trip, i = Math.floor(ship.time) % ticks.length, part = ship.time % 1, from = ticks[i], to = ticks[(i + 1) % ticks.length];
+  ship.place.lerpVectors(from.place, to.place, part);
+  ship.velocity.copy(from.step).multiplyScalar(TICKS / 2 * ship.rate);
+  ship.hole = from.hole;
+  ship.turn.slerp(from.turn.clone().slerp(to.turn, part), 1 - Math.exp(-step * 8));
+  if (ship.engines && !ship.held) for (const turn of ['yaw', 'pitch']) ship[turn] *= Math.exp(-step * 1.5);
+}
+
+// By hand the ship is fast where the walls are far. No step is longer than half of the way to the wall ahead or ends within half
+// a metre of a wall, so it cannot crash, and in a slit it keeps to the middle.
+const TOUCH = 5e-4;
+function steer(step) {
+  const { place, velocity } = ship, on = (...keys) => Number(keys.some(key => ship.keys.has(key))), ease = rate => 1 - Math.exp(-step * rate);
+  ship.spin.lerp(new THREE.Vector3(on('ArrowUp') - on('ArrowDown'), on('ArrowLeft') - on('ArrowRight'), on('KeyQ') - on('KeyE')), ease(6));
+  ship.turn.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...ship.spin.clone().multiplyScalar(step * 1.3)))).normalize();
+  const foot = new THREE.Vector3(), gap = gapAt(place, foot), away = place.clone().sub(foot).divideScalar(gap), top = Math.sqrt(gap * RADIUS) * (on('ShiftLeft', 'ShiftRight') ? 1.2 : .4);
+  velocity.lerp(direction(on('KeyD') - on('KeyA'), on('KeyR') - on('KeyF'), on('KeyS') - on('KeyW')).normalize().multiplyScalar(top), ease(2.5)).clampLength(0, top);
+  const into = velocity.dot(away), slide = gap < TOUCH * 3 ? 1 : 1 - Math.min(gap / (velocity.length() * .4 + 1e-9), 1);
+  if (into < 0) velocity.addScaledVector(away, -into * slide); // along the wall instead of into it
+  const move = (way, length) => {
+    const next = place.clone().addScaledVector(way, Math.min(length, wallAhead(place, way) / 2));
+    if (length > 1e-9 && gapAt(next) > Math.min(TOUCH, gapAt(place))) place.copy(next);
+  };
+  move(velocity.clone().normalize(), velocity.length() * step);
+  if (velocity.length() > top * .02) {
+    const here = gapAt(place, foot), side = place.clone().sub(foot).divideScalar(here), across = wallAhead(place, side);
+    if (across < 5) move(side, (across - here) / 2 * ease(3));
+  }
+  if (place.length() > RADIUS * 5) place.setLength(RADIUS * 5);
+}
+
+const inKilometres = km => km >= 10 ? `${Math.round(km)} km` : km >= 1 ? `${km.toFixed(1)} km` : km >= .01 ? `${Math.round(km * 1000)} m` : `${(km * 1000).toFixed(1)} m`;
+
+function sail(now) {
+  const step = THREE.MathUtils.clamp(now - ship.last, 0, 100) / 1000;
+  ship.last = now;
+  if (ship.byHand) steer(step); else followRoute(step);
+  const { place, velocity } = ship, gap = gapAt(place);
+  cockpit.quaternion.copy(ship.turn).multiply(headTurn());
+  cockpit.updateMatrixWorld();
+
+  for (const { geometry, userData: { points } } of [rocks, tripRoad, wayRoad]) {
+    const { position } = geometry.attributes;
+    for (let k = 0; k < points.length; k++) position.array[k] = points[k] - place.getComponent(k % 3);
+    position.needsUpdate = true;
+  }
+  const { planes, grid, turn, stride, gap: width, eye } = outlook.uniforms;
+  solid.planes.forEach((plane, face) => planes.value[face]?.set(...plane.normal, plane.distanceToPoint(place)));
+  grid.value.forEach((offset, level) => offset.set(...place.toArray().map(x => { const y = x * 2 ** (14 - level); return y - Math.floor(y / 64) * 64; })));
+  eye.value.copy(place);
+  turn.value.setFromMatrix4(cockpit.matrixWorld);
+  width.value = gap;
+  stride.value = velocity.length() * .1;
+
+  renderer.setRenderTarget(idTarget);
+  renderer.render(rocks, cockpit);
+  renderer.setRenderTarget(null);
+  renderer.render(cabin, cockpit);
+  if (!ship.leaving && !(ship.told > now - 150)) {
+    ship.told = now;
+    $('caption-text').textContent = now - ship.since < 7000 ? ship.byHand ? HELP : ship.engines ? 'The solid is now an asteroid 1000 km across. Drag to look around.' : 'The engines are off. Drag to look around.'
+      : `${ship.byHand ? '' : `Hole ${ship.hole + 1} · `}nearest wall ${inKilometres(gap)} · ${inKilometres(velocity.length())} per second`;
+  }
+}
+const HELP = matchMedia('(pointer: coarse)').matches ? 'Drag to steer. Hold ▲ to fly forward and ▼ to fly back.' : 'W, S: forward and back. A, D: sideways. R, F: up and down. Arrows or dragging: steer. Q, E: roll. Shift: faster. Space: stop.';
+
+$('fly').addEventListener('click', boardShip);
+$('engines').addEventListener('click', switchEngines);
+$('helm').addEventListener('click', switchPilot);
+$('leave').addEventListener('click', () => leaveShip());
+$('seat').addEventListener('pointerdown', event => { $('seat').setPointerCapture(event.pointerId); if (ship) ship.held = true; });
+$('seat').addEventListener('pointermove', event => {
+  if (!ship?.held) return;
+  const [yaw, pitch] = [event.movementX, event.movementY].map(way => way * 2.2 / innerHeight);
+  if (ship.byHand) ship.turn.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch, yaw, 0))).normalize();
+  else {
+    ship.yaw += yaw;
+    ship.pitch = THREE.MathUtils.clamp(ship.pitch + pitch, -1.5, 1.5);
+  }
+});
+for (const type of ['pointerup', 'pointercancel']) $('seat').addEventListener(type, () => { if (ship) ship.held = false; });
+const FLIGHT_KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'KeyR', 'KeyF', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
+// Places of the keys, not letters, so that any keyboard layout works. A key of the steering takes the controls.
+function flightKey({ code, type, repeat, metaKey, ctrlKey }) {
+  if (metaKey || ctrlKey) return false;
+  if (type === 'keyup') return ship.keys.delete(code) || code === 'Space'; // also keeps a focused button from being pressed
+  if (code === 'Escape') leaveShip();
+  else if (code === 'Space') { if (ship.byHand) ship.velocity.set(0, 0, 0); else if (!repeat) switchEngines(); }
+  else if (code.startsWith('Shift')) ship.keys.add(code);
+  else if (FLIGHT_KEYS.includes(code)) {
+    if (!ship.byHand) switchPilot();
+    ship.keys.add(code);
+  } else return false;
+  return true;
+}
+for (const button of $('thrust').children) for (const type of ['pointerdown', 'pointerup', 'pointercancel', 'pointerleave']) button.addEventListener(type, () => ship?.keys[type === 'pointerdown' ? 'add' : 'delete'](button.value));
+addEventListener('blur', () => ship?.keys.clear());
 
 /* Camera */
 
@@ -960,6 +1492,7 @@ function resetView() {
 /* Panel */
 
 function showModel(id) {
+  if (ship) leaveShip(true);
   if (!Object.hasOwn(MODELS, id)) id = Object.keys(MODELS)[0];
   const model = MODELS[id];
   solid = buildSolid(model);
@@ -1056,6 +1589,7 @@ function showPicked() {
   $('face-hint').textContent = face === undefined ? `${PICK} a number to see what the face touches. Untick a box to hide the face.`
     : `×2 means two edges shared with face ${face + 1}.`;
   $('caption-clear').hidden = face === undefined;
+  $('fly').hidden = true;
   if (face === undefined) {
     $('caption-text').textContent = `${PICK} a face to see which faces it touches`;
   } else if (other === undefined) {
@@ -1151,10 +1685,13 @@ $('reset-view').addEventListener('click', () => {
   release();
   resetView();
 });
+$('holes-all').addEventListener('change', event => { for (const loop of loops) loop.chosen = event.target.checked; showHoles(); });
 $('faces-all').addEventListener('change', event => { shown.fill(event.target.checked); showVisibility(); });
 const release = () => lightsOff ? pickHole() : pick();
 $('caption-clear').addEventListener('click', release);
+for (const type of ['keydown', 'keyup']) addEventListener(type, event => { if (ship && flightKey(event)) event.preventDefault(); });
 addEventListener('keydown', event => {
+  if (ship) return;
   if (event.key !== 'Escape' || $('about').open) return;
   if (lightsOff && hole === undefined) setLights(true);
   else release();
@@ -1167,7 +1704,7 @@ $('theme-toggle').addEventListener('change', () => {
 });
 $('about-open').addEventListener('click', () => $('about').showModal());
 $('about').addEventListener('click', event => { if (event.target === $('about')) $('about').close(); });
-addEventListener('resize', updateFrame);
+addEventListener('resize', () => { updateFrame(); if (ship) fitShip(); });
 narrow.addEventListener('change', () => togglePanel(!narrow.matches));
 
 /* Start */
@@ -1181,6 +1718,7 @@ started = true;
 
 let lastFrame = 0;
 renderer.setAnimationLoop(time => {
+  if (ship) return sail(performance.now());
   if (flight) continueFlight();
   else if (rotating) {
     // The view follows its centre, so the model turns around the point that the camera looks at.
