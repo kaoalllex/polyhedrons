@@ -2085,6 +2085,19 @@
    "conclusion": ""
   },
   {
+   "id": "E-261223-11",
+   "kind": "experiment",
+   "title": "All arrangements of nine planes, second program",
+   "status": "planned",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "experiments/E-261223-11-nine-planes-second-program/README.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": "true",
+   "conclusion": ""
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
@@ -8400,6 +8413,16 @@
   },
   {
    "from": "E-261223-10",
+   "to": "E-261223-11",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-10",
+   "to": "H-261123-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-11",
    "to": "H-261123-01",
    "kind": "tests"
   },
