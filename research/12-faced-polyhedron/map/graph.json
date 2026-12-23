@@ -1968,6 +1968,19 @@
    "conclusion": "Verdict: symmetric nine faces REFUTED, with proof; this route is closed. The earlier map census (E-261119-02, up to genus 4) is no longer needed for it."
   },
   {
+   "id": "E-261223-02",
+   "kind": "experiment",
+   "title": "Growth over two frames - 13, 9 and 15 pairwise adjacent faces from the frames of the known solids",
+   "status": "running",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "experiments/E-261223-02-growth-over-two-frames/README.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": "true",
+   "conclusion": ""
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
@@ -2743,6 +2756,18 @@
    "date": "2026-12-23",
    "concluded": "",
    "path": "hypotheses/H-261223-01-nine-faces-no-symmetry.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261223-02",
+   "kind": "hypothesis",
+   "title": "A closed polyhedron with 13 pairwise adjacent faces exists",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "hypotheses/H-261223-02-thirteen-faces.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -5467,6 +5492,18 @@
    "preregistered": ""
   },
   {
+   "id": "I-261223-06",
+   "kind": "idea",
+   "title": "Two frames - every known solid with eight or more faces is 4 + 4 + r",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-06-two-frames.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -7754,6 +7791,11 @@
   },
   {
    "from": "E-261222-02",
+   "to": "E-261223-02",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-02",
    "to": "H-261222-01",
    "kind": "tests"
   },
@@ -7853,6 +7895,16 @@
    "kind": "origin"
   },
   {
+   "from": "E-261222-04",
+   "to": "I-261223-06",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-01",
+   "to": "E-261223-02",
+   "kind": "origin"
+  },
+  {
    "from": "E-261223-01",
    "to": "FD14",
    "kind": "produces"
@@ -7886,6 +7938,26 @@
    "from": "E-261223-01",
    "to": "I-261223-05",
    "kind": "produces"
+  },
+  {
+   "from": "E-261223-01",
+   "to": "I-261223-06",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-02",
+   "to": "H-261123-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-02",
+   "to": "H-261222-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-02",
+   "to": "H-261223-02",
+   "kind": "tests"
   },
   {
    "from": "FD2",
@@ -9455,6 +9527,16 @@
   {
    "from": "I-261223-03",
    "to": "H-261223-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-06",
+   "to": "E-261223-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-06",
+   "to": "H-261223-02",
    "kind": "origin"
   },
   {

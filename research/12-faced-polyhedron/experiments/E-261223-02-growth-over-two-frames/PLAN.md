@@ -1,0 +1,38 @@
+# E-261223-02: growth over two frames
+
+Pre-registration, written before any run with 9, 13 or 15 faces; the pilot used only numbers of faces for which solids are known.
+
+* **ROADMAP row / scores**: T 2 D 2 F 2 G 2 R 2. Budget: one session, batches <= 50 min wall on <= 8 cores.
+* **Question**: is there a solid with 13, 9 or 15 pairwise adjacent faces (SPEC S1, genus free) whose eight frame planes lie like those of a known solid?
+* **Hypotheses moved**: H-261223-02 (13 faces), H-261123-01 (9), H-261222-01 (15): a verified solid proves one of them; a complete case without solution only excludes this case and refutes nothing.
+* **H1**: the solids with 11 faces are a member of a series 4 + 4 + r with odd r. **H0**: 11 is an exception.
+* **Why this region**: all 62 tested solids have two frames; the even ones grow with r = 0, 2, 4, 8, 16 over the same frame planes. For odd n only r = 3 is known.
+* **What is different from earlier tests**: "one plane becomes three" (I-261223-04) kept all signs between different planes of the solid with 11 faces. Here only the signs of the eight frame planes with infinity (126) and the position of every
+  further plane relative to both frames (20 each) are kept, and the cells of the eight planes that are uniform in the known solid. All signs between further planes and all other cells are free.
+* **Method**: `grow.py make` and `anygroup C2 N` (or `1 N` without symmetry), planes oriented outward, no gauge. A half-turn of a solid with an odd number of faces fixes a face plane, and then it exchanges the two frames: if it carried a frame to itself, it would
+  reverse the order of the frame (at most one face plane is fixed), infinity would hold the middle place and no face plane at all would be fixed. Then a pair of further planes has one of three types, (+-, -+), (++, ++), (--, --), and the fixed plane one of two, ++ or --.
+* **Bases** (frame planes with infinity): A line 1 of the family list with 11 faces, B the registered solid with 11 faces, C `11-merge-a_0` of E-261222-02, D the solid with 16 faces (the frames of all even solids of the rule), E a solid with eight faces of E-261223-01 whose frames are not those of D ([base_e.json](base_e.json), stage 3 only).
+* **Stages**
+  0. 11 faces, half-turn, bases A to D, all 6 combinations of types: which types occur (calibration, solids known).
+  1. **13 faces, half-turn**: bases A to D, 2 pairs and the fixed plane, 12 combinations each, 48 cases, cap 900 s per case. Order: combinations of types that occur at 11 faces first.
+  2. 9 faces with a half-turn (r = 1): negative control, no solution allowed (FD14).
+  3. 9 faces without symmetry (r = 1), bases A to E, four types, first with the kept cells, then with all cells free, cap 900 s.
+  4. 15 faces with a half-turn: only if stage 1 has a solution, or at least half of its cases are complete.
+* **Controls**: positive: 11 faces must be found on A, B and C. Negative: stage 2. Every solution must have integer planes and pass `witnesses/verify_s1_cells.py`.
+* **Pilot** (before this plan, 2026-12-23, 06:00 to 06:14; known numbers of faces only): 11 faces with half-turn complete on A, B, C with the type of the known solid: 36, 18 and 36 sign solutions in 14, 2 and 15 s; without symmetry found again in 77 s;
+  10 faces without symmetry found in 3 s; 12 faces without symmetry open after 150 s; 11 faces on A with all cells free open after 160 s (one million conflicts). Growth from 10 to 12 and from 8 to 12 faces is running as a control of the growth step itself.
+* **Predictions**: P1 stage 0 finds solutions only for types with a -- plane (0.6). P2 at least one of the 48 cases at 13 faces has a solution (0.35; decides between stage 4 and the follow-ups). P3 at least 24 of the 48 cases are complete within the cap
+  (0.5; decides whether 15 faces and other bases are affordable). P4 no solution with nine faces (0.9).
+* **Grid**: bases, types and "cells kept or free" as above.
+* **Power statement**: only solids over these frames, with these cells and (stages 0 to 2 and 4) with a half-turn can be found. An open case is no information.
+* **Proofs**: none (UNSAT-SOLVER). No negative claim beyond the single cases.
+* **Outcomes**
+  * solution: integer planes with `realize.py`, exact check, skill `candidate-check`; tell the owner at once. A sign solution without planes is not a solid.
+  * complete without solution: the case is excluded (UNSAT-SOLVER); all 48 excluded weakens H1 for these frames only.
+  * open: no information; the time per case goes into the plan of a night.
+* **Follow-up tree** (allowed without amendment): (a) all cells free, or only cells kept that are uniform in all solutions of stage 0; (b) 13 faces without half-turn on the best base; (c) a list of all sign types of two frames with a half-turn, as further bases;
+  (d) other r on the same bases; (e) a night on the open cases, prepared for the owner, not started.
+* **Stop rule**: a verified solid with 9, 13 or 15 faces, or the end of the stages.
+* **Ledger**: solid: STATUS row and section, witnesses, hypothesis proved. Otherwise a line in the hypotheses, STATUS section, ROADMAP state.
+
+## Amendments
