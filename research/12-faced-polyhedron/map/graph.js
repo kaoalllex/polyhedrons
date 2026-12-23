@@ -5812,6 +5812,18 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "L:fransys2026",
+   "kind": "source",
+   "title": "fransys-code, math-computations, github.com/fransys-code/math-computations (2026): face-neighborly-polyhedra and eight-f",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "literature/README.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:hackerpoet",
    "kind": "source",
    "title": "HackerPoet / CodeParade, NeighborlyPolyhedra (HackerPoet-NeighborlyPolyhedra/)",
@@ -5992,13 +6004,13 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
-   "id": "W:fransys_p1",
+   "id": "W:lab_s1_10_genus6",
    "kind": "witness",
-   "title": "Fransys P1: 12 faces, every two share an edge",
+   "title": "10 faces, every two share an edge",
    "status": "",
    "date": "",
    "concluded": "",
-   "path": "witnesses/external_s1_g11/P1.json",
+   "path": "witnesses/s1_10_genus6_polished.json",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -6016,6 +6028,30 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "W:lab_s1_12_genus10",
+   "kind": "witness",
+   "title": "12 faces, every two share an edge",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/s1_12_genus10_polished.json",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "W:lab_s1_14_genus15",
+   "kind": "witness",
+   "title": "14 faces, every two share an edge",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/s1_14_genus15_polished.json",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "W:lab_s1_16_genus21",
    "kind": "witness",
    "title": "16 faces, every two share an edge",
@@ -6023,6 +6059,18 @@ window.GRAPH = {
    "date": "",
    "concluded": "",
    "path": "witnesses/s1_16_genus21_polished.json",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "W:lab_s6_10_genus2",
+   "kind": "witness",
+   "title": "10 faces, no two share more than one edge",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/s6_10_2_polished.json",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -8161,6 +8209,21 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "E-261222-04",
+   "to": "W:lab_s1_10_genus6",
+   "kind": "produces"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "W:lab_s1_12_genus10",
+   "kind": "produces"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "W:lab_s1_14_genus15",
+   "kind": "produces"
+  },
+  {
    "from": "E-261223-01",
    "to": "E-261223-02",
    "kind": "origin"
@@ -10081,6 +10144,21 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "L:fransys2026",
+   "to": "E-261222-04",
+   "kind": "origin"
+  },
+  {
+   "from": "L:fransys2026",
+   "to": "I-261222-02",
+   "kind": "origin"
+  },
+  {
+   "from": "L:fransys2026",
+   "to": "I-261222-04",
+   "kind": "origin"
+  },
+  {
    "from": "L:hackerpoet",
    "to": "E-261029-01",
    "kind": "origin"
@@ -10423,21 +10501,6 @@ window.GRAPH = {
   {
    "from": "L:szilassi1977",
    "to": "I-261108-11",
-   "kind": "origin"
-  },
-  {
-   "from": "W:fransys_p1",
-   "to": "E-261222-04",
-   "kind": "origin"
-  },
-  {
-   "from": "W:fransys_p1",
-   "to": "I-261222-02",
-   "kind": "origin"
-  },
-  {
-   "from": "W:fransys_p1",
-   "to": "I-261222-04",
    "kind": "origin"
   },
   {

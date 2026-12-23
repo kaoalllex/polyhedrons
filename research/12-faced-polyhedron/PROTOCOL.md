@@ -86,7 +86,7 @@ IDs are permanent: never renumber, never reuse.
 | hypothesis | `H-261101-02` | `hypotheses/H-261101-02-<slug>.md` |
 | experiment | `E-261031-05` | `experiments/E-261031-05-<slug>/README.md` (+ `PLAN.md`, `run.sh`, `results/`, `CONCLUSION.md`) |
 
-Other node references: `FD#` and `DR#` rows of `STATUS.md`; `W:<id>` witnesses (`witnesses/witnesses.json`);
+Other node references: `FD#` and `DR#` rows of `STATUS.md`; `W:<id>` our own solids (`witnesses/witnesses.json`; a solid by another author is cited as `L:<key>`);
 `C:<folder>` certificates (`verification/certificates/<folder>/`); `L:<key>` sources (`literature/README.md`);
 `owner` (an idea or decision of the project owner).
 

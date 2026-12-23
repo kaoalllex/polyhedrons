@@ -50,7 +50,8 @@ def ledger():
     for m in re.finditer(r'^\| (FD\d+|DR\d+) \| ([^|]+)\|', status, re.M):
         titles[m.group(1)] = ('foundation' if m.group(1).startswith('FD') else 'direction', m.group(2).strip(), 'STATUS.md')
     for w in json.load(open(os.path.join(ROOT, 'witnesses', 'witnesses.json'))):
-        titles['W:' + w['id']] = ('witness', w['title'], w['source'])
+        if w['id'].startswith('lab_'):   # our solids; other authors' solids are cited by their source, L:<key>
+            titles['W:' + w['id']] = ('witness', w['title'], w['source'])
     for d in sorted(glob.glob(os.path.join(ROOT, 'verification', 'certificates', '*', ''))):
         name = os.path.basename(d.rstrip('/'))
         titles['C:' + name] = ('certificate', name.replace('_', ' '), os.path.relpath(d, ROOT))
@@ -130,7 +131,7 @@ def build():
         for d in n['direction'] if isinstance(n['direction'], list) else [n['direction']]:
             if d not in ext:
                 errors.append('%s: unknown direction %s' % (n['path'], d))
-    for ref in sorted(used):
+    for ref in sorted(used | {r for r in ext if r.startswith('W:')}):   # our solids are on the map even without a link
         if ref in ext:
             kind, title, path = ext[ref]
             nodes[ref] = {'id': ref, 'kind': kind, 'title': title, 'status': '', 'date': '', 'concluded': '', 'path': path,

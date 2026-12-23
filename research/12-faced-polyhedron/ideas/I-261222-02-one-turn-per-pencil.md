@@ -3,7 +3,7 @@ id: I-261222-02
 title: One turn per pencil, a rule for n = 4K faces
 date: 2026-12-22
 status: tried
-origin: [owner, W:lab_s1_16_genus21, W:fransys_p1]
+origin: [owner, W:lab_s1_16_genus21, L:fransys2026]
 ---
 
 Half of the planes pass almost through one line, half through another. Between the two lines the solid is a grid pattern times
