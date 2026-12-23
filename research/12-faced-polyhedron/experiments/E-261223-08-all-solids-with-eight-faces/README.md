@@ -2,7 +2,9 @@
 id: E-261223-08
 title: All solids with eight pairwise adjacent faces, every genus
 date: 2026-12-23
-status: running
+status: done
+concluded: 2026-12-23
+verdict: exactly two solids with eight faces and one with seven, every genus; UNSAT-SOLVER for all other arrangements
 origin: [I-261223-10, I-261223-12]
 tests: [H-261123-01]
 produces: []
@@ -14,6 +16,10 @@ preregistered: true
 ## Goal
 
 The complete list of all solids with eight pairwise adjacent faces (SPEC S1), for every genus and without any assumption about symmetry or shape. Seven faces come along as a control. Pre-registered in [PLAN](PLAN.md).
+
+## Result
+
+Exactly one solid with seven faces (Szilassi) and exactly two with eight (the two known maps, genus 3), for every genus. The solids are exact; that there are no others rests on the solver, without checked proofs. [CONCLUSION](CONCLUSION.md).
 
 ## Method
 

@@ -2049,14 +2049,14 @@ window.GRAPH = {
    "id": "E-261223-08",
    "kind": "experiment",
    "title": "All solids with eight pairwise adjacent faces, every genus",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-23",
-   "concluded": "",
+   "concluded": "2026-12-23",
    "path": "experiments/E-261223-08-all-solids-with-eight-faces/README.md",
    "direction": [],
-   "verdict": "",
+   "verdict": "exactly two solids with eight faces and one with seven, every genus; UNSAT-SOLVER for all other arrangements",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: the list is complete for planning. With checked proofs it would be a clean statement for a note: about 2,640 formulas of 3 s, at the owner's word."
   },
   {
    "id": "FD11",
@@ -5657,7 +5657,7 @@ window.GRAPH = {
    "id": "I-261223-12",
    "kind": "idea",
    "title": "Go through all arrangements of planes instead of all positions",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-23",
    "concluded": "",
    "path": "ideas/I-261223-12-all-arrangements.md",
