@@ -1,4 +1,4 @@
-"""Write units.json: words of sides at the two equal corners.   usage: make_units.py pilot | night SECONDS      night leaves out every word that is complete in results/"""
+"""Write units.json.   usage: make_units.py pilot | night SECONDS      pilot: words of sides at the two equal corners; night: every word with nine faces in 24 parts, the orders of its first two and last two planes at corner 3"""
 import itertools
 import json
 import os
@@ -23,7 +23,11 @@ if sys.argv[1] == 'pilot':
         U += words(8, a, b, 900)
     U += sorted((u for u in words(9, 3, 3, 2400, 5) if u['corners'] in FIRST), key=lambda u: FIRST.index(u['corners']))
 else:
-    done = {r['name'] for r in equal.link.records() if r['complete']}
-    U = [u for u in words(10, 4, 3, 7200, 1) if u['corners'] == '+-+-+-+'] + [u for a, b in ((3, 3), (4, 2), (2, 4), (5, 1), (1, 5)) for u in words(9, a, b, int(sys.argv[2]), 5) if u['name'] not in done]
+    U = [u for u in words(10, 4, 3, 7200, 1) if u['corners'] == '+-+-+-+']
+    for a, b in ((3, 3), (4, 2), (2, 4), (5, 1), (1, 5)):
+        for u in sorted(words(9, a, b, int(sys.argv[2]), 5), key=lambda u: u['corners'] not in FIRST):
+            kinds = {'+': iter(range(a)), '-': iter(range(a, 6))}
+            names = [next(kinds[c]) for c in u['corners']]
+            U += [dict(u, name='%s_%d%d%d%d' % (u['name'], *t), corners=u['corners'] + ':%d,%d,%d,%d' % t) for t in itertools.permutations([names[x] for x in (0, 1, 4, 5)])]
 json.dump(U, open(os.path.join(equal.HERE, 'units.json'), 'w'), indent=0)
 print(len(U), 'units, at most %.1f core-hours' % (sum(u['seconds'] for u in U) / 3600))

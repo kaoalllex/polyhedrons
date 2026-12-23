@@ -29,3 +29,6 @@ nine faces 3+3: two words complete without a solution (++-+-- in 18 s, +++--- at
 ## Amendments
 
 * 2026-12-23, 14:11 (owner: free two cores): stage 1 goes on with four processes instead of six. The words `9_33_++--+-` and `9_33_-+-++-` were stopped after about 4 min without a result; a free process takes them again.
+* 14:48: stage 1 ended. The controls with seven and eight faces passed. The four words with nine faces that had run for about 40 min were still open without a solution; the stop reached them a few seconds before their limit, so they have no record. The two other words were not run again, P2 was already decided (at most two of six).
+* 15:00: a word is cheaper in parts. With the order of two, four or five more planes given at the third corner every part ends. For `+--++-`: 120 parts of 26 s on average, 720 parts of 9 s. Night version in `equal.py` and `make_units.py night 1800`: 24 parts for each word, 3+3 first.
+  Price from 11 random parts of all splits: six ended after 5 to 272 s, five were stopped after 96 to 409 s. Total time divided by the number of ended parts gives 340 s for a part and about 127 core-hours for the 56 words; the true value may lie between 70 and 200. The gate (128) is just met, so the night starts only on the owner's word, and 3+3 alone (20 words, about 45 core-hours) is one night.
