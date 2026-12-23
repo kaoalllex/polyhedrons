@@ -2,7 +2,9 @@
 id: E-261223-09
 title: Nine faces as a union of a few convex pieces
 date: 2026-12-23
-status: running
+status: done
+concluded: 2026-12-23
+verdict: no solid; 561 of 975 systems of five tetrahedra empty (UNSAT-SOLVER), 414 open after 45 s; replaced by E-261223-10
 origin: [I-261223-14, E-261223-08]
 tests: [H-261123-01]
 produces: []
@@ -14,6 +16,10 @@ preregistered: true
 ## Goal
 
 Both solids with eight faces are unions of four tetrahedra, the Szilassi polyhedron is a union of three convex pieces, one solid with ten faces of six tetrahedra ([idea](../../ideas/I-261223-14-few-convex-pieces.md)). Is there a solid with nine pairwise adjacent faces that is a union of five tetrahedra, or of a few convex pieces? Pre-registered in [PLAN](PLAN.md).
+
+## Result
+
+No solid. 561 of the 975 systems of five tetrahedra are empty, 414 stayed open. [E-261223-10](../E-261223-10-all-arrangements-of-nine-planes/README.md) replaces the second stage. [CONCLUSION](CONCLUSION.md).
 
 ## Files
 

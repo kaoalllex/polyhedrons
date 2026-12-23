@@ -2062,14 +2062,14 @@ window.GRAPH = {
    "id": "E-261223-09",
    "kind": "experiment",
    "title": "Nine faces as a union of a few convex pieces",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-23",
-   "concluded": "",
+   "concluded": "2026-12-23",
    "path": "experiments/E-261223-09-nine-faces-from-few-pieces/README.md",
    "direction": [],
-   "verdict": "",
+   "verdict": "no solid; 561 of 975 systems of five tetrahedra empty (UNSAT-SOLVER), 414 open after 45 s; replaced by E-261223-10",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: LOW-YIELD at 6.5 core-hours. No second stage: [E-261223-10](../E-261223-10-all-arrangements-of-nine-planes/README.md) decides all arrangements of nine planes and covers every number of pieces."
   },
   {
    "id": "E-261223-10",

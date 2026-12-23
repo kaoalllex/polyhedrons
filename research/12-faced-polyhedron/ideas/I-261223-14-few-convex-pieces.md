@@ -28,4 +28,5 @@ At ten and eleven faces **no gain was seen**: none in about 16 and 25 core-minut
 
 **Idea 2, a complete search with given pieces.** If the formula is given, one SAT call looks at all positions of the planes: eight faces with the four tetrahedra are complete in 1 s. Of the 55 systems of four tetrahedra with eight planes exactly one has a solid, of the 19 systems of three pieces with seven planes too. For nine faces there are only 975 systems of five tetrahedra.
 Next: [E-261223-09](../experiments/E-261223-09-nine-faces-from-few-pieces/README.md).
+Result (2026-12-23): 561 of the 975 systems are empty, 414 stayed open after 45 s, no solid with nine faces.
 **What would kill it**: a price of more than a night for the 975 systems.

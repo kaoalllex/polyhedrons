@@ -1,7 +1,7 @@
 # Status ledger (single source of truth for "where are we")
 
 As of **2026-12-23** ([owner's decisions of 2026-12-22](reviews/strategy-review-2026-12-22.md#owners-decisions-2026-12-22)).
-Latest completed experiment E-261223-08 (3cg). Latest results: S1 solids for every even number of faces from 8 on (FD13, PROVED-1); a solid with nine faces has no symmetry (FD14).
+Latest completed experiment E-261223-09 (3ch). Latest results: S1 solids for every even number of faces from 8 on (FD13, PROVED-1); a solid with nine faces has no symmetry (FD14).
 Next step: the week plan in `ROADMAP.md`. See `SPEC.md` for definitions,
 `STRATEGY.md` for targets, `ROADMAP.md` for next steps and `experiment-log.md` for chronology.
 
@@ -806,6 +806,12 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 * Every simple arrangement of 7 and 8 planes was tested once (11 and 2,628 types). Exactly one carries a solid with seven pairwise adjacent faces, the Szilassi polyhedron, and exactly two carry one with eight, the two known maps of genus 3; no other genus occurs. The solids are EXACT; that there are no others is UNSAT-SOLVER, with an argument for completeness that is PROVED-1 at most.
   [CONCLUSION](experiments/E-261223-08-all-solids-with-eight-faces/CONCLUSION.md).
 * Observation (exploratory): all known solids with 10 to 16 faces that were looked at contain eight planes that lie as in one of these two solids ([I-261223-13](ideas/I-261223-13-seed-of-eight-planes.md)).
+* Two more programs, the search of E-261223-10 and an independent one by the Codex reviewer, went through both lists later on the same day and kept exactly the same arrangements.
+
+## 3ch. Nine faces as a union of five tetrahedra (2026-12-23, E-261223-09)
+
+* Known solids are unions of few convex pieces: three for seven faces, four tetrahedra for eight ([I-261223-14](ideas/I-261223-14-few-convex-pieces.md)). Of the 975 ways to cut five tetrahedra out of nine planes 561 give no solid with nine pairwise adjacent faces (UNSAT-SOLVER), 414 were open after 45 s, none gave a solution.
+  [CONCLUSION](experiments/E-261223-09-nine-faces-from-few-pieces/CONCLUSION.md).
 
 ## 4. What may and may not be claimed
 
