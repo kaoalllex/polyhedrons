@@ -24,3 +24,6 @@ second test of the loop, K 24, turns of 15 s, 4 processes for 75 s: a solid from
 ## Yield of states with energy at most 1.6 (option EVERY)
 11 faces, half-turn: 28 in the first minute of one process
 13 faces, rotation by 120 degrees, two processes together, after 1, 2, 3, 4 and 4.5 min: 8, 19, 44, 67, 77. The pool of good states has to grow first, so 13 faces get long turns
+
+## After the commit of the plan (f2525140): 8 faces, the same 140 states
+K 40: 17 solved, 8.11 s. With 1.2 s of annealing per state one solved state costs 41 core-seconds at K 32, 53 at K 24 and 77 at K 40, so K = 32 stays
