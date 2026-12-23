@@ -1994,6 +1994,19 @@ window.GRAPH = {
    "conclusion": ""
   },
   {
+   "id": "E-261223-04",
+   "kind": "experiment",
+   "title": "Can a thin bundle near a tetrahedron have an odd number of planes?",
+   "status": "running",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "experiments/E-261223-04-odd-bundles/README.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": "true",
+   "conclusion": ""
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
@@ -2781,6 +2794,18 @@ window.GRAPH = {
    "date": "2026-12-23",
    "concluded": "",
    "path": "hypotheses/H-261223-02-thirteen-faces.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261223-03",
+   "kind": "hypothesis",
+   "title": "There is a solid with an odd number of pairwise adjacent faces near a tetrahedron",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "hypotheses/H-261223-03-odd-bundle-near-a-tetrahedron.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -7856,6 +7881,11 @@ window.GRAPH = {
   },
   {
    "from": "E-261222-04",
+   "to": "E-261223-04",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-04",
    "to": "FD13",
    "kind": "produces"
   },
@@ -7888,6 +7918,11 @@ window.GRAPH = {
    "from": "E-261222-04",
    "to": "H-261222-05",
    "kind": "tests"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "H-261223-03",
+   "kind": "origin"
   },
   {
    "from": "E-261222-04",
@@ -7937,6 +7972,11 @@ window.GRAPH = {
   {
    "from": "E-261223-01",
    "to": "E-261223-02",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-01",
+   "to": "E-261223-04",
    "kind": "origin"
   },
   {
@@ -8008,6 +8048,16 @@ window.GRAPH = {
    "from": "E-261223-03",
    "to": "I-261223-07",
    "kind": "origin"
+  },
+  {
+   "from": "E-261223-04",
+   "to": "H-261123-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-04",
+   "to": "H-261223-03",
+   "kind": "tests"
   },
   {
    "from": "FD2",
@@ -9567,6 +9617,16 @@ window.GRAPH = {
   {
    "from": "I-261222-05",
    "to": "I-261223-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-01",
+   "to": "E-261223-04",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-01",
+   "to": "H-261223-03",
    "kind": "origin"
   },
   {
