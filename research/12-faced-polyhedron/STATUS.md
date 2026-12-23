@@ -727,7 +727,7 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 * 11 faces, genus 8, (V, E, F) = (50, 75, 11), one half-turn. 16 faces, genus 21, (112, 168, 16), three half-turns. All pairs adjacent, some pairs share several edges, so S1 only, not S0, S5 or S6. EXACT (`verify_all.py`, from the links and from the cells; data in [`witnesses/`](witnesses/README.md)).
 * A third checker, written by a separate AI agent, accepted both. No human has reviewed them. That they are new rests on literature searches (2026-12-22) only.
 * Polished copies with the same face maps are on the site. Narrowest gap 2.8e-3 (11 faces) and 2.1e-5 (16 faces) of the diameter.
-* Flips that keep the symmetry reach 4 face maps with 11 faces and 112 with 16 ([log](reviews/2026-12-22-joint-annealing/logs/families_shape_merge.log), NUMERICAL, each solid passed one exact check). No 16-face map of this family can be made thicker than 3.8e-5 (NUMERICAL).
+* Flips that keep the symmetry reach 4 face maps with 11 faces and, with 16, 112 classes of solids that hold at least 128 face maps (corrected 2026-12-23, 3bz; [log](reviews/2026-12-22-joint-annealing/logs/families_shape_merge.log), NUMERICAL, each solid passed one exact check). No 16-face map of this family can be made thicker than 3.8e-5 (NUMERICAL).
 * Misses (NUMERICAL, never exclusions): 9 faces 2.0e10 steps, 10 faces 6.0e10, 15 faces with D3 7.6e9. 19 and 20 faces had one-minute pilots only. Not run: 15 faces from merged 16-face solids.
 * For n = 1, 2 (mod 4) some pair must share an even number of edges (PROVED-1, [notes](reviews/2026-12-22-joint-annealing/notes_parity.md)).
 
@@ -745,7 +745,7 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
   fixed class. It gives 8, 16 and 24 faces; the class for 24 was named before the solid was found. All three obey V = n(n - 2)/2 and genus 1 + n(n - 6)/8 (observed).
 * That the rule works for every n = 8m is a CONJECTURE (H-261222-05). It would give infinitely many n.
 * Not from this rule: 12 faces (UNSAT-SOLVER on the sampled planes), 20 faces (no hit, NUMERICAL). Neither is an exclusion.
-* The solid is extremely thin and not in the viewer yet. 16-face solids made by the rule belong to the known family of 112 maps.
+* The solid is extremely thin and not in the viewer yet. 16-face solids made by the rule belong to the known family (3bz).
 
 ## 3by. Pairwise adjacent faces for every even n >= 8 (2026-12-23, E-261222-04)
 
@@ -755,6 +755,13 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 * Registered with polished copies: 10 faces, genus 6, and 12 faces, genus 10 ([witnesses](witnesses/README.md#s1-with-10-and-12-faces-from-the-rule-provenance-and-scope)). Not in the viewer yet. Genus 10 at twelve faces is the old target "at most ten"; before, 11 was the lowest known.
 * Literature: four web searches (2026-12-23) found no infinite family and no other solid with 10 or more than 12 faces. This is no proof of novelty.
 * Odd n stays open from 9 and 13 on. [Exploratory tests](experiments/E-261222-04-the-rule/README.md#odd-numbers-of-faces-exploratory) had no hit; two short arguments there say why the rule stays even (PROVED-1).
+
+## 3bz. E-261222-02 night 1: no solid with 15 faces, one family with 16 (2026-12-23)
+
+* Valid night, 79.9 core-hours: 28 solids at 11 faces (the control), 5 at 16, **none at 15** (2.6e10 steps, best runs miss by one face in two pieces; NUMERICAL, never an exclusion).
+* All six random hits at 16 faces lie in one family; one of the new ones has a new face map (EXACT, [file](experiments/E-261222-02-fifteen-faces-by-merging/results/solids/16_cdf9104c2943.json)). The family has 112 classes by the common edges of each pair and
+  **at least 128 face maps** (NUMERICAL); "112 face maps" in older texts counted classes.
+* The rate "one hit per 2.8 core-hours" at 16 faces is withdrawn; observed one per 11. [CONCLUSION](experiments/E-261222-02-fifteen-faces-by-merging/CONCLUSION.md).
 
 ## 4. What may and may not be claimed
 

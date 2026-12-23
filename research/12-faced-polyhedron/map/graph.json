@@ -1919,14 +1919,14 @@
    "id": "E-261222-02",
    "kind": "experiment",
    "title": "15 pairwise adjacent faces by merging, and new 16-face families",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-22",
-   "concluded": "",
+   "concluded": "2026-12-23",
    "path": "experiments/E-261222-02-fifteen-faces-by-merging/README.md",
    "direction": [],
-   "verdict": "",
+   "verdict": "LOW-YIELD@16 core-h at 15 faces (valid night); 16 faces 5 hits, all in the known family",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: LOW-YIELD@16 core-h at 15 faces, valid control. By the plan no second night on 15 without the owner."
   },
   {
    "id": "E-261222-03",
@@ -2678,7 +2678,7 @@
   {
    "id": "H-261222-02",
    "kind": "hypothesis",
-   "title": "There are 16-face solids outside the known family of 112",
+   "title": "There are 16-face solids outside the known family",
    "status": "open",
    "date": "2026-12-22",
    "concluded": "",

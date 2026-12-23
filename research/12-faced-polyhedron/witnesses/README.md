@@ -51,7 +51,7 @@ were then moved with the map unchanged, rounded to integers of size at most 35 a
   1e-6 to 1e-15. A third checker, written by a separate AI agent, accepted the raw hit and this file. No human has reviewed it.
 * It has thin places: shortest edge 6.3e-4 of the diameter, narrowest gap 8.0e-6. Three of the four plane orbits are nearly parallel.
 * `s1_16_genus21_polished.json` is the same map with the planes moved to open the gaps: narrowest gap 2.1e-5, integers up to 196. The site shows it.
-* A walk through valid solids with the same symmetry reaches 112 solids with the same counts and 112 different face maps (NUMERICAL; each passed one exact check).
+* A walk through valid solids with the same symmetry reaches 112 classes of solids with the same counts, by the number of common edges of each pair; they hold at least 128 different face maps (NUMERICAL; [E-261222-02](../experiments/E-261222-02-fifteen-faces-by-merging/CONCLUSION.md)).
   For every one of them the shape search stops at a narrowest gap of 3.8e-5 or less, so a clearly thicker solid needs another family.
 * Scope: an S1 object, not S0, S5 or S6. Novelty rests on searches that found nothing, not on a proof.
 

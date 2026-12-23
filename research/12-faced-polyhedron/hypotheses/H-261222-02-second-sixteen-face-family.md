@@ -1,6 +1,6 @@
 ---
 id: H-261222-02
-title: There are 16-face solids outside the known family of 112
+title: There are 16-face solids outside the known family
 date: 2026-12-22
 status: open
 origin: [W:lab_s1_16_genus21]
@@ -15,3 +15,6 @@ A second family would give thicker solids, new start states for 15 faces and a s
 
 2026-12-22 (E-261222-04): planes made by the fan rule give 16-face solids in seconds. The three compared maps are numbers 42, 67 and 102 (from 0)
 of the known 112, so the rule leads into the known family. No second family yet.
+
+2026-12-23 (E-261222-02, night 1): five more random hits in 56 core-hours, one with a new face map, all in the known family. The number 112 above counts classes of solids by the
+common edges of each pair, not face maps; the family has at least 128 face maps. Still no second family.

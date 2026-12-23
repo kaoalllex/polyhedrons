@@ -25,7 +25,7 @@ A line holds n, the n planes and the solid cells as sign masks. Positive control
 
 Commands of the new modes (results in [`logs/families_shape_merge.log`](logs/families_shape_merge.log); compile as above):
 
-    # all solids reachable from a hit by flips, 40 s: 112 for the 16-face solid
+    # all solids reachable from a hit by flips, 40 s: 112 classes for the 16-face solid (at least 128 face maps)
     WALK=1 RB=1 SG=-1 PD=.5 TD=1e-9 TV=1e-11 ZM=.3 ZF=.1 SOL=hits/a9_D2_g.g.g.g_1402_91047.txt T2A=.35 T2B=.45 S2=30000 \
       ./an19 D2 g,g,g,g 40 3 .5 .4 1000000 .9 1 1.6 1.6 1
     # 15 faces from the 16-face family: 2688 start states, then the walk (prepared, not run yet)

@@ -13,3 +13,6 @@ Evidence so far: 7.6e9 steps with the symmetry D3 ended at one face in two piece
 ([review](../reviews/strategy-review-2026-12-22.md)). NUMERICAL, no weight against existence.
 
 A verified solid proves it. Misses of a random search never refute it.
+
+2026-12-23 (E-261222-02, night 1): no solid in 2.6e10 steps from merged 16-face solids (16 core-hours, valid control at 11 faces); the best runs miss by one face in two pieces.
+Since then solids are known for every even number of faces from 8 on (STATUS FD13), so the pattern "0 or 3 after division by 4" is no longer a reason for 15.
