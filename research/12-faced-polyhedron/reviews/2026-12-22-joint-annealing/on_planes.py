@@ -16,10 +16,11 @@ def det(m):
 
 P = json.load(open(src))['planes']
 if any(isinstance(x, float) for h in P for x in h): P = [[round(x * 10**10) for x in h] for h in P]
-n = len(P); D = [det([list(P[i]) for i in t]) for t in itertools.combinations(range(n), 4)]; assert all(D), 'four planes through a point'
+n = len(P); assert n <= 11, 'search.hpp keeps the lines in 64 bits: at most 11 planes'
+D = [det([list(P[i]) for i in t]) for t in itertools.combinations(range(n), 4)]; assert all(D), 'four planes through a point'
 with tempfile.TemporaryDirectory() as T:
-    for f in ('arrangements.hpp', 'search.hpp'):            # the arrays of arrangements.hpp are made for ten planes
-        open(os.path.join(T, f), 'w').write(open(os.path.join(SEARCH, f)).read().replace('MAXN = 10;', 'MAXN = %d;' % max(n, 10)))
+    for f in ('arrangements.hpp', 'search.hpp'):            # both are made for ten planes: MAXN, and 2(n - 2) bits in cand
+        open(os.path.join(T, f), 'w').write(open(os.path.join(SEARCH, f)).read().replace('MAXN = 10;', 'MAXN = %d;' % max(n, 10)).replace('uint16_t cand[L]', 'uint32_t cand[L]'))
     open(os.path.join(T, 'signs'), 'w').write(''.join('+' if d > 0 else '-' for d in D) + '\n')
     subprocess.run(['clang++', '-O3', '-march=native', '-std=c++17', '-DPLANES=%d' % n, '-I', T, '-o', T + '/on_planes', 'on_planes.cpp'], check=True)
     found = subprocess.run([T + '/on_planes', T + '/signs'], check=True, capture_output=True, text=True).stdout.splitlines()

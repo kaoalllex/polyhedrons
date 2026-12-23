@@ -42,7 +42,7 @@ The control for the second command is 12 -> 11 faces: the same options with `C2 
 | `shape.cpp`, `shape_io.py`, `expand.py`, `mkpol.py` | make the smallest feature of a given map as large as possible, then find small integers; the polished witnesses come from here |
 | `active.py` | the tightest places of a solid |
 | `from_rule.py` | a solid of the rule for any four even sizes as a start for `shape.cpp` |
-| `on_planes.py`, `on_planes.cpp` | all solids on the planes of a given solid, with the search of E-261223-10 (10 planes: 0.2 s) |
+| `on_planes.py`, `on_planes.cpp` | all solids on the planes of a given solid, with the search of E-261223-10 (10 planes: 0.2 s, 11: 4 s, more are refused) |
 | `flat.cpp`, `axes.py`, `mergecheck.py` | can two swapped faces be made flat, and is the merged solid valid |
 
     python shape_io.py to SOLID.json in.txt D2 && ./shape in.txt out.txt 25 5 .2 .002 1 && python shape_io.py back SOLID.json out.txt result.json
@@ -54,9 +54,10 @@ The solid with 14 faces of the viewer, about three minutes on one core (each `ba
     TI=45 SHARE=.85 ./shape c2.txt d.txt 2 5 .01 .003 1 .9 100 > d.log                               # integers up to 100, gap 2.0e-4
 
 **The order of the sizes decides how thin a solid is.** 14 faces, best gap after at most two minutes: 4.1e-4 for (6, 2, 4, 2), 1.1e-4 for (4, 4, 4, 2), 9.7e-5 for (6, 2, 2, 4), 5.1e-5 for (6, 4, 2, 2); (8, 2, 2, 2) did not start in double precision.
-So the two large bundles belong at X and X^2, as in the solid with 12 faces (4, 2, 4, 2). The solid with 16 faces of the viewer is of the type (4, 4, 4, 4); (6, 2, 6, 2) and, for 24 faces, (10, 2, 10, 2) or (8, 4, 8, 4) have not been polished yet.
+So the two large bundles belong at X and X^2, as in the solid with 12 faces (4, 2, 4, 2). The first solid with 16 faces is of the type (4, 4, 4, 4). After 45 s each (2, 6, 2, 6) has a gap of 1.8e-4, six other orders at most 4.9e-5; with a half-turn (`C2y`), balance and integers up to 300 it is the one in the viewer, gap 1.2e-4 ([start](families/16-faces-2626-start.json)).
+For 24 faces (10, 2, 10, 2), (8, 4, 8, 4) and the same turned by one place do not start in double precision.
 On the ten planes of `s1_10_genus6.json` there are 16 solids, that one is number 1. After 6 s each the best gaps lie between 1.6e-3 and 2.2e-3. Number 3 is the most compact one: balance 1.5e-3 at a gap of 1.3e-3, the model of the site has 0.8e-3 at 1.4e-3
-([start](families/10-faces-rounder-start.json), rounding to integers not done).
+([start](families/10-faces-rounder-start.json)). With integers up to 300 it is in the viewer: balance 1.3e-3 at a gap of 1.7e-3.
 
 ## Exact checks (activated research environment)
 

@@ -5765,6 +5765,30 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261223-18",
+   "kind": "idea",
+   "title": "Planes instead of faces - closed solids on 9, 13 and 15 planes in which every two planes share an edge",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-18-planes-instead-of-faces.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261223-19",
+   "kind": "idea",
+   "title": "One table for all n - good states with n planes are starts for n - 1, n + 1 and n + 2",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-19-one-table-for-all-n.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -6035,7 +6059,7 @@ window.GRAPH = {
    "status": "",
    "date": "",
    "concluded": "",
-   "path": "witnesses/s1_10_genus6_polished.json",
+   "path": "witnesses/s1_10_genus6_compact.json",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -6083,7 +6107,7 @@ window.GRAPH = {
    "status": "",
    "date": "",
    "concluded": "",
-   "path": "witnesses/s1_16_genus21_polished.json",
+   "path": "witnesses/s1_16_genus21_rule_polished.json",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -9989,6 +10013,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261222-01",
+   "to": "I-261223-18",
+   "kind": "origin"
+  },
+  {
    "from": "I-261222-02",
    "to": "E-261222-04",
    "kind": "origin"
@@ -10041,6 +10070,11 @@ window.GRAPH = {
   {
    "from": "I-261223-04",
    "to": "E-261223-05",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-04",
+   "to": "I-261223-19",
    "kind": "origin"
   },
   {
@@ -10146,6 +10180,16 @@ window.GRAPH = {
   {
    "from": "I-261223-16",
    "to": "I-261223-17",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-17",
+   "to": "I-261223-18",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-17",
+   "to": "I-261223-19",
    "kind": "origin"
   },
   {
