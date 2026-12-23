@@ -16,3 +16,5 @@ Pre-registration. Seen before it (exploratory): seven planes: 1 of 11 arrangemen
 * **Budget**: about 55 core-hours. Stage 1 in a session: `seed` and the first pieces, at most 50 min wall, together with everything else at most 8 cores. Stage 2: owner night, 8 cores, about 7 h, same command. **Stop rule**: a solution that passes the full test, or all pieces done.
 
 ## Amendments
+
+* 2026-12-23, 17:40, after stage 1 and before the night. Stage 1 ran on 6 processes from 17:27: all 16,621 `seed` arrangements and the first pieces of `all`, no solution, all controls right, 21.5 ms for one arrangement. After the [review](reviewer/search-review.md) the driver stops on a short read or a wrong control, and `run_all.py check` was added; the search itself is unchanged, so the finished pieces stay valid.

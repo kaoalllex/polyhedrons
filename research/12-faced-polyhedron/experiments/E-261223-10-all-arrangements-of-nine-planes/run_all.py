@@ -1,5 +1,5 @@
 """All solids with nine pairwise adjacent faces: every arrangement of nine planes once (PLAN.md).
-usage: run_all.py SHARD SHARDS | run_all.py status      chunk c belongs to shard c mod SHARDS; a finished chunk is one line of results/SHARD/results.jsonl, a restart leaves it out"""
+usage: run_all.py SHARD SHARDS | run_all.py status | run_all.py check      chunk c belongs to shard c mod SHARDS; a finished chunk is one line of results/SHARD/results.jsonl, a restart leaves it out"""
 import glob
 import hashlib
 import json
@@ -90,8 +90,36 @@ def status():
             ', about %.1f core-hours left' % (sec / n * (COUNT - n) / 3600) if kind == 'all' and n else ''))
 
 
+
+def check():
+    """before anybody says "none": every arrangement of the recorded list in exactly one finished piece, the right ones were read, all controls right"""
+    import numpy as np
+    path = os.path.join(WORK, 'planes9.bin')
+    assert sha(path) == SHA, 'the list of arrangements is not the recorded one'
+    key = np.fromfile(path, '<u8').reshape(-1, 2)
+
+    def mix(x):
+        x = (x ^ x >> np.uint64(30)) * np.uint64(0xbf58476d1ce4e5b9)
+        x = (x ^ x >> np.uint64(27)) * np.uint64(0x94d049bb133111eb)
+        return x ^ x >> np.uint64(31)
+    h = mix(key[:, 0] ^ mix(key[:, 1]))
+    pieces = {}
+    for r in records():
+        if r['list'] == 'all':
+            assert r['controls'] == 40 and r['controls_wrong'] == 0 and r['arrangements'] == r['last'] - r['first'], r
+            assert int(r['sum'], 16) == int(h[r['first']:r['last']].sum()), ('wrong arrangements in piece', r['first'])
+            assert pieces.setdefault(r['first'], (r['last'], r['nodes'], len(r['solutions']))) == (r['last'], r['nodes'], len(r['solutions'])), ('two different answers for piece', r['first'])
+    at = 0
+    while at in pieces:
+        at = pieces[at][0]
+    done = sum(b - a for a, (b, _, _) in pieces.items())
+    print('%d pieces, %d arrangements, %s, %d solutions' % (len(pieces), done, 'COMPLETE' if at == COUNT == done else 'NOT complete, first gap at %d' % at, sum(k for _, _, k in pieces.values())))
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'status':
         status()
+    elif sys.argv[1] == 'check':
+        check()
     else:
         main(int(sys.argv[1]), int(sys.argv[2]))

@@ -28,6 +28,8 @@ Notation: both lifts of the cells to the sphere are used. `sigma` says on which 
 5. **Euler sum** (found by the reviewer). Give a cell the weight 1 - walls + segments - corners, counting only those where the cell is on the wrong side of all planes through them. A wall, segment or corner lies inside the solid exactly if the lowest cell around it is solid, so the sum over the solid cells is the Euler characteristic of the solid, 1 - genus. With V = 2E/3 and E >= 36 the genus is at least 3 and the sum at most -2.
 6. If one cell is on the right side of all planes, the solid is star-shaped, its genus is 0, and nine faces are impossible.
 
+Rule 6 and the Euler sum are for genus 1 or more; relaxed problems without this property may lose spheres, the 40 controls have it.
+
 Complete lists of cells get a full test that uses only which cells are solid: one disc in every plane, allowed corners, infinity.
 
 ## Files
@@ -35,8 +37,9 @@ Complete lists of cells get a full test that uses only which cells are solid: on
 * [planes9.cpp](planes9.cpp): the list, from all one-plane extensions of the 2,628 arrangements of eight planes, with an exact canonical form. [arrangements.hpp](arrangements.hpp) is the file of E-261223-08.
 * [search.hpp](search.hpp), [solids9.cpp](solids9.cpp): the search. [controls.txt](controls.txt): 40 relaxed problems on nine planes with 180 solutions, checked before every piece.
 * [run_all.py](run_all.py), `run.sh`, `progress.sh`: runner, pieces of 10,000 arrangements, restart, status.
-* [reviewer/](reviewer/report.md): the answer of Codex (gpt-6.3-astra, high) with its own, independent program `check.cpp`.
+* [reviewer/](reviewer/report.md): the answer of Codex (gpt-6.3-astra, high) with its own, independent program `check.cpp`. Second task, [try to lose a solid](reviewer/search-review.md): it found no way in the search or the list, repeated a small case without any pruning (2^20 sets of cells, equal), and asked for one repair: the driver did not stop when the list ends too early. Repaired in `solids9.cpp`; `run_all.py check` tests that every arrangement was read exactly once.
 
 ## Commands
 
     bash research/12-faced-polyhedron/overnight/launch.sh 1223-10 start 8      # then status, stop
+    python3 run_all.py check                                                    # complete?  before any conclusion

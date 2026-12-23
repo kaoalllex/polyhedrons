@@ -3,7 +3,7 @@
 What this project has proved about polyhedra in which every two faces share an edge. The solids themselves are in the
 [3D viewer](https://kaoalllex.github.io/polyhedrons/) and in the [witness list](../research/12-faced-polyhedron/witnesses/README.md).
 
-**Please read first.** An AI system wrote these texts. A second AI system has read the first two; nobody has read the last two. No mathematician has
+**Please read first.** An AI system wrote these texts. A second AI system has read all four. No mathematician has
 reviewed any of them. The computations can be repeated with the commands [below](#check-it-yourself). If you find a gap or an error, please
 [open an issue](https://github.com/kaoalllex/polyhedrons/issues).
 

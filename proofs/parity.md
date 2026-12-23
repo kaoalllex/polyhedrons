@@ -1,6 +1,6 @@
 # Parity of polyhedra with pairwise adjacent faces
 
-Label: PROVED-1 ([what this means](README.md#how-sure-is-this)): elementary, written by an AI session, not reviewed. The small programs named below are in [this folder](../research/12-faced-polyhedron/reviews/2026-12-22-joint-annealing).
+Label: PROVED-1 ([what this means](README.md#how-sure-is-this)): elementary, written by an AI session, read once by a second AI system (Codex, gpt-6.3-astra), whose objection to Lemma 2 is repaired here; no person has reviewed it. The small programs named below are in [this folder](../research/12-faced-polyhedron/reviews/2026-12-22-joint-annealing).
 
 Setting: S is a closed connected embedded polyhedral surface with n faces (closed discs in distinct planes), every vertex on exactly three
 faces, genus g.  e(p, q) is the number of common edges of the faces p and q.
@@ -10,10 +10,12 @@ congruent to n(n - 3)/2 (mod 2).  So for n = 1, 2 (mod 4) at least one pair shar
 Proof.  3V = 2E and V - E + n = 2 - 2g give E = 3(n - 2 + 2g) = n (mod 2).  The sum of e(p, q) over the pairs is E, so the number of pairs
 with odd e(p, q) is E = n (mod 2), and C(n, 2) - n = n(n - 3)/2 is odd exactly for n = 1, 2 (mod 4).
 
-Lemma 2.  If S is invariant under a half-turn r and n = 1, 2 (mod 4), some pair {p, rp} with p != rp shares an even number of edges.
-Proof.  r permutes the pairs with even e; pairs that r moves come in twos, so one even pair is r-invariant.  If both of its faces were
-r-invariant, both planes would be perpendicular to the axis (parallel, not adjacent) or one would contain the axis; planes that contain the
-axis are excluded in the classes used here.
+Lemma 2.  If S is invariant under a half-turn r, every two faces are adjacent and n = 1, 2 (mod 4), some pair {p, rp} with p != rp shares an even
+number of edges, at least two.
+Proof.  By Lemma 1 the number of pairs with even e is odd.  r permutes these pairs, and pairs that r moves come in twos, so one even pair {p, q} is
+r-invariant.  Suppose r keeps both faces.  The plane of a face that r keeps is perpendicular to the axis or contains it.  It cannot contain it: r keeps
+the solid inside S, and the solid lies on one side of the plane of p all along the face p, but a half-turn about a line in this plane exchanges its two sides.  So both planes are
+perpendicular to the axis, hence parallel and different, and p and q have no common edge, although every two faces are adjacent.  So r exchanges p and q.
 
 Lemma 3.  Let r be a half-turn with S invariant, and x_p the point where the plane p meets the axis.  Then e(p, rp) is odd exactly when the axis
 crosses S at x_p.  The line p cap rp is perpendicular to the axis at x_p and r-invariant; edges that avoid x_p come in twos.
