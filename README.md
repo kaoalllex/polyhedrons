@@ -73,7 +73,7 @@ This project began with a harder question: 12 faces, and every two share **exact
   [26 of the 28 pairs](https://kaoalllex.github.io/polyhedrons/#fransys_8_genus2), genus 2, and a
   [ring of eight hexagons](https://kaoalllex.github.io/polyhedrons/#fransys_8_torus), 24 of the 28 pairs, genus 1
 
-In the *Holes* view you can fly through the holes: the solid becomes an asteroid 1000 km across, and a spaceship makes a round trip through all chosen holes, with an autopilot or by hand.
+In the *Holes* view you can fly through the holes: the solid becomes an asteroid 1000 km across, and a spaceship makes a round trip through all chosen holes, with an autopilot or by hand. A map shows where the ship is, and a click on a face lights it here and there.
 
 The page opens on the solid with 16 faces. Link to a specific model with a hash, e.g. `#szilassi`, `#csaszar`,
 `#tetrahedron`, `#rost_vigh`.

@@ -101,6 +101,17 @@
   .aboard #caption { left: 50%; top: 100%; max-width: calc(100vw - 24px); }
   #bridge { position: fixed; z-index: 3; top: calc(12px + env(safe-area-inset-top)); right: calc(14px + env(safe-area-inset-right)); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
   #bridge button, #thrust button { background: var(--panel); }
+  #keys, #chart { position: fixed; z-index: 3; left: calc(14px + env(safe-area-inset-left)); }
+  #keys { top: calc(12px + env(safe-area-inset-top)); padding: 5px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  #keys dl { display: grid; grid-template-columns: auto auto; gap: 2px 14px; margin: 0; }
+  #keys dt { font-weight: 650; }
+  #keys dd { margin: 0; color: var(--muted); }
+  #chart { bottom: calc(14px + env(safe-area-inset-bottom)); width: 270px; }
+  #around { grid-template-columns: repeat(4, 1fr); margin: 0 0 8px; }
+  #around .face { background: var(--panel); }
+  #around i { border-radius: 4px; background: var(--face); }
+  #map { height: 230px; border: 1px solid var(--line); border-radius: 4px; cursor: grab; touch-action: none; }
+  #tag { position: fixed; z-index: 4; padding: 3px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); pointer-events: none; transform: translate(14px, 16px); white-space: nowrap; }
   #thrust { position: fixed; z-index: 3; right: calc(18px + env(safe-area-inset-right)); bottom: calc(84px + env(safe-area-inset-bottom)); display: grid; gap: 12px; }
   #thrust button { width: 64px; height: 64px; border-radius: 50%; font-size: 22px; touch-action: none; user-select: none; -webkit-user-select: none; }
   dialog { width: min(480px, calc(100vw - 24px)); padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--background); color: var(--text); font-size: 14px; }
@@ -115,6 +126,11 @@
     #panel-toggle[aria-expanded="false"] svg { transform: none; }
     #toolbar { flex-direction: column; }
     #toolbar button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    #bridge { left: calc(14px + env(safe-area-inset-left)); }
+    #keys { top: calc(62px + env(safe-area-inset-top)); }
+    #chart { bottom: calc(84px + env(safe-area-inset-bottom)); width: 190px; }
+    #around { grid-template-columns: repeat(3, 1fr); }
+    #map { height: 160px; }
   }
   @media (pointer: coarse) {
     .panel-head button { width: 42px; height: 42px; }
@@ -148,6 +164,12 @@
   <button id="helm" type="button"></button>
   <button id="leave" type="button" title="Escape">Leave the ship</button>
 </div>
+<details id="keys" open hidden><summary>Controls</summary><dl></dl></details>
+<div id="chart" hidden>
+  <div id="around" class="face-list" aria-label="Faces in view"></div>
+  <div id="map" role="img" aria-label="Map: the whole solid and the ship"></div>
+</div>
+<div id="tag" hidden></div>
 <div id="thrust" hidden>
   <button type="button" value="KeyW" aria-label="Forward">▲</button>
   <button type="button" value="KeyS" aria-label="Back">▼</button>
@@ -547,7 +569,7 @@ function buildSolid(model) {
     shared.set(key, (shared.get(key) ?? 0) + 1);
   }
   const triangles = triangulated.map(t => t.triangles);
-  return { model, vertices, faces, edges, planes, shared, euler, problems, triangles: triangles.flat(), pieces: cutFaces(triangles, planes) };
+  return { model, vertices, faces, edges, planes, shared, euler, problems, triangles: triangles.flat(), owners: triangles.flatMap((list, face) => list.map(() => face)), pieces: cutFaces(triangles, planes) };
 }
 
 const sharedEdges = (a, b) => solid.shared.get(pairKey(a, b)) ?? 0;
@@ -584,8 +606,8 @@ let sortedFor = ''; // the sides of the face planes on which the viewer was when
 let drawnFaces = []; // the face of every triangle, in drawing order
 
 // Of two pieces on different sides of a face plane, the one on the viewer's side is drawn later.
-function sortPieces() {
-  const eye = modelGroup.worldToLocal(camera.position.clone());
+function sortPieces(view = camera) {
+  const eye = modelGroup.worldToLocal(view.position.clone());
   const sides = solid.planes.map(plane => plane.distanceToPoint(eye) < 0 ? -1 : 1);
   if (sides.join() === sortedFor) return;
   sortedFor = sides.join();
@@ -605,13 +627,13 @@ function sortPieces() {
 }
 
 function updateLook() {
-  const opacity = $('opacity-range').value / 100, light = $('theme-toggle').checked && !lightsOff;
+  const opacity = ship ? .6 : $('opacity-range').value / 100, light = $('theme-toggle').checked && !lightsOff, dark = lightsOff && !ship; // on board the map shows the usual view
   $('opacity-value').textContent = `${$('opacity-range').value}%`;
   document.documentElement.dataset.theme = light ? 'light' : 'dark';
-  scene.background.set(lightsOff ? 0x010204 : light ? 0xeef2f7 : 0x080c13);
-  ambient.intensity = lightsOff ? .06 : 2;
-  headlight.intensity = lightsOff ? .14 : 2;
-  loopGroup.visible = lightsOff;
+  scene.background.set(dark ? 0x010204 : light ? 0xeef2f7 : 0x080c13);
+  ambient.intensity = dark ? .06 : 2;
+  headlight.intensity = dark ? .14 : 2;
+  loopGroup.visible = dark;
   depthMesh.visible = opacity > 0;
 
   const { color } = faceMesh.geometry.attributes;
@@ -626,7 +648,8 @@ function updateLook() {
   faceMaterial.transparent = seeThrough;
   faceMaterial.depthWrite = !seeThrough;
 
-  edgeLines.material.color.set(lightsOff ? 0x2c3a4c : light ? 0x1b2635 : 0xe7f4ff);
+  edgeLines.material.linewidth = ship ? .7 : 1.4;
+  edgeLines.material.color.set(dark ? 0x2c3a4c : light ? 0x1b2635 : 0xe7f4ff);
   const [face, other] = picked;
   const at = (edge, f) => edge.uses.some(use => use.face === f);
   setSegments(edgeLines, edgePositions(solid.edges.filter(edge => !picked.length || picked.some(f => at(edge, f)))));
@@ -937,25 +960,29 @@ let ship = null;
 const TICKS = 30; // steps of a timetable in a second
 const nearby = new THREE.Vector3();
 
-// The distance to the nearest wall, and the place where it is.
+// The distance to the nearest wall, and the place where it is, with its face.
 function gapAt(p, foot) {
-  solid.walls ??= solid.triangles.map(points => ({ triangle: new THREE.Triangle(...points), ball: new THREE.Box3().setFromPoints(points).getBoundingSphere(new THREE.Sphere()) }));
+  solid.walls ??= solid.triangles.map((points, i) => ({ face: solid.owners[i], triangle: new THREE.Triangle(...points), ball: new THREE.Box3().setFromPoints(points).getBoundingSphere(new THREE.Sphere()) }));
   let gap = Infinity;
-  for (const { triangle, ball } of solid.walls) {
+  for (const { face, triangle, ball } of solid.walls) {
     if (p.distanceTo(ball.center) - ball.radius >= gap) continue;
     const distance = triangle.closestPointToPoint(p, nearby).distanceTo(p);
-    if (distance < gap) { gap = distance; foot?.copy(nearby); }
+    if (distance < gap) { gap = distance; if (foot) foot.copy(nearby).face = face; }
   }
   return gap;
 }
 
-// The distance to the first wall in a direction.
-function wallAhead(p, direction) {
-  const ray = new THREE.Ray(p, direction);
-  let distance = Infinity;
-  for (const { triangle: { a, b, c } } of solid.walls) if (ray.intersectTriangle(a, b, c, false, nearby)) distance = Math.min(distance, nearby.distanceTo(p));
-  return distance;
+// The first wall in a direction.
+function lookAhead(p, direction) {
+  const ray = new THREE.Ray(p, direction), found = { distance: Infinity };
+  for (const { face, triangle: { a, b, c } } of solid.walls) {
+    if (!ray.intersectTriangle(a, b, c, false, nearby)) continue;
+    const distance = nearby.distanceTo(p);
+    if (distance < found.distance) Object.assign(found, { distance, face });
+  }
+  return found;
 }
+const wallAhead = (p, direction) => lookAhead(p, direction).distance;
 
 // A round trip through the holes as a row of doors. Of all loops through a hole the widest is taken, and from every loop the
 // ship goes on to the nearest one that is left.
@@ -1107,11 +1134,11 @@ const outlook = new THREE.ShaderMaterial({
   uniforms: {
     ids: { value: idTarget.texture }, shade: { value: sunTarget.texture }, planes: { value: Array.from({ length: MOST_FACES }, () => new THREE.Vector4()) }, tints: { value: Array.from({ length: MOST_FACES }, () => new THREE.Color()) },
     grid: { value: Array.from({ length: LEVELS }, () => new THREE.Vector3()) }, eye: { value: new THREE.Vector3() }, sun: { value: new THREE.Vector3() }, fromSun: { value: new THREE.Matrix4() }, turn: { value: new THREE.Matrix3() },
-    lens: { value: new THREE.Vector2() }, size: { value: new THREE.Vector2() }, gap: { value: 1 }, stride: { value: 0 }
+    lens: { value: new THREE.Vector2() }, size: { value: new THREE.Vector2() }, gap: { value: 1 }, stride: { value: 0 }, picked: { value: 0 }
   },
   vertexShader: 'void main() { gl_Position = vec4(position.xy, 0., 1.); }',
   fragmentShader: `
-    uniform sampler2D ids, shade; uniform vec4 planes[${MOST_FACES}]; uniform vec3 tints[${MOST_FACES}], grid[${LEVELS}], eye, sun; uniform mat4 fromSun; uniform mat3 turn; uniform vec2 lens, size; uniform float gap, stride;
+    uniform sampler2D ids, shade; uniform vec4 planes[${MOST_FACES}]; uniform vec3 tints[${MOST_FACES}], grid[${LEVELS}], eye, sun; uniform mat4 fromSun; uniform mat3 turn; uniform vec2 lens, size; uniform float gap, stride; uniform int picked;
     int faceAt(sampler2D map, ivec2 at) { return int(texelFetch(map, at, 0).r * 255. + .5); }
     vec4 chance(ivec3 cell, int salt) {
       uvec4 v = uvec4(cell & 63, salt + 99) * 1664525u + 1013904223u;
@@ -1119,9 +1146,10 @@ const outlook = new THREE.ShaderMaterial({
       v.x += v.y * v.w; v.y += v.z * v.x; v.z += v.x * v.y; v.w += v.y * v.z;
       return vec4(v >> 8u) / 16777216.;
     }
-    // Space is a grid with a ball in every cell. Where a face cuts a ball there is a crater. Returns the slope of the ground.
-    vec3 crater(vec3 p, vec3 n, int level, float weight, inout float tone) {
-      vec3 q = grid[level + 14] + p / exp2(float(level)), cell = floor(q);
+    // Space is a grid with a ball in every cell. Where a face cuts a ball there is a crater. Every face has its own grid, so that no
+    // crater goes on behind an edge. Returns the slope of the ground.
+    vec3 crater(vec3 p, vec3 n, int face, int level, float weight, inout float tone) {
+      vec3 q = grid[level + 14] + p / exp2(float(level)) + float(face) * vec3(7.31, 13.17, 5.73), cell = floor(q);
       vec4 dice = chance(ivec3(cell), level);
       float ball = mix(.16, .49, dice.w * dice.w), up;
       vec3 d = q - cell - mix(vec3(ball), vec3(1. - ball), dice.xyz);
@@ -1144,10 +1172,11 @@ const outlook = new THREE.ShaderMaterial({
       vec4 plane = planes[face - 1]; vec3 n = plane.w < 0. ? -plane.xyz : plane.xyz;
       float slant = max(-dot(n, ray), 1e-5), far = min(abs(plane.w) / slant, 4000.), tone = 1.; vec3 p = ray * far, slope = vec3(0.);
       float smallest = clamp(log2(max(far * lens.y * 2. / size.y * 6. / max(sqrt(slant), .12), stride)), -13., 2.), part = fract(smallest); int level = int(floor(smallest));
-      for (int i = 0; i < 7; i++) slope += crater(p, n, level + i, i == 0 ? 1. - part : i == 6 ? part : 1., tone);
+      for (int i = 0; i < 7; i++) slope += crater(p, n, face, level + i, i == 0 ? 1. - part : i == 6 ? part : 1., tone);
       vec3 bumpy = normalize(n - slope);
       float day = dot(n, sun) > 0. ? sunlight(p, face) * max(dot(bumpy, sun), 0.) : 0., lamp = max(-dot(bumpy, ray), 0.) / (1. + pow(far / (7. * gap), 2.)) / (1. + gap / 25.);
-      return mix(vec3(.3, .28, .26), tints[face - 1], .3) * max(tone, .3) * (day * vec3(2.2, 2.05, 1.8) + lamp * vec3(.7, .8, 1.) + .03);
+      vec3 light = mix(vec3(.3, .28, .26), tints[face - 1], .42) * max(tone, .3) * (day * vec3(2.2, 2.05, 1.8) + lamp * vec3(.7, .8, 1.) + .03);
+      return picked == 0 ? light : face == picked ? light * 1.2 + tints[face - 1] * .1 : light * .55;
     }
     vec3 space(vec3 ray) {
       float s = max(dot(ray, sun), 0.);
@@ -1163,8 +1192,10 @@ const outlook = new THREE.ShaderMaterial({
     vec3 look(int face, vec3 ray) { return face == 0 ? space(ray) : ground(face, ray); }
     void main() {
       vec3 ray = normalize(turn * vec3((gl_FragCoord.xy / size * 2. - 1.) * lens, -1.)); ivec2 at = ivec2(gl_FragCoord.xy);
-      int face = faceAt(ids, at), other = faceAt(ids, at + ivec2(1, 0)); if (other == face) other = faceAt(ids, at + ivec2(0, 1));
+      int face = faceAt(ids, at), other = face, beside = face;
+      for (int i = 0; i < 4; i++) { int next = faceAt(ids, clamp(at + ivec2(i == 0 ? 1 : i == 2 ? -1 : 0, i == 1 ? 1 : i == 3 ? -1 : 0), ivec2(0), ivec2(size) - 1)); if (next != face) { beside = next; if (i < 2) other = next; } }
       vec3 light = look(face, ray); if (other != face) light = mix(light, look(other, ray), .5);
+      if (beside != face) light += picked > 0 && (face == picked || beside == picked) ? tints[picked - 1] * .8 + .2 : vec3(.09, .11, .13); // the edges
       gl_FragColor = vec4(pow(1. - exp(-light * 1.25), vec3(.4545)), 1.);
     }`
 });
@@ -1213,6 +1244,54 @@ function setGeometry(mesh, points, attributes) {
   return mesh.geometry;
 }
 
+/* The map */
+
+// The whole solid in a corner, drawn as on the page, with the round trip and an arrow for the ship.
+const mapView = new THREE.PerspectiveCamera(35, 1, RADIUS / 100, RADIUS * 60), mapFrom = new THREE.Spherical();
+const onTop = { depthTest: false, depthWrite: false, transparent: true, toneMapped: false };
+const mapTrip = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ ...onTop, vertexColors: true, opacity: .6 }));
+const arrow = new THREE.Mesh(new THREE.ConeGeometry(RADIUS * .05, RADIUS * .19, 16).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ ...onTop, color: 0xffffff }));
+const halo = new THREE.Mesh(new THREE.RingGeometry(RADIUS * .13, RADIUS * .155, 40), new THREE.MeshBasicMaterial({ ...onTop, color: 0xffffff, side: THREE.DoubleSide }));
+const mapSigns = new THREE.Group();
+mapTrip.renderOrder = 4;
+arrow.renderOrder = halo.renderOrder = 5;
+mapSigns.visible = mapTrip.frustumCulled = false;
+mapSigns.add(mapTrip, arrow, halo);
+modelGroup.add(mapSigns);
+scene.add(mapView);
+
+function openMap(on) {
+  mapSigns.visible = on;
+  (on ? mapView : camera).add(headlight, headlight.target);
+  sortedFor = '';
+  if (!on) return;
+  mapFrom.setFromVector3(camera.position.clone().sub(orbit.target));
+  mapTrip.geometry.dispose();
+  mapTrip.geometry = new THREE.BufferGeometry().setFromPoints([...ship.trip, ship.trip[0]].map(({ place }) => place));
+  mapTrip.geometry.setAttribute('color', new THREE.Float32BufferAttribute([...ship.trip, ship.trip[0]].flatMap(({ hole }) => [...faceColor(hole)]), 3));
+}
+
+function drawMap(now) {
+  const { left, bottom, width, height } = ship.map, frame = [left, innerHeight - bottom, width, height];
+  mapView.aspect = width / height;
+  mapView.updateProjectionMatrix();
+  mapFrom.radius = RADIUS * .98 / Math.sin(THREE.MathUtils.degToRad(mapView.fov / 2)) / Math.min(1, mapView.aspect);
+  mapView.position.setFromSpherical(mapFrom);
+  mapView.lookAt(0, 0, 0);
+  arrow.position.copy(ship.place).clampLength(0, RADIUS * 1.15);
+  arrow.quaternion.copy(cockpit.quaternion);
+  halo.position.copy(arrow.position);
+  halo.quaternion.copy(modelGroup.quaternion).invert().multiply(mapView.quaternion);
+  halo.scale.setScalar(1 + .15 * Math.sin(now / 200));
+  sortPieces(mapView);
+  renderer.setScissorTest(true);
+  renderer.setScissor(...frame);
+  renderer.setViewport(...frame);
+  renderer.render(scene, mapView);
+  renderer.setScissorTest(false);
+  renderer.setViewport(0, 0, innerWidth, innerHeight);
+}
+
 /* On board */
 
 // The picture fades out and comes back as another one.
@@ -1245,13 +1324,15 @@ function boardShip() {
     sunView.updateMatrixWorld();
     fromSun.value.multiplyMatrices(sunView.projectionMatrix, sunView.matrixWorldInverse);
     solid.faces.forEach((_, face) => tints.value[face]?.copy(faceColor(face)));
-    fitShip();
     renderer.setRenderTarget(sunTarget);
     renderer.render(shadeRocks, sunView);
     renderer.setRenderTarget(null);
     document.body.classList.add('aboard');
-    $('seat').hidden = $('bridge').hidden = false;
+    for (const id of ['seat', 'bridge', 'keys', 'chart']) $(id).hidden = false;
     showBridge();
+    fitShip();
+    openMap(true);
+    pointOut();
   });
 }
 
@@ -1259,8 +1340,10 @@ function leaveShip(now) {
   if (ship.leaving && !now) return;
   ship.leaving = true;
   const change = () => {
+    openMap(false);
     ship = null;
-    $('seat').hidden = $('bridge').hidden = $('thrust').hidden = true;
+    picked = [];
+    for (const id of ['seat', 'bridge', 'keys', 'chart', 'tag', 'thrust']) $(id).hidden = true;
     document.body.classList.remove('aboard');
     updateFrame();
     if (!now) showHoles();
@@ -1275,6 +1358,7 @@ function fitShip() {
   lens.value.set(Math.sqrt(canvas.width / canvas.height), Math.sqrt(canvas.height / canvas.width)).multiplyScalar(.78);
   cockpit.projectionMatrix.makePerspective(-lens.value.x * 1e-4, lens.value.x * 1e-4, lens.value.y * 1e-4, -lens.value.y * 1e-4, 1e-4, 1e5);
   cockpit.projectionMatrixInverse.copy(cockpit.projectionMatrix).invert();
+  ship.map = $('map').getBoundingClientRect();
 }
 
 // The autopilot finds the way from the ship to the round trip.
@@ -1288,8 +1372,8 @@ function showBridge() {
   $('engines').hidden = ship.byHand;
   $('engines').textContent = ship.engines ? 'Stop the engines' : 'Start the engines';
   $('helm').textContent = ship.byHand ? 'Autopilot' : 'Take the controls';
-  $('thrust').hidden = !ship.byHand || !matchMedia('(pointer: coarse)').matches;
-  ship.since = performance.now();
+  $('thrust').hidden = !ship.byHand || !FINGERS;
+  $('keys').lastChild.replaceChildren(...KEYS[FINGERS ? 'fingers' : 'keyboard'][ship.byHand ? 1 : 0].flatMap(([key, what]) => [Object.assign(document.createElement('dt'), { textContent: key }), Object.assign(document.createElement('dd'), { textContent: what })]));
 }
 
 function switchEngines() {
@@ -1373,21 +1457,94 @@ function sail(now) {
   renderer.render(rocks, cockpit);
   renderer.setRenderTarget(null);
   renderer.render(cabin, cockpit);
-  if (!ship.leaving && !(ship.told > now - 150)) {
-    ship.told = now;
-    $('caption-text').textContent = now - ship.since < 7000 ? ship.byHand ? HELP : ship.engines ? 'The solid is now an asteroid 1000 km across. Drag to look around.' : 'The engines are off. Drag to look around.'
-      : `${ship.byHand ? '' : `Hole ${ship.hole + 1} · `}nearest wall ${inKilometres(gap)} · ${inKilometres(velocity.length())} per second`;
-  }
+  drawMap(now);
+  if (ship.leaving) return;
+  if (!(ship.told > now - 150)) { ship.told = now; $('caption-text').textContent = report(now); }
+  if (!(ship.looked > now - 400)) { ship.looked = now; showAround(); }
 }
-const HELP = matchMedia('(pointer: coarse)').matches ? 'Drag to steer. Hold ▲ to fly forward and ▼ to fly back.' : 'W, S: forward and back. A, D: sideways. R, F: up and down. Arrows or dragging: steer. Q, E: roll. Shift: faster. Space: stop.';
+
+const FINGERS = matchMedia('(pointer: coarse)').matches;
+// What the controls do: with the autopilot and by hand.
+const KEYS = {
+  keyboard: [
+    [['Space', 'stop, start'], ['Drag', 'look around'], ['Click', 'light a face'], ['W A S D', 'fly by hand'], ['Esc', 'leave the ship']],
+    [['W S', 'forward, back'], ['A D', 'left, right'], ['R F', 'up, down'], ['Arrows, drag', 'turn'], ['Q E', 'roll'], ['Shift', 'faster'], ['Space', 'stop'], ['Click', 'light a face'], ['Esc', 'leave the ship']]
+  ],
+  fingers: [[['Drag', 'look around'], ['Tap', 'light a face']], [['Drag', 'turn'], ['▲ ▼', 'forward, back'], ['Tap', 'light a face']]]
+};
+
+// Many faces of a solid are nearly parallel. Where two of them cross, the ground looks like one plane in two colours.
+function flatAngle(face, other) {
+  const angle = THREE.MathUtils.radToDeg(Math.acos(Math.min(1, Math.abs(solid.planes[face].normal.dot(solid.planes[other].normal)))));
+  return face !== other && angle < 5 ? `${angle.toFixed(1)}° to face ${other + 1}` : '';
+}
+
+function report(now) {
+  const { place, velocity } = ship, foot = new THREE.Vector3(), gap = gapAt(place, foot), across = lookAhead(place, place.clone().sub(foot).normalize()), speed = velocity.length();
+  if (now - ship.since < 6000 && !picked.length) return 'The solid is now an asteroid 1000 km across.';
+  const flat = picked.length ? flatAngle(picked[0], foot.face) : '';
+  return (picked.length ? `Face ${picked[0] + 1} is lit${flat ? `, it lies at ${flat}` : ''} · ` : '')
+    + (across.distance < 100 ? `between face ${foot.face + 1} (${inKilometres(gap)}) and face ${across.face + 1} (${inKilometres(across.distance)})` : `nearest is face ${foot.face + 1}, ${inKilometres(gap)} away`)
+    + (speed < 1e-5 ? ' · standing still' : ` · ${inKilometres(speed)} per second`);
+}
+
+const lineOfSight = (x, y) => new THREE.Vector3((x * 2 - 1) * outlook.uniforms.lens.value.x, (1 - y * 2) * outlook.uniforms.lens.value.y, -1).normalize().applyQuaternion(cockpit.quaternion);
+const faceUnder = ({ clientX, clientY }) => lookAhead(ship.place, lineOfSight(clientX / innerWidth, clientY / innerHeight)).face;
+
+// Light a face in the view and on the map, or none.
+function pointOut(face) {
+  picked = face === undefined || picked[0] === face ? [] : [face];
+  outlook.uniforms.picked.value = picked.length ? face + 1 : 0;
+  updateLook();
+  showAround();
+  ship.told = 0;
+}
+
+// The faces that fill most of the view, as buttons.
+function showAround() {
+  const seen = new Map();
+  for (let x = .5; x < 16; x++) for (let y = .5; y < 9; y++) {
+    const { face } = lookAhead(ship.place, lineOfSight(x / 16, y / 9));
+    if (face !== undefined) seen.set(face, (seen.get(face) ?? 0) + 1);
+  }
+  const faces = [...seen].sort(([, a], [, b]) => b - a).slice(0, 8).map(([face]) => face).sort((a, b) => a - b);
+  if (faces.join() !== ship.around) $('around').replaceChildren(...faces.map(face => {
+    const item = document.createElement('div'), button = document.createElement('button');
+    item.className = 'face';
+    item.style.setProperty('--face', `#${faceColor(face).getHexString()}`);
+    button.type = 'button';
+    button.ariaLabel = `Light face ${face + 1}`;
+    button.append(face + 1);
+    button.addEventListener('click', () => pointOut(face));
+    item.append(document.createElement('i'), button);
+    return item;
+  }));
+  ship.around = faces.join();
+  faces.forEach((face, i) => $('around').children[i].lastChild.setAttribute('aria-pressed', picked.includes(face)));
+}
 
 $('fly').addEventListener('click', boardShip);
 $('engines').addEventListener('click', switchEngines);
 $('helm').addEventListener('click', switchPilot);
 $('leave').addEventListener('click', () => leaveShip());
-$('seat').addEventListener('pointerdown', event => { $('seat').setPointerCapture(event.pointerId); if (ship) ship.held = true; });
+$('seat').addEventListener('pointerdown', event => {
+  $('seat').setPointerCapture(event.pointerId);
+  $('tag').hidden = true;
+  if (ship) ship.held = { x: event.clientX, y: event.clientY };
+});
 $('seat').addEventListener('pointermove', event => {
-  if (!ship?.held) return;
+  if (!ship) return;
+  if (!ship.held) {
+    const face = event.pointerType === 'mouse' ? faceUnder(event) : undefined, foot = new THREE.Vector3();
+    $('tag').hidden = face === undefined;
+    if (face === undefined) return;
+    if (!picked.length) gapAt(ship.place, foot);
+    const flat = flatAngle(face, picked[0] ?? foot.face);
+    $('tag').textContent = `Face ${face + 1}${flat ? ` · ${flat}` : ''}`;
+    $('tag').style.left = `${event.clientX}px`;
+    $('tag').style.top = `${event.clientY}px`;
+    return;
+  }
   const [yaw, pitch] = [event.movementX, event.movementY].map(way => way * 2.2 / innerHeight);
   if (ship.byHand) ship.turn.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(pitch, yaw, 0))).normalize();
   else {
@@ -1395,7 +1552,17 @@ $('seat').addEventListener('pointermove', event => {
     ship.pitch = THREE.MathUtils.clamp(ship.pitch + pitch, -1.5, 1.5);
   }
 });
-for (const type of ['pointerup', 'pointercancel']) $('seat').addEventListener(type, () => { if (ship) ship.held = false; });
+$('seat').addEventListener('pointerup', event => {
+  if (ship?.held && Math.hypot(event.clientX - ship.held.x, event.clientY - ship.held.y) < 6) pointOut(faceUnder(event));
+});
+$('seat').addEventListener('pointerleave', () => { $('tag').hidden = true; });
+for (const type of ['pointerup', 'pointercancel']) $('seat').addEventListener(type, () => { if (ship) ship.held = null; });
+$('map').addEventListener('pointerdown', event => $('map').setPointerCapture(event.pointerId));
+$('map').addEventListener('pointermove', event => {
+  if (!event.buttons) return;
+  mapFrom.theta -= event.movementX * .012;
+  mapFrom.phi = THREE.MathUtils.clamp(mapFrom.phi - event.movementY * .012, .05, 3.09);
+});
 const FLIGHT_KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'KeyR', 'KeyF', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
 // Places of the keys, not letters, so that any keyboard layout works. A key of the steering takes the controls.
 function flightKey({ code, type, repeat, metaKey, ctrlKey }) {
