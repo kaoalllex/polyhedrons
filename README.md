@@ -167,8 +167,8 @@ To run the overnight search locally see
 - **Faces:** show or hide individual faces, or change their opacity, to look inside the model.
 - **Holes:** switch the lights off to see a closed loop of light through every hole. No loop can be taken off the solid.
   Pick a loop, in the model or by its number, to fly to that hole.
-- **Lamp:** a point light you can switch on, drag by its arrows (or move with the X/Y/Z sliders),
-  and dim or brighten. Faces block its light and cast shadows.
+- **Fly through:** in the *Holes* view, tick the holes and board the ship. Space stops the engines, W A S D and the arrows
+  steer by hand, a click lights a face, and the map in the corner shows where you are. Esc leaves the ship.
 - **Light background:** switch between dark and light themes. The page remembers the choice.
 
 ## See also

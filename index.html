@@ -212,15 +212,6 @@
       <div class="row"><label for="labels-toggle">Vertex numbers</label><input id="labels-toggle" type="checkbox"></div>
       <div class="row"><label for="theme-toggle">Light background</label><input id="theme-toggle" type="checkbox"></div>
     </section>
-    <details id="lamp">
-      <summary>Lamp</summary>
-      <p class="muted">A point light that casts shadows. Drag its arrows in the model to move it.</p>
-      <div class="row"><label for="lamp-toggle">Switch on</label><input id="lamp-toggle" type="checkbox"></div>
-      <div class="row"><label for="lamp-power">Brightness</label><span><input id="lamp-power" type="range" min="0" max="100" value="30"><output></output></span></div>
-      <div class="row"><label for="lamp-x">Position X</label><span><input id="lamp-x" type="range" min="-150" max="150" value="0"><output></output></span></div>
-      <div class="row"><label for="lamp-y">Position Y</label><span><input id="lamp-y" type="range" min="-150" max="150" value="0"><output></output></span></div>
-      <div class="row"><label for="lamp-z">Position Z</label><span><input id="lamp-z" type="range" min="-150" max="150" value="0"><output></output></span></div>
-    </details>
     <details>
       <summary>More about this solid</summary>
       <p id="model-note"></p>
@@ -267,7 +258,6 @@
 <script type="module" onerror="reportProblem()">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { TransformControls } from 'three/addons/controls/TransformControls.js';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
@@ -405,7 +395,6 @@ let needsRender = true;
 /* Scene */
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.shadowMap.enabled = true;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color();
 const camera = new THREE.PerspectiveCamera(35, 1, RADIUS / 100, RADIUS * 60);
@@ -427,7 +416,6 @@ scene.add(modelGroup);
 // The edges are drawn first and hide the faces behind them; the faces in front of them are then blended over.
 const faceMaterial = new THREE.MeshPhongMaterial({ vertexColors: true, side: THREE.DoubleSide, flatShading: true, shininess: 30, specular: 0x222222, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
 const faceMesh = new THREE.Mesh(new THREE.BufferGeometry(), faceMaterial);
-faceMesh.castShadow = faceMesh.receiveShadow = true;
 const edgeLines = new LineSegments2(new LineSegmentsGeometry(), new LineMaterial({ linewidth: 1.4, transparent: true }));
 edgeLines.renderOrder = -1;
 const sharedLines = new LineSegments2(new LineSegmentsGeometry(), new LineMaterial({ linewidth: 5, transparent: true, vertexColors: true, depthTest: false }));
@@ -1774,35 +1762,6 @@ function togglePanel(open) {
   updateFrame();
 }
 
-/* Lamp */
-
-const lamp = new THREE.PointLight(0xfff1d0, 0, 0, 2);
-lamp.add(new THREE.Mesh(new THREE.SphereGeometry(RADIUS * .03, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffc83d, toneMapped: false })));
-lamp.castShadow = true;
-lamp.shadow.mapSize.set(1024, 1024);
-lamp.shadow.camera.near = RADIUS * .01;
-lamp.shadow.camera.far = RADIUS * 5;
-lamp.shadow.bias = -.002;
-const lampArrows = new TransformControls(camera, canvas);
-lampArrows.attach(lamp);
-scene.add(lamp, lampArrows.getHelper());
-
-function updateLamp() {
-  for (const input of $('lamp').querySelectorAll('input[type="range"]')) input.nextElementSibling.textContent = input.value;
-  lamp.visible = lampArrows.enabled = lampArrows.getHelper().visible = $('lamp-toggle').checked;
-  lamp.intensity = $('lamp-power').value / 20 * RADIUS ** 2;
-  lamp.position.set(...['x', 'y', 'z'].map(axis => $(`lamp-${axis}`).value / 100 * RADIUS));
-  needsRender = true;
-}
-
-lampArrows.addEventListener('dragging-changed', event => { orbit.enabled = !event.value; });
-lampArrows.addEventListener('change', () => { needsRender = true; });
-lampArrows.addEventListener('objectChange', () => {
-  for (const axis of ['x', 'y', 'z']) $(`lamp-${axis}`).value = Math.round(lamp.position[axis] / RADIUS * 100);
-  updateLamp();
-});
-$('lamp').addEventListener('input', updateLamp);
-
 /* Events */
 
 const raycaster = new THREE.Raycaster();
@@ -1815,7 +1774,7 @@ let press = null; // where a click may have started
 canvas.addEventListener('pointerdown', event => {
   setRotating(false);
   flight = null;
-  press = event.isPrimary && event.button === 0 && !(lamp.visible && lampArrows.axis) ? event : null;
+  press = event.isPrimary && event.button === 0 ? event : null;
 });
 canvas.addEventListener('pointerup', event => {
   if (press && Math.hypot(event.clientX - press.clientX, event.clientY - press.clientY) < 6) lightsOff ? pickHole(holeAt(event)) : pick(faceAt(event));
@@ -1877,7 +1836,6 @@ narrow.addEventListener('change', () => togglePanel(!narrow.matches));
 /* Start */
 
 $('theme-toggle').checked = document.documentElement.dataset.theme === 'light';
-updateLamp();
 showModel(location.hash.slice(1));
 setRotating(!still.matches);
 
