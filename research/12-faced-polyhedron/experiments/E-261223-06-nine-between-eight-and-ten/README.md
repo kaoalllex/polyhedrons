@@ -2,7 +2,9 @@
 id: E-261223-06
 title: Nine faces between eight and ten, near a tetrahedron with a solid inside
 date: 2026-12-23
-status: running
+status: done
+concluded: 2026-12-23
+verdict: LOW-YIELD@3.5 core-h; no solid with nine faces in 38 complete cases, one case open; controls with 8 and 10 faces passed
 origin: [I-261223-09, E-261223-04]
 tests: [H-261123-01, H-261223-03]
 produces: []
@@ -14,6 +16,10 @@ preregistered: true
 ## Goal
 
 All known solids with 7, 8 and 10 pairwise adjacent faces follow one pattern of outer and inner sheets near a tetrahedron ([table](../../ideas/I-261223-09-nine-faces-between-eight-and-ten.md)). The place for nine faces in it is empty. Fill it or show that the closest cases are empty. Pre-registered in [PLAN](PLAN.md).
+
+## Result
+
+None. The class 2+2, 1+1, 1+1, 1+0 is empty for nine faces (all 36 corner patterns), two patterns of 2+2, 2+1, 1+0, 1+0 too; 3+2, 1+1, 1+0, 1+0 is open after 2 h. The controls gave solids with 8 and 10 faces. [CONCLUSION](CONCLUSION.md).
 
 ## Files
 

@@ -2,7 +2,7 @@
 id: I-261223-09
 title: Nine faces between eight and ten - the same tetrahedron with the sides of all sheets given
 date: 2026-12-23
-status: open
+status: tried
 origin: [E-261223-04, I-261223-05, I-261223-01]
 ---
 
@@ -22,3 +22,5 @@ Every face plane has the solid on one side only. Near a tetrahedron this makes a
 ([Codex, B3 and C1](../experiments/E-261223-03-thirteen-faces-threefold/reviewer/report.md), PROVED-1 at most, one reader). So (6, 1, 1, 1) with all splits of the six sheets into outer and inner ones is the whole question of nine faces, and (5, 1, 1, 1) is the list of all solids with eight.
 
 **Cheapest test.** The complete list for eight faces as a control and as a price, then A, B, C for nine faces. **What would kill it**: a price of more than a few laptop nights for A, B and C together.
+
+**Tried**: [E-261223-06](../experiments/E-261223-06-nine-between-eight-and-ten/CONCLUSION.md). A is empty, two patterns of B are empty, C is open. Case D goes on as the pillar form ([I-261223-10](I-261223-10-pillar-form.md)).

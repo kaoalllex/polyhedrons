@@ -2023,14 +2023,14 @@
    "id": "E-261223-06",
    "kind": "experiment",
    "title": "Nine faces between eight and ten, near a tetrahedron with a solid inside",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-23",
-   "concluded": "",
+   "concluded": "2026-12-23",
    "path": "experiments/E-261223-06-nine-between-eight-and-ten/README.md",
    "direction": [],
-   "verdict": "",
+   "verdict": "LOW-YIELD@3.5 core-h; no solid with nine faces in 38 complete cases, one case open; controls with 8 and 10 faces passed",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: LOW-YIELD@3.5 core-h. No longer run for 9B and 9C: every solid has the pillar form with six roofs and three walls ([I-261223-10](../../ideas/I-261223-10-pillar-form.md)), so these cases are parts of one question that can be asked directly."
   },
   {
    "id": "E-261223-07",
@@ -5608,7 +5608,7 @@
    "id": "I-261223-09",
    "kind": "idea",
    "title": "Nine faces between eight and ten - the same tetrahedron with the sides of all sheets given",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-23",
    "concluded": "",
    "path": "ideas/I-261223-09-nine-faces-between-eight-and-ten.md",

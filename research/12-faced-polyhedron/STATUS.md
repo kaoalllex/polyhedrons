@@ -1,7 +1,7 @@
 # Status ledger (single source of truth for "where are we")
 
 As of **2026-12-23** ([owner's decisions of 2026-12-22](reviews/strategy-review-2026-12-22.md#owners-decisions-2026-12-22)).
-Latest completed experiment E-261223-02 (3cb). Latest results: S1 solids for every even number of faces from 8 on (FD13, PROVED-1); a solid with nine faces has no symmetry (FD14).
+Latest completed experiment E-261223-06 (3cf). Latest results: S1 solids for every even number of faces from 8 on (FD13, PROVED-1); a solid with nine faces has no symmetry (FD14).
 Next step: the week plan in `ROADMAP.md`. See `SPEC.md` for definitions,
 `STRATEGY.md` for targets, `ROADMAP.md` for next steps and `experiment-log.md` for chronology.
 
@@ -795,6 +795,11 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 
 * Four of the ten known face maps with 11 faces have positions with a thin plate (EXACT). Turning one plane of a plate into three nearly equal planes gives no solid with 13 faces (10 cases), turning two planes at once, with the half-turn, none with 15 (5 cases). All complete, UNSAT-SOLVER, each for its seed with the thick cells kept.
   The same steps lead from 8 to 10 faces (EXACT) and from 8 to 12 (signs only). [CONCLUSION](experiments/E-261223-05-growth-from-plates/CONCLUSION.md).
+
+## 3cf. Nine faces between eight and ten (2026-12-23, E-261223-06)
+
+* No solid with nine pairwise adjacent faces has its planes in thin generic bundles 2+2, 1+1, 1+1, 1+0 (outer + inner sheets) near the faces of a tetrahedron with a solid inside: complete for this class, UNSAT-SOLVER. Two corner patterns of 2+2, 2+1, 1+0, 1+0 are empty too, the one tried pattern of 3+2, 1+1, 1+0, 1+0 is open after 2 h.
+  The same program found solids with 8 and 10 faces (EXACT). [CONCLUSION](experiments/E-261223-06-nine-between-eight-and-ten/CONCLUSION.md).
 
 ## 4. What may and may not be claimed
 

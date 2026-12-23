@@ -1218,3 +1218,6 @@ Two new experiments: [E-261223-04](experiments/E-261223-04-odd-bundles/README.md
 
 2026-12-23 — E-261223-05 done (968164d3, 1adecaf0 and the commit of this entry; 1.9 core-hours): no growth from solids with 11 faces and thin plates to 13 faces (10 cases) or 15 faces (5 cases), all complete (UNSAT-SOLVER), controls passed. See [CONCLUSION](experiments/E-261223-05-growth-from-plates/CONCLUSION.md).
 E-261223-06 pre-registered (002c94b9): nine faces in the empty place between the known solids with 8 and 10 faces. It waits for the owner's permission.
+
+2026-12-23 — E-261223-06 done (ca147239 and the commit of this entry; 3.5 core-hours): no solid with nine faces near a tetrahedron with a solid inside in 38 complete cases (UNSAT-SOLVER), one case open, controls with 8 and 10 faces passed. See [CONCLUSION](experiments/E-261223-06-nine-between-eight-and-ten/CONCLUSION.md).
+E-261223-07 pre-registered (c17a9a1d) and started: nine faces in the pillar form with the same order of the planes at two edges ([I-261223-10](ideas/I-261223-10-pillar-form.md)).

@@ -40,3 +40,5 @@ In the solids of the even series with 8, 10 and 12 faces outer and inner planes 
 | Conditions "each face is one piece" built into the solver | at most 1.1 to 2.3 times if they were all known from the start; the ones that other cases needed do not help |
 
 **Cheapest test**: nine faces with two equal corners, all splits, after the lists for seven and eight faces as controls. **What would kill it**: a price of more than a few laptop nights.
+
+**A corrected count.** For the 32 solids with ten faces a first count with rounding gave 158 corners on the convex hull; the review and the exact count both give 128. The table above uses the exact count.

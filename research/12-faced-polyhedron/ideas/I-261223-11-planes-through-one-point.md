@@ -36,3 +36,5 @@ So five planes pass near this corner: the three walls and the two that move. Wit
 
 **Cheapest test.** The complete lists for seven and eight faces with two graphs as controls and price. A first try without symmetry breaking was slow: seven faces gave 164 solutions in 45 s and were not complete; eight faces were open after 15 s for three of the four arrangements of six lines, the fourth was not run.
 **What would kill it**: a price above the class with two equal corners, which also holds the solids with 11 faces.
+
+**First test of the hint for eleven faces.** Six roofs that are left without the two moving planes, with all three orders of one known solid: no solid with nine faces (complete in 4 s, UNSAT-SOLVER, this one pattern only).
