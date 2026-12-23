@@ -20,7 +20,7 @@ For one arrangement of nine planes the formula needs about a million conflicts a
 | 10 | (known solid) | - | 0.23 s |
 | 11 | (known solid) | - | 4 s |
 
-**Surprise**: on the planes of the known solid with ten faces there are 16 solutions, all with one disc in every plane, 40 vertices and genus 6; with eleven faces also 16. How they differ is not known yet.
+**Surprise**: on the planes of the known solid with ten faces there are 16 solutions, all with one disc in every plane, 40 vertices and genus 6; with eleven faces also 16. All 16 face maps on the ten planes are different (34 pairs of faces with one common edge in each, 8 + 2 + 1 or 7 + 4 pairs with more); two such sets of planes give the 32 maps known before.
 
 **Why it could matter**: nine faces become a finite question of one night, [E-261223-10](../experiments/E-261223-10-all-arrangements-of-nine-planes/README.md). For more faces the search answers for given planes at once, so planes can be varied without looking at cells at all.
 **What would kill it**: a price per arrangement that grows more than tenfold per plane (12 planes: about a minute).
