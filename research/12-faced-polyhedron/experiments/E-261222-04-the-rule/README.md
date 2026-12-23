@@ -3,9 +3,9 @@ id: E-261222-04
 title: The rule behind 8, 12 and 16 faces, one corner at a time
 date: 2026-12-22
 status: done
-origin: [I-261222-02, H-261222-04, W:lab_s1_16_genus21, W:fransys_p1]
+origin: [I-261222-02, H-261222-04, W:lab_s1_16_genus21, L:fransys2026]
 tests: [H-261222-04, H-261222-02, H-261222-05, H-261222-03]
-produces: [FD13, H-261222-05, I-261222-05, I-261223-01, I-261223-02]
+produces: [FD13, H-261222-05, I-261222-05, I-261223-01, I-261223-02, W:lab_s1_10_genus6, W:lab_s1_12_genus10, W:lab_s1_14_genus15]
 preregistered: true
 concluded: 2026-12-23
 verdict: a rule for every even number of faces n >= 8, PROVED-1; solids up to 24 faces EXACT

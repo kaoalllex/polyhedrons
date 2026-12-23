@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research map: 12-face polyhedron</title>
+<title>Research map: every face touches every face</title>
 <style>
   :root {
     --bg: #0b0f14; --panel: rgba(18, 24, 32, 0.94); --text: #e6edf3; --muted: #94a3b8; --line: #2a3644;
@@ -52,10 +52,11 @@
 <div id="cy" aria-label="Research graph"></div>
 <div id="controls" class="panel">
   <h1>Research map</h1>
-  <div class="muted">Szilassi-12: from ideas to results. Rows (top to bottom): sources, ideas, hypotheses,
-    experiments, results. Arrows point from origin to what grew out of it. Click a node; the button
+  <div class="muted">The search for solids in which every two faces share an edge, from ideas to results.
+    Rows (top to bottom): sources, ideas, hypotheses, experiments, results. Arrows point from origin to what grew out of it. Click a node; the button
     <b>Trace</b> shows everything it came from (<span style="color:#4cc9f0">blue</span>) and everything that
-    came out of it (<span style="color:#ff9f1c">orange</span>). Stars: witnesses (verified objects).</div>
+    came out of it (<span style="color:#ff9f1c">orange</span>). Stars: solids found in this project,
+    checked in exact arithmetic.</div>
   <div class="section">State</div>
   <div class="row" id="legend"></div>
   <div class="section">Kinds</div>
@@ -88,7 +89,7 @@ const KINDS = {
   idea: {label: 'ideas', color: '#7cc4ff', band: 1}, hypothesis: {label: 'hypotheses', color: '#ff9f6b', band: 2},
   direction: {label: 'directions', color: '#8e9aaf', band: 2},
   experiment: {label: 'experiments', color: '#5fd3a1', band: 3},
-  foundation: {label: 'foundations', color: '#ffd166', band: 4}, witness: {label: 'witnesses', color: '#ff7aa8', band: 5},
+  foundation: {label: 'foundations', color: '#ffd166', band: 4}, witness: {label: 'our solids', color: '#ff7aa8', band: 5},
   certificate: {label: 'certificates', color: '#f4a261', band: 4},
 };
 // Node colour by state: alive (still a live line), parked, failed (killed / refuted / weakened), done (finished).
@@ -100,7 +101,7 @@ const STATUS_STYLE = {
   supported: 'solid', weakened: 'dashed', refuted: 'dotted', proved: 'double', killed: 'dotted',
 };
 const shown = {kinds: new Set(Object.keys(KINDS)), statuses: new Set()};
-let graph, cy;
+let graph, cy, newest;
 
 function link(n) {
   if (!n.path) return '';
@@ -115,7 +116,7 @@ function layout(nodes) {
   let y = 0;
   for (const b of Object.keys(bands).sort()) {
     const list = bands[b].sort((a, c) => (a.kind + a.date + a.id).localeCompare(c.kind + c.date + c.id));
-    list.forEach((n, i) => { pos[n.id] = {x: (i % PER) * W, y: y + Math.floor(i / PER) * H}; });
+    list.forEach((n, i) => { pos[n.id] = {x: (i % PER) * (b == KINDS.witness.band ? 100 : W), y: y + Math.floor(i / PER) * H}; });
     y += (Math.ceil(list.length / PER)) * H + 90;
   }
   return pos;
@@ -123,7 +124,7 @@ function layout(nodes) {
 
 function build() {
   const pos = layout(graph.nodes);
-  const els = graph.nodes.map(n => ({group: 'nodes', data: {...n, label: n.id.length > 14 ? n.id.slice(0, 14) : n.id,
+  const els = graph.nodes.map(n => ({group: 'nodes', data: {...n, label: n.kind === 'witness' ? n.title : n.id.length > 14 ? n.id.slice(0, 14) : n.id,
     color: KINDS[n.kind].color, stateColor: STATE_COLOR[STATE[n.status]] || KINDS[n.kind].color, border: STATUS_STYLE[n.status] || 'solid'}, position: pos[n.id]}));
   graph.edges.forEach((e, i) => els.push({group: 'edges', data: {id: 'e' + i, source: e.from, target: e.to, kind: e.kind}}));
   cy = cytoscape({
@@ -137,7 +138,7 @@ function build() {
       {selector: 'node[kind = "hypothesis"]', style: {shape: 'diamond', width: 20, height: 20}},
       {selector: 'node[kind = "foundation"]', style: {shape: 'pentagon', width: 22, height: 22}},
       {selector: 'node[kind = "certificate"]', style: {shape: 'hexagon', width: 22, height: 22}},
-      {selector: 'node[kind = "witness"]', style: {shape: 'star', width: 40, height: 40, 'border-width': 3, 'border-color': '#fff', 'font-size': 9}},
+      {selector: 'node[kind = "witness"]', style: {shape: 'star', width: 40, height: 40, 'border-width': 3, 'border-color': '#fff', 'font-size': 9, 'text-wrap': 'wrap', 'text-max-width': 90}},
       {selector: 'node[status = "planned"]', style: {'background-opacity': 0.45}},
       {selector: 'edge', style: {width: 1, 'line-color': '#5b6b7d', 'target-arrow-color': '#5b6b7d',
         'target-arrow-shape': 'triangle', 'arrow-scale': 0.6, 'curve-style': 'bezier', opacity: 0.45}},
@@ -221,7 +222,7 @@ function applyFilters() {
     });
   });
   const vis = cy.nodes(':visible').length;
-  document.getElementById('stats').textContent = `${vis} of ${cy.nodes().length} nodes shown, ${cy.edges().length} links`;
+  document.getElementById('stats').textContent = `${vis} of ${cy.nodes().length} nodes shown, ${cy.edges().length} links, newest entry ${newest}`;
 }
 
 function chips() {
@@ -229,7 +230,7 @@ function chips() {
   graph.nodes.forEach(n => { counts[n.kind] = (counts[n.kind] || 0) + 1; if (n.status) st[n.status] = (st[n.status] || 0) + 1; });
   document.getElementById('legend').innerHTML = Object.entries(STATE_COLOR).map(([k, c]) =>
     `<span class="chip"><span class="dot" style="background:${c}"></span>${k}</span>`).join('') +
-    '<span class="muted">sources, foundations, witnesses: kind colour</span>';
+    '<span class="muted">sources, foundations, our solids: kind colour</span>';
   const kinds = document.getElementById('kinds');
   for (const [k, v] of Object.entries(KINDS)) {
     if (!counts[k]) continue;
@@ -262,7 +263,7 @@ function theme() {
 
 try { const t = localStorage.getItem('map-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 (window.GRAPH ? Promise.resolve(window.GRAPH) : fetch('graph.json').then(r => r.json())).then(g => {
-  graph = g; build(); chips(); applyFilters();
+  graph = g; newest = g.nodes.flatMap(n => [n.date, n.concluded]).sort().at(-1); build(); chips(); applyFilters();
   ['direction', 'search', 'orphans'].forEach(id => document.getElementById(id).addEventListener('input', applyFilters));
   const home = () => { cy.fit(undefined, 30); if (innerWidth > 720) cy.panBy({x: 160, y: 0}); };
   document.getElementById('reset').onclick = () => { clearTrace(); home(); };

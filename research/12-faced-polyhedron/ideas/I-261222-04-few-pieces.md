@@ -3,7 +3,7 @@ id: I-261222-04
 title: Describe the smallest solids as a union of few tetrahedra or wedges
 date: 2026-12-22
 status: open
-origin: [owner, W:lab_s1_11_genus8, W:fransys_p1]
+origin: [owner, W:lab_s1_11_genus8, L:fransys2026]
 ---
 
 The smallest solids with 11 and 12 pairwise adjacent faces have 47 and 70 cells. Write each as a union of as few convex pieces
