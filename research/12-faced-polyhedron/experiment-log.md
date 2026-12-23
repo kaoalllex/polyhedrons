@@ -1215,3 +1215,6 @@ Next: a runner that alternates both, before any night. See the [README](experime
 Two new experiments: [E-261223-04](experiments/E-261223-04-odd-bundles/README.md) (344e76a1, running), [E-261223-05](experiments/E-261223-05-growth-from-plates/README.md) (planned): solids with 11 faces have positions with thin plates, a possible seed for 13.
 
 2026-12-23 — E-261223-04 done (344e76a1 and the commit of this entry; 0.63 core-hours): no solid with nine faces in bundles of 3, 2, 2, 2 near a tetrahedron (UNSAT-SOLVER). A regular pattern of outer and inner sheets in all known solids with 7, 8 and 10 faces leaves four natural cases for nine, idea I-261223-09. See [CONCLUSION](experiments/E-261223-04-odd-bundles/CONCLUSION.md).
+
+2026-12-23 — E-261223-05 done (968164d3, 1adecaf0 and the commit of this entry; 1.9 core-hours): no growth from solids with 11 faces and thin plates to 13 faces (10 cases) or 15 faces (5 cases), all complete (UNSAT-SOLVER), controls passed. See [CONCLUSION](experiments/E-261223-05-growth-from-plates/CONCLUSION.md).
+E-261223-06 pre-registered (002c94b9): nine faces in the empty place between the known solids with 8 and 10 faces. It waits for the owner's permission.

@@ -2,11 +2,13 @@
 id: E-261223-05
 title: Growth from 11 to 13 faces, starting at solids with thin plates
 date: 2026-12-23
-status: running
+status: done
 origin: [I-261223-08, I-261223-04, E-261223-04]
 tests: [H-261223-02]
 produces: []
 preregistered: true
+concluded: 2026-12-23
+verdict: LOW-YIELD@1.9 core-h, no growth from 11 faces to 13 or 15 in 15 complete cases
 ---
 
 > Scores T D F G R: 2 2 2 2 2, J 2, explore | budget: at most 45 min on 8 cores in a session.
@@ -24,3 +26,7 @@ Get a solid with 13 pairwise adjacent faces from one with 11: one plane becomes 
 ## Commands
 
     bash research/12-faced-polyhedron/overnight/launch.sh 1223-05 start 8      # then status, stop
+
+## Result
+
+No growth: ten cases to 13 faces and five to 15 faces are complete without a solution, while the controls from 8 to 10 and from 8 to 12 faces have solutions ([CONCLUSION](CONCLUSION.md)). The second step takes two planes at once with the half-turn of the seed: [prepare.py](prepare.py) and [sheets.patch](sheets.patch).

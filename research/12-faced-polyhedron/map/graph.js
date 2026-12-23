@@ -2010,14 +2010,14 @@ window.GRAPH = {
    "id": "E-261223-05",
    "kind": "experiment",
    "title": "Growth from 11 to 13 faces, starting at solids with thin plates",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-23",
-   "concluded": "",
+   "concluded": "2026-12-23",
    "path": "experiments/E-261223-05-growth-from-plates/README.md",
    "direction": [],
-   "verdict": "",
+   "verdict": "LOW-YIELD@1.9 core-h, no growth from 11 faces to 13 or 15 in 15 complete cases",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: LOW-YIELD@1.9 core-h, growth from plates closed for planning. No night for the remaining planes and positions: a plate alone does not make a solid grow. In the solids that grow all planes lie in bundles of at least two; here seven of eleven planes have no partner."
   },
   {
    "id": "E-261223-06",
@@ -5583,7 +5583,7 @@ window.GRAPH = {
    "id": "I-261223-08",
    "kind": "idea",
    "title": "Solids with 11 faces that have thin plates - a seed for larger odd numbers",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-23",
    "concluded": "",
    "path": "ideas/I-261223-08-eleven-faces-with-plates.md",

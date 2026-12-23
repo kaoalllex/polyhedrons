@@ -2,7 +2,7 @@
 id: I-261223-08
 title: Solids with 11 faces that have thin plates - a seed for larger odd numbers
 date: 2026-12-23
-status: open
+status: tried
 origin: [H-261223-03, E-261222-04, E-261223-03]
 ---
 
@@ -15,3 +15,5 @@ the same ten face maps as with the symmetry, but in 1,426 states there is a plat
 **Why it might help.** Every plane of an eight-face solid can become three (8 of 8 formulas have solutions, some checked exactly). If an 11-face solid grows once, it has bundles, and more steps to 15, 17, ... may follow as in the rule.
 
 **Cheapest test**: [E-261223-05](../experiments/E-261223-05-growth-from-plates/README.md), the planes of the plates first. **What would kill it**: complete formulas without a solution for all planes of the four seeds; other positions of the same face maps would still be left.
+
+2026-12-23, result ([E-261223-05](../experiments/E-261223-05-growth-from-plates/CONCLUSION.md)): no growth to 13 faces from the planes of the plates, and none to 15 faces from any pair of planes that the half-turn exchanges (15 complete formulas, UNSAT-SOLVER). A plate alone is not enough.

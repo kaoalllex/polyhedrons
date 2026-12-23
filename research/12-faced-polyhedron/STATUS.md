@@ -791,6 +791,11 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 * No solid with nine pairwise adjacent faces has its planes in thin generic bundles of 3, 2, 2 and 2 near the faces of a tetrahedron, nor one with eight faces in bundles of 3, 2, 2 and 1 (UNSAT-SOLVER, complete searches, planning only). With 2, 2, 2 and 2 there are exactly the two known face maps with eight faces (the 12 solids EXACT).
 * Pattern in the known solids (exploratory): seen near a suitable tetrahedron of their own planes with a solid inside, all solids looked at with 7, 8 and 10 faces have in every bundle as many outer as inner sheets or one outer sheet more. For nine faces this leaves four natural cases ([CONCLUSION](experiments/E-261223-04-odd-bundles/CONCLUSION.md)).
 
+## 3ce. Growth from 11 faces (2026-12-23, E-261223-05)
+
+* Four of the ten known face maps with 11 faces have positions with a thin plate (EXACT). Turning one plane of a plate into three nearly equal planes gives no solid with 13 faces (10 cases), turning two planes at once, with the half-turn, none with 15 (5 cases). All complete, UNSAT-SOLVER, each for its seed with the thick cells kept.
+  The same steps lead from 8 to 10 faces (EXACT) and from 8 to 12 (signs only). [CONCLUSION](experiments/E-261223-05-growth-from-plates/CONCLUSION.md).
+
 ## 4. What may and may not be claimed
 
 May: the CERTIFIED and EXACT rows above, with their caveats; "genus-3 exact constructions on 12 faces for
