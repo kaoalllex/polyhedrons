@@ -2085,6 +2085,19 @@ window.GRAPH = {
    "conclusion": ""
   },
   {
+   "id": "E-261223-11",
+   "kind": "experiment",
+   "title": "All arrangements of nine planes, second program",
+   "status": "planned",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "experiments/E-261223-11-nine-planes-second-program/README.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": "true",
+   "conclusion": ""
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
@@ -5740,6 +5753,54 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261223-17",
+   "kind": "idea",
+   "title": "Repair plane - every known solid with 11 faces is a near-solid with 10 faces and one plane that repairs it",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-17-repair-plane.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261223-18",
+   "kind": "idea",
+   "title": "Planes instead of faces - closed solids on 9, 13 and 15 planes in which every two planes share an edge",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-18-planes-instead-of-faces.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261223-19",
+   "kind": "idea",
+   "title": "One table for all n - good states with n planes are starts for n - 1, n + 1 and n + 2",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-19-one-table-for-all-n.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261224-01",
+   "kind": "idea",
+   "title": "Words on the core edges - all known solids with 8, with 10 and with 11 faces have one and the same order of planes on four edges",
+   "status": "open",
+   "date": "2026-12-24",
+   "concluded": "",
+   "path": "ideas/I-261224-01-words-on-the-core-edges.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -6010,7 +6071,7 @@ window.GRAPH = {
    "status": "",
    "date": "",
    "concluded": "",
-   "path": "witnesses/s1_10_genus6_polished.json",
+   "path": "witnesses/s1_10_genus6_compact.json",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -6058,7 +6119,7 @@ window.GRAPH = {
    "status": "",
    "date": "",
    "concluded": "",
-   "path": "witnesses/s1_16_genus21_polished.json",
+   "path": "witnesses/s1_16_genus21_rule_polished.json",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -8400,6 +8461,16 @@ window.GRAPH = {
   },
   {
    "from": "E-261223-10",
+   "to": "E-261223-11",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-10",
+   "to": "H-261123-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-11",
    "to": "H-261123-01",
    "kind": "tests"
   },
@@ -9949,6 +10020,16 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261222-01",
+   "to": "I-261223-17",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261222-01",
+   "to": "I-261223-18",
+   "kind": "origin"
+  },
+  {
    "from": "I-261222-02",
    "to": "E-261222-04",
    "kind": "origin"
@@ -10001,6 +10082,11 @@ window.GRAPH = {
   {
    "from": "I-261223-04",
    "to": "E-261223-05",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-04",
+   "to": "I-261223-19",
    "kind": "origin"
   },
   {
@@ -10101,6 +10187,31 @@ window.GRAPH = {
   {
    "from": "I-261223-15",
    "to": "I-261223-16",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-16",
+   "to": "I-261223-17",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-16",
+   "to": "I-261224-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-17",
+   "to": "I-261223-18",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-17",
+   "to": "I-261223-19",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-17",
+   "to": "I-261224-01",
    "kind": "origin"
   },
   {

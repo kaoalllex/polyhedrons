@@ -21,3 +21,5 @@ A verified solid proves it. Misses and UNSAT results for single frames never ref
 2026-12-23, end of E-261223-03: 493 more near-misses with a rotation by 120 degrees, each with its own formula, no solid; no weight against existence. New way: solids with 11 faces that have thin plates ([I-261223-08](../ideas/I-261223-08-eleven-faces-with-plates.md)).
 
 2026-12-23, [E-261223-05](../experiments/E-261223-05-growth-from-plates/CONCLUSION.md): growth of solids with 11 faces by one plane gives no solid with 13 faces in ten complete cases (UNSAT-SOLVER, kept thick cells). No weight against existence.
+
+2026-12-23, evening ([fresh look](../reviews/2026-12-23-fresh-look/README.md)): growth from 11 faces without symmetry ends at closed solids on 13 planes with all 78 pairs of planes adjacent, two planes with two faces each (EXACT, [I-261223-18](../ideas/I-261223-18-planes-instead-of-faces.md)). The same program finds 10, 12 and 14 faces. No weight against existence.
