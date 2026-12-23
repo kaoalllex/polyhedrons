@@ -16,6 +16,12 @@ Follow-up tree of the [plan](../PLAN.md). Everything here is UNSAT-SOLVER at mos
 |---|---|---|
 | 8 | three half-turns, two free orbits | complete, 96 sign solutions (names not normalised), 1.6 s |
 | 12 | all twelve rotations of the tetrahedron, one free orbit | complete, no solution, 15 s |
+| 11 | half-turn, five pairs and one fixed face (control: a solid is known) | not found within 43 min, stopped |
+| 10 | rotation by 120 degrees, three free orbits and one fixed face | open after 43 min, stopped |
+| 13 | rotation by 120 degrees, four free orbits and one fixed face, two runs | open after about 12 min, stopped |
+| 15 | 120 degrees and three half-turns (6 + 6 + 3), two runs | open after about 12 min, stopped |
+
+The missed control at 11 faces says that these runs have no power from 11 faces on. With the frames of a known solid fixed the same solver finds the 11 faces within seconds ([E-261223-02](../../E-261223-02-growth-over-two-frames/README.md)).
 
 ## One plane becomes three nearly equal planes
 

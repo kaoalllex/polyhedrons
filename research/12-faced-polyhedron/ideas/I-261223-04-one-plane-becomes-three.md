@@ -11,4 +11,6 @@ program of [E-261223-01](../experiments/E-261223-01-nine-faces-one-formula/explo
 
 Tried on 2026-12-23 (complete searches, UNSAT-SOLVER): 8 to 10 faces works in 12 of 16 cases, 7 to 9 in none, and 11 to 13 for none of the 11 planes of the registered solid.
 
-Left: other solids with 11 faces (at least ten face maps are known), thick cells free, two planes at once.
+2026-12-23, [E-261223-02](../experiments/E-261223-02-growth-over-two-frames/CONCLUSION.md): two planes that become two each, on three solids with 11 faces: no solid in 151 of 168 cases, 17 open; larger bundles are mostly open.
+
+Left: thick cells free (open after 300 s in the two cases tried).

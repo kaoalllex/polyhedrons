@@ -1,7 +1,7 @@
 # Status ledger (single source of truth for "where are we")
 
 As of **2026-12-23** ([owner's decisions of 2026-12-22](reviews/strategy-review-2026-12-22.md#owners-decisions-2026-12-22)).
-Latest completed experiment E-261223-01 (3ca). Latest results: S1 solids for every even number of faces from 8 on (FD13, PROVED-1); a solid with nine faces has no symmetry (FD14).
+Latest completed experiment E-261223-02 (3cb). Latest results: S1 solids for every even number of faces from 8 on (FD13, PROVED-1); a solid with nine faces has no symmetry (FD14).
 Next step: the week plan in `ROADMAP.md`. See `SPEC.md` for definitions,
 `STRATEGY.md` for targets, `ROADMAP.md` for next steps and `experiment-log.md` for chronology.
 
@@ -770,6 +770,13 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
   14.9 GB, deleted, hashes kept) were accepted by the verified checker `cake_lpr`. A second AI system wrote its own program with the same answers. [CONCLUSION](experiments/E-261223-01-nine-faces-one-formula/CONCLUSION.md).
 * It replaces the map census of symmetric nine-face objects (3be to 3bh, 3bm), which ended at genus 4. Nine faces without symmetry stay open; this method would need more than about 1,500 core-hours for them.
 * **`lrat-check` of the drat-trim repository is unsound for the last step** (it accepts an empty clause without a conflict). Only this experiment used it, before any claim. Use `cake_lpr` for LRAT proofs. The checks with `drat-trim` itself are not affected by this error.
+
+## 3cb. Growth over two frames: no solid with 9, 13 or 15 faces, none excluded (2026-12-23, E-261223-02)
+
+* **Eight faces, two frames of four planes, any genus, no symmetry assumed: only the two known solids** (Mizhaev's, and that of Roest and Vigh). Complete search over 211 patterns in 8 core-minutes, UNSAT-SOLVER, one program. The restriction to two frames is a real one: 1.6 % of random sets of 8 planes have them.
+* 13 faces: no solid from the solids with 11 faces by doubling two planes (151 of 168 cases decided) or by two new planes like an old one (36 of 36); with fewer signs kept all cases stay open. 9 faces: none over the frames of five known solids (44 cases), none in 6,055 subsets of the planes of
+  known solids. Single cases, UNSAT-SOLVER, no exclusion of 9, 13 or 15.
+* Nine faces with two frames as a whole class: at least 1,100 core-hours, not proposed. The pattern "every solid has two frames" is weak: random planes have them in 22 % (11 planes) to 75 % (16) of the cases. [CONCLUSION](experiments/E-261223-02-growth-over-two-frames/CONCLUSION.md).
 
 ## 4. What may and may not be claimed
 

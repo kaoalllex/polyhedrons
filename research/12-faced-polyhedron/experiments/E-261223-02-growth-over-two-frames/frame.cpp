@@ -1,6 +1,7 @@
 // Solids with n pairwise adjacent faces in which two quadruples of planes W1 = 0..3, W2 = 4..7 are frames: relative to the five planes W1 + infinity all other planes lie alike, and so for W2.
 // Five vectors with sum zero after scaling: every other plane is a combination with coefficients in one fixed order (up to reversal).
 // usage: frame P1 P2 N SECONDS [OUT]     P1, P2 = 0..4: place of infinity in the order of the coefficients of W1, W2; the planes of a frame are numbered in their order
+// BRANCH=bits: only the branch in which the first undecided signs, one after the other, have these values (a branch that dies early prints how many were needed); DEPTH, PATHSEED: a random branch
 // environment: MAX, NOPAIRS=1, FIX=file, SHOW=1, QUIET=1, CFG, SEED, UP=string over + - ? (outward side of plane i is the positive one, vectors of a frame have a positive relation with infinity), DIR1, DIR2=strings (direction of 4..n-1 / 0..3,8..n-1)
 #include "cadical.hpp"
 #include <algorithm>
@@ -9,6 +10,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <map>
 #include <random>
 #include <set>
@@ -164,11 +166,11 @@ int main(int argc, char **argv) {
   vector<int> chilist; for (size_t q = 0; q < quads.size(); q++) if (chivar[q]) chilist.push_back(chivar[q]);
   fprintf(stderr, "frames %d %d n = %d: %zu signs, %zu variables, %zu clauses, %.1f s\n", place[0], place[1], n, chilist.size(), names.size() - 1, clauses.size(), seconds());
 
-  int weight = 0; if (getenv("DEPTH")) {
-    int depth = atoi(getenv("DEPTH")); mt19937_64 rng(atoi(getenv("PATHSEED"))); vector<int> path; bool dead = false;
+  int weight = 0; if (getenv("DEPTH") || getenv("BRANCH")) {
+    const char *branch = getenv("BRANCH"); int depth = branch ? strlen(branch) : atoi(getenv("DEPTH")); mt19937_64 rng(getenv("PATHSEED") ? atoi(getenv("PATHSEED")) : 1); vector<int> path; bool dead = false;
     while (weight < depth && !dead) {
       for (int l : path) solver.assume(l); if (solver.propagate() == 20) { dead = true; break; } vector<int> imp; solver.implied(imp); set<int> is(imp.begin(), imp.end()); bool found = false;
-      for (int x : chilist) { if (is.count(x) || is.count(-x) || find(path.begin(), path.end(), x) != path.end() || find(path.begin(), path.end(), -x) != path.end()) continue; path.push_back(rng() & 1 ? x : -x); weight++; found = true; break; }
+      for (int x : chilist) { if (is.count(x) || is.count(-x) || find(path.begin(), path.end(), x) != path.end() || find(path.begin(), path.end(), -x) != path.end()) continue; path.push_back((branch ? branch[weight] == '1' : rng() & 1) ? x : -x); weight++; found = true; break; }
       if (!found) break;
     }
     if (dead) { printf("LEAF depth %d dead 0 s\n", weight); return 0; }
@@ -203,7 +205,7 @@ int main(int argc, char **argv) {
     }
     for (auto &w : wrong) for (size_t i = 0; i < w.in.size() && i < 3; i++) { vector<int> k; if (w.active) { k = {-face(w.p, w.in[i]), -face(w.p, w.other)}; for (Mask q : w.around) k.push_back(face(w.p, q)); } else { k = {-hole(w.p, w.in[i])}; for (Mask q : w.around) k.push_back(hole(w.p, q)); for (Mask q : w.in) k.push_back(unbounded(w.p, q)); } add('c', k); lazy++; }
   }
-  if (getenv("DEPTH")) printf("LEAF depth %d %s %.2f s\n", weight, res == 20 ? "refuted" : res == 10 ? "SOLUTION" : "open", seconds() - leafstart);
+  if (getenv("DEPTH") || getenv("BRANCH")) printf("LEAF depth %d %s %.2f s\n", weight, res == 20 ? "refuted" : res == 10 ? "SOLUTION" : "open", seconds() - leafstart);
   fprintf(stderr, "frames %d %d n = %d: %s, %ld solutions, %ld rounds, %ld lazy clauses, %lld conflicts, %.1f s\n", place[0], place[1], n, res == 20 ? "complete" : res == 10 ? "stopped at the wanted number" : "UNKNOWN (time)", solutions, rounds, lazy, (long long)solver.get_statistic_value("conflicts"), seconds());
   if (!out.empty()) { FILE *f = fopen((out + ".cnf").c_str(), "w"); fprintf(f, "p cnf %zu %zu\n", names.size() - 1, clauses.size()); for (auto &c : clauses) { for (int x : c) fprintf(f, "%d ", x); fprintf(f, "0\n"); } fclose(f); f = fopen((out + ".names").c_str(), "w"); for (size_t i = 1; i < names.size(); i++) fprintf(f, "%zu %s\n", i, names[i].c_str()); fprintf(f, "kinds "); fwrite(kinds.data(), 1, kinds.size(), f); fprintf(f, "\n"); fclose(f); }
 }

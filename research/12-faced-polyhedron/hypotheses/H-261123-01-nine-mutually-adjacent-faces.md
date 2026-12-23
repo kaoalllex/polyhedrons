@@ -33,6 +33,9 @@ Weakening of the (9, 3) case is recorded in H-261101-07 (decided UNSAT-VERIFIED 
 * E-261223-01 (STATUS 3ca, FD14): such an object has **no symmetry** (every genus; computation CERTIFIED, argument PROVED-1). So only asymmetric objects are left, and every search with a half-turn or
   a threefold rotation at nine faces is pointless. Exploratory: the same method without symmetry would take more than about 1,500 core-hours. Status stays open; the lead re-scores the credence.
 
+* E-261223-02 (STATUS 3cb), single cases, UNSAT-SOLVER: none over the frames of five known solids (36 cases without symmetry), none from the planes of known solids with 10 to 16 faces (6,055 subsets). Nine faces with two frames of four planes: open; the whole class would take
+  more than 1,000 core-hours. With eight faces this class holds only the two known solids.
+
 No UNSAT-SOLVER entry is a negative result (SPEC §4); credence history in `ROADMAP.md`.
 
 ## What would move it

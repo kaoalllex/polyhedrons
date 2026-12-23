@@ -1971,10 +1971,23 @@ window.GRAPH = {
    "id": "E-261223-02",
    "kind": "experiment",
    "title": "Growth over two frames - 13, 9 and 15 pairwise adjacent faces from the frames of the known solids",
+   "status": "done",
+   "date": "2026-12-23",
+   "concluded": "2026-12-23",
+   "path": "experiments/E-261223-02-growth-over-two-frames/README.md",
+   "direction": [],
+   "verdict": "LOW-YIELD@12 core-h; no solid with 9, 13 or 15 faces, none excluded; eight faces with two frames completely searched (only the two known solids)",
+   "preregistered": "true",
+   "conclusion": "Verdict: LOW-YIELD@12 core-h. Lesson: test a pattern on random planes before building on it."
+  },
+  {
+   "id": "E-261223-03",
+   "kind": "experiment",
+   "title": "13 pairwise adjacent faces with a rotation by 120 degrees, joint annealing",
    "status": "running",
    "date": "2026-12-23",
    "concluded": "",
-   "path": "experiments/E-261223-02-growth-over-two-frames/README.md",
+   "path": "experiments/E-261223-03-thirteen-faces-threefold/README.md",
    "direction": [],
    "verdict": "",
    "preregistered": "true",
@@ -5494,8 +5507,8 @@ window.GRAPH = {
   {
    "id": "I-261223-06",
    "kind": "idea",
-   "title": "Two frames - every known solid with eight or more faces is 4 + 4 + r",
-   "status": "open",
+   "title": "Two frames - a solid with eight or more faces as 4 + 4 + r",
+   "status": "tried",
    "date": "2026-12-23",
    "concluded": "",
    "path": "ideas/I-261223-06-two-frames.md",
@@ -7796,6 +7809,11 @@ window.GRAPH = {
   },
   {
    "from": "E-261222-02",
+   "to": "E-261223-03",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-02",
    "to": "H-261222-01",
    "kind": "tests"
   },
@@ -7956,6 +7974,11 @@ window.GRAPH = {
   },
   {
    "from": "E-261223-02",
+   "to": "H-261223-02",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261223-03",
    "to": "H-261223-02",
    "kind": "tests"
   },
@@ -8147,6 +8170,11 @@ window.GRAPH = {
   {
    "from": "H-261222-04",
    "to": "E-261222-04",
+   "kind": "origin"
+  },
+  {
+   "from": "H-261223-02",
+   "to": "E-261223-03",
    "kind": "origin"
   },
   {

@@ -16,3 +16,4 @@ A verified solid proves it. Misses of a random search never refute it.
 
 2026-12-23 (E-261222-02, night 1): no solid in 2.6e10 steps from merged 16-face solids (16 core-hours, valid control at 11 faces); the best runs miss by one face in two pieces.
 Since then solids are known for every even number of faces from 8 on (STATUS FD13), so the pattern "0 or 3 after division by 4" is no longer a reason for 15.
+2026-12-23 (E-261223-02): 15 faces over two frames or from the planes of the solids with 16 and 18 faces were planned and not run, because 13 faces are already too large for the formulas. No new evidence.

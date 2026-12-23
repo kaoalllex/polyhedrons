@@ -8,8 +8,12 @@ origin: [I-261223-06]
 
 CONJECTURE (S1, genus free). Solids are known for every even number of faces from 8 on (STATUS FD13) and, among the odd numbers, for 7 and 11. The rival: 11 is an exception and 13 does not exist.
 
-Evidence so far: none for 13 itself. All 18 tested solids with 11 faces consist of two frames of four planes and three more planes, in 17 of them of one type
-([I-261223-06](../ideas/I-261223-06-two-frames.md)); a series
-4 + 4 + r with odd r would give 13. Against it: one plane of the registered solid with 11 faces cannot become three (I-261223-04, complete, UNSAT-SOLVER).
+Evidence so far: none for 13 itself. The first reason, a series 4 + 4 + r over two frames ([I-261223-06](../ideas/I-261223-06-two-frames.md)), is weak: random sets of 11 planes have two frames in 22 % of the cases.
+
+Tried without success (E-261223-02, 2026-12-23, UNSAT-SOLVER, single cases only): one plane of the registered solid with 11 faces becomes three (I-261223-04); two single planes of three such solids become two each (151 of 168 cases decided); two new
+planes that lie like one old plane, with a half-turn (36 of 36 decided). With only the frames kept, 13 faces stay open after 15 minutes per case, so nothing is known there.
+
+Hardly searched: annealing with a rotation by 120 degrees made 1.6e9 steps with 726 near-misses and no solid, and two formula runs stayed open after 12 min ([log](../reviews/2026-12-22-joint-annealing/logs/batches_4_to_8.log)); E-261223-03 goes on there. With a half-turn a parity question is open for n = 1 (mod 4)
+([I-261222-03](../ideas/I-261222-03-second-parity-invariant.md)); nine faces have none (FD14).
 
 A verified solid proves it. Misses and UNSAT results for single frames never refute it.

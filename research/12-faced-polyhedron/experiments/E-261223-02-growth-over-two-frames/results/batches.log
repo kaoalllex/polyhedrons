@@ -1,0 +1,25 @@
+stage 0, 11 faces, half-turn, bases A-D                                               cases    24  decided    22  with a solution   3  open   2  mean    65.7 s  max  300.0 s
+stage 1, 13 faces, half-turn, four natural cases                                      cases     4  decided     0  with a solution   0  open   4  mean   900.0 s  max  900.1 s
+stage 2, 9 faces, half-turn                                                           cases     8  decided     8  with a solution   0  open   0  mean     0.0 s  max    0.1 s
+stage 3, 9 faces, cells kept                                                          cases    16  decided    16  with a solution   0  open   0  mean     1.2 s  max    5.0 s
+stage 3, 9 faces, cells free                                                          cases    20  decided    20  with a solution   0  open   0  mean     4.5 s  max    7.4 s
+stage 3b, 9 faces, time test                                                          cases     6  decided     0  with a solution   0  open   6  mean   600.0 s  max  600.0 s
+stage 5, 11 to 13, half-turn, one plane and its partner (4 of family A, B, C)         cases    66  decided    66  with a solution   0  open   0  mean     1.5 s  max    4.3 s
+stage 5, 11 to 13, half-turn, bundles of two planes, solid B                          cases    15  decided     1  with a solution   0  open  14  mean    59.9 s  max   60.0 s
+stage 5, 11 to 13, no symmetry, two single planes, solid B                            cases    66  decided    54  with a solution   0  open  12  mean    38.3 s  max   90.0 s
+stage 5, the same, solid C (stopped)                                                  cases     7  decided     6  with a solution   0  open   1  mean    38.4 s  max   90.0 s
+stage 5, the same, first solid of family A (stopped)                                  cases    29  decided    25  with a solution   0  open   4  mean    31.1 s  max   60.0 s
+stage 6, 10 of 11 planes                                                              cases    33  decided    33  with a solution   0  open   0  mean     0.5 s  max    0.7 s
+stage 6, 10 of 12 planes                                                              cases   132  decided   132  with a solution   6  open   0  mean     0.4 s  max    0.5 s
+stage 6, 11 of 12 planes                                                              cases    48  decided    48  with a solution   0  open   0  mean     2.6 s  max    3.5 s
+stage 6, 11 of 14 planes, random                                                      cases   400  decided   400  with a solution   0  open   0  mean     2.7 s  max    3.9 s
+stage 6, 11 of 16 planes, random                                                      cases   400  decided   400  with a solution   0  open   0  mean     3.2 s  max    5.2 s
+stage 6, 9 of 10, 11 and 12 planes, all subsets of 8 solids                           cases  1055  decided  1055  with a solution   0  open   0  mean     0.1 s  max    0.2 s
+stage 6, 9 of 14 planes, random                                                       cases  2000  decided  2000  with a solution   0  open   0  mean     0.1 s  max    0.1 s
+stage 6, 9 of 16 planes, random                                                       cases  3000  decided  3000  with a solution   0  open   0  mean     0.1 s  max    0.2 s
+stage 3b, 9 faces, the four patterns, both types of the ninth plane                   cases     8  decided     0  with a solution   0  open   8  mean  2700.0 s  max 2700.0 s
+stage 7, 8 to 10, control                                                             cases     8  decided     4  with a solution   4  open   4  mean    41.6 s  max   60.0 s
+stage 7, 11 to 13, half-turn, like one plane                                          cases    36  decided    36  with a solution   0  open   0  mean     6.1 s  max   13.1 s
+stage 7, the same, cells free (2 of 18 run, stopped)                                  cases     2  decided     0  with a solution   0  open   2  mean   300.0 s  max  300.0 s
+core-hours in this table: 11.0
+price of the whole class of nine faces: 18 random branches of depth 7 (random pattern of the 211), 1 open at 900 s, mean at least 149 s; times 128 branches and 211 patterns: at least 1115 core-hours (an earlier estimate from 8 branches, 100 core-hours, was far too low)

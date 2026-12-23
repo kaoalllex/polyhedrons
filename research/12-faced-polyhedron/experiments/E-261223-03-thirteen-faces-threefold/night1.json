@@ -1,0 +1,90 @@
+{
+ "unit_seconds": 1200,
+ "blocks": 2,
+ "lanes": [
+  {
+   "faces": 13,
+   "share": 5,
+   "group": "C3",
+   "orbits": "g,g,g,g,i",
+   "variants": [
+    {
+     "name": "C3",
+     "sched": [
+      ".5",
+      ".4",
+      "1000000"
+     ],
+     "env": {
+      "T2A": ".35",
+      "T2B": ".48",
+      "ZM": ".15"
+     }
+    }
+   ]
+  },
+  {
+   "faces": 13,
+   "share": 1,
+   "group": "C2",
+   "orbits": "g,g,g,g,g,g,i",
+   "variants": [
+    {
+     "name": "C2",
+     "sched": [
+      ".5",
+      ".4",
+      "1000000"
+     ],
+     "env": {
+      "T2A": ".35",
+      "T2B": ".48",
+      "ZM": ".15"
+     }
+    }
+   ]
+  },
+  {
+   "faces": 12,
+   "share": 1,
+   "group": "C3",
+   "orbits": "g,g,g,g",
+   "variants": [
+    {
+     "name": "C3",
+     "sched": [
+      ".5",
+      ".4",
+      "1000000"
+     ],
+     "env": {
+      "T2A": ".35",
+      "T2B": ".48",
+      "ZM": ".15"
+     }
+    }
+   ]
+  },
+  {
+   "faces": 11,
+   "share": 1,
+   "group": "C2",
+   "orbits": "g,g,g,g,g,i",
+   "starts": "experiments/E-261222-02-fifteen-faces-by-merging/results/pilot/12-faces-79-solids.txt",
+   "variants": [
+    {
+     "name": "merged",
+     "sched": [
+      ".5",
+      ".4",
+      "1000000"
+     ],
+     "env": {
+      "GD": "1",
+      "GR": ".3"
+     }
+    }
+   ]
+  }
+ ]
+}
