@@ -13,7 +13,7 @@ Evidence so far: none for 13 itself. The first reason, a series 4 + 4 + r over t
 Tried without success (E-261223-02, 2026-12-23, UNSAT-SOLVER, single cases only): one plane of the registered solid with 11 faces becomes three (I-261223-04); two single planes of three such solids become two each (151 of 168 cases decided); two new
 planes that lie like one old plane, with a half-turn (36 of 36 decided). With only the frames kept, 13 faces stay open after 15 minutes per case, so nothing is known there.
 
-Hardly searched: annealing with a rotation by 120 degrees made 1.6e9 steps with 726 near-misses and no solid, and two formula runs stayed open after 12 min ([log](../reviews/2026-12-22-joint-annealing/logs/batches_4_to_8.log)); E-261223-03 goes on there. With a half-turn a parity question is open for n = 1 (mod 4)
+Hardly searched: annealing with a rotation by 120 degrees made 1.6e9 steps with 726 near-misses and no solid, and two formula runs stayed open after 12 min ([log](../reviews/2026-12-22-joint-annealing/logs/batches_4_to_8.log)); The pilot of E-261223-03 added 1.2e10 steps: no solid, but two exact near-misses with 75 of 78 pairs adjacent (genus 11). With a half-turn a parity question is open for n = 1 (mod 4)
 ([I-261222-03](../ideas/I-261222-03-second-parity-invariant.md)); nine faces have none (FD14).
 
 A verified solid proves it. Misses and UNSAT results for single frames never refute it.

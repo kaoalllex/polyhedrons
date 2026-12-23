@@ -779,6 +779,11 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
   known solids. Single cases, UNSAT-SOLVER, no exclusion of 9, 13 or 15.
 * Nine faces with two frames as a whole class: at least 1,100 core-hours, not proposed. The pattern "every solid has two frames" is weak: random planes have them in 22 % (11 planes) to 75 % (16) of the cases. [CONCLUSION](experiments/E-261223-02-growth-over-two-frames/CONCLUSION.md).
 
+## 3cc. Thirteen faces with a rotation by 120 degrees: pilot (2026-12-23, E-261223-03)
+
+* No solid. Two near-misses are EXACT: closed, embedded, genus 11, 13 faces, 75 of 78 pairs adjacent ([file](experiments/E-261223-03-thirteen-faces-threefold/results/near-misses-13.txt)). They are no evidence for a solid with 13 faces.
+* New tool: the one-formula program applied around a near-miss. At 11 faces one near-miss gave 72 solids (both exact checks passed, three known face maps). At 13 faces there is none around 82 of the 151 saved states (K = 60, 77 complete, 5 open after 60 s, UNSAT-SOLVER, single cases). [README](experiments/E-261223-03-thirteen-faces-threefold/README.md).
+
 ## 4. What may and may not be claimed
 
 May: the CERTIFIED and EXACT rows above, with their caveats; "genus-3 exact constructions on 12 faces for

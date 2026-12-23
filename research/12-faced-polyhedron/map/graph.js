@@ -5517,6 +5517,18 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261223-07",
+   "kind": "idea",
+   "title": "Formulas around near-misses - annealing finds the region, a solver finds the solid",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-07-formulas-around-near-misses.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -7823,6 +7835,11 @@ window.GRAPH = {
    "kind": "tests"
   },
   {
+   "from": "E-261222-02",
+   "to": "I-261223-07",
+   "kind": "origin"
+  },
+  {
    "from": "E-261222-03",
    "to": "H-261123-01",
    "kind": "tests"
@@ -7963,6 +7980,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "E-261223-01",
+   "to": "I-261223-07",
+   "kind": "origin"
+  },
+  {
    "from": "E-261223-02",
    "to": "H-261123-01",
    "kind": "tests"
@@ -7981,6 +8003,11 @@ window.GRAPH = {
    "from": "E-261223-03",
    "to": "H-261223-02",
    "kind": "tests"
+  },
+  {
+   "from": "E-261223-03",
+   "to": "I-261223-07",
+   "kind": "origin"
   },
   {
    "from": "FD2",
