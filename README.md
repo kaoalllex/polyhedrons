@@ -2,8 +2,66 @@
 
 **Live page: https://kaoalllex.github.io/polyhedrons/**
 
-Interactive 3D viewer of polyhedra in which every face shares an edge with every other face:
+Polyhedra in which every face shares an edge with every other face: an interactive 3D viewer, and our research into which of them exist.
 
+## What we have found
+
+### For which numbers of faces?
+
+The question: a polyhedron with flat faces that does not pass through itself, three faces at every vertex, and every two faces share **at least one** edge.
+
+| Faces | Is there one? | Holes | Source |
+|---|---|---|---|
+| 4 | yes | 0 | the tetrahedron |
+| 5, 6 | no | | known before; [our own check](proofs/five-and-six-faces.md) |
+| 7 | yes | 1 | Szilassi (1977) |
+| 8 | yes | 3 | Mizhaev (2026), Röst and Vígh (2026) |
+| 9 | **open** | | this project: if there is one, [it has no symmetry](proofs/nine-faces-have-no-symmetry.md) |
+| 10 | **yes** | 6 | **this project**: [model](https://kaoalllex.github.io/polyhedrons/#lab_s1_10_genus6) |
+| 11 | **yes** | 8 | **this project**: [model](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8) |
+| 12 | yes | 11, now **10** | [fransys-code](https://github.com/fransys-code/math-computations) (2026) with 11 holes; **this project** with 10: [model](https://kaoalllex.github.io/polyhedrons/#lab_s1_12_genus10) |
+| 14, 16, 18, … | **yes, every even number** | (n − 2)(n − 4)/8 | **this project**: [proof](proofs/even-number-of-faces.md), [model with 16 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_16_genus21), [planes of one with 24 faces](research/12-faced-polyhedron/witnesses/s1_24_genus55.json) |
+| 13, 15, 17, … | **open** | | this project: our closest attempt with 13 faces has [75 of the 78 pairs](research/12-faced-polyhedron/experiments/E-261223-03-thirteen-faces-threefold/results/near-misses-13.txt) |
+
+The proofs were written by an AI system and no mathematician has reviewed them yet. The solids with 10, 11, 12 and 16 faces do not depend on them, and the formula for even numbers is also checked directly up to 24 faces.
+
+### Theorems
+
+All texts, with their status and the commands to check them, are in the folder [`proofs/`](proofs/README.md).
+
+- **One formula gives such a polyhedron for every even number of faces from 8 on**, n faces with (n − 2)(n − 4)/8 holes ([proof](proofs/even-number-of-faces.md)).
+- **A polyhedron with nine faces has no symmetry**, and no polyhedron of this kind with five or more faces has a mirror symmetry ([proof](proofs/nine-faces-have-no-symmetry.md)).
+- Five and six faces are impossible ([proof](proofs/five-and-six-faces.md)).
+- With 9, 10, 13, 14, 17, 18, … faces some two faces must share an even number of edges, so at least two ([proof](proofs/parity.md)).
+
+### The strict 12-face problem
+
+This project began with a harder question: 12 faces, and every two share **exactly one** edge. It is [the next step](#series-1-every-face-touches-every-other-face) after the tetrahedron and the Szilassi polyhedron. We have not solved it.
+
+- Such a polyhedron would have no symmetry. Our computer proofs confirm the result of [Moki and Julio](https://github.com/Hashirama1337s/szilassi-12) (2026). Even if the surface may pass through itself (a polyhedral immersion), it has no rotational symmetry
+  ([certificates](https://github.com/kaoalllex/polyhedrons/releases/tag/state-2026-11-01), the [written part](research/12-faced-polyhedron/proof-no-symmetric-immersion/README.md) is not finished).
+- Our best partial solids have 12 faces, 3 holes and 48 of the 66 pairs. [One of them](https://kaoalllex.github.io/polyhedrons/#lab_type0_genus3) can be completed on paper: three more holes would give a solution, but nobody knows how to build them with flat faces.
+- All 1,005 near-misses in the collection of HackerPoet fail an exact topological test that every solution passes ([ledger](research/12-faced-polyhedron/STATUS.md#1-foundations-rely-on-these), FD11).
+- A preprint of December 2026, [arXiv:2612.22739](https://arxiv.org/abs/2612.22739), claims a computer proof that there is no such polyhedron. We have not checked it.
+
+### Smaller results and tools
+
+- An independent check of [Mizhaev's classification](https://arxiv.org/abs/2611.28066) for 8 and 9 faces: our programs find the same numbers of candidate maps (2 with 8 faces and 2 holes, 42,122 with 8 and 3, 203 with 9 and 3)
+  and also no polyhedron with 8 faces and 2 holes or with 9 faces and 3 holes ([ledger](research/12-faced-polyhedron/STATUS.md)).
+- [A solid with 10 faces and 2 holes](https://kaoalllex.github.io/polyhedrons/#lab_s6_10_genus2) in which no two faces share more than one edge. With two holes, ten is the smallest number of faces for this.
+- [`rule.py`](research/12-faced-polyhedron/experiments/E-261222-04-the-rule/rule.py) writes a solid for any even number of faces. Two exact checkers ([one](research/12-faced-polyhedron/verification/verify_candidate.py), [two](research/12-faced-polyhedron/witnesses/verify_s1_cells.py)), the 59 maps of the strict problem ([data](research/12-faced-polyhedron/data/README.md)) and the
+  [search programs](research/12-faced-polyhedron/reviews/2026-12-22-joint-annealing/README.md) are free to use.
+
+### How sure is this?
+
+- **The solids** are exact: whole-number planes, checked without rounding by three programs that share no code. Planes, face lists and checks are in the [witness list](research/12-faced-polyhedron/witnesses/README.md).
+- **The proofs** were written by an AI system. A second AI system has read the two long ones. No mathematician has reviewed them yet; corrections are welcome as [issues](https://github.com/kaoalllex/polyhedrons/issues).
+- **New** means that our searches of the literature (December 2026) found nothing earlier. That is no proof of novelty.
+
+## Models in the viewer
+
+- **Our own results**, every two faces share an edge: [10 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_10_genus6), [11 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8), [12 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_12_genus10) and
+  [16 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_16_genus21)
 - Tetrahedron
 - Császár polyhedron (1949): the dual case, where every vertex is joined to every other vertex
 - Szilassi polyhedron (1977): 7 faces, genus 1
@@ -14,18 +72,13 @@ Interactive 3D viewer of polyhedra in which every face shares an edge with every
 - Two solids with 8 faces from the same author's collection, in which almost every two faces touch:
   [26 of the 28 pairs](https://kaoalllex.github.io/polyhedrons/#fransys_8_genus2), genus 2, and a
   [ring of eight hexagons](https://kaoalllex.github.io/polyhedrons/#fransys_8_torus), 24 of the 28 pairs, genus 1
-- **New (December 2026), from our own search:** a polyhedron with
-  [11 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8), genus 8, and one with
-  [16 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_16_genus21), genus 21
 
 The page opens on the solid with 16 faces. Link to a specific model with a hash, e.g. `#szilassi`, `#csaszar`,
 `#tetrahedron`, `#rost_vigh`.
 
-The list on the page starts with the results of our own search. The two with 11 and 16 faces have every pair of faces
-adjacent. The group *Our partial results* holds exactly verified partial objects (for example 12 faces, genus 3, 48 of the
-66 face pairs adjacent), **not solutions**. None of our models solves the 12-face problem below. Each one links to its
-source file. Where they come from is in
-[`research/12-faced-polyhedron/witnesses/`](research/12-faced-polyhedron/witnesses/README.md).
+The list on the page starts with our own results. The group *Our partial results* holds exactly verified partial objects (for example 12 faces, genus 3, 48 of the
+66 face pairs adjacent), **not solutions**. None of our models solves the strict 12-face problem. Each one links to its
+source file.
 
 ## Why these polyhedra are special
 
@@ -37,7 +90,7 @@ to have holes, like a donut.
 The number of holes (the genus `g`) comes from Euler's formula `V − E + F = 2 − 2g`. The viewer
 computes it and checks it for each model.
 
-The models fall into two classic series, plus one that stands apart.
+The models fall into two classic series and a relaxed one, in which two faces may share several edges.
 
 ### Series 1: every face touches every other face
 
@@ -49,14 +102,15 @@ whole number, so only some face counts are possible: 4, 7, 12, 15, 16, …
 |---|---|---|---|---|---|---|
 | Tetrahedron | 4 | triangle | 4 | 6 | 0 | known |
 | Szilassi (1977) | 7 | hexagon | 14 | 21 | 1 | known |
-| next one | 12 | 11-gon | 44 | 66 | 6 | **open problem** |
+| next one | 12 | 11-gon | 44 | 66 | 6 | **not known**; a preprint says impossible |
 
 - **Tetrahedron.** The only polyhedron without holes where every face touches every other.
 - **Szilassi polyhedron.** It shows that a map on a torus can need 7 colours: every face borders
   all the others, so no two faces can share a colour.
 - **The next one** would have 12 faces, each an 11-gon touching the other 11, with three edges at
-  every vertex. Nobody has built it, and nobody has proved it impossible. The hard part is to make
-  all 12 faces flat without the polyhedron passing through itself.
+  every vertex. Nobody has built it. The hard part is to make all 12 faces flat without the polyhedron passing
+  through itself. A preprint of December 2026 claims a computer proof that this is impossible
+  ([arXiv:2612.22739](https://arxiv.org/abs/2612.22739)); we have not checked it.
 
 ### Series 2: every vertex is joined to every other vertex
 
@@ -74,7 +128,7 @@ The tetrahedron is its own dual, so it starts both series. Here the next step is
 in 2010 Lars Schewe proved that a 12-vertex polyhedron of this kind cannot be built without
 self-intersections.
 
-### Standing apart: some pairs of faces share several edges
+### The relaxed series: some pairs of faces share several edges
 
 The Mizhaev octahedron has 8 flat nine-sided faces, 24 vertices, 36 edges, three faces at every vertex, and three holes
 (`24 − 36 + 8 = −4`, so `g = 3`). Every face still meets every other, but the rule is relaxed:
@@ -86,19 +140,10 @@ a whole number. All its vertices have integer coordinates, so every property can
 The [Röst–Vígh polyhedron](https://arxiv.org/abs/2609.32998) (2026) is a second, different example with the same
 counts: 8 nine-sided faces, 20 pairs sharing one edge and 8 pairs sharing two, genus 3, rational coordinates.
 
-Every face meets every other in all of these, and all leave a remainder of 0 or 3 when the number of faces is divided by 4:
-
-| Faces | Vertices | Edges | Holes | Source |
-|---|---|---|---|---|
-| 8 | 24 | 36 | 3 | Mizhaev (2026), Röst and Vígh (2026) |
-| 11 | 50 | 75 | 8 | this project (2026) |
-| 12 | 64 | 96 | 11 | [fransys-code](https://github.com/fransys-code/math-computations) (2026) |
-| 16 | 112 | 168 | 21 | this project (2026) |
-
-Which numbers of faces are possible, and whether there is a rule behind them, is open. We found no earlier example with 11 or
-16 faces (search of 2026-12-22). Three programs that share no code accept both solids in exact arithmetic. They have not been
-reviewed by a human yet. Planes, face lists and checks are in the
-[witness list](research/12-faced-polyhedron/witnesses/README.md).
+Since December 2026 there is a formula for all even numbers: take a tetrahedron, replace each of its four faces by an even number of almost
+equal planes, and fill every second gap between them. It gives a polyhedron of this kind for every even number of faces from 8 on
+([proof](proofs/even-number-of-faces.md)); the larger ones are extremely thin. The solid with 11 faces was found by a computer search. We know no
+formula for odd numbers of faces; which of them are possible beyond 7 and 11 is open. The full table is [above](#for-which-numbers-of-faces).
 
 ## Research
 

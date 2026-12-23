@@ -1208,3 +1208,5 @@ Nine faces with two frames as a whole: at least 1,100 core-hours, not proposed. 
 Next: a runner that alternates both, before any night. See the [README](experiments/E-261223-03-thirteen-faces-threefold/README.md), STATUS 3cc, idea I-261223-07.
 
 2026-12-23 — E-261222-03 (9, 10 and 11 faces, one night) cancelled by the owner before any run: 10 faces are known (FD13), nine faces with a half-turn are impossible (FD14).
+
+2026-12-23 — Publication, at the owner's word: the solids with 10 and 12 faces are in the viewer; the four proof texts (every even n, nine faces, five and six faces, parity) moved to [`/proofs`](../../proofs/README.md), pointers stay in the old places; the main README lists all findings. Polishing of 14 and 24 faces planned (ROADMAP 4c).
