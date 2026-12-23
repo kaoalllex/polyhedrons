@@ -5753,6 +5753,18 @@
    "preregistered": ""
   },
   {
+   "id": "I-261223-17",
+   "kind": "idea",
+   "title": "Repair plane - every known solid with 11 faces is a near-solid with 10 faces and one plane that repairs it",
+   "status": "open",
+   "date": "2026-12-23",
+   "concluded": "",
+   "path": "ideas/I-261223-17-repair-plane.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -9972,6 +9984,11 @@
    "kind": "origin"
   },
   {
+   "from": "I-261222-01",
+   "to": "I-261223-17",
+   "kind": "origin"
+  },
+  {
    "from": "I-261222-02",
    "to": "E-261222-04",
    "kind": "origin"
@@ -10124,6 +10141,11 @@
   {
    "from": "I-261223-15",
    "to": "I-261223-16",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-16",
+   "to": "I-261223-17",
    "kind": "origin"
   },
   {
