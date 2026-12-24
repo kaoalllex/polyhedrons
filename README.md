@@ -44,7 +44,7 @@ This is a subjective rating: which facts count, and for how much, is a matter of
 
 * **edges**: 1 point for every percent of the edges that are extra, because two faces need only one common edge. This is also the distance from Euler's formula: when all faces touch, every hole too many means exactly 6 extra edges.
 * **no touch**: 2 points for every percent of the pairs of faces that do not touch.
-* **thin**: the thinnest wall or gap when the solid is 20 cm across. Below 1 mm: 5 points. Below 0.1 mm, thinner than a hair: 10 points.
+* **thin**: the thinnest wall or gap when the solid is 20 cm across, rounded to 0.1 mm. Below 1 mm: 5 points. Below 0.1 mm, thinner than a hair: 10 points.
 * **checks**: known for decades, 0 points. A new paper, 5. Only computer programs, but of different authors, 10. Only the programs of this project, 15.
 
 The same solids in the same order, to open in 3D. The Császár polyhedron is the mirror case: every two of its *vertices* share an edge.
