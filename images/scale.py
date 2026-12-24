@@ -1,7 +1,7 @@
 """How significant is each solid of the viewer?  A subjective rating from 0 to 100, for the main README.
 
 The algorithm: five facts about a solid, points for each fact, and the sum.  The facts can be checked; which facts count, and for how much, is a matter of taste.
-The rules are the same for every solid, ours and those of other authors.
+The rules are the same for the solids of this project and for those of other authors.
 
 usage: python3 images/scale.py      draws scale-light.svg and scale-dark.svg next to this file and prints the table for the README"""
 import os

@@ -11,7 +11,7 @@ Use the handover below and follow `PROTOCOL.md` §8 to choose and carry out the 
 
 ## Hand-over (2026-12-24, evening: nine faces published)
 
-* Open `lab/2026-12-23`; it is merged into `main` with the PRs of this evening. Nothing is running. The main README is new (owner): only the essence, three pictures of the viewer, a scale of all solids ([`scale.py`](../../images/scale.py)).
+* Open `lab/2026-12-23`; it is merged into `main` with the PRs of this evening. Nothing is running. The main README is new (owner): only the essence, three pictures of the viewer, a scale of all solids ([`scale.py`](../../images/scale.py)). It says "this project" or "I" (the owner is the author), never "we".
 * **Nine faces, state of knowledge**: both programs, all 9,276,595 types, no solid (UNSAT-SOLVER, STATUS 3ci). No theorem, no human reader. [Text](../../proofs/nine-faces.md) refereed by Codex, commands run on macOS and Debian ([REVIEW](experiments/E-261223-11-nine-planes-second-program/REVIEW.md)).
 * **Plan item "words" is closed, its gate failed** ([table](reviews/2026-12-24-balanced-planes/README.md#the-same-afternoon)): `archb.cpp` finds no solid with 12 faces from nothing in two runs of 300 s, and one exact search at 15 planes costs 173 ms and mostly stays undecided. No night with it.
   New fact: in every solid with 11 faces two planes are removable, the other ten are balanced and always have the same type. Proposal for 15 faces: [in two steps from the solids with 12](ideas/I-261224-03-fifteen-faces-in-two-steps.md); first its gate, 8 to 11 faces.
