@@ -35,6 +35,8 @@ the pairs {0, 3} and {1, 2} has a W or is I, I, and not all four are I. So n = k
     python3 rule.py 4,2,2,2 OUT.json          # planes and cells of one solid
     python3 rule.py battery 24                # all 81 sizes from 2, 4, 6 with 8 to 24 faces: exact check, V and genus
 
+With the sizes (2, 2, 2, 2) the formula gives the map of the Röst–Vígh polyhedron; the one of Mizhaev, the other known solid with eight faces, is not in the series ([`eight_faces.py`](eight_faces.py), exact, 2026-12-24).
+
 With an odd size the same formula fails: the last sheet of an odd bundle carries three pieces and misses the first sheet. (3, 2, 2, 2) has nine faces and 35 of 36 pairs (checked, not a solid).
 
 ### How it was found: classes of fans (session 1)

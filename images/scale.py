@@ -33,7 +33,7 @@ FULL = [
     ('11 faces, 8 holes', US, 'lab_s1_11_genus8', 'touch', 'first', 'question', 'perhaps', 'new'),                 # an odd number above 7 is possible
     ('10 faces, 6 holes', US, 'lab_s1_10_genus6', 'touch', 'first', 'no', 'perhaps', 'new'),
     ('14 faces, 15 holes', US, 'lab_s1_14_genus15', 'touch', 'first', 'no', 'perhaps', 'new'),
-    ('8 faces, 3 holes', 'Röst and Vígh, 2026', 'rost_vigh', 'touch', 'another', 'no', 'smallest', 'new'),
+    ('8 faces, 3 holes', 'Röst and Vígh, 2026', 'rost_vigh', 'touch', 'another', 'series', 'smallest', 'new'),        # the formula for every even number of faces begins with it
     ('12 faces, 11 holes', 'Fransys P2, 2026', 'fransys_p2', 'touch', 'another', 'no', 'perhaps', 'new'),
     ('12 faces, 10 holes', US, 'lab_s1_12_genus10', 'touch', 'another', 'no', 'perhaps', 'new'),
 ]

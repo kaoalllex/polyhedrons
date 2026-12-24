@@ -39,7 +39,7 @@ This is a subjective rating: the rules and their weights are a matter of taste. 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/scale-dark.svg">
-  <img alt="Subjective rating from 0 to 100. Tetrahedron, Császár and Szilassi 100, Mizhaev 85, Fransys P1 70, Röst and Vígh 50, Fransys P2 45. From this project: 16 faces 80, 11 faces 70, 10 and 14 faces 60, 12 faces 45. Five partial solids 15 to 25" src="images/scale-light.svg">
+  <img alt="Subjective rating from 0 to 100. Tetrahedron, Császár and Szilassi 100, Mizhaev 85, Fransys P1 70, Röst and Vígh 70, Fransys P2 45. From this project: 16 faces 80, 11 faces 70, 10 and 14 faces 60, 12 faces 45. Five partial solids 15 to 25" src="images/scale-light.svg">
 </picture>
 
 <details>
@@ -62,9 +62,9 @@ The Császár polyhedron is the mirror case: every two of its *vertices* are joi
 | [16 faces, 21 holes](https://kaoalllex.github.io/polyhedrons/#lab_s1_16_genus21) | this project | 20 | 30 | 20 | 5 | 5 | **80** |
 | [12 faces, 11 holes](https://kaoalllex.github.io/polyhedrons/#fransys_p1) | Fransys P1, 2026 | 20 | 30 | 10 | 5 | 5 | **70** |
 | [11 faces, 8 holes](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8) | this project | 20 | 30 | 10 | 5 | 5 | **70** |
+| [8 faces, 3 holes](https://kaoalllex.github.io/polyhedrons/#rost_vigh) | Röst and Vígh, 2026 | 20 | 15 | 20 | 10 | 5 | **70** |
 | [10 faces, 6 holes](https://kaoalllex.github.io/polyhedrons/#lab_s1_10_genus6) | this project | 20 | 30 | 0 | 5 | 5 | **60** |
 | [14 faces, 15 holes](https://kaoalllex.github.io/polyhedrons/#lab_s1_14_genus15) | this project | 20 | 30 | 0 | 5 | 5 | **60** |
-| [8 faces, 3 holes](https://kaoalllex.github.io/polyhedrons/#rost_vigh) | Röst and Vígh, 2026 | 20 | 15 | 0 | 10 | 5 | **50** |
 | [12 faces, 11 holes](https://kaoalllex.github.io/polyhedrons/#fransys_p2) | Fransys P2, 2026 | 20 | 15 | 0 | 5 | 5 | **45** |
 | [12 faces, 10 holes](https://kaoalllex.github.io/polyhedrons/#lab_s1_12_genus10) | this project | 20 | 15 | 0 | 5 | 5 | **45** |
 | [12 faces, 3 holes](https://kaoalllex.github.io/polyhedrons/#lab_type0_genus3) | this project | 10 | 0 | 10 | 0 | 5 | **25** |
