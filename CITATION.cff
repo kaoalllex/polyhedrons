@@ -1,9 +1,11 @@
 cff-version: 1.2.0
-message: "If you use this software, data or certificates, please cite it as below."
-title: "Polyhedrons: research on the 12-face Szilassi-type polyhedron, with an interactive viewer"
+message: "If you use the solids, the programs, the proofs or the certificates, please cite them as below."
+title: "Polyhedrons: solids in which every face shares an edge with every other face, with an interactive viewer"
 type: software
 authors:
   - alias: kaoalllex
+version: state-2026-12-24
+date-released: "2026-12-24"
 repository-code: "https://github.com/kaoalllex/polyhedrons"
 url: "https://kaoalllex.github.io/polyhedrons/"
 license:
@@ -12,9 +14,12 @@ license:
 keywords:
   - Szilassi polyhedron
   - neighborly polyhedra
+  - toroidal polyhedra
   - oriented matroids
   - SAT
   - DRAT certificates
 abstract: >-
-  Exact verifiers, combinatorial data of the 59 neighborly genus-6 maps, DRAT-checked results on
-  symmetric 12-face polyhedra, and genus-3 partial realizations, with an interactive 3D viewer.
+  Polyhedra in which every two faces share an edge: exact solids with 10, 11, 12, 14 and 16 faces, one formula for
+  every even number of faces from 8 on, complete searches that found no solid with 5, 6 or 9 faces, and computer
+  proofs that neither a solid with nine faces nor the strict solid with 12 faces can be symmetric. With exact
+  verifiers and an interactive 3D viewer. An AI system wrote the proofs; no mathematician has reviewed them yet.
