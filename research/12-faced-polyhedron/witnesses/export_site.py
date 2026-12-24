@@ -56,14 +56,16 @@ def model(w):
     assert set(uses.values()) == {2} and (len(verts), len(uses)) == (V, E), w['id'] + ': the face cycles do not close up'
     if w['target'] == 'S1':
         assert all(Y in L[X] for X in range(F) for Y in range(X + 1, F)), w['id'] + ': not every pair is adjacent'
+    planes, full = ['Planes and map', BLOB + w['source']], lambda path: path if '://' in path else BLOB + path
     if 'credit' in w:
-        group, links = 'Other authors, newest first', [[w['credit'], w['url']]]
+        group, links = 'Other authors, newest first', [[w['credit'], w['url']], planes]
     else:
-        group = 'Our results: every two faces share an edge' if w['target'] == 'S1' else 'Our partial results'
-        links = [['Planes and map', BLOB + w['source']], ['How it was checked', BLOB + 'witnesses/README.md']]
-        links += [['Proof for every even number', MAIN + w['proof']]] if 'proof' in w else []
+        group = 'This project: every two faces share an edge' if w['target'] == 'S1' else 'This project: partial results'
+        links = [planes, ['How it was checked', full(w.get('checked', 'witnesses/README.md'))]]
+        links += [['Proof for every even number', MAIN + w['proof']], ['Formula', full('experiments/E-261222-04-the-rule/README.md')]] if 'proof' in w else []
+    links += [[text, full(path)] for text, path in w.get('links', [])]
     return {'label': w['label'], 'group': group, 'title': w['title'], 'text': w['summary'], 'note': w.get('note', ''),
-            'links': links, 'vertices': verts, 'faces': faces}
+            'links': links, **{k: w[k] for k in ('view', 'colors') if k in w}, 'vertices': verts, 'faces': faces}
 
 
 def main():

@@ -6,7 +6,9 @@
     "source": "witnesses/s1_16_genus21_rule_polished.json",
     "target": "S1",
     "genus": 21,
-    "summary": "Found in this project in December 2026. We know of no earlier solid of this kind with more than 12 faces. Three independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.",
+    "proof": "proofs/even-number-of-faces.md",
+    "checked": "witnesses/README.md#s1-with-16-faces-genus-21-provenance-and-scope",
+    "summary": "Found in this project in December 2026. I know of no earlier solid of this kind with more than 12 faces. Three independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.",
     "note": "103 of the 120 pairs of faces share one edge; the others share two to seven. It is a member of a series with one solid of this kind for every even number of faces from 8 on; the proof was written by an AI system and no mathematician has read it yet. The solid has a half-turn symmetry, and its sixteen planes have integer coefficients of at most 300. Solids with this property and more than 12 faces were not found in the searched literature (2026-12-22). The planes were moved, with the map unchanged, to open its slits; some of them stay very thin. It is not a solution of the strict 12-face problem."
   },
   {
@@ -17,7 +19,8 @@
     "target": "S1",
     "genus": 15,
     "proof": "proofs/even-number-of-faces.md",
-    "summary": "Found in this project in December 2026. We know of no earlier solid of this kind with 14 faces. Three independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.",
+    "checked": "witnesses/README.md#s1-with-14-faces-from-the-rule-provenance-and-scope",
+    "summary": "Found in this project in December 2026. I know of no earlier solid of this kind with 14 faces. Three independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.",
     "note": "76 of the 91 pairs of faces share one edge; the others share two to six. It is a member of a series with one solid of this kind for every even number of faces from 8 on; the proof was written by an AI system and no mathematician has read it yet. Its fourteen planes have integer coefficients of at most 100. Solids with this property and more than 12 faces were not found in the searched literature (2026-12-22). It is not a solution of the strict 12-face problem."
   },
   {
@@ -28,6 +31,7 @@
     "target": "S1",
     "genus": 10,
     "proof": "proofs/even-number-of-faces.md",
+    "checked": "witnesses/README.md#s1-with-10-and-12-faces-from-the-rule-provenance-and-scope",
     "summary": "Found in this project in December 2026. The solids of this kind with 12 faces published before, Fransys P1 and P2, have 11 holes; this one has 10. Three independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.",
     "note": "53 of the 66 pairs of faces share one edge, 6 share two, 5 share three and 2 share five. It is a member of a series with one solid of this kind for every even number of faces from 8 on; the proof was written by an AI system and no mathematician has read it yet. The solid has a half-turn symmetry, and its twelve planes have integer coefficients of at most 59. The strict 12-face problem asks for 6 holes and exactly one edge per pair, so this solid does not solve it."
   },
@@ -38,7 +42,11 @@
     "source": "witnesses/s1_11_genus8_polished.json",
     "target": "S1",
     "genus": 8,
-    "summary": "Found in this project in December 2026. We know of no earlier solid of this kind with 11 faces. Three independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.",
+    "checked": "witnesses/README.md#s1-with-11-faces-genus-8-provenance-and-scope",
+    "links": [["How it was found", "reviews/2026-12-22-joint-annealing/README.md"]],
+    "view": [-0.4316, 0.901, -0.0444],
+    "colors": [3, 1, 4, 12, 6, 5, 0, 7, 2, 8, 9],
+    "summary": "Found in this project in December 2026. I know of no earlier solid of this kind with 11 faces. Three independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.",
     "note": "38 of the 55 pairs of faces share one edge, 14 share two and 3 share three. The solid has a half-turn symmetry, and its eleven planes have integer coefficients of at most 40 (the smallest version found has at most 5). Solids with this property and exactly 11 faces were not found in the searched literature (2026-12-22). It is not a solution of the strict 12-face problem."
   },
   {
@@ -49,7 +57,8 @@
     "target": "S1",
     "genus": 6,
     "proof": "proofs/even-number-of-faces.md",
-    "summary": "Found in this project in December 2026. We know of no earlier solid of this kind with 10 faces. Three independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.",
+    "checked": "witnesses/README.md#s1-with-10-and-12-faces-from-the-rule-provenance-and-scope",
+    "summary": "Found in this project in December 2026. I know of no earlier solid of this kind with 10 faces. Three independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.",
     "note": "34 of the 45 pairs of faces share one edge, 8 share two, 2 share three and 1 shares four. A solid of this kind exists for every even number of faces from 8 on; the proof was written by an AI system and no mathematician has read it yet. The solid shown here is a more compact one on planes in the same position. Its ten planes have integer coefficients of at most 300. Solids with this property and exactly 10 faces were not found in the searched literature (2026-12-23). It is not a solution of the strict 12-face problem."
   },
   {
@@ -59,7 +68,8 @@
     "source": "experiments/E-261030-03-genus-ladder-type0-genus3/results/type0_genus3_extendable_polished.json",
     "target": "S3",
     "genus": 3,
-    "summary": "A partial object from our search for a 12-face solid in which every two faces share exactly one edge. On paper, three more holes would complete it.",
+    "links": [["How it was found", "experiments/E-261030-03-genus-ladder-type0-genus3/README.md"]],
+    "summary": "A partial object from this project's search for a 12-face solid in which every two faces share exactly one edge. On paper, three more holes would complete it.",
     "note": "Its map extends, by three explicit handles (certificate in the repository), to one of the 59 maps that such a 12-face solid must have. Realizing those handles with flat faces would solve the strict 12-face problem."
   },
   {
@@ -69,6 +79,7 @@
     "source": "experiments/E-261030-02-solid-first-exact-inner-n12/results/genus3_12faces_48pairs_polished.json",
     "target": "S3",
     "genus": 3,
+    "links": [["How it was found", "experiments/E-261030-02-solid-first-exact-inner-n12/README.md"]],
     "summary": "A partial object found from random planes, with no map prescribed, so such solids are not rare. It cannot grow into a complete one: adding holes to its map reaches at most 54 of the 66 pairs."
   },
   {
@@ -78,18 +89,20 @@
     "source": "witnesses/s6_10_2_polished.json",
     "target": "S6",
     "genus": 2,
-    "summary": "A test object of our search. Ten is the fewest faces possible with two holes when no two faces share more than one edge and three faces meet at every vertex.",
+    "checked": "witnesses/README.md#s6-102-provenance-and-scope",
+    "summary": "A test object of this project's search. Ten is the fewest faces possible with two holes when no two faces share more than one edge and three faces meet at every vertex.",
     "note": "36 of its 45 pairs of faces share an edge. It was found without a prescribed map and is shown after moving the planes with the map unchanged. Whether it is new is not established."
   },
   {
     "id": "fransys_p1",
     "label": "12 faces, 11 holes · Fransys P1",
     "title": "Fransys P1: 12 faces, every two share an edge",
-    "credit": "fransys-code, November 2026 (CC BY 4.0)",
+    "credit": "fransys-code on GitHub, November 2026 (CC BY 4.0)",
     "url": "https://github.com/fransys-code/math-computations/tree/main/face-neighborly-polyhedra",
     "source": "witnesses/external_s1_g11/P1.json",
     "target": "S1",
     "genus": 11,
+    "links": [["3D view by the author", "https://totocaedres.fransys.io/en"]],
     "summary": "Four 19-gons, four 14-gons and four 15-gons. 44 pairs of faces share one edge, 16 share two, 4 share three and 2 share four.",
     "note": "It has three half-turn symmetries. The strict 12-face problem asks for exactly one edge per pair, so this solid does not solve it."
   },
@@ -97,11 +110,12 @@
     "id": "fransys_p2",
     "label": "12 faces, 11 holes · Fransys P2",
     "title": "Fransys P2: 12 faces, every two share an edge",
-    "credit": "fransys-code, November 2026 (CC BY 4.0)",
+    "credit": "fransys-code on GitHub, November 2026 (CC BY 4.0)",
     "url": "https://github.com/fransys-code/math-computations/tree/main/face-neighborly-polyhedra",
     "source": "witnesses/external_s1_g11/P2.json",
     "target": "S1",
     "genus": 11,
+    "links": [["3D view by the author", "https://totocaedres.fransys.io/en"]],
     "summary": "The twin of the first one: four 20-gons, four 13-gons and four 15-gons. 48 pairs of faces share one edge, 12 share two and 6 share four.",
     "note": "It has three half-turn symmetries. The strict 12-face problem asks for exactly one edge per pair, so this solid does not solve it."
   },
@@ -109,11 +123,12 @@
     "id": "fransys_8_genus2",
     "label": "8 faces, 2 holes · Fransys",
     "title": "Eight faces and two holes",
-    "credit": "fransys-code, December 2026 (CC BY 4.0)",
+    "credit": "fransys-code on GitHub, December 2026 (CC BY 4.0)",
     "url": "https://github.com/fransys-code/math-computations/tree/main/eight-face-polyhedra",
     "source": "witnesses/external_octahedra/octahedron_two_holes.json",
     "target": "embedded",
     "genus": 2,
+    "links": [["3D view by the author", "https://totocaedres.fransys.io/en"]],
     "summary": "One of 339 types with eight faces and two holes found by a random computer search. 26 of the 28 pairs of faces share an edge, the most among them.",
     "note": "Shown after a linear stretch that makes it more compact; which faces touch does not change."
   },
@@ -121,11 +136,12 @@
     "id": "fransys_8_torus",
     "label": "8 hexagons, 1 hole · Fransys",
     "title": "A ring of eight hexagons",
-    "credit": "fransys-code, December 2026 (CC BY 4.0)",
+    "credit": "fransys-code on GitHub, December 2026 (CC BY 4.0)",
     "url": "https://github.com/fransys-code/math-computations/tree/main/eight-face-polyhedra",
     "source": "witnesses/external_octahedra/torus_eight_hexagons.json",
     "target": "embedded",
     "genus": 1,
+    "links": [["3D view by the author", "https://totocaedres.fransys.io/en"]],
     "summary": "Like the Szilassi polyhedron with one more face: every hexagon shares exactly one edge with six of the other seven.",
     "note": "Shown after a linear stretch that makes it more compact; which faces touch does not change."
   }
