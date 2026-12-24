@@ -2088,14 +2088,14 @@ window.GRAPH = {
    "id": "E-261223-11",
    "kind": "experiment",
    "title": "All arrangements of nine planes, second program",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-23",
-   "concluded": "",
+   "concluded": "2026-12-24",
    "path": "experiments/E-261223-11-nine-planes-second-program/README.md",
    "direction": [],
-   "verdict": "",
+   "verdict": "\"same answer as the first program, no solid with nine faces in the complete list: UNSAT-SOLVER@45 core-h\"",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: nine faces: none in the complete list, two programs (UNSAT-SOLVER@45 core-h, after 58 core-h of the first)."
   },
   {
    "id": "FD11",

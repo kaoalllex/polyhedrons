@@ -13,7 +13,7 @@ preregistered: true
 
 > Scores T D F G R: 2 2 2 2 2, J 1, exploit | budget: about 55 core-hours, one owner night on 8 cores; the first 50 min by day.
 
-> **Done 2026-12-24**: all 9,276,595 arrangements, no solid, all controls right ([CONCLUSION](CONCLUSION.md)). The second, independent program is [E-261223-11](../E-261223-11-nine-planes-second-program/).
+> **Done 2026-12-24**: all 9,276,595 arrangements, no solid, all controls right ([CONCLUSION](CONCLUSION.md)). The second, independent program gives the same answer ([E-261223-11](../E-261223-11-nine-planes-second-program/CONCLUSION.md)).
 
 ## Goal
 

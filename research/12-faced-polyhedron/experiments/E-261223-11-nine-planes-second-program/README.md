@@ -2,14 +2,18 @@
 id: E-261223-11
 title: All arrangements of nine planes, second program
 date: 2026-12-23
-status: running
+status: done
+concluded: 2026-12-24
+verdict: "same answer as the first program, no solid with nine faces in the complete list: UNSAT-SOLVER@45 core-h"
 origin: [E-261223-10]
 tests: [H-261123-01]
 produces: []
 preregistered: true
 ---
 
-> Scores T D F G R: 2 1 2 1 2, J 0, consolidate | budget: about 48 core-hours, one owner night. **Started by the owner on 2026-12-24 at 05:22 on six processes, after [E-261223-10](../E-261223-10-all-arrangements-of-nine-planes/CONCLUSION.md) had ended without a solid.**
+> Scores T D F G R: 2 1 2 1 2, J 0, consolidate | budget: about 48 core-hours, one owner night. Started after [E-261223-10](../E-261223-10-all-arrangements-of-nine-planes/CONCLUSION.md) had ended without a solid.
+
+> **Done 2026-12-24**: all 9,276,595 arrangements, no solid, all controls right. Two programs agree ([CONCLUSION](CONCLUSION.md)).
 
 ## Goal
 
@@ -27,4 +31,4 @@ The same question and the same list as [E-261223-10](../E-261223-10-all-arrangem
 
 ## Next
 
-If both programs find nothing: STATUS, and the owner decides about a note.
+Both programs found nothing. The owner decides about a written proof and about the public texts.
