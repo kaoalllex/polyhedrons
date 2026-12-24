@@ -2,7 +2,7 @@
 
 Polyhedra in which every face shares an edge with every other face: a 3D viewer, and a search for new ones.
 
-I do this just for fun. Around 2020 I learned about the [Szilassi polyhedron](https://kaoalllex.github.io/polyhedrons/#szilassi), and unusual polyhedra have fascinated me ever since. I love mathematics, and this is how I play with it. If something significant comes out of it, I will simply be happy!
+I do this just for fun. Some time ago I learned about the [Szilassi polyhedron](https://kaoalllex.github.io/polyhedrons/#szilassi), and unusual polyhedra have fascinated me ever since. I love mathematics, and this is how I play with it. If something significant comes out of it, I will simply be happy!
 
 **[Open the 3D viewer](https://kaoalllex.github.io/polyhedrons/)**
 
