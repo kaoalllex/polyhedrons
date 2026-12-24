@@ -1,7 +1,7 @@
 # Status ledger (single source of truth for "where are we")
 
-As of **2026-12-23** ([owner's decisions of 2026-12-22](reviews/strategy-review-2026-12-22.md#owners-decisions-2026-12-22)).
-Latest completed experiment E-261223-09 (3ch). Latest results: S1 solids for every even number of faces from 8 on (FD13, PROVED-1); a solid with nine faces has no symmetry (FD14).
+As of **2026-12-24** ([owner's decisions of 2026-12-22](reviews/strategy-review-2026-12-22.md#owners-decisions-2026-12-22)).
+Latest completed experiment E-261223-11 (3ci). Latest results: no S1 solid with nine faces in the complete list of arrangements (UNSAT-SOLVER, two programs); S1 solids for every even number of faces from 8 on (FD13, PROVED-1).
 Next step: the week plan in `ROADMAP.md`. See `SPEC.md` for definitions,
 `STRATEGY.md` for targets, `ROADMAP.md` for next steps and `experiment-log.md` for chronology.
 
@@ -15,7 +15,7 @@ and orbit checks (`reviews/dialogue-2026-11-16-strategy-checks/`) are session ch
 ## 0. State in one paragraph
 
 **Focus since 2026-12-22. The spectrum problem: for which n does a closed polyhedron with n pairwise adjacent faces
-exist (S1 at any n, genus free)?** Known n: 4, 7, 11 and every even n >= 8 (FD13); all but 4, 7, 8 and 12 come from this project (3bv, 3bx, 3by). Excluded: 5 and 6 (FD12). Open: 9 (only without any symmetry, FD14) and every odd n >= 13.
+exist (S1 at any n, genus free)?** Known n: 4, 7, 11 and every even n >= 8 (FD13); all but 4, 7, 8 and 12 come from this project (3bv, 3bx, 3by). Excluded: 5 and 6 (FD12). Nine: none in a complete search with two programs (3ci, UNSAT-SOLVER, no theorem yet); with a symmetry excluded (FD14). Open: every odd n >= 13.
 
 **From 2026-12-09 to 2026-12-22 the focus was S1 at twelve faces and genus at most ten.** The external genus-11 controls
 are registered and the pure-patch search is parked (3br). The ordered search attempted all 236 inward
@@ -813,6 +813,13 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 
 * Known solids are unions of few convex pieces: three for seven faces, four tetrahedra for eight ([I-261223-14](ideas/I-261223-14-few-convex-pieces.md)). Of the 975 ways to cut five tetrahedra out of nine planes 561 give no solid with nine pairwise adjacent faces (UNSAT-SOLVER), 414 were open after 45 s, none gave a solution.
   [CONCLUSION](experiments/E-261223-09-nine-faces-from-few-pieces/CONCLUSION.md).
+
+## 3ci. All arrangements of nine planes: no solid with nine faces (2026-12-24, E-261223-10, E-261223-11)
+
+* **None of the 9,276,595 simple arrangements of nine planes carries a solid with nine pairwise adjacent faces, at any genus** (UNSAT-SOLVER, two programs with independent searches, 58.0 and 45.3 core-hours, all 37,200 and 4,640 controls right). Complete for S1 with nine faces if the argument is right (PROVED-1 at most). Conclusions: [first program](experiments/E-261223-10-all-arrangements-of-nine-planes/CONCLUSION.md), [second](experiments/E-261223-11-nine-planes-second-program/CONCLUSION.md).
+* It covers and closes the partial searches at nine faces (3cb, 3cd, 3cf, 3ch) and makes the night of E-261223-07 needless ([killed](experiments/E-261223-07-nine-faces-equal-corners/CONCLUSION.md)).
+* The part that both programs share, the list and the cells, was checked by a program that shares nothing with them: every type is in the list exactly once, all cells are right ([check](experiments/E-261223-11-nine-planes-second-program/CONCLUSION.md)).
+* Not a theorem: no certificate, and no human has read the [argument](../../proofs/nine-faces.md); a second AI system refereed it ([REVIEW](experiments/E-261223-11-nine-planes-second-program/REVIEW.md)).
 
 ## 4. What may and may not be claimed
 

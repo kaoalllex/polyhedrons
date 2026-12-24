@@ -2036,14 +2036,14 @@
    "id": "E-261223-07",
    "kind": "experiment",
    "title": "Nine faces in the pillar form with the same order at two corners",
-   "status": "running",
+   "status": "killed",
    "date": "2026-12-23",
-   "concluded": "",
+   "concluded": "2026-12-24",
    "path": "experiments/E-261223-07-nine-faces-equal-corners/README.md",
    "direction": [],
-   "verdict": "",
+   "verdict": "\"killed before its night: E-261223-10 covers the class and found no solid; stage 1 passed its controls and left the nine-face words open\"",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: killed before its night. [E-261223-10](../E-261223-10-all-arrangements-of-nine-planes/CONCLUSION.md) went through all arrangements of nine planes, this class included, and found no solid (UNSAT-SOLVER). The night could only repeat a part of that at the same level."
   },
   {
    "id": "E-261223-08",
@@ -2075,27 +2075,27 @@
    "id": "E-261223-10",
    "kind": "experiment",
    "title": "All arrangements of nine planes",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-23",
-   "concluded": "",
+   "concluded": "2026-12-24",
    "path": "experiments/E-261223-10-all-arrangements-of-nine-planes/README.md",
    "direction": [],
-   "verdict": "",
+   "verdict": "\"no solid with nine faces in the complete list, any genus, one program: UNSAT-SOLVER@58 core-h\"",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: nine faces: none in the complete list, one program (UNSAT-SOLVER@58 core-h)."
   },
   {
    "id": "E-261223-11",
    "kind": "experiment",
    "title": "All arrangements of nine planes, second program",
-   "status": "planned",
+   "status": "done",
    "date": "2026-12-23",
-   "concluded": "",
+   "concluded": "2026-12-24",
    "path": "experiments/E-261223-11-nine-planes-second-program/README.md",
    "direction": [],
-   "verdict": "",
+   "verdict": "\"same answer as the first program, no solid with nine faces in the complete list: UNSAT-SOLVER@45 core-h\"",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: nine faces: none in the complete list, two programs (UNSAT-SOLVER@45 core-h, after 58 core-h of the first)."
   },
   {
    "id": "FD11",
@@ -2725,7 +2725,7 @@
    "id": "H-261123-01",
    "kind": "hypothesis",
    "title": "Nine mutually adjacent faces (S1, genus 4 or higher) exist as an embedded polyhedron",
-   "status": "open",
+   "status": "weakened",
    "date": "2026-11-23",
    "concluded": "",
    "path": "hypotheses/H-261123-01-nine-mutually-adjacent-faces.md",
@@ -5708,7 +5708,7 @@
    "id": "I-261223-13",
    "kind": "idea",
    "title": "The seed of eight planes - every known larger solid contains the arrangement of an eight-face solid",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-23",
    "concluded": "",
    "path": "ideas/I-261223-13-seed-of-eight-planes.md",
@@ -5732,7 +5732,7 @@
    "id": "I-261223-15",
    "kind": "idea",
    "title": "A search made for one arrangement of planes - a thousand times faster than the formula",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-23",
    "concluded": "",
    "path": "ideas/I-261223-15-search-made-for-one-arrangement.md",
@@ -5796,6 +5796,30 @@
    "date": "2026-12-24",
    "concluded": "",
    "path": "ideas/I-261224-01-words-on-the-core-edges.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261224-02",
+   "kind": "idea",
+   "title": "Balanced planes - at every corner of the arrangement half of the other planes have it on the inner side",
+   "status": "open",
+   "date": "2026-12-24",
+   "concluded": "",
+   "path": "ideas/I-261224-02-balanced-planes.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261224-03",
+   "kind": "idea",
+   "title": "Fifteen faces in two steps - a solid with 12 faces, one more pair of planes, then the fixed plane",
+   "status": "open",
+   "date": "2026-12-24",
+   "concluded": "",
+   "path": "ideas/I-261224-03-fifteen-faces-in-two-steps.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -8271,6 +8295,11 @@
   },
   {
    "from": "E-261222-04",
+   "to": "I-261224-02",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-04",
    "to": "W:lab_s1_10_genus6",
    "kind": "produces"
   },
@@ -10170,6 +10199,11 @@
    "kind": "origin"
   },
   {
+   "from": "I-261223-13",
+   "to": "I-261224-03",
+   "kind": "origin"
+  },
+  {
    "from": "I-261223-14",
    "to": "E-261223-09",
    "kind": "origin"
@@ -10200,6 +10234,11 @@
    "kind": "origin"
   },
   {
+   "from": "I-261223-16",
+   "to": "I-261224-02",
+   "kind": "origin"
+  },
+  {
    "from": "I-261223-17",
    "to": "I-261223-18",
    "kind": "origin"
@@ -10212,6 +10251,21 @@
   {
    "from": "I-261223-17",
    "to": "I-261224-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-17",
+   "to": "I-261224-03",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261224-01",
+   "to": "I-261224-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261224-02",
+   "to": "I-261224-03",
    "kind": "origin"
   },
   {

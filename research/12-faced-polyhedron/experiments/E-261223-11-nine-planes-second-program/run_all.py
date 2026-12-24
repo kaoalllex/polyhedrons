@@ -77,13 +77,14 @@ def check():
     for r in records():
         assert r['controls'] == USE and r['controls_wrong'] == 0 and r['arrangements'] == r['last'] - r['first'], r
         assert int(r['sum'], 16) == int(h[r['first']:r['last']].sum()), ('wrong arrangements in piece', r['first'])
-        answer = (r['last'], r['nodes'], len(r['solutions']))
+        answer = (r['last'], r['nodes'], len(r['solutions']), r['before_infinity'])
         assert pieces.setdefault(r['first'], answer) == answer, ('two different answers for piece', r['first'])
     at = 0
     while at in pieces:
         at = pieces[at][0]
-    done = sum(b - a for a, (b, _, _) in pieces.items())
-    print('%d pieces, %d arrangements, %s, %d solutions' % (len(pieces), done, 'COMPLETE' if at == COUNT == done else 'NOT complete, first gap at %d' % at, sum(k for _, _, k in pieces.values())))
+    done = sum(b - a for a, (b, _, _, _) in pieces.items())
+    early = sum(k for _, _, _, k in pieces.values())       # sets of cells that passed everything before the test for infinity; that test never ran on the list if there is none
+    print('%d pieces, %d arrangements, %s, %d solutions, %d sets before the test for infinity' % (len(pieces), done, 'COMPLETE' if at == COUNT == done else 'NOT complete, first gap at %d' % at, sum(k for _, _, k, _ in pieces.values()), early))
 
 
 if __name__ == '__main__':

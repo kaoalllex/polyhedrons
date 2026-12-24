@@ -3,7 +3,7 @@
 What this project has proved about polyhedra in which every two faces share an edge. The solids themselves are in the
 [3D viewer](https://kaoalllex.github.io/polyhedrons/) and in the [witness list](../research/12-faced-polyhedron/witnesses/README.md).
 
-**Please read first.** An AI system wrote these texts. A second AI system has read all four; on 2026-12-23 it found a false lemma in the parity text, which is [corrected](parity.md#correction). No mathematician has
+**Please read first.** An AI system wrote these texts. A second AI system has read all of them; on 2026-12-23 it found a false lemma in the parity text, which is [corrected](parity.md#correction). No mathematician has
 reviewed any of them. The computations can be repeated with the commands [below](#check-it-yourself). If you find a gap or an error, please
 [open an issue](https://github.com/kaoalllex/polyhedrons/issues).
 
@@ -24,6 +24,10 @@ The stricter problem, **exactly one** edge for every two faces, is [another ques
 
 With the solids known before, this settles every number of faces except 9 and the odd numbers from 13 on ([table](../README.md#for-which-numbers-of-faces)).
 
+## Nine faces: a complete search
+
+Two programs, written separately, searched a complete list of 9,276,595 types of arrangements of nine planes in general position and found no solid. By a written argument every solid with nine faces would show up in one of these types: [the argument and the checks](nine-faces.md). The searches left no certificate that others can check, so we do not count this as a theorem.
+
 ## The strict 12-face problem
 
 Is there a polyhedron with 12 faces in which every two faces share exactly one edge? It would have 6 holes. We have neither a solution nor a proof that
@@ -42,6 +46,7 @@ Our computer proofs cover the symmetric case, and their certificates are in the 
 | EXACT | a computation with whole numbers or fractions, no rounding, that our test suite repeats |
 
 The full list of labels is in [SPEC, section 5](../research/12-faced-polyhedron/SPEC.md). "Nine faces have no symmetry" needs both parts, so as a whole it is no better than PROVED-1.
+The search for nine faces has none of these labels as a whole. Its argument is PROVED-1. The outcome of its programs is called UNSAT-SOLVER in our [ledger](../research/12-faced-polyhedron/STATUS.md): they found nothing, and there is no certificate that a checker has accepted.
 
 ## Check it yourself
 
@@ -50,18 +55,35 @@ Plain Python 3 is enough, no packages. Every command takes less than a minute.
 ```bash
 git clone https://github.com/kaoalllex/polyhedrons
 cd polyhedrons/research/12-faced-polyhedron
-
-# a solid with 10 faces from the formula, then the exact check; four even sizes give their sum as the number of faces
-python3 experiments/E-261222-04-the-rule/rule.py 4,2,2,2 ten.json
-python3 witnesses/verify_s1_cells.py ten.json
-
-python3 experiments/E-261222-04-the-rule/rule.py battery 24        # all 81 sizes with 8 to 24 faces
-python3 experiments/E-261222-04-the-rule/proof_check.py 24         # the tables of the proof against the exact solids
-python3 experiments/E-261222-04-the-rule/reviewer/referee.py       # the program of the second AI system, 625 sizes
-python3 reviews/2026-12-22-joint-annealing/planes56.py             # five and six faces
 ```
 
-The two proofs for nine faces take about one hour, 17 GB of disk space, the solver CaDiCaL and the checker `cake_lpr`:
+A solid with 10 faces from the formula, then the exact check. Four even sizes give their sum as the number of faces:
+
+```bash
+python3 experiments/E-261222-04-the-rule/rule.py 4,2,2,2 ten.json
+python3 witnesses/verify_s1_cells.py ten.json
+```
+
+All 81 sizes with 8 to 24 faces, and the tables of the proof against the exact solids:
+
+```bash
+python3 experiments/E-261222-04-the-rule/rule.py battery 24
+python3 experiments/E-261222-04-the-rule/proof_check.py 24
+```
+
+The program of the second AI system, 625 sizes:
+
+```bash
+python3 experiments/E-261222-04-the-rule/reviewer/referee.py
+```
+
+Five and six faces:
+
+```bash
+python3 reviews/2026-12-22-joint-annealing/planes56.py
+```
+
+The search for nine faces has [its own commands](nine-faces.md#check-it-yourself). The two proofs that nine faces have no symmetry take about one hour, 17 GB of disk space, the solver CaDiCaL and the checker `cake_lpr`:
 [`certify.sh`](../research/12-faced-polyhedron/experiments/E-261223-01-nine-faces-one-formula/certify.sh) makes them again. The files were too large to keep; their hashes are in the
 [logs](../research/12-faced-polyhedron/experiments/E-261223-01-nine-faces-one-formula/results/run2).
 
@@ -69,4 +91,5 @@ The two proofs for nine faces take about one hour, 17 GB of disk space, the solv
 
 * That the results are new. We searched the literature (December 2026) and found no earlier solid with 10, 11 or more than 12 faces and no infinite series. That is no proof.
 * That the number of holes is the smallest possible.
-* Anything about nine faces without symmetry, or about 13, 15, 17, ... faces. Searches without a hit prove nothing.
+* A theorem about nine faces without symmetry. The search was complete, but it left no certificate, and no human has read its argument.
+* Anything about 13, 15, 17, ... faces. Searches without a hit prove nothing.

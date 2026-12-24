@@ -18,3 +18,5 @@ A verified solid proves it. A complete negative search for given sizes holds for
 2026-12-23, [E-261223-04](../experiments/E-261223-04-odd-bundles/CONCLUSION.md): weaker. (3, 2, 2, 2) has no solution at all (UNSAT-SOLVER). The statement about bundles of at least two planes stays open for more faces; with single planes and a solid inside, bundles of three do occur (solids with ten faces).
 
 2026-12-23, [E-261223-06](../experiments/E-261223-06-nine-between-eight-and-ten/CONCLUSION.md): nine faces with the bundles 2+2, 1+1, 1+1, 1+0 and a solid inside: none (complete, UNSAT-SOLVER). The solids with 11 faces that were looked at have no thin bundles at all.
+
+2026-12-24, [E-261223-10](../experiments/E-261223-10-all-arrangements-of-nine-planes/CONCLUSION.md): with nine faces there is no solid at all (UNSAT-SOLVER, one program), so the statement now needs 13 or more faces.

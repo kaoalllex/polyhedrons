@@ -1,0 +1,11 @@
+# E-261223-10: conclusion
+
+* **Result**: the whole list was searched, 9,276,595 simple arrangements of nine planes, and **none carries a solid with nine pairwise adjacent faces**, whatever the genus. `run_all.py check`: 928 pieces, COMPLETE, 0 solutions; every arrangement of the recorded list (SHA-256 `bb7951a5...`, in `run_all.py`) read exactly once.
+* **Runs**: 2026-12-23, 17:27, to 2026-12-24, 04:18, laptop, 4 to 10 processes, stopped and restarted seven times without loss; the last stretch 23:42 to 04:18 without a gap. 58.0 core-hours in the manifests (budget about 55), 22.3 ms for one arrangement ([records](results)).
+* **Controls**: the 40 relaxed problems with 180 solutions before each of the 930 pieces, 37,200 of 37,200 right. The search does find solids where there are some: exactly the known ones with seven and eight faces in the complete lists, those with 10 and 11 faces on their own planes, and the stored near-miss with nine faces and 35 of 36 pairs.
+* **Prediction vs outcome**: P1 yes. P2 yes, no solid (0.88 was given). P3 yes, 58.0 core-hours.
+* **What may be claimed**: UNSAT-SOLVER, for planning: no S1 solid with nine faces, at any genus. The list is complete if its length is the published number, the search loses nothing if the [argument](README.md#method) is right (PROVED-1 at most; read by a second AI system, by no human).
+* **What may NOT be claimed**: a theorem. One program did the search and there is no certificate that a checker could read. Nothing follows for solids with more than three faces at a vertex, for surfaces that pass through themselves, or for 13, 15, ... faces.
+* **Verdict**: nine faces: none in the complete list, one program (UNSAT-SOLVER@58 core-h).
+* **Next step**: [E-261223-11](../E-261223-11-nine-planes-second-program/README.md), the same list with the independent program of the reviewer; the owner started it on 2026-12-24 at 05:22 on six processes. If it agrees, the owner decides about a written proof with both programs. The night of [E-261223-07](../E-261223-07-nine-faces-equal-corners/CONCLUSION.md) is no longer needed.
+* **Rows updated**: STATUS 3ci, ROADMAP, H-261123-01, H-261223-03, I-261223-13, I-261223-15, `paper/OUTLINE.md`, experiment-log (2026-12-24).

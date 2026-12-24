@@ -2,7 +2,9 @@
 id: E-261223-10
 title: All arrangements of nine planes
 date: 2026-12-23
-status: running
+status: done
+concluded: 2026-12-24
+verdict: "no solid with nine faces in the complete list, any genus, one program: UNSAT-SOLVER@58 core-h"
 origin: [I-261223-15, E-261223-08]
 tests: [H-261123-01]
 produces: []
@@ -10,6 +12,8 @@ preregistered: true
 ---
 
 > Scores T D F G R: 2 2 2 2 2, J 1, exploit | budget: about 55 core-hours, one owner night on 8 cores; the first 50 min by day.
+
+> **Done 2026-12-24**: all 9,276,595 arrangements, no solid, all controls right ([CONCLUSION](CONCLUSION.md)). The second, independent program gives the same answer ([E-261223-11](../E-261223-11-nine-planes-second-program/CONCLUSION.md)).
 
 ## Goal
 
@@ -35,7 +39,7 @@ Complete lists of cells get a full test that uses only which cells are solid: on
 ## Files
 
 * [planes9.cpp](planes9.cpp): the list, from all one-plane extensions of the 2,628 arrangements of eight planes, with an exact canonical form. [arrangements.hpp](arrangements.hpp) is the file of E-261223-08.
-* [search.hpp](search.hpp), [solids9.cpp](solids9.cpp): the search. [controls.txt](controls.txt): 40 relaxed problems on nine planes with 180 solutions, checked before every piece.
+* [search.hpp](search.hpp), [solids9.cpp](solids9.cpp): the search. After the runs, on 2026-12-24, `solids9.cpp` got the line `#include <string>`, without which it does not compile on Linux; nothing else changed. [controls.txt](controls.txt): 40 relaxed problems on nine planes with 180 solutions, checked before every piece.
 * [run_all.py](run_all.py), `run.sh`, `progress.sh`: runner, pieces of 10,000 arrangements, restart, status.
 * [reviewer/](reviewer/report.md): the answer of Codex (gpt-6.3-astra, high) with its own, independent program `check.cpp`. Second task, [try to lose a solid](reviewer/search-review.md): it found no way in the search or the list, repeated a small case without any pruning (2^20 sets of cells, equal), and asked for one repair: the driver did not stop when the list ends too early. Repaired in `solids9.cpp`; `run_all.py check` tests that every arrangement was read exactly once. [fresh-look.md](reviewer/fresh-look.md): another session looked for structure ([I-261223-16](../../ideas/I-261223-16-core-tetrahedron.md)).
 

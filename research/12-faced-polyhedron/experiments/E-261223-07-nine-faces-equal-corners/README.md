@@ -2,7 +2,9 @@
 id: E-261223-07
 title: Nine faces in the pillar form with the same order at two corners
 date: 2026-12-23
-status: running
+status: killed
+concluded: 2026-12-24
+verdict: "killed before its night: E-261223-10 covers the class and found no solid; stage 1 passed its controls and left the nine-face words open"
 origin: [I-261223-10, E-261223-06]
 tests: [H-261123-01, H-261223-03]
 produces: []
@@ -10,6 +12,8 @@ preregistered: true
 ---
 
 > Scores T D F G R: 2 2 2 2 2, J 2, explore | budget: see the PLAN.
+
+> **Killed** 2026-12-24 before its night, which would only repeat a part of E-261223-10 ([CONCLUSION](CONCLUSION.md)).
 
 ## Goal
 
