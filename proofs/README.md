@@ -22,7 +22,8 @@ The stricter problem, **exactly one** edge for every two faces, is [another ques
 | [Five and six faces](five-and-six-faces.md) | There is no solid with five or six faces. This was known; the text is an independent check. | A written argument (PROVED-1) and a complete search in exact arithmetic. |
 | [Parity](parity.md) | If n leaves the remainder 1 or 2 after division by 4, some two faces share an even number of edges. For solids with a half-turn, the number of holes is tied to the points where the axis crosses the surface. | Short written proofs (PROVED-1). |
 
-With the solids known before, this settles every number of faces except 9 and the odd numbers from 13 on ([table](../README.md#for-which-numbers-of-faces)).
+With the solids known before, this settles every number of faces except 9 and the odd numbers from 13 on ([table](../README.md#for-which-numbers-of-faces)). For 9 faces a complete computer search with two programs
+[found none](../research/12-faced-polyhedron/experiments/E-261223-11-nine-planes-second-program/CONCLUSION.md); there is no certificate yet that others can check.
 
 ## The strict 12-face problem
 
@@ -69,4 +70,5 @@ The two proofs for nine faces take about one hour, 17 GB of disk space, the solv
 
 * That the results are new. We searched the literature (December 2026) and found no earlier solid with 10, 11 or more than 12 faces and no infinite series. That is no proof.
 * That the number of holes is the smallest possible.
-* Anything about nine faces without symmetry, or about 13, 15, 17, ... faces. Searches without a hit prove nothing.
+* A theorem about nine faces without symmetry. The search was complete, but it left no certificate, and no human has read its argument.
+* Anything about 13, 15, 17, ... faces. Searches without a hit prove nothing.
