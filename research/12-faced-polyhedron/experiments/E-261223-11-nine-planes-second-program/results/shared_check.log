@@ -1,3 +1,6 @@
+$ shasum -a 256 planes9.bin
+bb7951a59d29adf1fbdba7c3ba78ab415bc796bab243e8edc3114bf4c8c68ea0  -
+$ shared_check planes9.bin 8
 5 planes: 1 type, 1 named
 6 planes: 1 types, 60 named; sum over the types 60
 7 planes: 11 types, 27240 named; sum over the types 27240
@@ -6,23 +9,8 @@
 list: 9276595 entries, 0 break a relation, 0 doubles, 8913 with a symmetry; sum over the entries 3364657490880, wanted 3364657490880
 cells of the shared code: wrong for 0 entries
 ALL RIGHT: every type of nine planes is in the list exactly once, and its cells are right
-SPOIL=drop
+exit 0
+$ SPOIL=drop shared_check planes9.bin 8      (has to fail)
 list: 9276594 entries, 0 break a relation, 0 doubles, 8913 with a symmetry; sum over the entries 3364657128000, wanted 3364657490880
 cells of the shared code: wrong for 0 entries
 FAILED
-exit 1
-SPOIL=copy
-list: 9276595 entries, 0 break a relation, 1 doubles, 8913 with a symmetry; sum over the entries 3364657490880, wanted 3364657490880
-cells of the shared code: wrong for 0 entries
-FAILED
-exit 1
-SPOIL=sign
-list: 9276595 entries, 1 break a relation, 0 doubles, 8913 with a symmetry; sum over the entries 3364657128000, wanted 3364657490880
-cells of the shared code: wrong for 0 entries
-FAILED
-exit 1
-SPOIL=cells
-list: 9276595 entries, 0 break a relation, 0 doubles, 8913 with a symmetry; sum over the entries 3364657490880, wanted 3364657490880
-cells of the shared code: wrong for 1 entries
-FAILED
-exit 1

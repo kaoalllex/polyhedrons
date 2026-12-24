@@ -146,7 +146,7 @@ template <class F> static void parallel(int threads, long count, long step, F wo
 
 int main(int argc, char **argv) {
   if (argc != 3) { fprintf(stderr, "usage: shared_check LIST9 THREADS\n"); return 2; }
-  int threads = atoi(argv[2]); std::string spoil = getenv("SPOIL") ? getenv("SPOIL") : ""; bool ok = true;
+  char *end; long threads = strtol(argv[2], &end, 10); if (*end || end == argv[2] || threads < 1 || threads > 256) { fprintf(stderr, "THREADS has to be a number from 1 to 256\n"); return 2; } std::string spoil = getenv("SPOIL") ? getenv("SPOIL") : ""; bool ok = true;
   // part 1
   std::vector<Form> types = {canonical(unpack(5, 31), Shape(5))}; long R = factorial(5) / types[0].symmetries; printf("5 planes: 1 type, %ld named\n", R); ok &= R == 1;
   for (int n = 5; n < 9; n++) {
@@ -159,11 +159,14 @@ int main(int argc, char **argv) {
     R = named;
     if (n == 8) { printf("9 planes: %ld named, from %ld extensions of the types of 8 planes (counted, not stored)\n", R, all.load()); break; }
     types.clear(); long sum = 0; for (auto &[k, s] : next) { types.push_back({k, s}); sum += factorial(n + 1) / s; }
-    printf("%d planes: %zu types, %ld named; sum over the types %ld\n", n + 1, types.size(), R, sum); fflush(stdout); ok &= sum == R;
+    printf("%d planes: %zu types, %ld named; sum over the types %ld\n", n + 1, types.size(), R, sum); fflush(stdout); ok &= sum == R && R > 0;
   }
   // parts 2 and 3
   std::vector<u128> list; FILE *f = fopen(argv[1], "rb"); if (!f) { fprintf(stderr, "no list\n"); return 2; }
-  fseek(f, 0, SEEK_END); list.resize(ftell(f) / 16); rewind(f); if (fread(list.data(), 16, list.size(), f) != list.size()) return 2; fclose(f);
+  long bytes = fseek(f, 0, SEEK_END) ? -1 : ftell(f); if (bytes <= 0 || bytes % 16) { fprintf(stderr, "the list is empty, no file, or ends inside an entry\n"); return 2; }
+  list.resize(bytes / 16); rewind(f); if (fread(list.data(), 16, list.size(), f) != list.size() || fclose(f)) { fprintf(stderr, "the list cannot be read\n"); return 2; }
+  for (u128 k : list) if (k >> 126) { fprintf(stderr, "an entry has more than 126 signs\n"); return 2; }
+  if (!spoil.empty() && (list.size() < 4000001 || (spoil != "drop" && spoil != "copy" && spoil != "sign" && spoil != "cells"))) { fprintf(stderr, "SPOIL is drop, copy, sign or cells and needs a list with 4,000,001 entries or more\n"); return 2; }
   if (spoil == "drop") list.erase(list.begin() + 4000000);
   if (spoil == "sign") list[4000000] ^= u128(1) << 77;
   if (spoil == "copy") { Map m = unpack(9, list[123456]); u128 k = 0; int p[9] = {4, 7, 1, 0, 8, 2, 6, 3, 5}, t[9] = {1, -1, -1, 1, 1, -1, 1, -1, 1}; for (int a = 0; a < 9; a++) for (int b = a + 1; b < 9; b++) for (int c = b + 1; c < 9; c++) for (int d = c + 1; d < 9; d++) k = k << 1 | unsigned(t[a] * t[b] * t[c] * t[d] * m.x[p[a]][p[b]][p[c]][p[d]] > 0); list[4000000] = k; }
@@ -183,5 +186,5 @@ int main(int argc, char **argv) {
   std::sort(forms.begin(), forms.end()); long doubles = 0; for (size_t i = 1; i < forms.size(); i++) doubles += forms[i] == forms[i - 1];
   printf("list: %zu entries, %ld break a relation, %ld doubles, %ld with a symmetry; sum over the entries %ld, wanted %ld\n", list.size(), broken.load(), doubles, symmetric.load(), named.load(), R);
   printf("cells of the shared code: wrong for %ld entries\n", wrong.load());
-  ok &= !broken && !doubles && named == R && !wrong; puts(ok ? "ALL RIGHT: every type of nine planes is in the list exactly once, and its cells are right" : "FAILED"); return !ok;
+  ok &= !broken && !doubles && named == R && R > 0 && !wrong; puts(ok ? "ALL RIGHT: every type of nine planes is in the list exactly once, and its cells are right" : "FAILED"); return !ok;
 }

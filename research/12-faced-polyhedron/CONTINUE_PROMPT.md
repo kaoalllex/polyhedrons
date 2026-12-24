@@ -9,11 +9,14 @@ Continue the 12-face research in `research/12-faced-polyhedron/`.
 
 Use the handover below and follow `PROTOCOL.md` §8 to choose and carry out the current stage.
 
-## Hand-over (2026-12-24, evening: nine faces done and written up; balanced planes give no night)
+## Hand-over (2026-12-24, 17:00: nine faces written up and refereed, not published yet)
 
-* Open `lab/2026-12-23` (published up to PR #25; the work goes on in the same branch). Order of work: this block, then the [week plan](ROADMAP.md#week-plan-for-new-face-counts-2026-12-22).
-* **Nine faces: both programs went through all 9,276,595 arrangements, none carries a solid** (UNSAT-SOLVER, STATUS 3ci; [E-261223-10](experiments/E-261223-10-all-arrangements-of-nine-planes/CONCLUSION.md), [E-261223-11](experiments/E-261223-11-nine-planes-second-program/CONCLUSION.md)).
-  At the owner's word (2026-12-24): the shared list and cells are checked by an independent program, the argument is in [`proofs/nine-faces.md`](../../proofs/nine-faces.md), both README files say "none found in a complete computer search". Not pushed. Nobody has read the new text yet, neither a person nor Codex.
+* Open `lab/2026-12-23` (published up to PR #25; everything after it is local). Nothing is running.
+* **In work: publish the result on nine faces.** The owner's order of 2026-12-24: Codex review, repairs, commit, PR, merge. Review and repairs are done ([text](../../proofs/nine-faces.md), [REVIEW](experiments/E-261223-11-nine-planes-second-program/REVIEW.md)). Left, in this order:
+  1. `bash experiments/E-261223-11-nine-planes-second-program/shared_check.sh`, about 9 min on 8 cores: "ALL RIGHT" for the list, "FAILED" for four spoiled lists, four refusals. The script itself is new and was not run as a whole.
+  2. The commands of [Check it yourself](../../proofs/nine-faces.md#check-it-yourself) in a clean clone: the two searches on 1,000 entries (is "less than a minute each" true?), `launch.sh` with both folders `results` moved out. Making the list was tested before.
+  3. Correct "Still to do" in REVIEW.md, commit, push, PR into `main`, merge when `verify` is green. Act as kaoalllex. A draft of the PR text is in the local `TODO.md`.
+* **Nine faces, state of knowledge**: both programs, all 9,276,595 types, no solid (UNSAT-SOLVER, STATUS 3ci). No theorem, no human reader.
 * **Plan item "words" is closed, its gate failed** ([table](reviews/2026-12-24-balanced-planes/README.md#the-same-afternoon)): `archb.cpp` finds no solid with 12 faces from nothing in two runs of 300 s, and one exact search at 15 planes costs 173 ms and mostly stays undecided. No night with it.
   New fact: in every solid with 11 faces two planes are removable, the other ten are balanced and always have the same type. Proposal for 15 faces: [in two steps from the solids with 12](ideas/I-261224-03-fifteen-faces-in-two-steps.md); first its gate, 8 to 11 faces.
 * **Next: the strategy review** (own session, strongest model). Start with the [survey of 2026-12-23](reviews/2026-12-23-fresh-look/SURVEY.md): critique of the whole project, news from outside, ideas in order. Its proposal: 15 faces with a half-turn before 13; park the ideas and hypotheses of the strict problem in one commit.

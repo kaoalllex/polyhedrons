@@ -3,7 +3,7 @@
 What this project has proved about polyhedra in which every two faces share an edge. The solids themselves are in the
 [3D viewer](https://kaoalllex.github.io/polyhedrons/) and in the [witness list](../research/12-faced-polyhedron/witnesses/README.md).
 
-**Please read first.** An AI system wrote these texts. A second AI system has read the four texts with theorems, not yet the one about [the search for nine faces](#nine-faces-a-complete-search); on 2026-12-23 it found a false lemma in the parity text, which is [corrected](parity.md#correction). No mathematician has
+**Please read first.** An AI system wrote these texts. A second AI system has read all of them; on 2026-12-23 it found a false lemma in the parity text, which is [corrected](parity.md#correction). No mathematician has
 reviewed any of them. The computations can be repeated with the commands [below](#check-it-yourself). If you find a gap or an error, please
 [open an issue](https://github.com/kaoalllex/polyhedrons/issues).
 
@@ -26,7 +26,7 @@ With the solids known before, this settles every number of faces except 9 and th
 
 ## Nine faces: a complete search
 
-Two programs with different authors went through a list of 9,276,595 arrangements, which contains every way in which nine planes can lie, and found no solid: [the argument and the checks](nine-faces.md). The searches left no certificate that others can check, so we do not count this as a theorem.
+Two programs, written separately, searched a complete list of 9,276,595 types of arrangements of nine planes in general position and found no solid. By a written argument every solid with nine faces would show up in one of these types: [the argument and the checks](nine-faces.md). The searches left no certificate that others can check, so we do not count this as a theorem.
 
 ## The strict 12-face problem
 
@@ -44,9 +44,9 @@ Our computer proofs cover the symmetric case, and their certificates are in the 
 | CERTIFIED | a computer proof whose certificate was accepted by a separate checker, with a written argument that the formulas say what they should |
 | PROVED-1 | a written proof by one author that no independent person has reviewed; a text by an AI is at most this |
 | EXACT | a computation with whole numbers or fractions, no rounding, that our test suite repeats |
-| UNSAT-SOLVER | a complete search by program that found nothing and left no certificate; not a proof |
 
 The full list of labels is in [SPEC, section 5](../research/12-faced-polyhedron/SPEC.md). "Nine faces have no symmetry" needs both parts, so as a whole it is no better than PROVED-1.
+The search for nine faces has none of these labels as a whole. Its argument is PROVED-1. The outcome of its programs is called UNSAT-SOLVER in our [ledger](../research/12-faced-polyhedron/STATUS.md): they found nothing, and there is no certificate that a checker has accepted.
 
 ## Check it yourself
 

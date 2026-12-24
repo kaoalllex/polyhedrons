@@ -22,7 +22,8 @@ The same question and the same list as [E-261223-10](../E-261223-10-all-arrangem
 ## Files
 
 * [second.cpp](second.cpp): [check.cpp](../E-261223-10-all-arrangements-of-nine-planes/reviewer/check.cpp) of the reviewer with a reader for the list and controls; its search is unchanged. The method is in the [report](../E-261223-10-all-arrangements-of-nine-planes/reviewer/report.md).
-* [shared_check.cpp](shared_check.cpp), [shared_cells.cpp](shared_cells.cpp): independent check of what both searches share, the list and the cells.
+* [shared_check.cpp](shared_check.cpp), [shared_cells.cpp](shared_cells.cpp), [shared_check.sh](shared_check.sh): independent check of what both searches share, the list and the cells; [log](results/shared_check.log).
+* [REVIEW.md](REVIEW.md), [reviewer/](reviewer/report.md): the text [proofs/nine-faces.md](../../../../proofs/nine-faces.md) refereed by Codex, with its own test programs.
 * [run_all.py](run_all.py), `run.sh`, `progress.sh`: runner, pieces of 10,000 arrangements, restart, status.
 
 ## Commands
