@@ -14,3 +14,23 @@ $ SPOIL=drop shared_check planes9.bin 8      (has to fail)
 list: 9276594 entries, 0 break a relation, 0 doubles, 8913 with a symmetry; sum over the entries 3364657128000, wanted 3364657490880
 cells of the shared code: wrong for 0 entries
 FAILED
+$ SPOIL=copy shared_check planes9.bin 8      (has to fail)
+list: 9276595 entries, 0 break a relation, 1 doubles, 8913 with a symmetry; sum over the entries 3364657490880, wanted 3364657490880
+cells of the shared code: wrong for 0 entries
+FAILED
+$ SPOIL=sign shared_check planes9.bin 8      (has to fail)
+list: 9276595 entries, 1 break a relation, 0 doubles, 8913 with a symmetry; sum over the entries 3364657128000, wanted 3364657490880
+cells of the shared code: wrong for 0 entries
+FAILED
+$ SPOIL=cells shared_check planes9.bin 8      (has to fail)
+list: 9276595 entries, 0 break a relation, 0 doubles, 8913 with a symmetry; sum over the entries 3364657490880, wanted 3364657490880
+cells of the shared code: wrong for 1 entries
+FAILED
+$ shared_check empty 8      (empty file, file cut inside an entry, superfluous bit: has to be refused)
+the list is empty, no file, or ends inside an entry
+$ shared_check cut 8      (empty file, file cut inside an entry, superfluous bit: has to be refused)
+the list is empty, no file, or ends inside an entry
+$ shared_check bit 8      (empty file, file cut inside an entry, superfluous bit: has to be refused)
+an entry has more than 126 signs
+$ shared_check planes9.bin 0      (has to be refused)
+THREADS has to be a number from 1 to 256

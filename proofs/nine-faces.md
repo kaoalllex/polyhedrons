@@ -162,24 +162,35 @@ For each choice the programs look for all sets of solid cells that satisfy the l
 
 ## Check it yourself
 
-The programs need Python 3 with `numpy` and the compiler `clang++` with 64-bit `long` (macOS or Linux). The list has 148 MB and is made on the spot: 16 bytes for each entry, a little-endian number whose lowest 126 bits are the signs in alphabetical order (the first one is the highest bit, 1 means +).
+The programs need Python 3 with `numpy` and the compiler `clang++` with 64-bit `long`. The commands were run in a clean clone on macOS and on Linux (Debian 13).
+
+Make the list, about two minutes with 8 threads, and compare the records of program 1 with it. The list has 148 MB: 16 bytes for each entry, a little-endian number whose lowest 126 bits are the signs in alphabetical order (the first one is the highest bit, 1 means +).
 
 ```bash
 cd research/12-faced-polyhedron/experiments/E-261223-10-all-arrangements-of-nine-planes
 mkdir -p ../../overnight/work/E-261223-10
-python3 -c "import run_all; run_all.lists(0)"                   # makes the list, about two minutes with 8 threads
-python3 run_all.py check                                        # the records of program 1
-LIST=$PWD/../../overnight/work/E-261223-10/planes9.bin
-FIRST=$PWD
-
-cd ../E-261223-11-nine-planes-second-program
-python3 run_all.py check                                        # the records of program 2
-clang++ -O3 -march=native -std=c++17 -I $FIRST -o shared_check shared_check.cpp shared_cells.cpp
-./shared_check $LIST 8                                          # Fact 3, about two minutes with 8 threads
-
-# both searches on the first 1,000 entries, after all forty controls: less than a minute each
-clang++ -O3 -march=native -std=c++17 -I $FIRST -o second second.cpp && ./second $LIST $FIRST/controls.txt 0 1000 0 40
-clang++ -O3 -march=native -std=c++17 -o solids9 $FIRST/solids9.cpp && ./solids9 $LIST $FIRST/controls.txt 0 1000
+python3 -c "import run_all; run_all.lists(0)"
+python3 run_all.py check
+FIRST="$PWD"
+LIST="$PWD/../../overnight/work/E-261223-10/planes9.bin"
 ```
 
-A full repetition takes about 100 core-hours. The runners skip every piece that is recorded in the folders `results`. So take a clean clone of the repository, move the folder `results` of both experiments out of it, and start from its root (macOS): `bash research/12-faced-polyhedron/overnight/launch.sh 1223-10 start 8`. The processes run in the background, `status` instead of `start 8` shows them. When they have finished, do the same with `1223-11`.
+The records of program 2, and Fact 3, about two minutes with 8 threads:
+
+```bash
+cd ../E-261223-11-nine-planes-second-program
+python3 run_all.py check
+clang++ -O3 -march=native -std=c++17 -I "$FIRST" -o shared_check shared_check.cpp shared_cells.cpp
+./shared_check "$LIST" 8
+```
+
+Both searches on the first 1,000 entries, after all forty control problems, about a minute each:
+
+```bash
+clang++ -O3 -march=native -std=c++17 -I "$FIRST" -o second second.cpp
+./second "$LIST" "$FIRST/controls.txt" 0 1000 0 40
+clang++ -O3 -march=native -std=c++17 -o solids9 "$FIRST/solids9.cpp"
+./solids9 "$LIST" "$FIRST/controls.txt" 0 1000
+```
+
+A full repetition takes about 100 core-hours. The runners skip every piece that is recorded in the folders `results`. So take a new clone of the repository (the launcher refuses one with extra files, such as the programs compiled above), move the folder `results` of both experiments out of it, and start from its root, on macOS only: `bash research/12-faced-polyhedron/overnight/launch.sh 1223-10 start 8`. The processes run in the background, `status` instead of `start 8` shows them. When they have finished, do the same with `1223-11`.

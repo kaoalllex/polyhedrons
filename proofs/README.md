@@ -55,15 +55,32 @@ Plain Python 3 is enough, no packages. Every command takes less than a minute.
 ```bash
 git clone https://github.com/kaoalllex/polyhedrons
 cd polyhedrons/research/12-faced-polyhedron
+```
 
-# a solid with 10 faces from the formula, then the exact check; four even sizes give their sum as the number of faces
+A solid with 10 faces from the formula, then the exact check. Four even sizes give their sum as the number of faces:
+
+```bash
 python3 experiments/E-261222-04-the-rule/rule.py 4,2,2,2 ten.json
 python3 witnesses/verify_s1_cells.py ten.json
+```
 
-python3 experiments/E-261222-04-the-rule/rule.py battery 24        # all 81 sizes with 8 to 24 faces
-python3 experiments/E-261222-04-the-rule/proof_check.py 24         # the tables of the proof against the exact solids
-python3 experiments/E-261222-04-the-rule/reviewer/referee.py       # the program of the second AI system, 625 sizes
-python3 reviews/2026-12-22-joint-annealing/planes56.py             # five and six faces
+All 81 sizes with 8 to 24 faces, and the tables of the proof against the exact solids:
+
+```bash
+python3 experiments/E-261222-04-the-rule/rule.py battery 24
+python3 experiments/E-261222-04-the-rule/proof_check.py 24
+```
+
+The program of the second AI system, 625 sizes:
+
+```bash
+python3 experiments/E-261222-04-the-rule/reviewer/referee.py
+```
+
+Five and six faces:
+
+```bash
+python3 reviews/2026-12-22-joint-annealing/planes56.py
 ```
 
 The search for nine faces has [its own commands](nine-faces.md#check-it-yourself). The two proofs that nine faces have no symmetry take about one hour, 17 GB of disk space, the solver CaDiCaL and the checker `cake_lpr`:

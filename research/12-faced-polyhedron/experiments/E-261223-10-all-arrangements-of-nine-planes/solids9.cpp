@@ -2,6 +2,7 @@
 //        solids9 LIST9 CONTROLS FROM TO  arrangements FROM..TO-1 of the binary list of planes9.cpp, after the built-in controls; one line of JSON
 #include "search.hpp"
 #include <chrono>
+#include <string>
 typedef unsigned __int128 u128;
 template <int N> static void show(const Search<N> &X, const typename Search<N>::St &s, const typename Search<N>::Report &r, string &out) {
   char b[200]; snprintf(b, sizeof b, "{\"sides\": %d, \"discs\": %d, \"corners\": %d, \"bounded\": %d, \"pairs\": %d, \"vertices\": %d, \"genus\": %d, \"cells\": [", X.sigma, r.discs, r.corners, r.bounded, r.pairs, r.vertices, r.genus2 / 2); out += b;
