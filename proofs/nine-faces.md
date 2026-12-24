@@ -184,7 +184,7 @@ clang++ -O3 -march=native -std=c++17 -I "$FIRST" -o shared_check shared_check.cp
 ./shared_check "$LIST" 8
 ```
 
-Both searches on the first 1,000 entries, after all forty control problems, about a minute each:
+Both searches on the first 1,000 entries, after all forty control problems, about one minute and half a minute:
 
 ```bash
 clang++ -O3 -march=native -std=c++17 -I "$FIRST" -o second second.cpp
