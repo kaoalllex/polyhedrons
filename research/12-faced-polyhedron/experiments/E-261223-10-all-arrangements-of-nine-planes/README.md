@@ -2,7 +2,9 @@
 id: E-261223-10
 title: All arrangements of nine planes
 date: 2026-12-23
-status: running
+status: done
+concluded: 2026-12-24
+verdict: "no solid with nine faces in the complete list, any genus, one program: UNSAT-SOLVER@58 core-h"
 origin: [I-261223-15, E-261223-08]
 tests: [H-261123-01]
 produces: []
@@ -10,6 +12,8 @@ preregistered: true
 ---
 
 > Scores T D F G R: 2 2 2 2 2, J 1, exploit | budget: about 55 core-hours, one owner night on 8 cores; the first 50 min by day.
+
+> **Done 2026-12-24**: all 9,276,595 arrangements, no solid, all controls right ([CONCLUSION](CONCLUSION.md)). The second, independent program is [E-261223-11](../E-261223-11-nine-planes-second-program/).
 
 ## Goal
 

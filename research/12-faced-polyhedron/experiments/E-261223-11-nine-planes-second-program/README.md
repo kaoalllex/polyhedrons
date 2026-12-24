@@ -2,14 +2,14 @@
 id: E-261223-11
 title: All arrangements of nine planes, second program
 date: 2026-12-23
-status: planned
+status: running
 origin: [E-261223-10]
 tests: [H-261123-01]
 produces: []
 preregistered: true
 ---
 
-> Scores T D F G R: 2 1 2 1 2, J 0, consolidate | budget: about 48 core-hours, one owner night. **Starts only at the owner's word, after E-261223-10 has ended without a solid.**
+> Scores T D F G R: 2 1 2 1 2, J 0, consolidate | budget: about 48 core-hours, one owner night. **Started by the owner on 2026-12-24 at 05:22 on six processes, after [E-261223-10](../E-261223-10-all-arrangements-of-nine-planes/CONCLUSION.md) had ended without a solid.**
 
 ## Goal
 

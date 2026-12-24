@@ -2,7 +2,7 @@
 id: I-261223-15
 title: A search made for one arrangement of planes - a thousand times faster than the formula
 date: 2026-12-23
-status: open
+status: tried
 origin: [I-261223-12, I-261223-14]
 ---
 
@@ -25,3 +25,5 @@ For one arrangement of nine planes the formula needs about a million conflicts a
 **Why it could matter**: nine faces become a finite question of one night, [E-261223-10](../experiments/E-261223-10-all-arrangements-of-nine-planes/README.md). For more faces the search answers for given planes at once, so planes can be varied without looking at cells at all.
 **What would kill it**: a price per arrangement that grows more than tenfold per plane (12 planes: about a minute).
 Related: [I-261223-12](I-261223-12-all-arrangements.md), [I-261223-13](I-261223-13-seed-of-eight-planes.md).
+
+**Outcome, 2026-12-24** ([E-261223-10](../experiments/E-261223-10-all-arrangements-of-nine-planes/CONCLUSION.md)): 22.3 ms for one arrangement over the whole list of nine planes, 58 core-hours, no solid. Next use: given planes with 12 to 16 faces, with the half-turn built in ([I-261224-01](I-261224-01-words-on-the-core-edges.md)).

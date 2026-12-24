@@ -2,7 +2,7 @@
 id: H-261123-01
 title: Nine mutually adjacent faces (S1, genus 4 or higher) exist as an embedded polyhedron
 date: 2026-11-23
-status: open
+status: weakened
 origin: [H-261101-07, owner]
 ---
 
@@ -50,3 +50,5 @@ with census coverage would weaken it for those slices.
 2026-12-23, [E-261223-08](../experiments/E-261223-08-all-solids-with-eight-faces/CONCLUSION.md): with eight faces there are exactly two solids, in 2 of 2,628 arrangements (UNSAT-SOLVER for the rest). All known larger solids contain one of these two arrangements of eight planes, so the natural place for nine faces is one of them and one more plane ([I-261223-13](../ideas/I-261223-13-seed-of-eight-planes.md)). No weight for or against existence.
 
 2026-12-23, [E-261223-09](../experiments/E-261223-09-nine-faces-from-few-pieces/CONCLUSION.md): no solid is the union of five tetrahedra in 561 of 975 systems (UNSAT-SOLVER), 414 open. The whole question is now one night: [E-261223-10](../experiments/E-261223-10-all-arrangements-of-nine-planes/README.md).
+
+2026-12-24, [E-261223-10](../experiments/E-261223-10-all-arrangements-of-nine-planes/CONCLUSION.md): **no solid in the complete list** of the 9,276,595 arrangements of nine planes, any genus (UNSAT-SOLVER, one program). Status weakened, not refuted: that needs a proof somebody else can check. The second, independent program is running (E-261223-11). The lead re-scores the credence.

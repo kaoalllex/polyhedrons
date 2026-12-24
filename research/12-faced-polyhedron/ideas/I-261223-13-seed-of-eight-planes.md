@@ -2,7 +2,7 @@
 id: I-261223-13
 title: The seed of eight planes - every known larger solid contains the arrangement of an eight-face solid
 date: 2026-12-23
-status: open
+status: tried
 origin: [I-261223-12]
 ---
 
@@ -29,3 +29,5 @@ Forget which cells are solid and look only at how the planes lie: the type of th
 
 **Cheapest test.** First the complete list of types with a solid with eight faces ([E-261223-08](../experiments/E-261223-08-all-solids-with-eight-faces/README.md)). Then one formula for each type with 70 of the 210 signs given. Controls: eight faces from seven given planes, ten faces from nine given planes.
 **What would kill it**: a price of more than a night, or a complete search without a solid.
+
+**Outcome, 2026-12-24** ([E-261223-10](../experiments/E-261223-10-all-arrangements-of-nine-planes/CONCLUSION.md)): all 16,621 arrangements that contain a seed and one more plane were searched, then all others: no solid with nine faces (UNSAT-SOLVER). The step from the seed to nine fails; the observation about the larger solids stays.
