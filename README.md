@@ -6,7 +6,7 @@ I do this just for fun. Some time ago I learned about the [Szilassi polyhedron](
 
 **[Open the 3D viewer](https://kaoalllex.github.io/polyhedrons/)**
 
-[![The viewer with a solid found in this project: 16 faces, 21 holes, and all 120 pairs of faces share an edge](images/viewer.png)](https://kaoalllex.github.io/polyhedrons/)
+[![The viewer with a solid found in this project: 11 faces, 8 holes, and every two faces share an edge. From this side one can look straight through six of the holes](images/viewer.png)](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8)
 
 | Holes: a loop of light runs through every hole | Flight: the solid is an asteroid, and a spaceship flies through its holes |
 |---|---|
@@ -33,46 +33,41 @@ The solid must not pass through itself, three faces meet at every vertex, and ev
 
 This project has also proved that there is no *symmetric* solid with nine faces. This and the other proofs are in the folder [`proofs`](proofs/README.md).
 
-## How significant is each solid?
+## How close to perfect is each solid?
 
-This is a subjective rating: the rules and their weights are a matter of taste. They are the same for every solid, and [this is the algorithm](images/scale.py) that counts the points.
+This is a subjective rating: which facts count, and for how much, is a matter of taste. The rules are the same for every solid, and [this is the algorithm](images/scale.py) that measures the solids and counts the points. A perfect solid has 100 points. The words on the right say what was taken off.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/scale-dark.svg">
-  <img alt="Subjective rating from 0 to 100. Tetrahedron, Császár and Szilassi 100, Mizhaev 85, Fransys P1 70, Röst and Vígh 70, Fransys P2 45. From this project: 16 faces 80, 11 faces 70, 10 and 14 faces 60, 12 faces 45. Five partial solids 15 to 25" src="images/scale-light.svg">
+  <img alt="Subjective rating: 100 points minus what is not perfect. Tetrahedron, Császár and Szilassi 100, Mizhaev 73, Röst and Vígh 73, Fransys P2 54, Fransys P1 49. From this project: 10 faces 60, 11 and 12 faces 58, 14 faces 52, 16 faces 51. Five partial solids 30 to 61" src="images/scale-light.svg">
 </picture>
 
-<details>
-<summary>The rules and the points</summary>
+* **edges**: 1 point for every percent of the edges that are extra, because two faces need only one common edge. This is also the distance from Euler's formula: when all faces touch, every hole too many means exactly 6 extra edges.
+* **no touch**: 2 points for every percent of the pairs of faces that do not touch.
+* **thin**: the thinnest wall or gap when the solid is 20 cm across. Below 1 mm: 5 points. Below 0.1 mm, thinner than a hair: 10 points.
+* **checks**: known for decades, 0 points. A new paper, 5. Only computer programs, but of different authors, 10. Only the programs of this project, 15.
 
-* **Rule.** 30: every two faces share exactly one edge. 20: at least one. 10: some pairs do not touch.
-* **First.** 30: the first known solid with its number of faces. 15: another one with a known number.
-* **After.** 20: a series or a whole field grew out of it. 10: it answered or advanced a wider question.
-* **Size.** 10: it cannot have fewer holes, or fewer faces for its holes. 5: perhaps it can.
-* **Checks.** 10: known and checked for decades. 5: new in 2026, checked by computer without rounding.
+The same solids in the same order, to open in 3D. The Császár polyhedron is the mirror case: every two of its *vertices* share an edge.
 
-The Császár polyhedron is the mirror case: every two of its *vertices* are joined by an edge.
-
-| Solid | By | Rule | First | After | Size | Checks | **Total** |
-|---|---|---|---|---|---|---|---|
-| [4 faces, no holes](https://kaoalllex.github.io/polyhedrons/#tetrahedron) | tetrahedron | 30 | 30 | 20 | 10 | 10 | **100** |
-| [7 vertices, 1 hole](https://kaoalllex.github.io/polyhedrons/#csaszar) | Császár, 1949 | 30 | 30 | 20 | 10 | 10 | **100** |
-| [7 faces, 1 hole](https://kaoalllex.github.io/polyhedrons/#szilassi) | Szilassi, 1977 | 30 | 30 | 20 | 10 | 10 | **100** |
-| [8 faces, 3 holes](https://kaoalllex.github.io/polyhedrons/#mizhaev) | Mizhaev, 2026 | 20 | 30 | 20 | 10 | 5 | **85** |
-| [16 faces, 21 holes](https://kaoalllex.github.io/polyhedrons/#lab_s1_16_genus21) | this project | 20 | 30 | 20 | 5 | 5 | **80** |
-| [12 faces, 11 holes](https://kaoalllex.github.io/polyhedrons/#fransys_p1) | Fransys P1, 2026 | 20 | 30 | 10 | 5 | 5 | **70** |
-| [11 faces, 8 holes](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8) | this project | 20 | 30 | 10 | 5 | 5 | **70** |
-| [8 faces, 3 holes](https://kaoalllex.github.io/polyhedrons/#rost_vigh) | Röst and Vígh, 2026 | 20 | 15 | 20 | 10 | 5 | **70** |
-| [10 faces, 6 holes](https://kaoalllex.github.io/polyhedrons/#lab_s1_10_genus6) | this project | 20 | 30 | 0 | 5 | 5 | **60** |
-| [14 faces, 15 holes](https://kaoalllex.github.io/polyhedrons/#lab_s1_14_genus15) | this project | 20 | 30 | 0 | 5 | 5 | **60** |
-| [12 faces, 11 holes](https://kaoalllex.github.io/polyhedrons/#fransys_p2) | Fransys P2, 2026 | 20 | 15 | 0 | 5 | 5 | **45** |
-| [12 faces, 10 holes](https://kaoalllex.github.io/polyhedrons/#lab_s1_12_genus10) | this project | 20 | 15 | 0 | 5 | 5 | **45** |
-| [12 faces, 3 holes](https://kaoalllex.github.io/polyhedrons/#lab_type0_genus3) | this project | 10 | 0 | 10 | 0 | 5 | **25** |
-| [10 faces, 2 holes](https://kaoalllex.github.io/polyhedrons/#lab_s6_10_genus2) | this project | 10 | 0 | 0 | 10 | 5 | **25** |
-| [12 faces, 3 holes, dead end](https://kaoalllex.github.io/polyhedrons/#lab_solid_genus3) | this project | 10 | 0 | 0 | 0 | 5 | **15** |
-| [8 faces, 2 holes](https://kaoalllex.github.io/polyhedrons/#fransys_8_genus2) | Fransys, 2026 | 10 | 0 | 0 | 0 | 5 | **15** |
-| [8 faces, 1 hole](https://kaoalllex.github.io/polyhedrons/#fransys_8_torus) | Fransys, 2026 | 10 | 0 | 0 | 0 | 5 | **15** |
-</details>
+| Open in 3D | Papers, pages and files |
+|---|---|
+| [4 faces, no holes](https://kaoalllex.github.io/polyhedrons/#tetrahedron), tetrahedron | [Wikipedia](https://en.wikipedia.org/wiki/Tetrahedron) · [MathWorld](https://mathworld.wolfram.com/Tetrahedron.html) |
+| [7 vertices, 1 hole](https://kaoalllex.github.io/polyhedrons/#csaszar), Császár | [Ákos Császár: A polyhedron without diagonals, 1949 (PDF)](https://web.archive.org/web/20170918064243/http://www.diale.org/pdf/csaszar.pdf) · [Wikipedia](https://en.wikipedia.org/wiki/Cs%C3%A1sz%C3%A1r_polyhedron) · [MathWorld](https://mathworld.wolfram.com/CsaszarPolyhedron.html) |
+| [7 faces, 1 hole](https://kaoalllex.github.io/polyhedrons/#szilassi), Szilassi | [Lajos Szilassi: Regular toroids, 1986 (PDF)](http://www-iri.upc.es/people/ros/StructuralTopology/ST13/st13-06-a3-ocr.pdf) · [Wikipedia](https://en.wikipedia.org/wiki/Szilassi_polyhedron) · [MathWorld](https://mathworld.wolfram.com/SzilassiPolyhedron.html) |
+| [8 faces, 3 holes](https://kaoalllex.github.io/polyhedrons/#mizhaev), Mizhaev | [Ruslan Mizhaev, 2026 (arXiv)](https://arxiv.org/abs/2609.17700) · [Face-neighbourly polyhedra with eight or nine faces (arXiv)](https://arxiv.org/abs/2611.28066) · [Another 3D view](https://ex.rs/a-genus-3-polyhedron-relaxed/) · [Planes](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/literature/mizhaev2026-planes.json) |
+| [8 faces, 3 holes](https://kaoalllex.github.io/polyhedrons/#rost_vigh), Röst and Vígh | [Gergely Röst and Viktor Vígh, 2026 (arXiv)](https://arxiv.org/abs/2609.32998) · [Exact check](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/code/control_rost_vigh.py) · [The formula that begins with this solid](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/experiments/E-261222-04-the-rule/README.md) |
+| [10 faces, 6 holes](https://kaoalllex.github.io/polyhedrons/#lab_s1_10_genus6), this project | [Planes and map](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/s1_10_genus6_compact.json) · [How it was checked](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/README.md#s1-with-10-and-12-faces-from-the-rule-provenance-and-scope) · [Proof for every even number](https://github.com/kaoalllex/polyhedrons/blob/main/proofs/even-number-of-faces.md) · [Formula](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/experiments/E-261222-04-the-rule/README.md) |
+| [11 faces, 8 holes](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8), this project | [Planes and map](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/s1_11_genus8_polished.json) · [How it was checked](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/README.md#s1-with-11-faces-genus-8-provenance-and-scope) · [How it was found](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/reviews/2026-12-22-joint-annealing/README.md) |
+| [12 faces, 10 holes](https://kaoalllex.github.io/polyhedrons/#lab_s1_12_genus10), this project | [Planes and map](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/s1_12_genus10_polished.json) · [How it was checked](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/README.md#s1-with-10-and-12-faces-from-the-rule-provenance-and-scope) · [Proof for every even number](https://github.com/kaoalllex/polyhedrons/blob/main/proofs/even-number-of-faces.md) · [Formula](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/experiments/E-261222-04-the-rule/README.md) |
+| [12 faces, 11 holes](https://kaoalllex.github.io/polyhedrons/#fransys_p2), Fransys P2 | [fransys-code on GitHub, November 2026 (CC BY 4.0)](https://github.com/fransys-code/math-computations/tree/main/face-neighborly-polyhedra) · [Planes and map](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/external_s1_g11/P2.json) · [3D view by the author](https://totocaedres.fransys.io/en) |
+| [14 faces, 15 holes](https://kaoalllex.github.io/polyhedrons/#lab_s1_14_genus15), this project | [Planes and map](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/s1_14_genus15_polished.json) · [How it was checked](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/README.md#s1-with-14-faces-from-the-rule-provenance-and-scope) · [Proof for every even number](https://github.com/kaoalllex/polyhedrons/blob/main/proofs/even-number-of-faces.md) · [Formula](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/experiments/E-261222-04-the-rule/README.md) |
+| [16 faces, 21 holes](https://kaoalllex.github.io/polyhedrons/#lab_s1_16_genus21), this project | [Planes and map](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/s1_16_genus21_rule_polished.json) · [How it was checked](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/README.md#s1-with-16-faces-genus-21-provenance-and-scope) · [Proof for every even number](https://github.com/kaoalllex/polyhedrons/blob/main/proofs/even-number-of-faces.md) · [Formula](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/experiments/E-261222-04-the-rule/README.md) |
+| [12 faces, 11 holes](https://kaoalllex.github.io/polyhedrons/#fransys_p1), Fransys P1 | [fransys-code on GitHub, November 2026 (CC BY 4.0)](https://github.com/fransys-code/math-computations/tree/main/face-neighborly-polyhedra) · [Planes and map](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/external_s1_g11/P1.json) · [3D view by the author](https://totocaedres.fransys.io/en) |
+| [8 faces, 1 hole](https://kaoalllex.github.io/polyhedrons/#fransys_8_torus), Fransys | [fransys-code on GitHub, December 2026 (CC BY 4.0)](https://github.com/fransys-code/math-computations/tree/main/eight-face-polyhedra) · [Planes and map](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/external_octahedra/torus_eight_hexagons.json) · [3D view by the author](https://totocaedres.fransys.io/en) |
+| [8 faces, 2 holes](https://kaoalllex.github.io/polyhedrons/#fransys_8_genus2), Fransys | [fransys-code on GitHub, December 2026 (CC BY 4.0)](https://github.com/fransys-code/math-computations/tree/main/eight-face-polyhedra) · [Planes and map](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/external_octahedra/octahedron_two_holes.json) · [3D view by the author](https://totocaedres.fransys.io/en) |
+| [10 faces, 2 holes](https://kaoalllex.github.io/polyhedrons/#lab_s6_10_genus2), this project | [Planes and map](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/s6_10_2_polished.json) · [How it was checked](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/README.md#s6-102-provenance-and-scope) |
+| [12 faces, 3 holes](https://kaoalllex.github.io/polyhedrons/#lab_solid_genus3), this project, dead end | [Planes and map](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/experiments/E-261030-02-solid-first-exact-inner-n12/results/genus3_12faces_48pairs_polished.json) · [How it was checked](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/README.md) · [How it was found](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/experiments/E-261030-02-solid-first-exact-inner-n12/README.md) |
+| [12 faces, 3 holes](https://kaoalllex.github.io/polyhedrons/#lab_type0_genus3), this project | [Planes and map](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/experiments/E-261030-03-genus-ladder-type0-genus3/results/type0_genus3_extendable_polished.json) · [How it was checked](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/README.md) · [How it was found](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/experiments/E-261030-03-genus-ladder-type0-genus3/README.md) |
 
 ## The strict question: 12 faces
 
@@ -87,10 +82,9 @@ In the best partial solid of this project 48 of the 66 pairs of faces touch ([se
 
 * **The solids** are exact: planes with whole numbers, checked without rounding by three programs that share no code ([planes and checks](research/12-faced-polyhedron/witnesses/README.md)).
 * **The proofs and the search for nine faces** were written by an AI system and read by a second one. No mathematician has reviewed them yet. If you find a mistake, please [open an issue](https://github.com/kaoalllex/polyhedrons/issues).
-* **First** and **new** mean that I found nothing earlier in the literature (December 2026).
+* **"This project"** as the finder means that I found nothing earlier in the literature (December 2026).
 
 ## More
 
 * [Research map](https://kaoalllex.github.io/polyhedrons/research/12-faced-polyhedron/map/): every idea, hypothesis and experiment, and what came out of it. The [notes](research/12-faced-polyhedron/README.md) behind it and a [glossary](research/12-faced-polyhedron/GLOSSARY.md).
 * [`rule.py`](research/12-faced-polyhedron/experiments/E-261222-04-the-rule/rule.py) writes a solid for any even number of faces, [`verify_s1_cells.py`](research/12-faced-polyhedron/witnesses/verify_s1_cells.py) checks one.
-* Other authors: [Mizhaev](https://arxiv.org/abs/2609.17700), [Röst and Vígh](https://arxiv.org/abs/2609.32998), [fransys-code](https://totocaedres.fransys.io/en), [Szilassi](https://en.wikipedia.org/wiki/Szilassi_polyhedron), [Császár](https://en.wikipedia.org/wiki/Cs%C3%A1sz%C3%A1r_polyhedron), and [another 3D view](https://ex.rs/a-genus-3-polyhedron-relaxed/) of Mizhaev's solid.
