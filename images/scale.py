@@ -1,89 +1,153 @@
-"""How significant is each solid of the viewer?  A subjective rating from 0 to 100, for the main README.
+"""How close to perfect is each solid of the viewer?  A subjective rating for the main README: 100 points, minus points for everything that is not perfect.
 
-The algorithm: five facts about a solid, points for each fact, and the sum.  The facts can be checked; which facts count, and for how much, is a matter of taste.
-The rules are the same for every solid, ours and those of other authors.
+The solids are read from the page (index.html) and measured here; only the author and the kind of check are written down by hand.  Which facts count, and for
+how much, is a matter of taste.  The rules are the same for the solids of this project and for those of other authors.
 
-usage: python3 images/scale.py      draws scale-light.svg and scale-dark.svg next to this file and prints the table for the README"""
+usage: python3 images/scale.py      draws scale-light.svg and scale-dark.svg next to this file and prints the table of links for the README"""
+import ast
+import itertools
+import math
 import os
+import re
+from collections import Counter
+from fractions import Fraction
 
-RULES = {
-    'Rule': {'one edge': 30,        # every two faces share exactly one edge
-             'touch': 20,           # every two faces share at least one edge
-             'partial': 10},        # some pairs of faces do not touch
-    'First': {'first': 30,          # the first known solid with its number of faces
-              'another': 15,        # another solid with a known number of faces
-              'no': 0},
-    'After': {'series': 20,         # a series of solids or a whole field grew out of it
-              'question': 10,       # it answered or advanced a wider question
-              'no': 0},
-    'Size': {'smallest': 10,        # it cannot have fewer holes, or fewer faces for its holes
-             'perhaps': 5,          # perhaps it can
-             'no': 0},
-    'Checks': {'decades': 10,       # known and checked for decades
-               'new': 5},           # new in 2026, checked by computer without rounding
-}
+HERE = os.path.dirname(os.path.abspath(__file__))
 US = 'this project'
-FULL = [
-    ('4 faces, no holes', 'tetrahedron', 'tetrahedron', 'one edge', 'first', 'series', 'smallest', 'decades'),
-    ('7 vertices, 1 hole', 'Császár, 1949', 'csaszar', 'one edge', 'first', 'series', 'smallest', 'decades'),      # the mirror case: read vertices instead of faces
-    ('7 faces, 1 hole', 'Szilassi, 1977', 'szilassi', 'one edge', 'first', 'series', 'smallest', 'decades'),
-    ('8 faces, 3 holes', 'Mizhaev, 2026', 'mizhaev', 'touch', 'first', 'series', 'smallest', 'new'),               # the first in which two faces may share several edges
-    ('16 faces, 21 holes', US, 'lab_s1_16_genus21', 'touch', 'first', 'series', 'perhaps', 'new'),                 # the formula for every even number of faces grew out of it
-    ('12 faces, 11 holes', 'Fransys P1, 2026', 'fransys_p1', 'touch', 'first', 'question', 'perhaps', 'new'),      # more than 8 faces are possible
-    ('11 faces, 8 holes', US, 'lab_s1_11_genus8', 'touch', 'first', 'question', 'perhaps', 'new'),                 # an odd number above 7 is possible
-    ('10 faces, 6 holes', US, 'lab_s1_10_genus6', 'touch', 'first', 'no', 'perhaps', 'new'),
-    ('14 faces, 15 holes', US, 'lab_s1_14_genus15', 'touch', 'first', 'no', 'perhaps', 'new'),
-    ('8 faces, 3 holes', 'Röst and Vígh, 2026', 'rost_vigh', 'touch', 'another', 'no', 'smallest', 'new'),
-    ('12 faces, 11 holes', 'Fransys P2, 2026', 'fransys_p2', 'touch', 'another', 'no', 'perhaps', 'new'),
-    ('12 faces, 10 holes', US, 'lab_s1_12_genus10', 'touch', 'another', 'no', 'perhaps', 'new'),
-]
-PARTIAL = [
-    ('12 faces, 3 holes', US, 'lab_type0_genus3', 'partial', 'no', 'question', 'no', 'new'),                       # three more holes would answer the strict question about 12 faces
-    ('10 faces, 2 holes', US, 'lab_s6_10_genus2', 'partial', 'no', 'no', 'smallest', 'new'),                       # with 2 holes and single edges there are no fewer faces
-    ('12 faces, 3 holes, dead end', US, 'lab_solid_genus3', 'partial', 'no', 'no', 'no', 'new'),
-    ('8 faces, 2 holes', 'Fransys, 2026', 'fransys_8_genus2', 'partial', 'no', 'no', 'no', 'new'),
-    ('8 faces, 1 hole', 'Fransys, 2026', 'fransys_8_torus', 'partial', 'no', 'no', 'no', 'new'),
-]
+CHECKS = {'decades': 0,         # known and checked for decades
+          'paper': 5,           # a new paper
+          'programs': 10,       # only computer programs, of different authors
+          'own': 15}            # only computer programs of this project
+SOLIDS = {
+    'tetrahedron': ('tetrahedron', 'decades'),
+    'csaszar': ('Császár, 1949', 'decades'),
+    'szilassi': ('Szilassi, 1977', 'decades'),
+    'mizhaev': ('Mizhaev, 2026', 'paper'),
+    'rost_vigh': ('Röst and Vígh, 2026', 'paper'),
+    'fransys_p1': ('Fransys P1, 2026', 'programs'),
+    'fransys_p2': ('Fransys P2, 2026', 'programs'),
+    'lab_s1_10_genus6': (US, 'programs'),
+    'lab_s1_11_genus8': (US, 'programs'),
+    'lab_s1_12_genus10': (US, 'programs'),
+    'lab_s1_14_genus15': (US, 'programs'),
+    'lab_s1_16_genus21': (US, 'programs'),
+    'fransys_8_torus': ('Fransys, 2026', 'programs'),
+    'fransys_8_genus2': ('Fransys, 2026', 'programs'),
+    'lab_s6_10_genus2': (US, 'own'),
+    'lab_type0_genus3': (US, 'own'),
+    'lab_solid_genus3': (US + ', dead end', 'own'),
+}
+MIRROR = 'csaszar'              # the mirror case: every two of its vertices share an edge, so its vertices count as faces
 
 
-def points(row):
-    return [rule[fact] for rule, fact in zip(RULES.values(), row[3:], strict=True)]
+def taken_off(solid):
+    """The points that a solid loses, and the word for each reason."""
+    off = {'edges': round(100 * solid['extra'] / solid['edges']),               # 1 point for every percent of the edges that are extra: two faces need only one common edge
+           'no touch': round(200 * solid['missing'] / solid['pairs']),          # 2 points for every percent of the pairs of faces that do not touch
+           'thin': 0 if solid['thinnest'] >= 1 else 5 if solid['thinnest'] >= .1 else 10,     # the thinnest wall or gap of a model 20 cm across, in mm, rounded to 0.1; a hair has about 0.1 mm
+           'checks': CHECKS[solid['check']]}
+    return {word: lost for word, lost in off.items() if lost}
 
 
-def ranked(rows):
-    return sorted(((sum(points(row)), row) for row in rows), key=lambda pair: -pair[0])
+# ---- the facts
+def dot(a, b): return sum(x * y for x, y in zip(a, b))
+def minus(a, b): return [x - y for x, y in zip(a, b)]
+def cross(a, b): return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+
+
+def between_edges(p, q, r, s):
+    """The distance of the segments pq and rs."""
+    d, e, w = minus(q, p), minus(s, r), minus(p, r)
+    a, b, c, f, g = dot(d, d), dot(d, e), dot(d, w), dot(e, e), dot(e, w)
+    clamp = lambda x: min(1, max(0, x))
+    t = clamp((b * g - c * f) / (a * f - b * b)) if a * f - b * b > 1e-14 * a * f else 0
+    u = (b * t + g) / f
+    if not 0 <= u <= 1:
+        u = clamp(u)
+        t = clamp((b * u - c) / a)
+    return math.dist([x + t * y for x, y in zip(p, d)], [x + u * y for x, y in zip(r, e)])
+
+
+def over_face(v, face):
+    """The distance of the point v from a flat face if it lies straight above or below it, else infinity."""
+    normal = [sum(x) for x in zip(*(cross(a, b) for a, b in zip(face, face[1:] + face[:1])))]
+    height = dot(minus(v, face[0]), normal) / dot(normal, normal)
+    foot = [x - height * y for x, y in zip(v, normal)]
+    i, j = sorted(range(3), key=lambda k: abs(normal[k]))[:2]                   # look along the axis nearest to the normal
+    inside = False
+    for a, b in zip(face, face[1:] + face[:1]):
+        if (a[j] > foot[j]) != (b[j] > foot[j]) and foot[i] < a[i] + (foot[j] - a[j]) * (b[i] - a[i]) / (b[j] - a[j]):
+            inside = not inside
+    return abs(height) * math.hypot(*normal) if inside else math.inf
+
+
+def measure(vertices, faces, mirror):
+    """Count the edges and find the thinnest place: the smallest distance of two edges, or of a vertex and a face, that do not meet."""
+    walks = [[v - 1 for v in face] for face in faces]
+    sides = {}
+    for f, walk in enumerate(walks):
+        for edge in zip(walk, walk[1:] + walk[:1]):
+            sides.setdefault(frozenset(edge), []).append(f)
+    count = len(vertices) if mirror else len(faces)
+    common = Counter(map(frozenset, sides if mirror else sides.values()))      # how many edges every two of them share
+    holes = (2 - len(vertices) + len(sides) - len(faces)) // 2
+    near = [between_edges(*(vertices[v] for v in (*a, *b))) for a, b in itertools.combinations(sides, 2) if not a & b]
+    near += [over_face(p, [vertices[v] for v in walk]) for walk in walks for k, p in enumerate(vertices) if k not in walk]
+    across = max(math.dist(a, b) for a, b in itertools.combinations(vertices, 2))
+    return {'name': '%d %s, %s' % (count, 'vertices' if mirror else 'faces', '%d hole%s' % (holes, 's' * (holes > 1)) if holes else 'no holes'),
+            'edges': len(sides), 'extra': sum(common.values()) - len(common), 'pairs': math.comb(count, 2), 'missing': math.comb(count, 2) - len(common), 'thinnest': round(200 * min(near) / across, 1)}
+
+
+def solids():
+    """All solids, the best first; the partial ones separately."""
+    page = open(os.path.join(HERE, '..', 'index.html'), encoding='utf-8').read()
+    out = []
+    for id, (author, check) in SOLIDS.items():
+        entry = page[page.index('\n  %s: {' % id):]
+
+        def read(key):                                                          # a nested list, written as JSON or by hand
+            start = re.search(r'\b%s"?: ?\[' % key, entry).end() - 1
+            depth = itertools.accumulate((c == '[') - (c == ']') for c in entry[start:])
+            return ast.literal_eval(re.sub(r'-?\d+/\d+(?=[,\]])', lambda m: repr(float(Fraction(m[0]))), entry[start:start + next(i for i, d in enumerate(depth) if not d) + 1]))
+        solid = {'id': id, 'author': author, 'check': check, 'links': read('links'), **measure(read('vertices'), read('faces'), id == MIRROR)}
+        solid['off'] = taken_off(solid)
+        out.append({**solid, 'points': 100 - sum(solid['off'].values())})
+    out.sort(key=lambda solid: (-solid['points'], -solid['thinnest']))
+    return [s for s in out if not s['missing']], [s for s in out if s['missing']]
 
 
 # ---- the picture
-THEMES = {'light': ('#257de0', '#f47230', '#191919', '#666666', '#c2c2c2'), 'dark': ('#338ced', '#e76624', '#efefef', '#9c9c9c', '#474747')}      # ours, others, ink, second ink, baseline
-WIDTH, LEFT, HUNDRED, ROW, BAR, FONT = 840, 372, 420, 26, 14, 'system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif'
+THEMES = {'light': ('#257de0', '#f47230', '#e6eaef', '#191919', '#666666'), 'dark': ('#338ced', '#e76624', '#262c36', '#efefef', '#9c9c9c')}      # ours, others, track, ink, second ink
+WIDTH, AUTHOR, LEFT, HUNDRED, ROW, BAR, FONT = 840, 128, 282, 170, 26, 14, 'system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif'
 
 
-def picture(theme):
-    ours, others, ink, soft, line = THEMES[theme]
+def picture(theme, full, partial):
+    ours, others, track, ink, soft = THEMES[theme]
     text = lambda x, y, s, fill=ink, more='': '<text x="%d" y="%d" fill="%s"%s>%s</text>' % (x, y, fill, more, s)
-    out = [text(0, 16, 'Subjective rating, 0 to 100', soft), '<rect x="%d" y="7" width="10" height="10" rx="2" fill="%s"/>' % (LEFT, ours), text(LEFT + 16, 16, US, soft),
-           '<rect x="%d" y="7" width="10" height="10" rx="2" fill="%s"/>' % (LEFT + 110, others), text(LEFT + 126, 16, 'other authors', soft)]
-    y = 30
-    for rows in (FULL, PARTIAL):
-        if rows is PARTIAL:
+    out = [text(0, 16, '100 points = perfect', soft), '<rect x="%d" y="7" width="10" height="10" rx="2" fill="%s"/>' % (LEFT, ours), text(LEFT + 15, 16, US, soft),
+           '<rect x="%d" y="7" width="10" height="10" rx="2" fill="%s"/>' % (LEFT + 96, others), text(LEFT + 111, 16, 'others', soft), text(LEFT + HUNDRED + 46, 16, 'taken off', soft)]
+    y = 26
+    for rows in (full, partial):
+        if rows is partial:
             out.append(text(0, y + 26, 'Partial solids: some pairs of faces do not touch', soft))
             y += 34
-        out.append('<path d="M%d.5 %dV%d" stroke="%s"/>' % (LEFT - 1, y, y + ROW * len(rows), line))
-        for total, (solid, author, *_) in ranked(rows):
-            end, top = LEFT + HUNDRED * total / 100, y + (ROW - BAR) / 2
-            out += [text(0, y + 18, solid), text(196, y + 18, author, soft),
-                    '<path d="M%d %gH%gq4 0 4 4v%gq0 4 -4 4H%dz" fill="%s"/>' % (LEFT, top, end - 4, BAR - 8, LEFT, ours if author == US else others),
-                    text(end + 7, y + 18, total, more=' font-weight="600"')]
+        for solid in rows:
+            end, top = HUNDRED * solid['points'] / 100, y + (ROW - BAR) / 2
+            out += [text(0, y + 18, solid['name']), text(AUTHOR, y + 18, solid['author'], soft),
+                    '<rect x="%d" y="%g" width="%d" height="%d" rx="4" fill="%s"/>' % (LEFT, top, HUNDRED, BAR, track),
+                    '<path d="M%d %gh%gq4 0 4 4v%dq0 4 -4 4h%gz" fill="%s"/>' % (LEFT, top, end - 4, BAR - 8, 4 - end, ours if solid['author'].startswith(US) else others),
+                    text(LEFT + HUNDRED + 10, y + 18, solid['points'], more=' font-weight="600"'),
+                    text(LEFT + HUNDRED + 46, y + 18, ' · '.join('%s −%d' % pair for pair in solid['off'].items()) or 'nothing', ink if solid['off'] else soft)]
             y += ROW
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" font-family="%s" font-size="13" fill="none">\n<title>How significant is each solid? A subjective rating, 0 to 100</title>\n%s\n</svg>\n'
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" font-family="%s" font-size="13" fill="none">\n<title>How close to perfect is each solid? A subjective rating: 100 points minus what is taken off</title>\n%s\n</svg>\n'
             % (WIDTH, y + 6, WIDTH, y + 6, FONT, '\n'.join(out)))
 
 
 if __name__ == '__main__':
+    full, partial = solids()
     for theme in THEMES:
-        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scale-%s.svg' % theme), 'w', encoding='utf-8') as f:
-            f.write(picture(theme))
-    print('| Solid | By | %s | **Total** |\n|---|---|%s---|' % (' | '.join(RULES), '---|' * len(RULES)))
-    for total, row in ranked(FULL) + ranked(PARTIAL):
-        print('| [%s](https://kaoalllex.github.io/polyhedrons/#%s) | %s | %s | **%d** |' % (row[0], row[2], row[1], ' | '.join(map(str, points(row))), total))
+        with open(os.path.join(HERE, 'scale-%s.svg' % theme), 'w', encoding='utf-8') as f:
+            f.write(picture(theme, full, partial))
+    print('| Open in 3D | Papers, pages and files |\n|---|---|')
+    for solid in full + partial:
+        print('| [%s](https://kaoalllex.github.io/polyhedrons/#%s), %s | %s |' % (solid['name'], solid['id'], re.sub(r', \d+$', '', solid['author']), ' · '.join('[%s](%s)' % tuple(link) for link in solid['links'])))

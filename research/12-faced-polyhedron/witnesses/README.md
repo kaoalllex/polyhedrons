@@ -158,13 +158,15 @@ found there by random sampling (a lower bound, not a complete count). Data licen
 * **Who adds an entry.** The `candidate-check` skill, after `verify_candidate.py` passes and the object is in a
   `verify_all` check. Each entry needs `id`, `label`, `title`, `source`, `target`, `genus` and a short `summary`; a longer
   `note` is optional. An object of another author also needs `credit` (with the licence) and `url`.
+  Also optional: `checked` (the section of this file about its checks), `links` (more links), `view` (the direction from which the page
+  first shows the solid; choose one with many open holes) and `colors` (for every face a number in the palette of the page).
 * **How the site is built.** `export_site.py` re-verifies every entry exactly and writes it into the root `index.html`,
   between the LAB markers.
   * Our models link to their source file on GitHub, the others to their author. The page opens on the first entry.
   * Never edit that block by hand. After changing `witnesses.json`, run `python3 witnesses/export_site.py`.
   * The order of `witnesses.json` is the order in the viewer's list: the most important object first. Models of other
     authors follow ours, from the newest to the oldest (owner, 2026-12-22); the older ones are written by hand in `index.html`.
-* **Points.** A new solid in the viewer also gets a row in [`images/scale.py`](../../../images/scale.py), the scale in the main README. The script draws the chart and prints the table; paste the table into the README.
+* **Points.** A new solid in the viewer also gets a line in `SOLIDS` of [`images/scale.py`](../../../images/scale.py): its author and the kind of check. The script measures the rest, draws the chart of the main README and prints the table of links; paste the table into the README.
 * **What checks it.** `verification/verify_all.py` runs `export_site.py --check`, so the site and this list
   cannot drift apart.
 * **Larger data.** The 247-realization archive (`experiments/E-261030-10-realization-archive-climb/results/arch/archive.json`) is a dataset, not a list of
