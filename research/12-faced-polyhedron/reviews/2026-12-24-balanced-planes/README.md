@@ -59,3 +59,6 @@ So the search from nothing is good for 11 faces only.
 
 **New: two removable planes** (exact, [`removable.py`](removable.py)). In every solid with 11 faces looked at, the seven stored ones with integer planes and 29 fresh ones of `archb` (floating point), there are exactly two planes, b and d of the core, such that the other ten are balanced without any extra plane.
 These ten planes always have one and the same type. It is not the type on which the solids of the even rule with ten faces stand, and it has no two neighbouring planes, so it does not come from a bundle.
+As a condition in the search (planes without b balanced, instead of the extra plane g) it is no breakthrough: 11 planes, three seeds of 50 s each, solids in two runs (after 8 s and 29 s), with the old condition in one (23 s). Too few runs to call it faster.
+
+**Next**: not a night with this program. The proposal is [15 faces in two steps](../../ideas/I-261224-03-fifteen-faces-in-two-steps.md).

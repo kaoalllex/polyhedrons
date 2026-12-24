@@ -5813,6 +5813,18 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261224-03",
+   "kind": "idea",
+   "title": "Fifteen faces in two steps - a solid with 12 faces, one more pair of planes, then the fixed plane",
+   "status": "open",
+   "date": "2026-12-24",
+   "concluded": "",
+   "path": "ideas/I-261224-03-fifteen-faces-in-two-steps.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -10187,6 +10199,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261223-13",
+   "to": "I-261224-03",
+   "kind": "origin"
+  },
+  {
    "from": "I-261223-14",
    "to": "E-261223-09",
    "kind": "origin"
@@ -10237,8 +10254,18 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261223-17",
+   "to": "I-261224-03",
+   "kind": "origin"
+  },
+  {
    "from": "I-261224-01",
    "to": "I-261224-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261224-02",
+   "to": "I-261224-03",
    "kind": "origin"
   },
   {

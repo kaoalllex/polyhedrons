@@ -14,5 +14,7 @@ origin: [I-261224-01, I-261223-16, E-261222-04]
 **Why it may be so**: if all cells with more than half of the planes on their inner side were solid, every two planes would share an edge by themselves. The known solids are this set with corrections on the middle levels.
 
 **Use**: (1) [`archb.cpp`](../reviews/2026-12-24-balanced-planes/README.md): 11 faces from nothing in 58 s and 24 s on one core, before about 400 s; made for 13 and 15 planes as well, not run long yet. (2) As extra clauses in a SAT formula for given maps, for example the five UNKNOWN orbits of the strict 12-face problem: it can only find solutions, an UNSAT with it says nothing about the map. (3) Build balanced sets by sewing instead of sampling.
-**Next**: a night of `archb` for 13 and 15 faces with a half-turn; first the price of one search at 13 and 15 and a control on 12 or 14 faces under the same budget.
+**Measured the same day** ([table](../reviews/2026-12-24-balanced-planes/README.md#the-same-afternoon)): the control on 12 faces failed (two runs of 300 s) and one search at 15 planes costs 173 ms and mostly stays undecided. So no night with `archb`.
+**Stronger form for 11 faces**: two planes are removable, the other ten are exactly balanced and always have the same type.
+**Next**: [I-261224-03](I-261224-03-fifteen-faces-in-two-steps.md), 15 faces from the known solids with 12.
 **What would kill it**: a solid far from balance, or no solid with 12 or 14 faces from nothing in a time that found 11 many times over.
