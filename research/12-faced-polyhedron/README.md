@@ -9,8 +9,8 @@ symmetric solution. Checked by DRAT proofs, write-up pending: no polyhedral imme
 66 adjacent pairs) on a map that is combinatorially completable to a target map. Genus 4 was never reached.
 
 **Focus since 2026-12-22: the spectrum problem.** For which n is there a polyhedron with n pairwise adjacent faces, if two faces may share several edges?
-There is one for every even n >= 8 (proof not reviewed by a human) and for 4, 7 and 11, none for 5 and 6; 9 and the odd n from 13 on are open. All
-findings in plain words: [main README](../../README.md#what-we-have-found). The proofs: [`/proofs`](../../proofs/README.md). Details and verdicts: `STATUS.md`.
+There is one for every even n >= 8 (proof not reviewed by a human) and for 4, 7 and 11, none for 5 and 6; for 9 a complete search found none (no proof yet); the odd n from 13 on are open. All
+findings in plain words: [main README](../../README.md#which-numbers-of-faces-are-possible). The proofs: [`/proofs`](../../proofs/README.md). Details and verdicts: `STATUS.md`.
 
 ## Read in this order
 

@@ -22,7 +22,7 @@ The stricter problem, **exactly one** edge for every two faces, is [another ques
 | [Five and six faces](five-and-six-faces.md) | There is no solid with five or six faces. This was known; the text is an independent check. | A written argument (PROVED-1) and a complete search in exact arithmetic. |
 | [Parity](parity.md) | If n leaves the remainder 1 or 2 after division by 4, some two faces share an even number of edges. For solids with a half-turn, the number of holes is tied to the points where the axis crosses the surface. | Short written proofs (PROVED-1). |
 
-With the solids known before, this settles every number of faces except 9 and the odd numbers from 13 on ([table](../README.md#for-which-numbers-of-faces)).
+With the solids known before, this settles every number of faces except 9 and the odd numbers from 13 on ([table](../README.md#which-numbers-of-faces-are-possible)).
 
 ## Nine faces: a complete search
 
