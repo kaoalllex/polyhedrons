@@ -1,6 +1,8 @@
 # Polyhedrons
 
-Polyhedra in which every face shares an edge with every other face: a 3D viewer, and our search for new ones.
+Polyhedra in which every face shares an edge with every other face: a 3D viewer, and a search for new ones.
+
+I do this just for fun. Around 2020 I learned about the [Szilassi polyhedron](https://kaoalllex.github.io/polyhedrons/#szilassi), and unusual polyhedra have fascinated me ever since. I love mathematics, and this is how I play with it. If something significant comes out of it, I will simply be happy!
 
 **[Open the 3D viewer](https://kaoalllex.github.io/polyhedrons/)**
 
@@ -33,12 +35,12 @@ We have also proved that there is no *symmetric* solid with nine faces. This and
 
 ## How significant is each solid?
 
+This is a subjective rating: the rules and their weights are a matter of taste. They are the same for every solid, and [this is the algorithm](images/scale.py) that counts the points.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/scale-dark.svg">
-  <img alt="Points from 0 to 100. Tetrahedron, Császár and Szilassi 100, Mizhaev 85, our 16 faces 80, Fransys P1 and our 11 faces 70, our 10 and 14 faces 60, Röst and Vígh 50, Fransys P2 and our 12 faces 45, five partial solids 15 to 25" src="images/scale-light.svg">
+  <img alt="Subjective rating from 0 to 100. Tetrahedron, Császár and Szilassi 100, Mizhaev 85, our 16 faces 80, Fransys P1 and our 11 faces 70, our 10 and 14 faces 60, Röst and Vígh 50, Fransys P2 and our 12 faces 45, five partial solids 15 to 25" src="images/scale-light.svg">
 </picture>
-
-This scale is our own and a matter of taste, but the rules are the same for every solid.
 
 <details>
 <summary>The rules and the points</summary>
