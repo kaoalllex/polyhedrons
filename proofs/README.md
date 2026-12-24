@@ -3,7 +3,7 @@
 What this project has proved about polyhedra in which every two faces share an edge. The solids themselves are in the
 [3D viewer](https://kaoalllex.github.io/polyhedrons/) and in the [witness list](../research/12-faced-polyhedron/witnesses/README.md).
 
-**Please read first.** An AI system wrote these texts. A second AI system has read all four; on 2026-12-23 it found a false lemma in the parity text, which is [corrected](parity.md#correction). No mathematician has
+**Please read first.** An AI system wrote these texts. A second AI system has read the four texts with theorems, not yet the one about [the search for nine faces](#nine-faces-a-complete-search); on 2026-12-23 it found a false lemma in the parity text, which is [corrected](parity.md#correction). No mathematician has
 reviewed any of them. The computations can be repeated with the commands [below](#check-it-yourself). If you find a gap or an error, please
 [open an issue](https://github.com/kaoalllex/polyhedrons/issues).
 
@@ -22,8 +22,11 @@ The stricter problem, **exactly one** edge for every two faces, is [another ques
 | [Five and six faces](five-and-six-faces.md) | There is no solid with five or six faces. This was known; the text is an independent check. | A written argument (PROVED-1) and a complete search in exact arithmetic. |
 | [Parity](parity.md) | If n leaves the remainder 1 or 2 after division by 4, some two faces share an even number of edges. For solids with a half-turn, the number of holes is tied to the points where the axis crosses the surface. | Short written proofs (PROVED-1). |
 
-With the solids known before, this settles every number of faces except 9 and the odd numbers from 13 on ([table](../README.md#for-which-numbers-of-faces)). For 9 faces a complete computer search with two programs
-[found none](../research/12-faced-polyhedron/experiments/E-261223-11-nine-planes-second-program/CONCLUSION.md); there is no certificate yet that others can check.
+With the solids known before, this settles every number of faces except 9 and the odd numbers from 13 on ([table](../README.md#for-which-numbers-of-faces)).
+
+## Nine faces: a complete search
+
+Two programs with different authors went through a list of 9,276,595 arrangements, which contains every way in which nine planes can lie, and found no solid: [the argument and the checks](nine-faces.md). The searches left no certificate that others can check, so we do not count this as a theorem.
 
 ## The strict 12-face problem
 
@@ -41,6 +44,7 @@ Our computer proofs cover the symmetric case, and their certificates are in the 
 | CERTIFIED | a computer proof whose certificate was accepted by a separate checker, with a written argument that the formulas say what they should |
 | PROVED-1 | a written proof by one author that no independent person has reviewed; a text by an AI is at most this |
 | EXACT | a computation with whole numbers or fractions, no rounding, that our test suite repeats |
+| UNSAT-SOLVER | a complete search by program that found nothing and left no certificate; not a proof |
 
 The full list of labels is in [SPEC, section 5](../research/12-faced-polyhedron/SPEC.md). "Nine faces have no symmetry" needs both parts, so as a whole it is no better than PROVED-1.
 
@@ -62,7 +66,7 @@ python3 experiments/E-261222-04-the-rule/reviewer/referee.py       # the program
 python3 reviews/2026-12-22-joint-annealing/planes56.py             # five and six faces
 ```
 
-The two proofs for nine faces take about one hour, 17 GB of disk space, the solver CaDiCaL and the checker `cake_lpr`:
+The search for nine faces has [its own commands](nine-faces.md#check-it-yourself). The two proofs that nine faces have no symmetry take about one hour, 17 GB of disk space, the solver CaDiCaL and the checker `cake_lpr`:
 [`certify.sh`](../research/12-faced-polyhedron/experiments/E-261223-01-nine-faces-one-formula/certify.sh) makes them again. The files were too large to keep; their hashes are in the
 [logs](../research/12-faced-polyhedron/experiments/E-261223-01-nine-faces-one-formula/results/run2).
 

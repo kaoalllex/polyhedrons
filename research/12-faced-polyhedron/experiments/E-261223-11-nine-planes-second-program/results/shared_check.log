@@ -1,0 +1,28 @@
+5 planes: 1 type, 1 named
+6 planes: 1 types, 60 named; sum over the types 60
+7 planes: 11 types, 27240 named; sum over the types 27240
+8 planes: 2628 types, 100406040 named; sum over the types 100406040
+9 planes: 3364657490880 named, from 88132665 extensions of the types of 8 planes (counted, not stored)
+list: 9276595 entries, 0 break a relation, 0 doubles, 8913 with a symmetry; sum over the entries 3364657490880, wanted 3364657490880
+cells of the shared code: wrong for 0 entries
+ALL RIGHT: every type of nine planes is in the list exactly once, and its cells are right
+SPOIL=drop
+list: 9276594 entries, 0 break a relation, 0 doubles, 8913 with a symmetry; sum over the entries 3364657128000, wanted 3364657490880
+cells of the shared code: wrong for 0 entries
+FAILED
+exit 1
+SPOIL=copy
+list: 9276595 entries, 0 break a relation, 1 doubles, 8913 with a symmetry; sum over the entries 3364657490880, wanted 3364657490880
+cells of the shared code: wrong for 0 entries
+FAILED
+exit 1
+SPOIL=sign
+list: 9276595 entries, 1 break a relation, 0 doubles, 8913 with a symmetry; sum over the entries 3364657128000, wanted 3364657490880
+cells of the shared code: wrong for 0 entries
+FAILED
+exit 1
+SPOIL=cells
+list: 9276595 entries, 0 break a relation, 0 doubles, 8913 with a symmetry; sum over the entries 3364657490880, wanted 3364657490880
+cells of the shared code: wrong for 1 entries
+FAILED
+exit 1

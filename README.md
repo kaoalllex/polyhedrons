@@ -16,7 +16,7 @@ The question: a polyhedron with flat faces that does not pass through itself, th
 | 5, 6 | no | | known before; [our own check](proofs/five-and-six-faces.md) |
 | 7 | yes | 1 | Szilassi (1977) |
 | 8 | yes | 3 | Mizhaev (2026), Röst and Vígh (2026) |
-| 9 | **none found** in a complete computer search | | this project: [two programs](research/12-faced-polyhedron/experiments/E-261223-11-nine-planes-second-program/CONCLUSION.md) went through all 9,276,595 arrangements of nine planes. There is no proof yet that others can check. Proved so far: if there is one, [it has no symmetry](proofs/nine-faces-have-no-symmetry.md) |
+| 9 | **none found** in a complete computer search | | this project: two programs went through all 9,276,595 arrangements of nine planes ([argument and checks](proofs/nine-faces.md)). There is no proof yet that others can check. Proved so far: if there is one, [it has no symmetry](proofs/nine-faces-have-no-symmetry.md) |
 | 10 | **yes** | 6 | **this project**: [model](https://kaoalllex.github.io/polyhedrons/#lab_s1_10_genus6) |
 | 11 | **yes** | 8 | **this project**: [model](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8) |
 | 12 | yes | 11, now **10** | [fransys-code](https://github.com/fransys-code/math-computations) (2026) with 11 holes; **this project** with 10: [model](https://kaoalllex.github.io/polyhedrons/#lab_s1_12_genus10) |

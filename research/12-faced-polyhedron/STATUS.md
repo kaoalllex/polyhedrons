@@ -818,7 +818,8 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 
 * **None of the 9,276,595 simple arrangements of nine planes carries a solid with nine pairwise adjacent faces, at any genus** (UNSAT-SOLVER, two programs with independent searches, 58.0 and 45.3 core-hours, all 37,200 and 4,640 controls right). Complete for S1 with nine faces if the argument is right (PROVED-1 at most). Conclusions: [first program](experiments/E-261223-10-all-arrangements-of-nine-planes/CONCLUSION.md), [second](experiments/E-261223-11-nine-planes-second-program/CONCLUSION.md).
 * It covers and closes the partial searches at nine faces (3cb, 3cd, 3cf, 3ch) and makes the night of E-261223-07 needless ([killed](experiments/E-261223-07-nine-faces-equal-corners/CONCLUSION.md)).
-* Not a theorem: no certificate, and no human has read the argument. The two programs share the list and the code for signs and cells.
+* The part that both programs share, the list and the cells, was checked by a program that shares nothing with them: every type is in the list exactly once, all cells are right ([check](experiments/E-261223-11-nine-planes-second-program/CONCLUSION.md)).
+* Not a theorem: no certificate, and no human has read the [argument](../../proofs/nine-faces.md).
 
 ## 4. What may and may not be claimed
 

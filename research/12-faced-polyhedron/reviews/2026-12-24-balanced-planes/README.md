@@ -5,6 +5,7 @@ What the known solids have in common, and searches for 13 and 15 faces that use 
 | File | What it does |
 |---|---|
 | `balance.py` | exact: at every point of three planes, how many other planes have it on the inner side; for stored solids and for sizes of the even rule |
+| `removable.py` | exact: planes that can be taken away so that the others are balanced, and the type of the rest (found in the afternoon, end of this page) |
 | `structure.py` | exact: which kinds of cells are solid; planes that are neighbours (no point of three others between them) |
 | `grp.hpp`, `arr21.hpp` | the search of [E-261223-10](../../experiments/E-261223-10-all-arrangements-of-nine-planes/README.md) for up to 21 planes with a symmetry, a number of allowed missing pair orbits, forced cells and a node limit |
 | `cgeo.hpp`, `cgeo2.hpp` | planes in the coordinates of the [core tetrahedron](../../ideas/I-261223-16-core-tetrahedron.md) with one or two half-turns; `THR=1`: threshold rule (below) |
@@ -41,3 +42,20 @@ What the known solids have in common, and searches for 13 and 15 faces that use 
 **Failed**: balance as a term of the annealer `fb` (14 s runs, not better); a cheap energy with few nodes (everything reaches 1 and stays there); the 11 planes and g are no arrangement of a known solid with 12 faces, and no known one with 12 minus a plane carries 11.
 
 **`archb` at 13 and 15 planes, 100 s on one core each** (`M=3000`, seed 3): 13 planes 7,831 types, 4.6 ms per search, no solid; the search never hit its last limit. 15 planes 2,624 types, 13 ms per search, no solid, 1,345 types left undecided after 20,000 nodes (`FULLM`). With this node limit the energies are only lower bounds; on 11 planes the exact energy (`M=100000`) was what helped, so its price at 13 and 15 has to be measured before a night.
+
+## The same afternoon
+
+**The gate for a night with `archb` is not passed.** Exact energy (`M=100000`), one core for each run:
+
+| Planes | Time | Types | One search | Lowest energy | Solids |
+|---|---|---|---|---|---|
+| 12 (control) | 300 s, seeds 3 and 4 | 129,746 and 108,949 | 1.4 and 1.8 ms | 3 and 2 | none |
+| 13 | 100 s | 3,502 | 15 ms | 7 | none |
+| 15 | 100 s | 222 | 173 ms | 173 types undecided | none |
+
+So the search from nothing is good for 11 faces only.
+
+**A vote of the planes does not describe the solids** (failed idea): for the stored solids with 10, 11, 12, 14 and 16 faces there are no weights of the planes such that a cell is solid exactly if the weights of its inner planes reach a bound. Linear program, also with infinity as one more plane.
+
+**New: two removable planes** (exact, [`removable.py`](removable.py)). In every solid with 11 faces looked at, the seven stored ones with integer planes and 29 fresh ones of `archb` (floating point), there are exactly two planes, b and d of the core, such that the other ten are balanced without any extra plane.
+These ten planes always have one and the same type. It is not the type on which the solids of the even rule with ten faces stand, and it has no two neighbouring planes, so it does not come from a bundle.

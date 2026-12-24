@@ -22,6 +22,7 @@ The same question and the same list as [E-261223-10](../E-261223-10-all-arrangem
 ## Files
 
 * [second.cpp](second.cpp): [check.cpp](../E-261223-10-all-arrangements-of-nine-planes/reviewer/check.cpp) of the reviewer with a reader for the list and controls; its search is unchanged. The method is in the [report](../E-261223-10-all-arrangements-of-nine-planes/reviewer/report.md).
+* [shared_check.cpp](shared_check.cpp), [shared_cells.cpp](shared_cells.cpp): independent check of what both searches share, the list and the cells.
 * [run_all.py](run_all.py), `run.sh`, `progress.sh`: runner, pieces of 10,000 arrangements, restart, status.
 
 ## Commands
@@ -31,4 +32,4 @@ The same question and the same list as [E-261223-10](../E-261223-10-all-arrangem
 
 ## Next
 
-Both programs found nothing. The owner decides about a written proof and about the public texts.
+Both programs found nothing. The argument for both is in [proofs/nine-faces.md](../../../../proofs/nine-faces.md).
