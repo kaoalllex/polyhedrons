@@ -5801,6 +5801,18 @@
    "preregistered": ""
   },
   {
+   "id": "I-261224-02",
+   "kind": "idea",
+   "title": "Balanced planes - at every corner of the arrangement half of the other planes have it on the inner side",
+   "status": "open",
+   "date": "2026-12-24",
+   "concluded": "",
+   "path": "ideas/I-261224-02-balanced-planes.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -8271,6 +8283,11 @@
   },
   {
    "from": "E-261222-04",
+   "to": "I-261224-02",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-04",
    "to": "W:lab_s1_10_genus6",
    "kind": "produces"
   },
@@ -10200,6 +10217,11 @@
    "kind": "origin"
   },
   {
+   "from": "I-261223-16",
+   "to": "I-261224-02",
+   "kind": "origin"
+  },
+  {
    "from": "I-261223-17",
    "to": "I-261223-18",
    "kind": "origin"
@@ -10212,6 +10234,11 @@
   {
    "from": "I-261223-17",
    "to": "I-261224-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261224-01",
+   "to": "I-261224-02",
    "kind": "origin"
   },
   {
