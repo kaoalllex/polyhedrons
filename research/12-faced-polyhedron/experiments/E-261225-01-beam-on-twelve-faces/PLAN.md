@@ -58,3 +58,10 @@ Commit d440b0f2, 81 min wall, 10.84 core-hours, 128 units, none lost, no search 
 * **Not an exclusion**: nothing is said about other types with 12 faces, planes that fail the filters, or a much lower rate at 15 faces.
 * **Predictions**: control passes, yes; 12 to 30 walks with a solid, yes (24); at least 1,000 walks in rule-first, yes; a solid by day (8 %), no.
 * **Night 1** goes as planned. All 576 units and lists of places were made and match the hashes of the plan. Its price of 2.4 s for a walk is as rough as the one that was wrong by a factor of 4 here, so its power is to be stated from the walks per place that `status` shows, not from the 18 of the plan. Every place gets the same number of units, so a higher price costs power, not balance.
+
+### 2. Night 1 on ten cores (2026-12-25, before the night, asked by the owner)
+
+* 13 rounds instead of 8: 936 units, 78 core-hours, about 8 h on 10 cores. The first 8 rounds are the units of the plan, with the same seeds and groups; the new ones follow (night1 seeds up to 10923, night-control up to 4013).
+* At the planned price this is about 29 walks per place instead of 18, so one right gluing is found with probability 0.44 instead of 0.30 at a rate of 1 %, and with 0.69 instead of 0.52 at 2 %.
+* The night is valid with at least as many control walks with a solid as control units that ended (8 for 8 before, 13 for 13 now; about 39 expected at the rate of the day).
+* A night that ends early keeps whole rounds first, so the places stay nearly equal. On fewer cores the rest of the units is left for another start.

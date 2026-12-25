@@ -26,7 +26,7 @@ STOP = os.path.join(HERE, 'results', 'stop.requested')
 sys.path[:0] = [os.path.join(ROOT, 'experiments', 'E-261222-02-fifteen-faces-by-merging')]
 UNIT, GRACE, PASS = 300, 600, 8      # seconds of a unit, seconds a last search may take longer, walks with a solid that the control needs
 ENV = dict(BAL='0', BURN='10000', PERWALK='40', XBLOCKS='2', NOCORE='2', JB='0 1', VERB='1', ROUND='1')
-GROUPS, ROUNDS = 71, 8               # night 1: the first places in 71 random groups, every group once in each of 8 rounds, one control unit per round
+GROUPS, ROUNDS = 71, 13              # night 1: the first places in 71 random groups, every group once in each round, one control unit per round
 NIGHT_SHA = {'types-k12.txt': '485dead0aa93df5225da0a227f11aaef94d22ac1d9668e4b205d7bfbd47ac31f',
              'first.txt': '3c86e0ad75dc73f6e5c8a9d2271c98848d30a928d94ec449881e50545d2f7d53'}
 LINE = re.compile(r'place (\d+): .*?: (\d+) walks, (\d+) reached, least off balance -?\d+, (\d+) types, (\d+) with a solid, (\d+) searched, (\d+) of them without a core, (\d+) cut')
