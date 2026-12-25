@@ -7,6 +7,14 @@ All solids here have a half-turn; planes are named as in [words for fifteen](../
 Seen in space, the three planes that make 8 into 11 are a *beam* along the line where two thin plates cross; beam and plates are the solid with 7 faces. So 7 = 4 + 3 and 11 = 8 + 3, while 5 = 2 + 3 and 9 = 6 + 3 fail because there is no solid with 2 or 6 faces. The next ones would be 13 = 10 + 3 and 15 = 12 + 3 = 11 + 4.
 Two other sessions that saw the solids but none of our ideas found the same structure by themselves, one the gluing ([report a](reviewer/fresh-a.md)), one the beam ([report b](reviewer/fresh-b.md)).
 
+**Corrections, evening of 2026-12-25** ([cross-review](../strategy-review-2026-12-25-cross.md), [final checks](../2026-12-25-final-checks/README.md)). The text and the numbers below are left as they were.
+
+* K1, K2 and K3 are one solid with three half-turns, that of Röst and Vígh and of the even rule; K4 is Mizhaev's. Without asking for the half-turn a solid with 11 faces holds five solids with 7 faces; one of them covers all planes together with the 8.
+* "7 = 4 + 3" says nothing: any four planes in general position carry a tetrahedron. The pattern "even + 3" rests on 11 alone.
+* All searches below began every walk at the same planes and missed most solids for that reason. `glue.cpp` now has a random start (`BURN`).
+* The control with 12 faces was not blind: K3 and K4 were cut out of known solids with 12 faces.
+* `EXC=12` loses nearly all known types with 12 faces. Do not use it for a search that is meant to say something.
+
 ## The rule
 
 A *smaller solid inside* is a solid carried by some of the planes, with the same inner sides (`structure.py inner`, `unions`, `plain`, `blocks`).
@@ -89,7 +97,7 @@ To finish the last row takes about as long again; its state file (0.5 GB) is kep
     $CC $T/glue12 glue.cpp 12 -DNA=8 -DNB=8 && BAL=0 $T/glue12 solids-8.txt solids-8.txt 7 60 $T/twelve.txt
     $CC $T/scan8 ../2026-12-24-balanced-planes/scan.cpp 8 && RAYS=8 PASSES=3 $T/scan8 D2 gg 1 5 $T/out
 
-12 and 7 to 15 needs $T/s12.txt, the 3,350 types with 12 faces that `walk.cpp` of [words for fifteen](../2026-12-24-words-for-fifteen/README.md) makes in about a minute:
+12 and 7 to 15 with the old settings (new command: [final checks](../2026-12-25-final-checks/README.md#how-to-repeat)) needs $T/s12.txt, the 3,350 types with 12 faces that `walk.cpp` of [words for fifteen](../2026-12-24-words-for-fifteen/README.md) makes in about a minute:
 
     head -1 solids-7.txt > $T/s7.txt && $CC $T/glue15 glue.cpp 15 -DNA=12 -DNB=7
     BAL=0 XBLOCKS=2 EXC=12 NOCORE=2 JB="0 1" $T/glue15 $T/s12.txt $T/s7.txt 1 2700 $T/fifteen.txt
