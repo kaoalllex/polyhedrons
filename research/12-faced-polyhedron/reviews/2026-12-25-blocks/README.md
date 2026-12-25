@@ -42,7 +42,7 @@ A *smaller solid inside* is a solid carried by some of the planes, with the same
 | 12 and 11 to 15 over a common 8 | older version without balance, 2 x 45 min | 61,800 types, no solid; almost none of them balanced |
 | 12 of the even rule and 11 to 15 | `glue.cpp`, `EXC=12`, 45 min | 6,890 balanced types, no solid; estimate of all: 30,000 to 70,000 |
 | 11 and 8 to 15 over b d 0 0' | `glue.cpp`, `EXC=12`, 45 min | 27,143 balanced types, 7,731 with a core and searched, no solid |
-| **12 and 7 to 15** | `glue.cpp`, `EXC=12`, `XBLOCKS=2` | works, looked at for two minutes only (3,825 balanced types), no solid: **the next step** |
+| **12 and 7 to 15** | `glue.cpp`, `EXC=12`, `XBLOCKS=2` | 5 x 14.5 min: 158,100 balanced types from about 15 % of the places, 36,677 of them with x in two blocks and a core, each searched in about 30 ms; no solid. **The next step**: the other places, and more types per place |
 | 11 and 11 to 15 over a common 7 | `glue.cpp` | never balanced in 396 gluings (at least 28 points off), so not searched |
 
 * **A solid with 12 faces without any one pair of planes and with one new plane x is never a solid with 11 faces** (`structure.py replace`): all 3,350 types, 1,288 different sets of ten planes, 57,960 places of x, complete. From 8 to 7 faces it works for every pair.
