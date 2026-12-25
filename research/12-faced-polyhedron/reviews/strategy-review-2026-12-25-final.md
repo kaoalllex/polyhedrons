@@ -58,3 +58,7 @@ Order: 1a, night 1, by day 3, 2, 4, night 2 after night 1 has been read, 5 last.
 ## Credences (CONJECTURE, for the table in `ROADMAP.md`)
 
 A solid with 15 faces 0.60, with 13 faces 0.45, one formula for all odd n from 11 on 0.30: as in the draft. 13 or 15 found by the end of January 2027: 0.25, as in the cross-review; the price is known again, but whether 15 is of this form is not.
+
+## Owner's decision
+
+2026-12-25: yes to the week plan and to the text of `STRATEGY.md`, with "odd" in the definition of success and the core limits. Applied the same evening.

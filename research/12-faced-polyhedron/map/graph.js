@@ -2098,6 +2098,21 @@ window.GRAPH = {
    "conclusion": "Verdict: nine faces: none in the complete list, two programs (UNSAT-SOLVER@45 core-h, after 58 core-h of the first)."
   },
   {
+   "id": "E-261225-01",
+   "kind": "experiment",
+   "title": "Fifteen pairwise adjacent faces as a solid with 12 faces and a beam of three planes",
+   "status": "planned",
+   "date": "2026-12-25",
+   "concluded": "",
+   "path": "experiments/E-261225-01-beam-on-twelve-faces/README.md",
+   "direction": [
+    "DR20"
+   ],
+   "verdict": "",
+   "preregistered": "true",
+   "conclusion": ""
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
@@ -8574,6 +8589,11 @@ window.GRAPH = {
    "kind": "tests"
   },
   {
+   "from": "E-261225-01",
+   "to": "H-261222-01",
+   "kind": "tests"
+  },
+  {
    "from": "FD15",
    "to": "I-261225-04",
    "kind": "origin"
@@ -8746,6 +8766,11 @@ window.GRAPH = {
   {
    "from": "H-261222-01",
    "to": "E-261222-02",
+   "kind": "origin"
+  },
+  {
+   "from": "H-261222-01",
+   "to": "E-261225-01",
    "kind": "origin"
   },
   {
@@ -10365,6 +10390,11 @@ window.GRAPH = {
   },
   {
    "from": "I-261225-01",
+   "to": "E-261225-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261225-01",
    "to": "I-261225-02",
    "kind": "origin"
   },
@@ -11262,6 +11292,7 @@ window.GRAPH = {
   "DR18": "Arrangement first, with free chamber choices",
   "DR19": "S5 exact pipeline: census of the candidate maps (E-261103-01), OM-SAT per map with multiple adjacencies and symmetry clauses (E-261103-02, -03), realization or final polynomial; the dress rehearsal of the S0 pipeline at 10 elements",
   "DR2": "Normals first + exact offsets; k-drift (`normals_first`, `kdrift`, `nf_control`)",
+  "DR20": "Growth by gluing: a known solid keeps its type, a smaller solid is laid over four of its planes",
   "DR3": "Gauss class as a necessary filter (gate, T1, test 2.2)",
   "DR4": "Closure-first (`pdefect`, `sdefect`, T^3 relaxation)",
   "DR5": "Near-miss repair (relocation, ILS, polar duals, dual-mesh planes)",

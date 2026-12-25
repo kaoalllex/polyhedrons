@@ -2,7 +2,7 @@
 
 **Focus approved 2026-12-22: the spectrum problem.** For which n does a closed polyhedron with n pairwise adjacent
 faces exist (S1 at any n, genus free)? Solved for every even n (n >= 8, STATUS 3by, PROVED-1); of the odd n only 7 and 11 are known, and nine has no solid in a complete search with two programs (STATUS 3ci, UNSAT-SOLVER). Work of the week:
-[week plan](#week-plan-for-new-face-counts-2026-12-22). The search at twelve faces and genus at most ten has ended
+[week plan](#week-plan-15-faces-by-gluing-2026-12-25). The search at twelve faces and genus at most ten has ended
 without a hit and with five orbits unresolved (STATUS 3bu). Its pilot cases, the imported cut library, the pure
 patches and the tested (8,4) slices remain parked (STATUS 3bt, 3bs, 3br, 3bq).
 
@@ -13,7 +13,7 @@ closed for the laptop (E-261118-03). S6 parked after (10, 3), its replay deferre
 significance filter excludes (11, 3); S6 (10,2) is a control, not a headline. The note is deferred and its novelty
 pre-empted by Theorem 1.
 
-As of 2026-12-24. Compute is laptop-only, no Actions or rented compute. Prefer a certified finite cell list
+As of 2026-12-25. Compute is laptop-only, no Actions or rented compute. Prefer a certified finite cell list
 when enumeration and decisions fit the budget. Sampled misses need a measured discovery-power statement;
 solver answers without checked proofs are not family negatives. Current evidence: `STATUS.md`; run rules:
 `PROTOCOL.md`.
@@ -95,7 +95,25 @@ parallelise. Every item's `PLAN.md` states what SAT / UNSAT / timeout / near-mis
   push or a merge) is built only after two manual mornings went well. Already applied as wording on 2026-11-10: no
   night report, one commit per stage, the lead review's size and owner digest, chained lab items (`PROTOCOL.md` §8b).
 
+## Week plan: 15 faces by gluing (2026-12-25)
+
+[Final review](reviews/strategy-review-2026-12-25-final.md), approved by the owner on 2026-12-25; branch `lab/2026-12-25`. Commands and measured prices: [final checks](reviews/2026-12-25-final-checks/README.md).
+
+| # | Item | Kill rule | Next if it works | Budget | Model |
+|---|---|---|---|---|---|
+| 1a | **15 faces: control, then the even rule with 12 faces and a beam** ([E-261225-01](experiments/E-261225-01-beam-on-twelve-faces/), [I-261225-01](ideas/I-261225-01-growth-by-four.md); T D F G R 2 2 2 2 2, J 2). PLAN and runner on `glue.cpp`: random start (10,000 steps, 30,000 for the rule), 40 types per walk, both filters of 11 faces, walks, types and cut searches recorded for each place. Control: 8 blind runs of 5 min for 11 faces with the command of the night. Then the 8 first places of the rule for 45 min, its other 112 places for 30 min | fewer than 8 walks with a solid with 11 faces: no search for 15 until that is explained | `candidate-check`; without a solid 1b | 1 session, 80 min on 8 cores | Opus high (a plan error costs a night) / Codex gpt-6-astra high |
+| 1b | **Night 1**: the 3,952 first places, all equally often. **Night 2** (decided in O2, only if the control of night 1 passes): the other 55,328 places of the 494 types, about 7 walks each. The control runs inside each night | control as in 1a: night invalid. No 15 after both: this form is parked with its walks per place, item 2 is next | `candidate-check`, then 19 faces | 2 nights, 8 h on 6 cores | Sonnet medium, a hit Opus high / Codex gpt-6.1-sol medium, a hit gpt-6-astra high |
+| 2 | **13 faces as 10 + 3** ([I-261225-02](ideas/I-261225-02-beam-on-ten-faces.md)), without symmetry. First the control 8 + 3 = 11 without the half-turn, with random starts, and its price | more than one core-hour for each hit of the control | a night on the solids with 10 faces | 1 session | Opus high / Codex gpt-6-astra high |
+| 3 | **Why does the beam fit?** Write the known beam in the coordinates of the even rule with 8 faces (bundles 2, 2, 2, 2). Does the same formula work for 2, 2, 4, 4? After 1a, which says whether a beam fits there at all | no description after two sessions | solids with 15 and 13 faces directly, then a formula for odd n | 2 sessions by day | Opus high / Codex gpt-6-astra high |
+| 4 | **Nine faces**: the three new controls (C4 to C6) into both programs, run once | a control fails: the claim about nine faces is on hold | none | half a session | Sonnet medium / Codex gpt-6.1-sol medium |
+| 5 | **Pilot in Lean**, after the nights: the definition, clause by clause, frozen before any proof; known solids as true examples, definitions with one clause left out as false ones; then the solid with 10 faces. The registry Palomar wants a named person: the owner decides that only after the pilot has worked | no definition that a second session reads back correctly after two sessions | the even rule as a theorem | 2 sessions | Opus high / Codex gpt-6-astra high |
+
+Order: 1a, night 1, by day 3, 2, 4, night 2 after night 1 has been read, 5 last. Outside the lab, by the owner's word: Codex (gpt-6-astra high) reads the page on [rotations](../../proofs/rotations.md) and nothing else, when its weekly limit has been renewed. A gap puts FD15 back to open.
+**What night 1 can say.** With 11 faces one walk in a hundred at a right place finds a solid. If that also holds for 15 (CONJECTURE), night 1 finds a single right gluing with probability 0.30, four with 0.76, ten with 0.97. A night without a solid is therefore no exclusion.
+
 ## Week plan for new face counts (2026-12-22)
+
+**Done.** Its open item 6, the pilot in Lean, is item 5 of the plan above.
 
 The owner's decisions on the [draft review](reviews/strategy-review-2026-12-22.md#owners-decisions-2026-12-22): the new target, both solids go public in the
 repository and the viewer, two nights on 15, 16, 19 and 20 faces, one night on 9 to 11 (cancelled by the owner on 2026-12-23), the note postponed. The Codex
@@ -205,6 +223,7 @@ genus directly).
 
 | ID | State | Tests | Question | T D F G R | Budget | Stop rule |
 |---|---|---|---|---|---|---|
+| [E-261225-01](experiments/E-261225-01-beam-on-twelve-faces/) | planned (owner, 2026-12-25; PLAN first) | H-261222-01 | **Exploit, J 2.** S1 at 15 faces as a solid with 12 faces and a beam of three planes, 12 + 7 - 4, with 11 faces as blind control ([I-261225-01](ideas/I-261225-01-growth-by-four.md)) | 2 2 2 2 2 | 1 session with 80 min on 8 cores, then 2 owner nights of 8 h on 6 cores | verified solid with 15 faces, failed control (fewer than 8 walks with a solid with 11 faces), or both nights without a solid |
 | [E-261222-02](experiments/E-261222-02-fifteen-faces-by-merging/) | done 2026-12-23 (LOW-YIELD@16 core-h at 15 faces, valid night; 16 faces: 5 hits, one family; STATUS 3bz) | H-261222-01, H-261222-02 | **Exploit, J 2.** S1 at 15 faces from merged 16-face solids, and new 16-face families near two lines | 2 2 2 2 2 | 1 session, pilot <= 10 min, 2 owner nights | verified candidate, failed control or cap |
 | [E-261222-03](experiments/E-261222-03-nine-to-eleven-faces/) | killed (owner, 2026-12-23, never run: 10 faces are solved by the rule, FD13, and nine faces with a half-turn are impossible, FD14) | H-261123-01, H-261222-03 | **Explore, J 2.** S1 at 9, 10 and 11 faces with a half-turn, 11 as live control | 2 1 2 1 2 | 1 owner night | verified candidate at 9 or 10, failed control or cap |
 | [E-261223-11](experiments/E-261223-11-nine-planes-second-program/) | done 2026-12-24: the whole list, the same answer, no solid with nine faces (UNSAT-SOLVER, 45.3 core-h; STATUS 3ci) | H-261123-01 | **Consolidate, J 0.** Nine faces, the same list of 9,276,595 arrangements with the independent program of the Codex review, 0.018 s each | 2 1 2 1 2 | about 48 core-hours: one owner night, 6 h on 8 cores | a solution, or the whole list done |
@@ -404,6 +423,15 @@ CONJECTURE: planning weights of one AI session, not evidence; moved by the "scen
 | twelve mutually adjacent faces at genus ≤10 (S1) | unquantified | Two selected genus-11 arrangements provide controls. No calibrated genus-reduction rate. |
 | (10, 4) S5 | 0.10 (the row of the table above) | stratum C 360/360 UNSAT-SOLVER is weak evidence against; laptop-only compute raises "cannot tell" |
 | S0 | the S0 table above (A = 0.20) is unchanged (owner, 2026-11-10); the handoff session's weight was 0.05 | no S0 evidence since 2026-11-01 |
+
+Spectrum problem (set 2026-12-25 by the [final review](reviews/strategy-review-2026-12-25-final.md), owner-approved; all CONJECTURE, planning weights of AI sessions, not evidence):
+
+| Case | Credence | Evidence in one line |
+|---|---|---|
+| a solid with 15 pairwise adjacent faces exists | 0.60 | 12 + 3 would continue 8 + 3 = 11, a pattern with one case; the searches so far were nearly blind or far from complete |
+| a solid with 13 faces exists | 0.45 | 10 + 3, never searched in this way |
+| one formula for all odd n from 11 on | 0.30 | the part with 8 faces inside 11 is the first solid of the even rule |
+| 13 or 15 faces found by the end of January 2027 | 0.25 | the price of the search is known, whether 15 has this form is not |
 
 Rules for S5: both (8, 2) and (9, 3) decided non-existent -> write the note, focus moves to (10, 4) with E-261103-07
 (fired 2026-11-08: owner approved lead review 2026-11-08d; the note is gated by week items 1, 3, 4 and says that no

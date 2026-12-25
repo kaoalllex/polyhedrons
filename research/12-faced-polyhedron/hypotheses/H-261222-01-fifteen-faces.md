@@ -23,3 +23,5 @@ Since then solids are known for every even number of faces from 8 on (STATUS FD1
 2026-12-23, evening ([fresh look](../reviews/2026-12-23-fresh-look/README.md)): growth from 11 faces by two pairs of planes with the half-turn, about 300 s, lowest 2.6; the night above had come closer (1.6). Among odd numbers the remainder 3 after division by 4 still fits everything: 7 and 11 exist, 5 does not, 9 and 13 were not found. A guess, no weight.
 
 2026-12-25, exploratory: stronger as a guess, no solid. The known solids with 11, 12 and 16 faces are glued from smaller ones ([I-261225-01](../ideas/I-261225-01-growth-by-four.md)), and 15 = 12 + 7 - 4 = 11 + 8 - 4 would be the next; the first searches of this kind for 15 faces found nothing and are far from complete ([blocks](../reviews/2026-12-25-blocks/README.md)).
+
+2026-12-25, evening ([final review](../reviews/strategy-review-2026-12-25-final.md)): those first searches carry no weight, because every walk began at the same planes and a filter lost the known solids. The pattern "even + 3" rests on 11 alone. The first run with a working control is [E-261225-01](../experiments/E-261225-01-beam-on-twelve-faces/README.md).

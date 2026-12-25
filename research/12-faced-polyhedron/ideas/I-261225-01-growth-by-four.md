@@ -8,13 +8,16 @@ origin: [I-261223-13, I-261224-02]
 
 **One line**: 11 = 8 + 7 - 4, 12 = 8 + 8 - 4, 16 = 12 + 8 - 4. So 15 = 12 + 7 - 4 = 11 + 8 - 4.
 
-**Seen** ([counts and programs](../reviews/2026-12-25-blocks/README.md), NUMERICAL): every known solid with 11 faces contains one solid with 7 and one with 8 faces with the same inner sides; they share four planes and cover all. Two thirds of the 3,350 types with 12 faces are two solids with 8 faces in the same way, also P1, P2 and the solid of the even rule. The planes with 16 faces are four groups of four in a ring.
+**Seen** ([counts and programs](../reviews/2026-12-25-blocks/README.md), NUMERICAL): every known solid with 11 faces contains one solid with 8 faces and, among five with 7, one that covers all planes together with it; the two share four planes and have the same inner sides. Two thirds of the 3,350 types with 12 faces are two solids with 8 faces in the same way, also P1, P2 and the solid of the even rule. The planes with 16 faces are four groups of four in a ring.
 Two sessions that saw the solids but none of our ideas found the same thing. The second one saw it in space: a *beam* of three planes laid along the line in which two thin plates (four planes) cross. Beam and plates together are a solid with 7 faces.
 
-**Why it fits the numbers that are missing**: a beam adds three faces, a solid with 8 adds four. Then 7 = 4 + 3 and 11 = 8 + 3 exist, and 5 = 2 + 3 and 9 = 6 + 3 do not, because there is no solid with 2 or 6 faces. The next odd ones would be 13 = 10 + 3 ([I-261225-02](I-261225-02-beam-on-ten-faces.md)) and 15 = 12 + 3. This is a pattern in four cases, not a reason.
+**What the pattern is worth** (corrected in the evening of 2026-12-25): a beam adds three faces, a solid with 8 adds four, so the next odd ones would be 13 = 10 + 3 ([I-261225-02](I-261225-02-beam-on-ten-faces.md)) and 15 = 12 + 3. But the pattern rests on 11 = 8 + 3 alone. 7 = 4 + 3 says nothing, because any four planes in general position carry a tetrahedron, and 5 and 9 fit only because there is no solid with 2 or 6 faces.
+The part with 8 faces inside 11 is the solid of Röst and Vígh, the first one of the even rule. So the sharper question is: does a beam also fit the rule with 12 faces?
 
-**How to search** (`glue.cpp`): keep the type of the larger solid, move its planes, bring the new planes into the signs of the smaller solid, then walk to balance. Every balanced type gets a complete search in which the two solids predict the cells and few exceptions are allowed (at most 8 with 11 faces and in the solid of the even rule with 12, 10 with 16).
-A second filter for the beam: in every known solid with 11 faces the plane x lies in two blocks; only 1 or 2 % of the balanced types do that.
+**How to search** (`glue.cpp`): keep the type of the larger solid, start at a random place of its planes, bring the new planes into the signs of the smaller solid, then walk to balance; every balanced type gets a complete search. Two filters for the beam hold in every known solid with 11 faces: the plane x lies in two blocks, and the planes have a core.
+No limit of exceptions from "a cell in both parts is solid, a cell in none is empty": the limit of 12 loses nearly all known types with 12 faces. Without the random start the search is nearly blind ([final checks](../reviews/2026-12-25-final-checks/README.md)).
 
-**Controls**: 11 faces blindly about every two minutes, 12 faces about every half minute on one core.
-**What would kill it** for 15 faces: ten thousand balanced types in every class of places without a solid, in runs whose blind controls pass.
+**Where to look first for 15**: on the 494 types with 12 faces that contain the solid of Röst and Vígh as 11 does, at the 3,952 places where the beam lies on it in the same way.
+
+**Control**: 11 faces blindly, about one walk with a solid in two core-minutes.
+**What would kill it** for 15 faces: both nights of [E-261225-01](../experiments/E-261225-01-beam-on-twelve-faces/README.md) without a solid while the control passes in each. That parks this form and excludes nothing.
