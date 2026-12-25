@@ -8,9 +8,9 @@ I do this just for fun. Some time ago I learned about the [Szilassi polyhedron](
 
 [![The viewer with a solid found in this project: 11 faces, 8 holes, and every two faces share an edge. From this side one can look straight through six of the holes](images/viewer.png)](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8)
 
-| Holes: a loop of light runs through every hole | Flight: the solid is an asteroid, and a spaceship flies through its holes |
-|---|---|
-| [![The solid with 11 faces in the dark, with a glowing loop through each of its 8 holes](images/holes.png)](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8) | [![View from the spaceship: a face with craters, the way through the holes, stars, and a map of the solid](images/flight.jpg)](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8) |
+| Holes: a loop of light runs through every hole | Pieces: the solid comes apart, and equal faces lie in one stack | Flight: the solid is an asteroid, and a spaceship flies through its holes |
+|---|---|---|
+| [![The solid with 11 faces in the dark, with a glowing loop through each of its 8 holes](images/holes.png)](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8) | [![The empty frame of the solid with 11 faces, and around it its faces in six stacks: five pairs and a single face](images/pieces.png)](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8) | [![View from the spaceship: a face with craters, the way through the holes, stars, and a map of the solid](images/flight.jpg)](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8) |
 
 The top of a cube never touches its bottom. In the solids here every face touches all the others. With more than four flat faces this is possible only if the solid has holes, like a ring. Until 2026 only two such solids were known: the tetrahedron and the Szilassi polyhedron with 7 faces.
 
