@@ -5,11 +5,11 @@ Reading and first proposals: [notes of 2026-12-24](strategy-review-2026-12-24-no
 
 ## Owner digest
 
-1. **Verdict: the target stays** (for which n is there a solid with n pairwise adjacent faces). Next number: 15, not 13. No new solid was found while this was written.
+1. **Verdict: the target stays** (for which n is there a solid with n pairwise adjacent faces). Next number: 15, then 13. No new solid was found while this was written.
 2. **New: how the known solids are built.** A solid with 11 faces is one with 8 and one with 7 faces laid over each other with four common planes: 8 + 7 - 4 = 11. In the same way 8 + 8 - 4 = 12 and 12 + 8 - 4 = 16.
    Three planes that turn 8 into 11 are a thin beam along the crossing of two plates. Two other sessions that saw the solids but not our ideas found the same by themselves.
 3. **It fits what exists and what does not**: 7 = 4 + 3 and 11 = 8 + 3 exist, 5 = 2 + 3 and 9 = 6 + 3 do not, because no solid has 2 or 6 faces. Next would be 15 = 12 + 3 and 13 = 10 + 3. 15 comes first because its search is fast: it can use a half-turn, and its controls work blindly.
-4. **New lemma (PROVED-1): a rotation of order four or more needs n divisible by that order.** For 13 faces only the half-turn and the threefold rotation remain. The two open symmetry scans of the plan are settled or nearly so.
+4. **New lemma (PROVED-1): a rotation of order four or more needs n divisible by that order.** For 13 faces only the half-turn and the threefold rotation remain. This settles one of the two open symmetry scans; the other (15 faces, threefold with half-turns) is about half done, no solid so far.
 5. **Planted errors** in the two nine-face programs: the old controls catch 44 of 50, three new ones the other six, and the real programs pass all of them. The claim about nine faces stands on better ground ([page](2026-12-25-planted-errors/README.md)).
 6. **Found and repaired**: a control of 2026-12-24 passed only by luck of its seed, and one sentence about solids with 11 faces was wrong. No published statement is touched.
 7. First item of the week: **15 faces by gluing**, one session of preparation, then at most two nights. The same program must find 11 and 12 faces blindly in the same night.
@@ -83,7 +83,7 @@ The 15 ideas since 2026-12-22, one by one: eight are done, three parked, four st
 | a solid with 15 faces exists | 0.60 | fits both patterns, 12 + 3 and 11 + 4; six kinds of search missed it, all far from complete |
 | a solid with 13 faces exists | 0.45 | fits 10 + 3; never searched in this way |
 | one formula for all odd n from 11 on | 0.30 | two cases of the pattern, 4 + 3 and 8 + 3 |
-| found by the end of January 2027: 13 or 15 faces | 0.30 | item 1 has the first method with a blind control |
+| found by the end of January 2027: 13 or 15 faces | 0.30 | the blind controls of the method pass at 11 and 12 faces |
 
 ## Questions for the owner
 
