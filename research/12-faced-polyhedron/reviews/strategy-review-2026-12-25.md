@@ -9,13 +9,13 @@ Reading and first proposals: [notes of 2026-12-24](strategy-review-2026-12-24-no
 2. **New: how the known solids are built.** A solid with 11 faces is one with 8 and one with 7 faces laid over each other with four common planes: 8 + 7 - 4 = 11. In the same way 8 + 8 - 4 = 12 and 12 + 8 - 4 = 16.
    Three planes that turn 8 into 11 are a thin beam along the crossing of two plates. Two other sessions that saw the solids but not our ideas found the same by themselves.
 3. **It fits what exists and what does not**: 7 = 4 + 3 and 11 = 8 + 3 exist, 5 = 2 + 3 and 9 = 6 + 3 do not, because no solid has 2 or 6 faces. Next would be 15 = 12 + 3 and 13 = 10 + 3. 15 comes first because its search is fast: it can use a half-turn, and its controls work blindly.
-4. **New lemma (PROVED-1): a rotation of order four or more needs n divisible by that order.** For 13 faces only the half-turn and the threefold rotation remain. This settles one of the two open symmetry scans; the other (15 faces, threefold with half-turns) is about half done, no solid so far.
+4. **New lemma ([PROVED-1](../../../proofs/rotations.md)): a rotation of order k >= 4 needs n divisible by k and n >= 2k.** For 13 faces only the half-turn and the threefold rotation remain. This settles one of the two open symmetry scans; the other (15 faces, threefold with half-turns) is about half done, no solid so far.
 5. **Planted errors** in the two nine-face programs: the old controls catch 44 of 50, three new ones the other six, and the real programs pass all of them. The claim about nine faces stands on better ground ([page](2026-12-25-planted-errors/README.md)).
 6. **Found and repaired**: a control of 2026-12-24 passed only by luck of its seed, and one sentence about solids with 11 faces was wrong. No published statement is touched.
 7. First item of the week: **15 faces by gluing**, one session of preparation, then at most two nights. The same program must find 11 and 12 faces blindly in the same night.
 8. The old backlog is parked as agreed: 118 ideas, 30 hypotheses and 20 experiments, each with one line why.
-9. **Decisions needed**: (O1) the text of `STRATEGY.md` §1; (O2) the two nights; (O3) the pilot in Lean, now with a goal; (O4) the lemma into `/proofs`. My recommendation is yes to all four; see [the cards](#questions-for-the-owner).
-10. Not done yet: the cross-review by Codex (step 2 of the cycle).
+9. **Decided by the owner on 2026-12-25: yes to all four** [cards](#questions-for-the-owner): (O1) the text of `STRATEGY.md` §1; (O2) the two nights; (O3) the pilot in Lean, after the nights; (O4) the lemma in `/proofs`, done.
+10. Not done yet: the cross-review (step 2 of the cycle).
 
 ## Verdict
 
@@ -43,7 +43,7 @@ Order: 1, by day 2 to 4. Item 1 is the single first item.
 | 13 faces as 10 + 3 (I-261225-02, H-261223-02) | 2 2 2 2 2 | 2 | 1 session | item 2 |
 | 16 faces blindly, as control of the same size | 1 2 2 1 2 | 0 | over 30 core-h | not now: one exact search takes 3 s |
 | Pilot in Lean | 2 1 2 2 2 | 0 | 2 sessions | item 5, owner |
-| Threefold rotation, 13 and 15 faces | 1 1 2 1 2 | 2 | 7 core-h | no run: T + D < 3, no known solid has a rotation of odd order |
+| Threefold rotation, 13 and 15 faces | 1 1 2 1 2 | 2 | 7 core-h | no run: T + D < 3, except for the tetrahedron no known solid has a rotation of odd order |
 | Sides first (I-261225-03) | 1 1 2 2 2 | 1 | 1 session | no run yet, T + D < 3 |
 | Planes with two faces (I-261223-18) | 1 1 2 1 2 | 1 | 1 core-h | stays open, no run |
 | Second parity invariant (I-261222-03) | 1 1 1 2 2 | 2 | 1 session | stays open |
@@ -94,8 +94,9 @@ The 15 ideas since 2026-12-22, one by one: eight are done, three parked, four st
 
 ## Three things to do first
 
-1. The owner reads the digest and answers O1 to O4. 2. Codex cross-review of this draft. 3. PLAN for item 1.
+1. Cross-review of this draft. 2. The final version, which applies O1 to `STRATEGY.md`, `ROADMAP.md` and `STATUS.md`. 3. PLAN for item 1.
 
 ## Owner's decisions
 
-2026-12-24, before this draft: agreed to 15 before 13, the two open symmetry scans, planted errors for the nine-face searches, the order of work for Lean if it is started, and the clean-up; a fresh session was approved. Nothing else is decided.
+2026-12-24, before this draft: agreed to 15 before 13, the two open symmetry scans, planted errors for the nine-face searches, the order of work for Lean if it is started, and the clean-up; a fresh session was approved.
+2026-12-25, on this draft: yes to O1, O2 (the second night only if the control of the first passes), O3 (after the nights) and O4. O1 is applied with the final version, as the cycle says. The owner also asked whether a Claude model may write the cross-review instead of Codex.

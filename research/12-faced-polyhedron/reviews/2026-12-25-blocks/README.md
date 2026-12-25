@@ -51,11 +51,9 @@ A *smaller solid inside* is a solid carried by some of the planes, with the same
 
 ## Rotation groups
 
-**Lemma (PROVED-1, found independently by both other sessions, read step by step by this one; no human reader).** *If a solid has a rotation of order k >= 4, then k divides n.*
-Let a be the axis. A face plane that contains a would be turned onto itself with its sides exchanged (k even, half-turn) or share its edge on a with two other faces (k odd); both are impossible. So every plane that the rotation moves has k images, and those that meet a do so in one point.
-At most three faces meet in a point of the surface, so a can meet the surface only on a face that the rotation keeps. Such a face is a disc turned about its centre, and a crosses it exactly once; there is at most one, because two would be parallel. But a line crosses a closed surface an even number of times. So no face is kept, and n is a multiple of k.
+**Lemma (PROVED-1, [proof](../../../../proofs/rotations.md)).** *If a solid has a rotation of order k >= 4, then n is a multiple of k and n >= 2k.* Both other sessions found the first part independently.
 
-For 13 faces this leaves the half-turn and the threefold rotation (and 13-fold, one type, no solid). For 15 faces: half-turn, threefold, fivefold, 15-fold, the odd ones also with half-turns across the axis.
+For 13 faces this leaves the half-turn and the threefold rotation. For 15 faces: half-turn, threefold and fivefold rotation, the odd ones also with half-turns across the axis. The scans of the 13-fold and 15-fold rotation (one type each, no solid) agree with it.
 
 **A hole in the control of `scan.cpp`** (now closed). The name of a type did not say which of the planes kept by the group is at infinity, but the search depends on it. With a half-turn and an even number of planes one name stood for several cases, and the control D2 with 8 planes found 0 to 3 types with a solid, depending on the seed; only one seed had been looked at.
 Now it finds 96 types and always 6 with a solid (nine seeds). With an odd number of planes a half-turn keeps one face, which fixes the choice, so the older results for 13 and 15 stand; the numbers of types agree.
@@ -69,7 +67,7 @@ Now it finds 96 types and always 6 with a solid (nine seeds). With an odd number
 | 15 | C5 ggg | 18,339, nearly all (2026-12-24) | none |
 | 15 | D3 vgg | 3,663,484 in 5.3 core-hours; of the last random sets 12 % were new | none so far |
 
-To finish the last row takes about as long again; its state file (0.5 GB) is kept on the laptop in `state/`, outside git. It has a low priority: no known solid has a rotation of odd order.
+To finish the last row takes about as long again; its state file (0.5 GB) is kept on the laptop in `state/`, outside git. It has a low priority: except for the tetrahedron no known solid has a rotation of odd order.
 
 ## Files
 
