@@ -37,11 +37,11 @@ MIRROR = 'csaszar'              # the mirror case: every two of its vertices sha
 
 
 def taken_off(solid):
-    """The points that a solid loses, and the word for each reason."""
-    off = {'edges': round(100 * solid['extra'] / solid['edges']),               # 1 point for every percent of the edges that are extra: two faces need only one common edge
-           'no touch': 30 + round(100 * solid['missing'] / solid['pairs']) if solid['missing'] else 0,      # 30 points at once, because the main condition fails, and 1 point for every percent of the pairs of faces that do not touch
-           'thin walls': 0 if solid['thinnest'] >= 1 else 5 if solid['thinnest'] >= .1 else 10,     # the thinnest wall or gap of a model 20 cm across, in mm, rounded to 0.1; a hair has about 0.1 mm
-           'no symmetry': 10 if solid['shapes'] == solid['polygons'] else 0}          # all faces are different; in every other solid here equal faces are exchanged by a symmetry
+    """The points that a solid loses, and the word for each reason, the most important first."""
+    off = {'no touch': 30 + round(100 * solid['missing'] / solid['pairs']) if solid['missing'] else 0,          # 30 points at once, because the main condition fails, and 1 point for every percent of the pairs of faces that do not touch
+           'edges': round(100 * solid['extra'] / solid['edges']),          # 1 point for every percent of the edges that are extra: two faces need only one common edge
+           'no symmetry': 10 if solid['shapes'] == solid['polygons'] else 0,          # all faces are different; in every other solid here equal faces are exchanged by a symmetry
+           'thin walls': 0 if solid['thinnest'] >= 1 else 5 if solid['thinnest'] >= .1 else 10}          # the thinnest wall or gap of a model 20 cm across, in mm, rounded to 0.1; a hair has about 0.1 mm
     return {word: lost for word, lost in off.items() if lost}
 
 
@@ -124,14 +124,18 @@ def solids():
 
 # ---- the picture
 THEMES = {'light': ('#257de0', '#f47230', '#e6eaef', '#191919', '#666666'), 'dark': ('#338ced', '#e76624', '#262c36', '#efefef', '#9c9c9c')}      # ours, others, track, ink, second ink
-WIDTH, AUTHOR, LEFT, HUNDRED, ROW, BAR, FONT = 840, 128, 270, 150, 26, 14, 'system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif'
+WIDTH, AUTHOR, LEFT, HUNDRED, ROW, BAR, FONT = 840, 128, 270, 190, 26, 14, 'system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif'
+
+RIGHT = ' text-anchor="end"'
+COLUMNS = {'no touch': 570, 'edges': 632, 'no symmetry': 736, 'thin walls': 828}      # the words of taken_off and where their columns end
 
 
 def picture(theme, full, partial):
     ours, others, track, ink, soft = THEMES[theme]
     text = lambda x, y, s, fill=ink, more='': '<text x="%d" y="%d" fill="%s"%s>%s</text>' % (x, y, fill, more, s)
     out = [text(0, 16, '100 points = perfect', soft), '<rect x="%d" y="7" width="10" height="10" rx="2" fill="%s"/>' % (LEFT, ours), text(LEFT + 15, 16, US, soft),
-           '<rect x="%d" y="7" width="10" height="10" rx="2" fill="%s"/>' % (LEFT + 96, others), text(LEFT + 111, 16, 'others', soft), text(LEFT + HUNDRED + 46, 16, 'taken off', soft)]
+           '<rect x="%d" y="7" width="10" height="10" rx="2" fill="%s"/>' % (LEFT + 96, others), text(LEFT + 111, 16, 'others', soft),
+           *(text(x, 16, word, soft, RIGHT) for word, x in COLUMNS.items())]
     y = 26
     for rows in (full, partial):
         if rows is partial:
@@ -143,7 +147,7 @@ def picture(theme, full, partial):
                     '<rect x="%d" y="%g" width="%d" height="%d" rx="4" fill="%s"/>' % (LEFT, top, HUNDRED, BAR, track),
                     '<path d="M%d %gh%gq4 0 4 4v%dq0 4 -4 4h%gz" fill="%s"/>' % (LEFT, top, end - 4, BAR - 8, 4 - end, ours if solid['author'].startswith(US) else others),
                     text(LEFT + HUNDRED + 10, y + 18, solid['points'], more=' font-weight="600"'),
-                    text(LEFT + HUNDRED + 46, y + 18, ' · '.join('%s −%d' % pair for pair in solid['off'].items()) or 'nothing', ink if solid['off'] else soft)]
+                    *(text(COLUMNS[word], y + 18, '−%d' % lost, more=RIGHT) for word, lost in solid['off'].items())]
             y += ROW
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" font-family="%s" font-size="13" fill="none">\n<title>How close to perfect is each solid? A subjective rating: 100 points minus what is taken off</title>\n%s\n</svg>\n'
             % (WIDTH, y + 6, WIDTH, y + 6, FONT, '\n'.join(out)))

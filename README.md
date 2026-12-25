@@ -8,9 +8,9 @@ I do this just for fun. Some time ago I learned about the [Szilassi polyhedron](
 
 [![The viewer with a solid found in this project: 11 faces, 8 holes, and every two faces share an edge. From this side one can look straight through six of the holes](images/viewer.png)](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8)
 
-| Holes: a loop of light runs through every hole | Flight: the solid is an asteroid, and a spaceship flies through its holes |
-|---|---|
-| [![The solid with 11 faces in the dark, with a glowing loop through each of its 8 holes](images/holes.png)](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8) | [![View from the spaceship: a face with craters, the way through the holes, stars, and a map of the solid](images/flight.jpg)](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8) |
+| Holes: a loop of light runs through every hole | Pieces: the solid comes apart, and equal faces lie in one stack | Flight: the solid is an asteroid, and a spaceship flies through its holes |
+|---|---|---|
+| [![The solid with 11 faces in the dark, with a glowing loop through each of its 8 holes](images/holes.png)](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8) | [![The empty frame of the solid with 11 faces, and around it its faces in six stacks: five pairs and a single face](images/pieces.png)](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8) | [![View from the spaceship: a face with craters, the way through the holes, stars, and a map of the solid](images/flight.jpg)](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8) |
 
 The top of a cube never touches its bottom. In the solids here every face touches all the others. With more than four flat faces this is possible only if the solid has holes, like a ring. Until 2026 only two such solids were known: the tetrahedron and the Szilassi polyhedron with 7 faces.
 
@@ -27,7 +27,8 @@ The solid must not pass through itself, three faces meet at every vertex, and ev
 | 9 | **probably not** | | **this project**: a complete computer search [found none](proofs/nine-faces.md). It is not a proof yet, because nobody can check it without trusting the programs |
 | 10 | **yes** | 6 | **this project**: [see it](https://kaoalllex.github.io/polyhedrons/#lab_s1_10_genus6) |
 | 11 | **yes** | 8 | **this project**: [see it](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8) |
-| 12 | yes | 11, now **10** | [fransys-code](https://github.com/fransys-code/math-computations), 2026; **this project** with 10 holes: [see it](https://kaoalllex.github.io/polyhedrons/#lab_s1_12_genus10) |
+| 12 | **yes** | 10 | **this project**: [see it](https://kaoalllex.github.io/polyhedrons/#lab_s1_12_genus10) |
+| 12 | yes | 11 | [fransys-code](https://github.com/fransys-code/math-computations), 2026 |
 | 14, 16, 18, … | **yes, every even number** | 15, 21, 28, … | **this project**: [one formula for all of them](proofs/even-number-of-faces.md). See the solids with [14](https://kaoalllex.github.io/polyhedrons/#lab_s1_14_genus15) and [16 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_16_genus21) |
 | 13, 15, 17, … | open | | |
 
@@ -35,12 +36,12 @@ This project has also proved that there is no *symmetric* solid with nine faces.
 
 ## How close to perfect is each solid?
 
-This is a subjective rating: which facts count, and for how much, is a matter of taste. The rules are the same for every solid, and [this is the algorithm](images/scale.py) that measures the solids and counts the points. A perfect solid has 100 points. The words next to each bar say what was taken off:
+This is a subjective rating: which facts count, and for how much, is a matter of taste. The rules are the same for every solid, and [this is the algorithm](images/scale.py) that measures the solids and counts the points. A perfect solid has 100 points. The columns on the right say what was taken off, the most important first:
 
-* **edges**: 1 point for every percent of the edges that are extra, because two faces need only one common edge. This is also the distance from Euler's formula: when all faces touch, every hole too many means exactly 6 extra edges.
 * **no touch**: 30 points at once if some faces do not touch, because this is the main condition, and 1 point more for every percent of the pairs that do not touch.
-* **thin walls**: the thinnest wall or gap when the solid is 20 cm across, rounded to 0.1 mm. Below 1 mm: 5 points. Below 0.1 mm, thinner than a hair: 10 points.
+* **edges**: 1 point for every percent of the edges that are extra, because two faces need only one common edge. This is also the distance from Euler's formula: when all faces touch, every hole too many means exactly 6 extra edges.
 * **no symmetry**: 10 points when all faces have different shapes. In all the other solids here a symmetry exchanges the faces that are equal.
+* **thin walls**: the thinnest wall or gap when the solid is 20 cm across, rounded to 0.1 mm. Below 1 mm: 5 points. Below 0.1 mm, thinner than a hair: 10 points.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/scale-dark.svg">

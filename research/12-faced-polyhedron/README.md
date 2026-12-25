@@ -58,7 +58,7 @@ python3 verification/verify_all.py          # 9 checks, ~15 s; --quick skips the
 python3 verification/verify_candidate.py experiments/E-261030-03-genus-ladder-type0-genus3/results/type0_genus3_extendable.json
 ```
 
-CI runs `verify_all.py` on every push touching `research/` (`.github/workflows/verify.yml`).
+CI runs `verify_all.py` on every pull request and every change of `main` touching `research/` (`.github/workflows/verify.yml`).
 
 ## Run an experiment
 
