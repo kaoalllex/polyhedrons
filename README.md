@@ -43,6 +43,8 @@ This is a subjective rating: which facts count, and for how much, is a matter of
 * **no symmetry**: 10 points when all faces have different shapes. In all the other solids here a symmetry exchanges the faces that are equal.
 * **thin walls**: the thinnest wall or gap when the solid is 20 cm across, rounded to 0.1 mm. Below 1 mm: 5 points. Below 0.1 mm, thinner than a hair: 10 points.
 
+The column **shapes** takes nothing off. It says how many different shapes the faces have: "6 of 11" means 6 shapes for 11 faces. The Pieces button of the viewer shows them as stacks.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/scale-dark.svg">
   <img alt="Subjective rating: 100 points minus what is not perfect. Tetrahedron, Császár and Szilassi 100, Mizhaev 78, Röst and Vígh 78, Fransys P2 64, Fransys P1 59. From this project: 11 and 12 faces 68, 16 faces 61, 10 faces 60, 14 faces 52. Five partial solids 33 to 46" src="images/scale-light.svg">
