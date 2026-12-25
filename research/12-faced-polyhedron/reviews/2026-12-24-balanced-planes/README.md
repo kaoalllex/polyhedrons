@@ -58,7 +58,7 @@ So the search from nothing is good for 11 faces only.
 **A vote of the planes does not describe the solids** (failed idea): for the stored solids with 10, 11, 12, 14 and 16 faces there are no weights of the planes such that a cell is solid exactly if the weights of its inner planes reach a bound. Linear program, also with infinity as one more plane.
 
 **New: two removable planes** (exact, [`removable.py`](removable.py)). In every solid with 11 faces looked at, the seven stored ones with integer planes and 29 fresh ones of `archb` (floating point), there are exactly two planes, b and d of the core, such that the other ten are balanced without any extra plane.
-These ten planes always have one and the same type. It is not the type on which the solids of the even rule with ten faces stand, and it has no two neighbouring planes, so it does not come from a bundle.
+These ten planes always have the same neighbourly complex (corrected on 2026-12-25: the program compares which five planes have a positive relation, not the whole arrangement; the 12 types with a half-turn have 12 different arrangements of these ten planes, see [blocks](../2026-12-25-blocks/README.md)). It is not the complex on which the solids of the even rule with ten faces stand, and it has no two neighbouring planes, so it does not come from a bundle.
 As a condition in the search (planes without b balanced, instead of the extra plane g) it is no breakthrough: 11 planes, three seeds of 50 s each, solids in two runs (after 8 s and 29 s), with the old condition in one (23 s). Too few runs to call it faster.
 
 **Next**: not a night with this program. The proposal is [15 faces in two steps](../../ideas/I-261224-03-fifteen-faces-in-two-steps.md).

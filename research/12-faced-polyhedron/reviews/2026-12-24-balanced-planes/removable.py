@@ -3,7 +3,8 @@
     python3 removable.py ../../witnesses/s1_11_genus8.json ...
 
 Balanced for an even number m of planes: at every point of three planes (m - 4)/2 or (m - 2)/2 of the other planes have it on the inner side.
-Two sets of planes have the same type if new names carry the sides of all points of one set to those of the other (inner sides stay inner sides)."""
+"Type" here is the neighbourly complex: which five planes have inner normals with a positive relation (the facets of the neighbourly polytope behind the planes).
+It is coarser than the arrangement (corrected on 2026-12-25)."""
 import collections, itertools, json, os, sys
 from balance import check, point
 
@@ -22,7 +23,7 @@ def levels(planes):
 
 
 def simplices(planes):
-    """the five-sets of planes whose inner normals have a positive dependency; they decide the type"""
+    """the five-sets of planes whose inner normals have a positive dependency: the complex, not the whole arrangement"""
     det = {t: sum(a * b for a, b in zip(point(*(planes[i] for i in t[:3])), planes[t[3]])) for t in itertools.combinations(range(len(planes)), 4)}
     out = set()
     for z in itertools.combinations(range(len(planes)), 5):

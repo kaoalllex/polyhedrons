@@ -2,7 +2,7 @@
 id: I-261223-19
 title: One table for all n - good states with n planes are starts for n - 1, n + 1 and n + 2
 date: 2026-12-23
-status: open
+status: parked
 origin: [I-261223-04, I-261223-17]
 ---
 
@@ -15,3 +15,5 @@ origin: [I-261223-04, I-261223-17]
 
 **Gate**: from the solids with 8 faces alone the table fills 10, 11, 12 and 14 within an hour on 8 cores.
 **What would kill it**: 13 and 15 stay empty for a night in which 16 fills.
+
+2026-12-25: parked before it was built: the exact step from 8 to 11 faces takes seconds, so a table filled by annealing would be the slower way.

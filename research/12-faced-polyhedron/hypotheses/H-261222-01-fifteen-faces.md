@@ -21,3 +21,5 @@ Since then solids are known for every even number of faces from 8 on (STATUS FD1
 2026-12-23, [E-261223-05](../experiments/E-261223-05-growth-from-plates/CONCLUSION.md): growth of a solid with 11 faces by two planes at once, with its half-turn, gives no solid with 15 faces in five complete cases (UNSAT-SOLVER, one seed). No weight against existence.
 
 2026-12-23, evening ([fresh look](../reviews/2026-12-23-fresh-look/README.md)): growth from 11 faces by two pairs of planes with the half-turn, about 300 s, lowest 2.6; the night above had come closer (1.6). Among odd numbers the remainder 3 after division by 4 still fits everything: 7 and 11 exist, 5 does not, 9 and 13 were not found. A guess, no weight.
+
+2026-12-25, exploratory: stronger as a guess, no solid. The known solids with 11, 12 and 16 faces are glued from smaller ones ([I-261225-01](../ideas/I-261225-01-growth-by-four.md)), and 15 = 12 + 7 - 4 = 11 + 8 - 4 would be the next; the first searches of this kind for 15 faces found nothing and are far from complete ([blocks](../reviews/2026-12-25-blocks/README.md)).

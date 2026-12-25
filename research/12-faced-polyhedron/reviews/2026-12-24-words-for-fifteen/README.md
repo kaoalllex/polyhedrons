@@ -42,6 +42,8 @@ A *word* is the order of the sheets on the edges of the core tetrahedron ([I-261
 
 ## Rotation groups for 13 and 15 faces
 
+**2026-12-25: finished and corrected in [blocks](../2026-12-25-blocks/README.md#rotation-groups).** The rows with 8 and 12 planes below counted too few types, because a name did not say which plane is at infinity (the control had 3 of 30 types only with this seed); the rows with an odd number of planes stand. The fourfold rotation with 13 faces is now excluded by a short proof.
+
 With `scan.cpp` of the [balanced planes](../2026-12-24-balanced-planes/README.md): random planes with the group, exact search on every new type. "All" means that no type was seen only once.
 
 | Planes | Group, orbits | Types | Solids |
@@ -58,6 +60,8 @@ With `scan.cpp` of the [balanced planes](../2026-12-24-balanced-planes/README.md
 Other groups cannot occur for an odd number of faces, with half-turn and threefold rotation left as the two large cases (short argument, one AI author, not reviewed): a rotation keeps at most one face, because two kept faces would be parallel; a half-turn keeps exactly one, and a second half-turn across it would move that face to a parallel one. Mirrors are excluded by [Lemma M](../../../../proofs/nine-faces-have-no-symmetry.md).
 
 ## Next
+
+**2026-12-25: all three done, no solid with 15 faces** ([results](../2026-12-25-blocks/README.md)). `pairx10` passes its control (first solid after 2 to 34 s, four seeds). The step from 12 to 15 was searched directly for 45 minutes on five cores.
 
 1. **`pairx10` with `UMAX=32`.** All its runs so far were blind: the limit for points off balance was 16 or 30, but the program counts both lifts, and all 12 known types have 32 (`mktest.py`). The default is now 32, not run yet. Control: it must find the solids with 11 faces from `base-8.txt` with `DICT`.
 2. If it does: the same from 12 faces (`pairx14`), price from the control. If not: `extend15` over all 8,568 words, a few core-hours for a first pass.

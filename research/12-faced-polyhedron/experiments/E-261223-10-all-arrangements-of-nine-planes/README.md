@@ -6,7 +6,7 @@ status: done
 concluded: 2026-12-24
 verdict: "no solid with nine faces in the complete list, any genus, one program: UNSAT-SOLVER@58 core-h"
 origin: [I-261223-15, E-261223-08]
-tests: [H-261123-01]
+tests: [H-261123-01, H-261112-01]
 produces: []
 preregistered: true
 ---

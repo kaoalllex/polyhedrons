@@ -2,7 +2,7 @@
 id: I-261224-01
 title: Words on the core edges - all known solids with 8, with 10 and with 11 faces have one and the same order of planes on four edges
 date: 2026-12-24
-status: open
+status: tried
 origin: [I-261223-16, I-261223-17]
 ---
 
@@ -29,3 +29,5 @@ So there are three kinds: alternating (the rule), blocks of two (P1, P2), and th
 
 **Next**: the search of I-261224-02 instead of more words.
 **What would kill it**: a solid with 10 or 11 faces and another word, or no common structure in (1).
+
+2026-12-25: closed. The list of seven pair words was too short: the known solids show twelve, so the lists of 1,763 and 2,008 words were not complete. The words stay in use as a filter for every two pairs of sheets ([programs](../reviews/2026-12-24-words-for-fifteen/README.md)).

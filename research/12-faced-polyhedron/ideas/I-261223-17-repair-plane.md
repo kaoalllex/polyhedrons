@@ -2,7 +2,7 @@
 id: I-261223-17
 title: Repair plane - every known solid with 11 faces is a near-solid with 10 faces and one plane that repairs it
 date: 2026-12-23
-status: open
+status: tried
 origin: [I-261223-16, I-261222-01]
 ---
 
@@ -18,3 +18,5 @@ Second pattern: in the middle of the four edges ac, ad, bc, bd of the [core](I-2
 **Later the same evening** ([results](../reviews/2026-12-23-fresh-look/README.md#results-and-failures)): a faster annealer (`fb.cpp`, moves of planes about 6 times faster at 14 planes) and starts by the step n to n + 2 of the even rule give solids with 10, 12 and 14 faces without any symmetry in seconds. The same from 11 to 13 and, with the half-turn, from 11 to 15 stops at 3.2 and 2.6.
 The 29 repairable near-solids with 10 faces have one reflex core edge, as the solids with 11 faces do. This is not enough: of 133 near-solids from `fb`, 60 with one reflex edge and 73 with two, none was repaired.
 **Next**: near-solids with 14 faces and one reflex core edge, grown from the repairable ones with 10 faces (lowest energy so far 3.2, about 2 is needed); then a plan with 11 faces as live control. **What would kill it**: no near-solid with 14 faces in a night, or thousands of them without a repair.
+
+2026-12-25: its gate is passed and it is a step of the present search. For 15 faces one missing pair orbit is a guess, no law: without x the solid with 11 faces misses one orbit of pairs, the solid with 7 faces two ([blocks](../reviews/2026-12-25-blocks/README.md)).
