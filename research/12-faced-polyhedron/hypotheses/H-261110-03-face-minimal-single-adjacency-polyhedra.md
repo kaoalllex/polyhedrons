@@ -2,7 +2,7 @@
 id: H-261110-03
 title: Face-minimal cubic polyhedra with single adjacencies exist at (10, 3) and (11, 4) and fail at (12, 5) or (12, 6)
 date: 2026-11-10
-status: open
+status: parked
 origin: [I-261110-02, H-261101-07, L:schewe2010, L:hlz2010]
 ---
 
@@ -47,3 +47,5 @@ is proved by a witness; 20 UNSAT-VERIFIED -> the (10, 3) part is refuted at form
 PROVED-1, conditional on the census, which is CLAIMED until re-enumerated, on encoder soundness and on general
 position; cubic class only); timeouts move nothing. (11, 4) is proposed only if the (10, 3) median time is below 10
 minutes.
+
+2026-12-25: parked: it belongs to an older target (the strict problem with 12 faces, or a fixed genus); neither supported nor refuted by this ([strategy review](../reviews/strategy-review-2026-12-25.md)).

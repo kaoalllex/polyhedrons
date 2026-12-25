@@ -2,7 +2,7 @@
 id: H-261101-09
 title: The realization regions are thin and shrink sharply per handle, so sampling has no power at any genus
 date: 2026-11-01
-status: open
+status: parked
 origin: [I-261101-09, E-261030-11, H-261101-04]
 ---
 
@@ -24,3 +24,5 @@ One control: SAT at radius 0.05, UNSAT at 0.1 (E-261030-11). The Wendel estimate
 ## What would move it
 
 E-261101-17 (width distributions and the genus-2 to genus-3 ratio); E-261101-04 at radii 0.005-0.02.
+
+2026-12-25: parked: it belongs to an older target (the strict problem with 12 faces, or a fixed genus); neither supported nor refuted by this ([strategy review](../reviews/strategy-review-2026-12-25.md)).

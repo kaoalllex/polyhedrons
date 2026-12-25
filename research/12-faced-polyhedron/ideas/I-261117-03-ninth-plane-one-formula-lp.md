@@ -2,7 +2,7 @@
 id: I-261117-03
 title: Ninth plane as one formula - the census-free formula with eight planes pinned, a linear program per sign vector of the ninth plane
 date: 2026-11-17
-status: open
+status: tried
 direction: [DR19, DR18]
 origin: [I-261103-02, I-261112-01, E-261112-02]
 ---
@@ -26,3 +26,5 @@ A conditional extra rung of E-261116-07: only after its L0-L2 pass; the deleted-
 objects must be recovered.
 
 Source: `reviews/dialogue-2026-11-16-strategy.md` §2 (conditional), Appendix A5 (N3). Nearest: I-261112-01.
+
+2026-12-25: tried: closed by the complete list of nine planes: no solid with nine faces (E-261223-10, E-261223-11) ([strategy review](../reviews/strategy-review-2026-12-25.md)).

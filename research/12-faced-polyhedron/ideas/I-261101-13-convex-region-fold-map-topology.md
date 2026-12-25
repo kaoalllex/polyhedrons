@@ -2,7 +2,7 @@
 id: I-261101-13
 title: The Gauss map as a fold map - topology of the convex region as rank-3 clauses
 date: 2026-11-01
-status: open
+status: parked
 direction: [DR9, DR3]
 origin: [FD7, I-261029-16, L:quine1978, L:bgm1982]
 ---
@@ -36,3 +36,5 @@ Strategy review 2026-11-01, follow-up work by the reviewer.
 ## 2026-11-17 dialogue
 
 Owner's B3-Q1 (curvature beyond FD7), `reviews/dialogue-2026-11-16-strategy.md` §3: park, marks 3 0 1 3 / 2 0 1 2; the known route returns "saddles >= 2g + 1", whether a new curvature condition is independent is open. No next step this week.
+
+2026-12-25: parked: it serves an older target (the strict problem with 12 faces, or a fixed genus); not tried, not refuted ([strategy review](../reviews/strategy-review-2026-12-25.md)).

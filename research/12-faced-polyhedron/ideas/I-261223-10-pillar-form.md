@@ -2,7 +2,7 @@
 id: I-261223-10
 title: The pillar form - every solid seen from a corner of its convex hull, and a class with two equal corners
 date: 2026-12-23
-status: open
+status: parked
 origin: [E-261223-04, I-261223-09]
 ---
 
@@ -42,3 +42,5 @@ In the solids of the even series with 8, 10 and 12 faces outer and inner planes 
 **Cheapest test**: nine faces with two equal corners, all splits, after the lists for seven and eight faces as controls. **What would kill it**: a price of more than a few laptop nights.
 
 **A corrected count.** For the 32 solids with ten faces a first count with rounding gave 158 corners on the convex hull; the review and the exact count both give 128. The table above uses the exact count.
+
+2026-12-25: parked. It was made for nine faces, which are decided now; for 13 and 15 faces the core coordinates of [I-261223-16](I-261223-16-core-tetrahedron.md) are cheaper.

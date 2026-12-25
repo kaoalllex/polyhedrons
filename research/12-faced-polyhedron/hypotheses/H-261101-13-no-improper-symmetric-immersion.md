@@ -2,7 +2,7 @@
 id: H-261101-13
 title: No polyhedral immersion of the 12-face map has a mirror or point-reflection symmetry
 date: 2026-11-01
-status: open
+status: parked
 origin: [I-261101-16, E-261029-15]
 ---
 
@@ -23,3 +23,5 @@ quadruples per class, strategy review Appendix A.4).
 ## What would move it
 
 A second reader of the lemma (E-261101-10). Status becomes `proved` only after a human review.
+
+2026-12-25: parked: it belongs to an older target (the strict problem with 12 faces, or a fixed genus); neither supported nor refuted by this ([strategy review](../reviews/strategy-review-2026-12-25.md)).

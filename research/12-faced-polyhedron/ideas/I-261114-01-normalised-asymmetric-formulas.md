@@ -2,7 +2,7 @@
 id: I-261114-01
 title: Normalised asymmetric formulas - the reorientation and mirror units on the plain S5 / S6 formulas
 date: 2026-11-14
-status: open
+status: tried
 direction: [DR19, DR8]
 origin: [I-261029-43, E-261110-02, E-261108-03]
 ---
@@ -24,3 +24,5 @@ not proved: it is the first prep step of E-261114-01 (exact invariance test, PRO
 A wrong normalisation turns UNSAT answers into non-results. Untested on any target formula.
 
 Source: `reviews/strategy-review-2026-11-14.md` §1, §6 (N1); approved by the owner on 2026-11-14.
+
+2026-12-25: tried: E-261114-01, E-261114-03 ([strategy review](../reviews/strategy-review-2026-12-25.md)).

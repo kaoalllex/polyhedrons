@@ -2,7 +2,7 @@
 id: I-261116-06
 title: Deleted-plane sources - 8- and 9-plane arrangements from the realized (10, 2) S6 objects for all-pairs solids
 date: 2026-11-16
-status: open
+status: tried
 direction: [DR7, DR18]
 origin: [E-261113-02, E-261114-02, E-261112-01]
 ---
@@ -26,3 +26,5 @@ The 8-plane arm of E-261110-03 (minutes): rate p of all-pairs solids; >= 10 posi
 Source: `reviews/strategy-review-2026-11-16b.md` §5 (N1).
 
 2026-12-09 reserve ([approved review](../reviews/strategy-review-2026-12-09-final.md)): on an owner return to (8,4), restrict a genus-11 P1/P2 arrangement to eight planes (495 labelled choices per parent) and price unaided recovery at (8,3) before a target search.
+
+2026-12-25: tried: closed by the complete list of nine planes: no solid with nine faces (E-261223-10, E-261223-11) ([strategy review](../reviews/strategy-review-2026-12-25.md)).

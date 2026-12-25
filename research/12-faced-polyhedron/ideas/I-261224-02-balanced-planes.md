@@ -15,6 +15,8 @@ origin: [I-261224-01, I-261223-16, E-261222-04]
 
 **Use**: (1) [`archb.cpp`](../reviews/2026-12-24-balanced-planes/README.md): 11 faces from nothing in 58 s and 24 s on one core, before about 400 s; made for 13 and 15 planes as well, not run long yet. (2) As extra clauses in a SAT formula for given maps, for example the five UNKNOWN orbits of the strict 12-face problem: it can only find solutions, an UNSAT with it says nothing about the map. (3) Build balanced sets by sewing instead of sampling.
 **Measured the same day** ([table](../reviews/2026-12-24-balanced-planes/README.md#the-same-afternoon)): the control on 12 faces failed (two runs of 300 s) and one search at 15 planes costs 173 ms and mostly stays undecided. So no night with `archb`.
-**Stronger form for 11 faces**: two planes are removable, the other ten are exactly balanced and always have the same type.
+**Stronger form for 11 faces**: two planes are removable, the other ten are exactly balanced and always have the same neighbourly complex (not the same arrangement, corrected on 2026-12-25).
 **Next**: [I-261224-03](I-261224-03-fifteen-faces-in-two-steps.md), 15 faces from the known solids with 12.
 **What would kill it**: a solid far from balance, or no solid with 12 or 14 faces from nothing in a time that found 11 many times over.
+
+2026-12-25: the law also holds for 7 faces (four planes can be left out). It is now the filter of the gluing search ([blocks](../reviews/2026-12-25-blocks/README.md)). Literature: balanced planes are the Gale dual of a neighbourly polytope (Padrol, arXiv:1202.2810; Sturmfels 1988), and there are no lists for 12, 14 or 16 planes.

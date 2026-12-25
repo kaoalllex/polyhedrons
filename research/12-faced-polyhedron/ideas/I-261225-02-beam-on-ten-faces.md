@@ -1,0 +1,15 @@
+---
+id: I-261225-02
+title: Thirteen faces as a solid with ten faces and a beam of three planes
+date: 2026-12-25
+status: open
+origin: [I-261225-01, H-261223-02]
+---
+
+**One line**: 13 = 10 + 7 - 4. Take a solid with 10 faces of the even rule, choose two of its thin plates and lay a beam of three planes along their common line, so that beam and plates are a solid with 7 faces.
+
+**Why**: the only two odd solids are of this kind, 4 + 3 and 8 + 3, and solids with 10 faces exist in many shapes.
+**What is harder than for 15**: no known solid with 10 faces has a half-turn, so the beam has nine free numbers instead of four, and a complete search on 13 planes without symmetry takes minutes instead of a fraction of a second.
+
+**Cheapest test**: first the control without symmetry, a beam on a solid with 8 faces: planes 0, 1 and 10 of a solid with 11 faces forgotten and found again. The second fresh session measured about one hit in 16,000 to 100,000 random beams; signs of the solid with 7 faces and balance as in `glue.cpp` should raise this a lot. Then the same on ten faces, with cells far from the beam kept.
+**What would kill it**: the control needs more than an hour per hit, or a few hundred solids with 10 faces without a hit at the rate of the control.

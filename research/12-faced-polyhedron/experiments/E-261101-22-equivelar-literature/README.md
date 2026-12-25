@@ -2,7 +2,7 @@
 id: E-261101-22
 title: Literature - the two unread primary sections that could change the plan, then equivelar {p,3} polyhedra
 date: 2026-11-01
-status: planned
+status: parked
 direction: []
 origin: [I-261101-15]
 tests: []
@@ -35,3 +35,5 @@ Schulte-Wills (1985); each with an exact citation and page.
 Stop rule: the three sources read, or two sessions. A realized {7,3} or {8,3} becomes a positive control
 (E-261030-01 style) and a new row in `literature/README.md`; an obstruction theorem becomes a STATUS caveat and
 changes the queue.
+
+2026-12-25: parked, never run: it serves an older target (the strict problem with 12 faces, or a fixed genus) ([strategy review](../../reviews/strategy-review-2026-12-25.md)).

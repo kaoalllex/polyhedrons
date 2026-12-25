@@ -2,7 +2,7 @@
 id: H-261112-01
 title: A generic ninth-plane extension of a known eight-plane source contains an all-pairs solid
 date: 2026-11-12
-status: open
+status: weakened
 origin: [I-261112-01]
 ---
 
@@ -32,3 +32,5 @@ An exact verified nine-face witness supports existence, subject to `candidate-ch
 near-copy subset. Even an exhausted full list with only UNSAT-SOLVER outcomes is no family negative and does not
 refute this hypothesis; a negative needs checked proofs plus coverage and encoding soundness. Timeouts change
 nothing. Neither outcome addresses non-generic cells or arbitrary eight-plane sources.
+
+2026-12-25: weakened: the complete list of nine planes has no solid with nine faces (E-261223-10 and E-261223-11, UNSAT-SOLVER) ([strategy review](../reviews/strategy-review-2026-12-25.md)).

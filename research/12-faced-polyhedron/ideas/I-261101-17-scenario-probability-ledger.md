@@ -2,7 +2,7 @@
 id: I-261101-17
 title: An explicit three-scenario credence ledger for the decision point
 date: 2026-11-01
-status: open
+status: parked
 direction: []
 origin: []
 ---
@@ -27,3 +27,5 @@ and update it after E-261101-06 and E-261101-16.
 ## Source
 
 Strategy review 2026-11-01, section 2 (estimate) and section 6.
+
+2026-12-25: parked: it serves an older target (the strict problem with 12 faces, or a fixed genus); not tried, not refuted ([strategy review](../reviews/strategy-review-2026-12-25.md)).

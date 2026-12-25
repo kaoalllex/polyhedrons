@@ -2,7 +2,7 @@
 id: I-261103-04
 title: Ninth-plane sweep - add one plane to the Roest-Vigh or Mizhaev arrangement and let the exact inner solver re-select the solid
 date: 2026-11-03
-status: open
+status: tried
 direction: [DR7, DR19]
 origin: [E-261030-01, I-261029-27, L:roestvigh2026, L:mizhaev2026]
 ---
@@ -29,3 +29,5 @@ numbers.
 ## Source
 
 Strategy review 2026-11-03 (`reviews/strategy-review-2026-11-03.md` section 4, idea 3).
+
+2026-12-25: tried: closed by the complete list of nine planes: no solid with nine faces (E-261223-10, E-261223-11) ([strategy review](../reviews/strategy-review-2026-12-25.md)).

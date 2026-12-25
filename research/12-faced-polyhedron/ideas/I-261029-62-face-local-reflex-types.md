@@ -2,7 +2,7 @@
 id: I-261029-62
 title: Face-local types with a prescribed reflex count
 date: 2026-10-29
-status: open
+status: parked
 direction: [DR11]
 origin: []
 ---
@@ -22,3 +22,5 @@ Enumeration per face.
 ## Source
 
 reviews/fresh-eyes-review.md section 3 #9.
+
+2026-12-25: parked: it serves an older target (the strict problem with 12 faces, or a fixed genus); not tried, not refuted ([strategy review](../reviews/strategy-review-2026-12-25.md)).

@@ -2,7 +2,7 @@
 id: I-261116-05
 title: S6 (10, 3) exclusion at formula scope - a checked proof replay of the twenty normalised Lutz formulas
 date: 2026-11-16
-status: open
+status: parked
 direction: [DR19, DR8]
 origin: [E-261116-05, E-261116-02]
 ---
@@ -33,3 +33,5 @@ planning only.
 The owner approved pricing (`reviews/strategy-review-2026-11-16b.md`, approval 3): named claim, paper item D3
 (formula-scope exclusion of the twenty S6 (10, 3) formulas). Experiment E-261116-08 prices two CNFs in one session;
 the replay night needs its gate (<= 1 night, <= 200 GB transient) and the owner's launch.
+
+2026-12-25: parked: it serves an older target (the strict problem with 12 faces, or a fixed genus); not tried, not refuted ([strategy review](../reviews/strategy-review-2026-12-25.md)).

@@ -3,7 +3,7 @@
 What this project has proved about polyhedra in which every two faces share an edge. The solids themselves are in the
 [3D viewer](https://kaoalllex.github.io/polyhedrons/) and in the [witness list](../research/12-faced-polyhedron/witnesses/README.md).
 
-**Please read first.** An AI system wrote these texts. A second AI system has read all of them; on 2026-12-23 it found a false lemma in the parity text, which is [corrected](parity.md#correction). No mathematician has
+**Please read first.** An AI system wrote these texts. A second AI system has read all of them except the newest one, on [rotations](rotations.md); on 2026-12-23 it found a false lemma in the parity text, which is [corrected](parity.md#correction). No mathematician has
 reviewed any of them. The computations can be repeated with the commands [below](#check-it-yourself). If you find a gap or an error, please
 [open an issue](https://github.com/kaoalllex/polyhedrons/issues).
 
@@ -20,6 +20,7 @@ The stricter problem, **exactly one** edge for every two faces, is [another ques
 | [Every even number of faces](even-number-of-faces.md) | For every even n ≥ 8 there is such a solid with n faces. It has n(n − 2)/2 vertices and (n − 2)(n − 4)/8 holes, and one formula gives its planes. | A written proof (PROVED-1). Two programs that share no code confirm the formula in exact arithmetic, one for all 81 sizes with up to 24 faces, one for 627 sizes with up to 46 faces. |
 | [Nine faces have no symmetry](nine-faces-have-no-symmetry.md) | If there is a solid with nine faces, it has no symmetry, whatever its number of holes. No solid with five or more faces has a mirror symmetry. | A written argument (PROVED-1) and two computer proofs (CERTIFIED: 17 and 15 GB, accepted by the formally verified checker [cake_lpr](https://github.com/tanyongkiam/cake_lpr)). The mirror part is proved by hand. |
 | [Five and six faces](five-and-six-faces.md) | There is no solid with five or six faces. This was known; the text is an independent check. | A written argument (PROVED-1) and a complete search in exact arithmetic. |
+| [Rotations](rotations.md) | If such a solid has a rotation of order k ≥ 4 as a symmetry, then n is a multiple of k and at least 2k. For odd n every symmetry is a rotation: with 11 faces only one half-turn is possible, with 13 faces one half-turn or rotations by 120 degrees. | A short written proof (PROVED-1), not yet read by the second AI system. |
 | [Parity](parity.md) | If n leaves the remainder 1 or 2 after division by 4, some two faces share an even number of edges. For solids with a half-turn, the number of holes is tied to the points where the axis crosses the surface. | Short written proofs (PROVED-1). |
 
 With the solids known before, this settles every number of faces except 9 and the odd numbers from 13 on ([table](../README.md#which-numbers-of-faces-are-possible)).

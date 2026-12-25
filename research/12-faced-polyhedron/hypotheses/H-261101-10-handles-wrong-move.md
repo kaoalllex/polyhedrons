@@ -2,7 +2,7 @@
 id: H-261101-10
 title: Handles are the wrong move - no genus-3 realization space reaches an in-class handle
 date: 2026-11-01
-status: open
+status: parked
 origin: [I-261101-11, E-261030-06, E-261101-07]
 ---
 
@@ -29,3 +29,5 @@ genus from parents (`reviews/strategy-review-2026-11-03.md` section 6, finding 1
 E-261101-19 (barrier continuation with a correct measure): a path to k_tau = -1 refutes it; none on 40 realizations
 supports it; a proof makes handle ladders REFUTED. E-261101-16 (a higher-genus solid on an archived arrangement)
 also refutes it.
+
+2026-12-25: parked: it belongs to an older target (the strict problem with 12 faces, or a fixed genus); neither supported nor refuted by this ([strategy review](../reviews/strategy-review-2026-12-25.md)).

@@ -2,7 +2,7 @@
 id: E-261101-20
 title: One incremental SAT session for the symmetric instances - do shared GP lemmas cut the total time?
 date: 2026-11-01
-status: planned
+status: parked
 direction: [DR8]
 origin: [I-261101-12, E-261029-13, E-261029-15]
 tests: [H-261101-06]
@@ -30,3 +30,5 @@ Stop rule: one pass in each of two orders (easy first, hard first). A speed-up b
 * Check soundness of the trick on the controls: with all selectors false the formula must be SAT; each UNSAT under
   s_k must be reproduced by the stand-alone instance (same verdict).
 * Report: time per class in both orders, total, and the fraction of learned clauses that mention only GP variables.
+
+2026-12-25: parked, never run: it serves an older target (the strict problem with 12 faces, or a fixed genus) ([strategy review](../../reviews/strategy-review-2026-12-25.md)).

@@ -2,7 +2,7 @@
 id: H-261101-04
 title: The 12,202 normals-first UNSATs reflect a real obstruction between levels
 date: 2026-11-01
-status: open
+status: parked
 origin: [owner]
 ---
 
@@ -25,3 +25,5 @@ review 2026-11-01 demoted E-261101-04 below the gate for that reason.
 
 E-261101-17 (width distributions); a 2 core-h control at radii 0.005-0.02 (E-261101-04, only if E-261101-17 finds
 widths comparable across genus).
+
+2026-12-25: parked: it belongs to an older target (the strict problem with 12 faces, or a fixed genus); neither supported nor refuted by this ([strategy review](../reviews/strategy-review-2026-12-25.md)).

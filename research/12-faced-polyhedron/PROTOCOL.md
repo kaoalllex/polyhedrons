@@ -97,7 +97,7 @@ Other node references: `FD#` and `DR#` rows of `STATUS.md`; `W:<id>` our own sol
 id: E-261031-05
 title: Normals-first with exact offsets, genus 3 -> 4
 date: 2026-10-31
-status: done            # idea: open | tried | parked; hypothesis: open | supported | weakened | refuted | proved;
+status: done            # idea: open | tried | parked; hypothesis: open | supported | weakened | refuted | proved | parked;
                         # experiment: planned | running | done | killed
 direction: [DR2]        # optional
 origin: [I-261030-04, H-261101-04, E-261030-07, L:schewe2010]   # where it came from (any node kinds)

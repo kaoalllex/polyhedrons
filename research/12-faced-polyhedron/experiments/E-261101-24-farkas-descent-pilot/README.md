@@ -2,7 +2,7 @@
 id: E-261101-24
 title: Farkas-certificate descent on the normals - pilot on the 80 radius-0 seeds and a perturbed witness
 date: 2026-11-01
-status: planned
+status: parked
 direction: [DR2, DR4, DR17]
 origin: [I-261101-19, E-261030-11, E-261029-16]
 tests: [H-261101-16, H-261101-09]
@@ -37,3 +37,5 @@ positive control (the perturbed witness returns to SAT) must pass before the see
   changes along the way (a determinant crosses zero), re-derive it from the current float configuration.
 * Report per seed: phase-1 objective per step, number of cell changes, final exact verdict; for SATs run
   `candidate-check` with the level's target.
+
+2026-12-25: parked, never run: it serves an older target (the strict problem with 12 faces, or a fixed genus) ([strategy review](../../reviews/strategy-review-2026-12-25.md)).

@@ -2,7 +2,7 @@
 id: I-261112-01
 title: Exact ninth-plane cells over the Roest-Vigh and Mizhaev arrangements
 date: 2026-11-12
-status: open
+status: tried
 direction: [DR7, DR18, DR12]
 origin: [owner, I-261103-04, I-261110-03, E-261108-01]
 ---
@@ -24,3 +24,5 @@ list and the representative-to-solver path, including recovery after deleting an
 Source: owner's approved `reviews/dialogue-2026-11-10-strategy.md`, sections 2 and 5. Its counts and timings are
 planning inputs to reproduce, not evidence promoted by this filing. No sampling-rate transfer from Gaussian
 seven-plane draws to either structured source is assumed. Scope excludes cell walls and changing the eight planes.
+
+2026-12-25: tried: closed by the complete list of nine planes: no solid with nine faces (E-261223-10, E-261223-11) ([strategy review](../reviews/strategy-review-2026-12-25.md)).

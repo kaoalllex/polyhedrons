@@ -2,7 +2,7 @@
 id: I-261030-29
 title: Rank-3 (normals-only) SAT per type
 date: 2026-10-30
-status: open
+status: parked
 direction: [DR9]
 origin: []
 ---
@@ -22,3 +22,5 @@ Controls: Szilassi normals SAT; realized polyhedra normals SAT for their sub-map
 ## Source
 
 review 2026-10-30 direction 6; internal audit 2026-10-31 E1.
+
+2026-12-25: parked: it serves an older target (the strict problem with 12 faces, or a fixed genus); not tried, not refuted ([strategy review](../reviews/strategy-review-2026-12-25.md)).

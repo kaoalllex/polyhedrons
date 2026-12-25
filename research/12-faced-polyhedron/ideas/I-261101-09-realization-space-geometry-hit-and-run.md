@@ -2,7 +2,7 @@
 id: I-261101-09
 title: Measure the realization spaces of the archived polyhedra - widths, volume ratio per handle, connectivity
 date: 2026-11-01
-status: open
+status: parked
 direction: [DR13, DR17]
 origin: [I-261030-21, E-261030-10, E-261030-11]
 ---
@@ -32,3 +32,5 @@ One type-0 genus-3 realization, 2,000 hit-and-run steps, about 2 core-hours; plo
 ## Source
 
 Strategy review 2026-11-01, section 3 (parametrised family) and hypothesis H-R1.
+
+2026-12-25: parked: it serves an older target (the strict problem with 12 faces, or a fixed genus); not tried, not refuted ([strategy review](../reviews/strategy-review-2026-12-25.md)).

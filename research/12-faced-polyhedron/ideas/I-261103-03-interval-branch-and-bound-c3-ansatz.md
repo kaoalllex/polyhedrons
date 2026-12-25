@@ -2,7 +2,7 @@
 id: I-261103-03
 title: Interval branch-and-bound over the C3 ansatz - a complete decision of the symmetric (9, 3) case by validated numerics
 date: 2026-11-03
-status: open
+status: parked
 direction: [DR19, DR18]
 origin: [I-261030-07, I-261101-08, H-261103-02]
 ---
@@ -31,3 +31,5 @@ reach and the idea is parked.
 ## Source
 
 Strategy review 2026-11-03 (`reviews/strategy-review-2026-11-03.md` section 4, idea 2).
+
+2026-12-25: parked: it serves an older target (the strict problem with 12 faces, or a fixed genus); not tried, not refuted ([strategy review](../reviews/strategy-review-2026-12-25.md)).

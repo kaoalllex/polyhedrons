@@ -2,7 +2,7 @@
 id: I-261029-03
 title: One Farkas certificate for the period conditions
 date: 2026-10-29
-status: open
+status: tried
 origin: []
 ---
 
@@ -17,3 +17,5 @@ LP over certificates for many normal sets at once.
 
 ## Source
 ideas/cross-field-ideas.md round 2a, X3
+
+2026-12-25: tried: E-261029-14 ([strategy review](../reviews/strategy-review-2026-12-25.md)).

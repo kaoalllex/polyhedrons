@@ -2,7 +2,7 @@
 id: I-261119-01
 title: Plane-only fixed-face slices wherever a map census has involutions fixing faces
 date: 2026-11-19
-status: open
+status: tried
 direction: [DR19, DR18]
 origin: [E-261118-03, I-261117-02]
 ---
@@ -29,3 +29,5 @@ Source: `experiments/E-261118-03-s5-11-5-plane-only-price-probe/CONCLUSION.md`.
 Nine-face part taken up by E-261119-02 (week item 2, the main investment): a symmetric nine-face census (C3 3+3+3 and
 C2 4 x 2 + 1, lifting the C3 exact cover of E-261103-01) with per-map symmetric formulas (C3 clauses in the standard
 chart, plane-only C2 in a moved chart). The S6 (11, 4) and (12, 5) parts serve the parked S6 target.
+
+2026-12-25: tried: E-261119-02 ([strategy review](../reviews/strategy-review-2026-12-25.md)).

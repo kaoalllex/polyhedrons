@@ -23,3 +23,5 @@ A verified solid proves it. Misses and UNSAT results for single frames never ref
 2026-12-23, [E-261223-05](../experiments/E-261223-05-growth-from-plates/CONCLUSION.md): growth of solids with 11 faces by one plane gives no solid with 13 faces in ten complete cases (UNSAT-SOLVER, kept thick cells). No weight against existence.
 
 2026-12-23, evening ([fresh look](../reviews/2026-12-23-fresh-look/README.md)): growth from 11 faces without symmetry ends at closed solids on 13 planes with all 78 pairs of planes adjacent, two planes with two faces each (EXACT, [I-261223-18](../ideas/I-261223-18-planes-instead-of-faces.md)). The same program finds 10, 12 and 14 faces. No weight against existence.
+
+2026-12-25, exploratory: a rotation of order four or more is impossible with 13 faces, except 13 itself ([lemma](../reviews/2026-12-25-blocks/README.md#rotation-groups), PROVED-1). The two known odd solids are a tetrahedron and a solid with 8 faces with three more planes, so 13 would be a solid with 10 faces and three more ([I-261225-02](../ideas/I-261225-02-beam-on-ten-faces.md)); not tried yet.

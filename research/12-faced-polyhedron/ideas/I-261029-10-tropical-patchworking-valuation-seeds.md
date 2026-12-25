@@ -2,7 +2,7 @@
 id: I-261029-10
 title: Tropical limit / Viro patchworking seeds
 date: 2026-10-29
-status: open
+status: tried
 origin: []
 ---
 
@@ -28,3 +28,5 @@ First exact measurement: Szilassi's perturbed chirotope is coherent patchwork at
 AND P4 yields a chirotope realized by construction (S5 PASS). Nine-element controls (Roest-Vigh, Mizhaev, K13) UNKNOWN
 at 90 s; a planted n = 11 control was not found in 120 s, so these UNKNOWNs do not separate a slow host from
 non-membership (STATUS 3ax).
+
+2026-12-25: tried: E-261117-03 ([strategy review](../reviews/strategy-review-2026-12-25.md)).

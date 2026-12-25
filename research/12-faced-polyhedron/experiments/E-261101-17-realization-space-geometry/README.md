@@ -2,7 +2,7 @@
 id: E-261101-17
 title: Geometry of the realization spaces - chord widths, shrinkage per handle, connectivity of the archive
 date: 2026-11-01
-status: planned
+status: parked
 direction: [DR13, DR17]
 origin: [I-261101-09, I-261030-21, E-261030-10]
 tests: [H-261101-09, H-261101-10]
@@ -44,3 +44,5 @@ normal direction (then the conclusion is clear).
 * Outcomes: strong shrinkage per handle supports H-261101-09 and closes E-261101-04 by theory; comparable widths
   weaken it and make a power study worth running. Many components support H-261101-10's spirit (continuation
   cannot wander); one component makes E-261101-19 cheaper.
+
+2026-12-25: parked, never run: it serves an older target (the strict problem with 12 faces, or a fixed genus) ([strategy review](../../reviews/strategy-review-2026-12-25.md)).

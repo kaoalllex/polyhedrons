@@ -2,7 +2,7 @@
 id: I-261030-21
 title: Realization-space width via LP at fixed normals
 date: 2026-10-30
-status: open
+status: parked
 direction: [DR2]
 origin: [owner]
 ---
@@ -18,3 +18,5 @@ LP width per realization.
 
 ## Source
 ideas/brainstorm-2026-10-30-analysis.md section 3, B5
+
+2026-12-25: parked: it serves an older target (the strict problem with 12 faces, or a fixed genus); not tried, not refuted ([strategy review](../reviews/strategy-review-2026-12-25.md)).

@@ -2,7 +2,7 @@
 id: I-261101-10
 title: Face-grouped minimal unsatisfiable cores of the 50 certified symmetric instances
 date: 2026-11-01
-status: open
+status: parked
 direction: [DR10, DR11]
 origin: [I-261101-02, E-261029-13, E-261029-15]
 ---
@@ -29,3 +29,5 @@ Lutz #54 under T (solves in about 1 s): a group-MUS in minutes. Then #3 D3 (simp
 ## Source
 
 Strategy review 2026-11-01, direction 5; `proof-no-symmetric-immersion/README.md` item 4.
+
+2026-12-25: parked: it serves an older target (the strict problem with 12 faces, or a fixed genus); not tried, not refuted ([strategy review](../reviews/strategy-review-2026-12-25.md)).

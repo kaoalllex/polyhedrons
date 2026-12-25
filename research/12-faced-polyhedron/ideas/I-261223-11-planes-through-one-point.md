@@ -2,7 +2,7 @@
 id: I-261223-11
 title: Planes through one point - almost all planes of the known solids can be moved through one point
 date: 2026-12-23
-status: open
+status: parked
 origin: [I-261223-10]
 ---
 
@@ -38,3 +38,5 @@ So five planes pass near this corner: the three walls and the two that move. Wit
 **What would kill it**: a price above the class with two equal corners, which also holds the solids with 11 faces.
 
 **First test of the hint for eleven faces.** Six roofs that are left without the two moving planes, with all three orders of one known solid: no solid with nine faces (complete in 4 s, UNSAT-SOLVER, this one pattern only).
+
+2026-12-25: parked with the pillar form: made for nine faces.

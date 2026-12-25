@@ -2,7 +2,7 @@
 id: E-261101-05
 title: Proof mining: small cores of fixed-normal UNSAT instances
 date: 2026-11-01
-status: planned
+status: parked
 direction: [DR10]
 origin: [I-261101-02, I-261029-03, E-261030-09, E-261030-11]
 tests: [H-261101-02]
@@ -33,3 +33,5 @@ needs. Report per instance: the exact model, the minimised core, the ablation ta
 solver output. Outcome: a recurring small core -> state it as a lemma (PROVED-1), test it as a cheap
 normal-level filter, add it to the gate; no pattern -> record and stop. The tooling lives in the experiment
 folder and is reused by E-261101-04 and any later UNSAT (no generic framework before a first result).
+
+2026-12-25: parked, never run: it serves an older target (the strict problem with 12 faces, or a fixed genus) ([strategy review](../../reviews/strategy-review-2026-12-25.md)).

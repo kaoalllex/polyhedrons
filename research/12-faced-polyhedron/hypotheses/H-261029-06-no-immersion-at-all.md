@@ -2,7 +2,7 @@
 id: H-261029-06
 title: The 12-face map admits no polyhedral immersion with planar faces at all (asymmetric case included)
 date: 2026-10-29
-status: open
+status: parked
 origin: [owner]
 ---
 
@@ -24,3 +24,5 @@ An asymmetric immersion instance decided (needs cube-and-conquer), or a numerica
 
 E-261114-04: eight-face V1 face-group analogue concluded; see its CONCLUSION.md.
 No change to this twelve-face statement; status remains open.
+
+2026-12-25: parked: it belongs to an older target (the strict problem with 12 faces, or a fixed genus); neither supported nor refuted by this ([strategy review](../reviews/strategy-review-2026-12-25.md)).

@@ -2,7 +2,7 @@
 id: I-261222-01
 title: Merge two swapped faces of a symmetric solid to lose one face
 date: 2026-12-22
-status: open
+status: tried
 origin: [owner, W:lab_s1_16_genus21, W:lab_s1_11_genus8]
 ---
 
@@ -15,3 +15,5 @@ The start keeps most adjacencies of a valid solid.
 
 Cheapest test: 16 to 15 faces from the 2688 start states of the known 16-face family,
 [E-261222-02](../experiments/E-261222-02-fifteen-faces-by-merging/).
+
+2026-12-25: closed. Its exact form fails one rung below: a known solid with 12 faces, without any one pair of planes and with one new plane x that the half-turn keeps, never gives a solid with 11 faces (all 3,350 known types, 1,288 sets of ten planes, every place of x; complete, UNSAT-SOLVER, planning only). From 8 to 7 faces it works for every pair ([blocks](../reviews/2026-12-25-blocks/README.md)).

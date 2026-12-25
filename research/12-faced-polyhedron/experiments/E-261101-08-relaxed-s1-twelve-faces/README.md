@@ -2,7 +2,7 @@
 id: E-261101-08
 title: Relaxed S1 target: 12 faces with doubled pairs, symmetric ansatz
 date: 2026-11-01
-status: planned
+status: parked
 direction: [DR12]
 origin: [I-261030-06, I-261030-07, E-261030-01, I-261110-03, I-261110-01]
 tests: [H-261101-07]
@@ -47,3 +47,5 @@ Stop rule: calibration on Roest-Vigh fails -> fix the engine, do not run n = 12
   walk instead of sampling); D2 with three 4-orbits (8 parameters); 6 wedges with C3 or D3 symmetry (I-261110-01),
   the last only if E-261110-03 does not park wedge seeding.
 * Gate: no 12-plane run before a family has a witness or a measured rate at 8, 9 or 10 planes (E-261110-03, -04).
+
+2026-12-25: parked, never run: it serves an older target (the strict problem with 12 faces, or a fixed genus) ([strategy review](../../reviews/strategy-review-2026-12-25.md)).

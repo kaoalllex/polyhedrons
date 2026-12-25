@@ -2,7 +2,7 @@
 id: E-261101-16
 title: Arrangement first - exact chamber-SAT on structured and archived 12-plane arrangements
 date: 2026-11-01
-status: planned
+status: parked
 direction: [DR7, DR18]
 origin: [I-261101-08, I-261030-07, E-261030-02, E-261030-10]
 tests: [H-261101-08, H-261101-10]
@@ -49,3 +49,5 @@ status (OPTIMAL / FEASIBLE / UNKNOWN) for every arrangement.
   count how often it does on the controls before trusting the histogram.
 * Outcomes: >= 54 pairs anywhere supports H-261101-08 and refutes H-261101-10 for that arrangement; 48 everywhere
   (with mostly OPTIMAL statuses) weakens H-261101-08 and leaves DR7 at OPEN-LOW with a power statement.
+
+2026-12-25: parked, never run: it serves an older target (the strict problem with 12 faces, or a fixed genus) ([strategy review](../../reviews/strategy-review-2026-12-25.md)).

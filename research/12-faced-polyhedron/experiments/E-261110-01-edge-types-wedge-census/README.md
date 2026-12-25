@@ -2,7 +2,7 @@
 id: E-261110-01
 title: Edge-type tool and wedge census with its null model - exact edge convexity, dihedral angles, wedge covariate
 date: 2026-11-10
-status: planned
+status: parked
 direction: [DR12, DR18]
 origin: [I-261110-01, I-261110-07, I-261101-20]
 tests: []
@@ -26,3 +26,5 @@ diagnostic is checked on controls before any phenomenon is named.
 
 `PLAN.md`. Stop rule: every input and every null-model row computed, or a failed control (then E-261110-03 does not
 start). Tests no hypothesis; it checks the two statements of I-261110-07 on data.
+
+2026-12-25: parked, never run: it serves an older target (the strict problem with 12 faces, or a fixed genus) ([strategy review](../../reviews/strategy-review-2026-12-25.md)).

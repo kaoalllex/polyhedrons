@@ -2,7 +2,7 @@
 id: E-261101-12
 title: Maximal face-neighbourly cubic polyhedra per genus
 date: 2026-11-01
-status: planned
+status: parked
 direction: [DR12, DR15]
 origin: [I-261101-07, E-261030-01]
 tests: [H-261101-07]
@@ -29,3 +29,5 @@ Then the (8, 2) case with a two-orbit symmetric ansatz calibrated on both 8-face
 
 Stop rule: (9, 3) found (`--target S5` PASS, `candidate-check`) or every map tried UNSAT with a power statement; then
 (10, 4) under the same rule
+
+2026-12-25: parked, never run: it serves an older target (the strict problem with 12 faces, or a fixed genus) ([strategy review](../../reviews/strategy-review-2026-12-25.md)).

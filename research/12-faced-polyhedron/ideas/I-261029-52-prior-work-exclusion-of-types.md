@@ -2,7 +2,7 @@
 id: I-261029-52
 title: Check prior work for excluded types (Bokowski-Pisanski 2007)
 date: 2026-10-29
-status: open
+status: parked
 origin: []
 ---
 
@@ -17,3 +17,5 @@ Literature check (Track 1).
 
 ## Source
 archive/open-questions.md #2
+
+2026-12-25: parked: it serves an older target (the strict problem with 12 faces, or a fixed genus); not tried, not refuted ([strategy review](../reviews/strategy-review-2026-12-25.md)).

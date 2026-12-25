@@ -2,7 +2,7 @@
 id: I-261223-14
 title: Few convex pieces - every known solid is a union of a few small convex pieces of its own half-spaces
 date: 2026-12-23
-status: open
+status: tried
 origin: [I-261223-12, I-261223-13]
 ---
 
@@ -30,3 +30,5 @@ At ten and eleven faces **no gain was seen**: none in about 16 and 25 core-minut
 Next: [E-261223-09](../experiments/E-261223-09-nine-faces-from-few-pieces/README.md).
 Result (2026-12-23): 561 of the 975 systems are empty, 414 stayed open after 45 s, no solid with nine faces.
 **What would kill it**: a price of more than a night for the 975 systems.
+
+2026-12-25: closed. The random search with pieces gave no gain, and the open systems of five tetrahedra are covered by the complete list of nine planes (E-261223-10).

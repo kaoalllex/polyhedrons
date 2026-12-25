@@ -2,7 +2,7 @@
 id: I-261110-05
 title: XOR-aware solving - Gauss-Jordan on the crossing parities, or an order encoding of the triple points along each line
 date: 2026-11-10
-status: open
+status: parked
 direction: [DR19, DR8]
 origin: [E-261108-03, I-261031-02]
 ---
@@ -30,3 +30,5 @@ priority: no week-plan slot; run it only if the cube-and-conquer pilot keeps str
 ## Source
 
 Handoff of the 2026-11-10 strategy session (`reviews/HANDOFF_PROMPT_2026-11-10-wedges.md` §4 I-E). Untested.
+
+2026-12-25: parked: it serves an older target (the strict problem with 12 faces, or a fixed genus); not tried, not refuted ([strategy review](../reviews/strategy-review-2026-12-25.md)).

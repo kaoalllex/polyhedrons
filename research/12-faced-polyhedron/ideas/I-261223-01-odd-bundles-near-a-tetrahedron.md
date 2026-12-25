@@ -2,7 +2,7 @@
 id: I-261223-01
 title: An odd number of faces near a tetrahedron, class by class
 date: 2026-12-23
-status: open
+status: tried
 origin: [E-261222-04, I-261222-05]
 ---
 
@@ -22,3 +22,5 @@ the bundle. With one variable for all such determinants and the five signs of th
 The sizes (n - 3, 1, 1, 1) are no special class: a projective map brings every solid there, so (6, 1, 1, 1) is the whole question of nine faces (B3). Special are sizes without a 1: for 9 faces only (3, 2, 2, 2), for 13 faces with a rotation by 120 degrees (4, 3, 3, 3) and (7, 2, 2, 2).
 
 2026-12-23, [E-261223-04](../experiments/E-261223-04-odd-bundles/CONCLUSION.md): (3, 2, 2, 2) is complete without a solution (37 min, UNSAT-SOLVER). With an empty inside all known solids have as many outer as inner sheets in every bundle, so odd bundles belong to tetrahedra with a solid inside, see [I-261223-09](I-261223-09-nine-faces-between-eight-and-ten.md).
+
+2026-12-25: closed as an idea; what is left is the hypothesis [H-261223-03](../hypotheses/H-261223-03-odd-bundle-near-a-tetrahedron.md) for 13 and more faces.

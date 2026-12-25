@@ -2,7 +2,7 @@
 id: I-261223-16
 title: Core tetrahedron - every known solid with 8 or more faces is built around one tetrahedron of its own planes
 date: 2026-12-23
-status: open
+status: tried
 origin: [I-261223-13, I-261223-15]
 ---
 
@@ -22,3 +22,5 @@ All other planes cut T, and nearly all of them are **sheets**: they separate the
 **Why it matters**: it points to the shape of the open odd numbers: 13 = 4 + (4 + 4 + 1) and 15 = 4 + (5 + 5 + 1), each with one crossing plane as in the solid with 11 faces. With a, b, c, d as coordinates a sheet is xa + yb = zc + wd with positive coefficients, and only 5 of 16 sign patterns of a, b, c, d can be solid.
 **Next step** (needs a plan after the strategy review): 13 faces with a half-turn that exchanges ab with cd and keeps the crossing plane. Gate: the same program must first find the solid with 11 faces without help.
 **What would kill it**: the gate fails, or 13 faces of this shape are empty.
+
+2026-12-25: the gate is passed (11 faces from nothing, 2026-12-24); all present programs use these coordinates.

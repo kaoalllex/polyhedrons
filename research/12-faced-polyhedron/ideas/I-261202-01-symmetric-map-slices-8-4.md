@@ -2,7 +2,7 @@
 id: I-261202-01
 title: Complete symmetric map slices at (8, 4) by vertex-triple orbits and invariant matchings (C4, free Klein four)
 date: 2026-12-02
-status: open
+status: tried
 direction: [DR12]
 origin: [I-261030-07, I-261030-18, L:mizhaev2026b]
 ---
@@ -27,3 +27,5 @@ E-261202-01 (week item 1): genus-3 equality with the E-261123-01 census filter, 
 every class UNSAT-SOLVER (park, no automatic move to the free-C2 family).
 
 Source: `reviews/strategy-review-2026-12-02.md` (Codex draft, C4), `-claude.md` (Klein four, checks), `-final.md`.
+
+2026-12-25: tried: E-261202-01; and there is no solid with eight faces at genus 4 (E-261223-08) ([strategy review](../reviews/strategy-review-2026-12-25.md)).

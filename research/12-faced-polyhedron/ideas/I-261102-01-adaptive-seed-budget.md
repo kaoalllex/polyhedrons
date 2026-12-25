@@ -2,7 +2,7 @@
 id: I-261102-01
 title: Adaptive time per seed on the target (successive halving / restarts), with the progress signal calibrated on the benchmark ladder
 date: 2026-11-02
-status: open
+status: tried
 direction: [DR8, DR17]
 origin: [E-261101-26, E-261101-25, owner]
 ---
@@ -54,3 +54,4 @@ Owner's question in the session of 2026-11-02 (should the per-seed timeout grow 
 * So the two engines want opposite schedules; a halving schedule needs a signal per engine, still not found for
   chirotope-first (wrong signs did not separate in E-261101-26). Status stays open.
 
+2026-12-25: tried: E-261102-03 ([strategy review](../reviews/strategy-review-2026-12-25.md)).

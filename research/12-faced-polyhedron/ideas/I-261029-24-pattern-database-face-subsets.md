@@ -2,7 +2,7 @@
 id: I-261029-24
 title: Pattern database of locally feasible face subsets
 date: 2026-10-29
-status: open
+status: parked
 origin: [owner]
 ---
 
@@ -17,3 +17,5 @@ not stated
 
 ## Source
 ideas/cross-field-ideas.md round 2d, P4
+
+2026-12-25: parked: it serves an older target (the strict problem with 12 faces, or a fixed genus); not tried, not refuted ([strategy review](../reviews/strategy-review-2026-12-25.md)).

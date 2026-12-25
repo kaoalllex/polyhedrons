@@ -2,7 +2,7 @@
 id: I-261101-11
 title: Barrier continuation inside a genus-3 realization space towards an in-class handle
 date: 2026-11-01
-status: open
+status: parked
 direction: [DR17, DR3]
 origin: [I-261031-05, I-261101-03, E-261030-11, E-261101-07]
 ---
@@ -34,3 +34,5 @@ One type-0 genus-3 realization, arm (0,5,8)-(2,6,7), 1 core-hour; report the mar
 ## Source
 
 Strategy review 2026-11-01, section 1.3; replaces E-261101-07.
+
+2026-12-25: parked: it serves an older target (the strict problem with 12 faces, or a fixed genus); not tried, not refuted ([strategy review](../reviews/strategy-review-2026-12-25.md)).

@@ -2,7 +2,7 @@
 id: H-261101-12
 title: Some types are SAT at the oriented-matroid level with only non-realizable models
 date: 2026-11-01
-status: open
+status: parked
 origin: [I-261029-57, L:pirozhkov2026, L:schewe2010]
 ---
 
@@ -25,3 +25,5 @@ Independent check (2026-11-03): the three exact final polynomials (k-face SAT mo
 ## What would move it
 
 E-261101-15 on two types; the realizability audit of I-261029-57 on the relaxed models.
+
+2026-12-25: parked: it belongs to an older target (the strict problem with 12 faces, or a fixed genus); neither supported nor refuted by this ([strategy review](../reviews/strategy-review-2026-12-25.md)).

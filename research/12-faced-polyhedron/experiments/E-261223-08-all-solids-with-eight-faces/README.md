@@ -6,7 +6,7 @@ status: done
 concluded: 2026-12-23
 verdict: exactly two solids with eight faces and one with seven, every genus; UNSAT-SOLVER for all other arrangements
 origin: [I-261223-10, I-261223-12]
-tests: [H-261123-01]
+tests: [H-261123-01, H-261202-01]
 produces: []
 preregistered: true
 ---

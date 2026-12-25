@@ -2,7 +2,7 @@
 id: H-261101-03
 title: The Gauss class (degree, covering, saddles) is the main barrier above genus 3
 date: 2026-11-01
-status: open
+status: parked
 origin: [owner]
 ---
 
@@ -27,3 +27,5 @@ hemisphere margin" of nights 4-5 is void: E-261101-07 found it to be a floor of 
 
 E-261101-19 (barrier continuation with a non-saturating measure); E-261101-06 (rank-3 SAT with Gauss clauses);
 E-261101-16 (a higher-genus solid on an archived arrangement would refute it).
+
+2026-12-25: parked: it belongs to an older target (the strict problem with 12 faces, or a fixed genus); neither supported nor refuted by this ([strategy review](../reviews/strategy-review-2026-12-25.md)).

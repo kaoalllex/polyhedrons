@@ -2,7 +2,7 @@
 id: H-261029-03
 title: At fixed normals, min over offsets of the violation count is a smoother objective; local search on normals with it gets below the 21-24 plateau
 date: 2026-10-29
-status: open
+status: parked
 origin: [owner]
 ---
 
@@ -21,3 +21,5 @@ Joint normals + offsets annealing inside the admissible class reached 22 (sprint
 ## What would move it
 
 Local search on normals with the exact fixed-normal objective from symmetric near-misses.
+
+2026-12-25: parked: it belongs to an older target (the strict problem with 12 faces, or a fixed genus); neither supported nor refuted by this ([strategy review](../reviews/strategy-review-2026-12-25.md)).

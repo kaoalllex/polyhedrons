@@ -2,7 +2,7 @@
 id: I-261110-01
 title: Wedge-plate ansatz - 2m faces as m thin wedges; mutual piercing gives the adjacencies, a pierced rim a doubled pair
 date: 2026-11-10
-status: open
+status: tried
 direction: [DR12, DR18, DR7]
 origin: [owner, L:roestvigh2026, L:mizhaev2026, I-261101-20, I-261030-01]
 ---
@@ -54,3 +54,5 @@ parked with its measured rate. Hypothesis: H-261110-02.
 
 Handoff of the 2026-11-10 strategy session (`reviews/HANDOFF_PROMPT_2026-11-10-wedges.md` §2, §4 I-A); filed by
 `reviews/strategy-review-2026-11-10.md`.
+
+2026-12-25: tried: E-261110-04 ([strategy review](../reviews/strategy-review-2026-12-25.md)).
