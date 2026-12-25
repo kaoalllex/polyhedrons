@@ -1,7 +1,9 @@
-# Evidence-base check: every push / PR touching the research must keep verification/verify_all.py green.
+# Evidence-base check: every PR touching the research, and main after the merge, must keep verification/verify_all.py green.
+# A push to a lab branch starts nothing: its PR is checked.
 name: verify
 on:
   push:
+    branches: [main]
     paths: ["research/12-faced-polyhedron/**", "index.html", ".github/workflows/verify.yml"]
   pull_request:
     paths: ["research/12-faced-polyhedron/**", "index.html", ".github/workflows/verify.yml"]

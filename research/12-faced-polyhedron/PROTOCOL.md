@@ -165,7 +165,7 @@ free plan, 256 jobs per matrix, artifacts kept 90 days. So: shards shorter than 
 shard, download results with `gh run download <run-id>` and commit the summary (not raw bulk) before 90 days.
 Cloud CPU is spent only on items that passed the scoring rule; it does not replace choosing hypotheses.
 
-`.github/workflows/verify.yml` runs `verification/verify_all.py` on every push and pull request touching
+`.github/workflows/verify.yml` runs `verification/verify_all.py` on every pull request and every change of `main` touching
 `research/`. `main` must stay green.
 
 ## 7. Git
