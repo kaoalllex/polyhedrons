@@ -36,12 +36,12 @@ This project has also proved that there is no *symmetric* solid with nine faces.
 
 ## How close to perfect is each solid?
 
-This is a subjective rating: which facts count, and for how much, is a matter of taste. The rules are the same for every solid, and [this is the algorithm](images/scale.py) that measures the solids and counts the points. A perfect solid has 100 points. The words next to each bar say what was taken off:
+This is a subjective rating: which facts count, and for how much, is a matter of taste. The rules are the same for every solid, and [this is the algorithm](images/scale.py) that measures the solids and counts the points. A perfect solid has 100 points. The columns on the right say what was taken off, the most important first:
 
-* **edges**: 1 point for every percent of the edges that are extra, because two faces need only one common edge. This is also the distance from Euler's formula: when all faces touch, every hole too many means exactly 6 extra edges.
 * **no touch**: 30 points at once if some faces do not touch, because this is the main condition, and 1 point more for every percent of the pairs that do not touch.
-* **thin walls**: the thinnest wall or gap when the solid is 20 cm across, rounded to 0.1 mm. Below 1 mm: 5 points. Below 0.1 mm, thinner than a hair: 10 points.
+* **edges**: 1 point for every percent of the edges that are extra, because two faces need only one common edge. This is also the distance from Euler's formula: when all faces touch, every hole too many means exactly 6 extra edges.
 * **no symmetry**: 10 points when all faces have different shapes. In all the other solids here a symmetry exchanges the faces that are equal.
+* **thin walls**: the thinnest wall or gap when the solid is 20 cm across, rounded to 0.1 mm. Below 1 mm: 5 points. Below 0.1 mm, thinner than a hair: 10 points.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/scale-dark.svg">
