@@ -5,7 +5,7 @@ All solids here have a half-turn; planes are named as in [words for fifteen](../
 
 **In short.** A solid with 11 faces is a solid with 8 and one with 7 faces laid over each other so that they share four planes: 8 + 7 - 4 = 11. In the same way 8 + 8 - 4 = 12, and the planes with 16 faces are four groups of four in a ring.
 Seen in space, the three planes that make 8 into 11 are a *beam* along the line where two thin plates cross; beam and plates are the solid with 7 faces. So 7 = 4 + 3 and 11 = 8 + 3, while 5 = 2 + 3 and 9 = 6 + 3 fail because there is no solid with 2 or 6 faces. The next ones would be 13 = 10 + 3 and 15 = 12 + 3 = 11 + 4.
-Two other sessions that saw the solids but none of our ideas found the same structure by themselves, one the gluing, one the beam.
+Two other sessions that saw the solids but none of our ideas found the same structure by themselves, one the gluing ([report a](reviewer/fresh-a.md)), one the beam ([report b](reviewer/fresh-b.md)).
 
 ## The rule
 

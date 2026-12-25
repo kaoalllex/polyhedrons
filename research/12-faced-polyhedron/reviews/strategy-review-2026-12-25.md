@@ -60,6 +60,7 @@ The 15 ideas since 2026-12-22, one by one: eight are done, three parked, four st
 * **[I-261225-01](../ideas/I-261225-01-growth-by-four.md)**: growth by gluing, see above. Cheapest test: item 1.
 * **[I-261225-02](../ideas/I-261225-02-beam-on-ten-faces.md)**: 13 faces as a solid with 10 faces and a beam. Cheapest test: item 2.
 * **[I-261225-03](../ideas/I-261225-03-sides-first.md)**: choose the inner sides first, then fill cells by the monotone rule (from a fresh session).
+* **[I-261225-04](../ideas/I-261225-04-symmetry-as-a-filter.md)**: which symmetries are left for odd n, as a filter for every search (proved, needs no run).
 * Literature: balanced planes are the Gale dual of neighbourly polytopes. The books have constructions, but no lists for 12, 14 or 16 planes and no result about the number of holes. Five rows added to [`literature/README.md`](../literature/README.md).
 
 ## Answers to the questions for the lead

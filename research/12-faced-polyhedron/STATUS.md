@@ -1,6 +1,6 @@
 # Status ledger (single source of truth for "where are we")
 
-As of **2026-12-24** ([owner's decisions of 2026-12-22](reviews/strategy-review-2026-12-22.md#owners-decisions-2026-12-22)).
+As of **2026-12-25** ([owner's decisions of 2026-12-22](reviews/strategy-review-2026-12-22.md#owners-decisions-2026-12-22)).
 Latest completed experiment E-261223-11 (3ci). Latest results: no S1 solid with nine faces in the complete list of arrangements (UNSAT-SOLVER, two programs); S1 solids for every even number of faces from 8 on (FD13, PROVED-1).
 Next step: the week plan in `ROADMAP.md`. See `SPEC.md` for definitions,
 `STRATEGY.md` for targets, `ROADMAP.md` for next steps and `experiment-log.md` for chronology.
@@ -65,6 +65,7 @@ for genus 6 exists; no type has been excluded. The question is open in both dire
 | FD12 | No closed polyhedron of the kind S1 has 5 or 6 faces | PROVED-1, with an exact search | [note](../../proofs/five-and-six-faces.md), `planes56.py`: all surfaces in all arrangements of 5 and 6 planes | one AI author, unreviewed; three faces at every vertex; the number of arrangements of seven lines (11) is taken from the literature |
 | FD13 | For every even n >= 8 there is a closed polyhedron of the kind S1 with n faces, of genus (n - 2)(n - 4)/8 | PROVED-1; every checked size EXACT | [proof](../../proofs/even-number-of-faces.md), `rule.py`, `proof_check.py`, `reviewer/referee.py`; one entry in `verify_all.py` | AI author, AI referee, no human review; many pairs share several edges; the solids are extremely thin |
 | FD14 | No closed polyhedron of the kind S1 with nine faces has a symmetry other than the identity, at any genus. No S1 solid with five or more faces has a mirror symmetry (Lemma M) | computation CERTIFIED (two formulas, LRAT proofs accepted by `cake_lpr`); written argument PROVED-1 | [soundness](../../proofs/nine-faces-have-no-symmetry.md), [logs and hashes](experiments/E-261223-01-nine-faces-one-formula/results/run2), a second program with the same answers | AI author, AI referee, no human review; three faces at every vertex; nothing about solids without symmetry or about symmetries of the face map alone |
+| FD15 | If an S1 solid with n faces has a rotation of order k >= 4 as a symmetry, n is a multiple of k and n >= 2k. For odd n >= 5 every symmetry is a rotation, and the group is trivial, C2, or C_k or D_k with odd k | PROVED-1 | [proof](../../proofs/rotations.md); the main part found by two sessions independently ([reports](reviews/2026-12-25-blocks/reviewer)) | AI author; read by no second AI system and no human; exact symmetry only |
 
 ## 2. Exact witnesses (objects, re-checked by `verify_all`)
 

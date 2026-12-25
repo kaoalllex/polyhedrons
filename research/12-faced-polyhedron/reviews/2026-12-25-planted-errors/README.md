@@ -22,4 +22,4 @@ So 50 small errors were planted, one at a time, each making one rule a little to
     python3 run_mutants.py ../../../.. WORK --list
     python3 run_mutants.py ../../../.. WORK --new --only P1-18,P2-02,P2-04
 
-WORK is any empty folder for copies and builds; one error takes one to three minutes on one core, all of them about two hours. Every row of the table can be rebuilt; the full list of errors is in the program.
+WORK is any empty folder for copies and builds; one error takes one to three minutes on one core, all of them about two hours. Every row of the table can be rebuilt; the full list of errors is in the program and in the [report](REPORT.md).

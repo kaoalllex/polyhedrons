@@ -1258,3 +1258,5 @@ E-261223-07 pre-registered (c17a9a1d) and started: nine faces in the pillar form
 Also: [50 planted errors](reviews/2026-12-25-planted-errors/README.md) in the two nine-face programs show three gaps of the old controls and close them; the programs that ran pass the new controls. A control of `scan.cpp` that had passed by luck is repaired. The backlog of the strict problem is parked (118 ideas, 30 hypotheses, 20 experiments).
 
 2026-12-25 — The owner said yes to the four questions of the draft: text of the strategy, two nights for 15 faces, a pilot in Lean after them, the lemma on rotations in `/proofs`. [The page](../../proofs/rotations.md) is written, with a small addition: n >= 2k (PROVED-1, read by no second AI system).
+
+2026-12-25 — The lemma on rotations is in the ledger (FD15) and on the map ([I-261225-04](ideas/I-261225-04-symmetry-as-a-filter.md)); its page now also says which symmetries are left for odd n. The reports of the two fresh sessions ([a](reviews/2026-12-25-blocks/reviewer/fresh-a.md), [b](reviews/2026-12-25-blocks/reviewer/fresh-b.md)) and of the planted errors are kept. No runs.

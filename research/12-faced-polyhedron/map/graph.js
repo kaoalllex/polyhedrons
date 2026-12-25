@@ -2134,6 +2134,18 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "FD15",
+   "kind": "foundation",
+   "title": "If an S1 solid with n faces has a rotation of order k >= 4 as a symmetry, n is a multiple of k and n >= 2k. For odd n >= 5 every symmetry is a rotation, and the group is trivial, C2, or C_k or D_k with odd k",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "STATUS.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "FD2",
    "kind": "foundation",
    "title": "Lemma 5.1: embedding = 176 forbidden-triple conditions on the chirotope of 12 planes + plane at infinity; `IN` predicate",
@@ -5861,6 +5873,18 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261225-04",
+   "kind": "idea",
+   "title": "Symmetry as a filter for odd n - only one half-turn or an axis of odd order is left, and the half-turn fixes a parity",
+   "status": "open",
+   "date": "2026-12-25",
+   "concluded": "",
+   "path": "ideas/I-261225-04-symmetry-as-a-filter.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -8548,6 +8572,11 @@ window.GRAPH = {
    "from": "E-261223-11",
    "to": "H-261123-01",
    "kind": "tests"
+  },
+  {
+   "from": "FD15",
+   "to": "I-261225-04",
+   "kind": "origin"
   },
   {
    "from": "FD2",
