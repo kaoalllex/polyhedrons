@@ -39,7 +39,7 @@ MIRROR = 'csaszar'              # the mirror case: every two of its vertices sha
 def taken_off(solid):
     """The points that a solid loses, and the word for each reason."""
     off = {'edges': round(100 * solid['extra'] / solid['edges']),               # 1 point for every percent of the edges that are extra: two faces need only one common edge
-           'no touch': round(200 * solid['missing'] / solid['pairs']),          # 2 points for every percent of the pairs of faces that do not touch
+           'no touch': 30 + round(100 * solid['missing'] / solid['pairs']) if solid['missing'] else 0,      # 30 points at once, because the main condition fails, and 1 point for every percent of the pairs of faces that do not touch
            'thin walls': 0 if solid['thinnest'] >= 1 else 5 if solid['thinnest'] >= .1 else 10,     # the thinnest wall or gap of a model 20 cm across, in mm, rounded to 0.1; a hair has about 0.1 mm
            'no symmetry': 10 if solid['shapes'] == solid['polygons'] else 0}          # all faces are different; in every other solid here equal faces are exchanged by a symmetry
     return {word: lost for word, lost in off.items() if lost}
