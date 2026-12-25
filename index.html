@@ -156,6 +156,7 @@
 <div id="toolbar">
   <button id="rotate-toggle" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.6 3.8M12 1v3.2H8.8"/></svg><span>Rotate</span></button>
   <button id="holes-toggle" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v4.2M8 10.3v4.2M8 5.7c3.4 0 6 1 6 2.3s-2.6 2.3-6 2.3S2 9.3 2 8s2.6-2.3 6-2.3"/></svg><span>Holes</span></button>
+  <button id="pattern-toggle" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m8 2 6 3-6 3-6-3zM2 8l6 3 6-3M2 11l6 3 6-3"/></svg><span>Pieces</span></button>
   <button id="reset-view" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span>Reset view</span></button>
 </div>
 
@@ -232,7 +233,7 @@
   <h2 id="about-title">Can every face touch every other face?</h2>
   <p>In most solids a face meets only a few others: the top of a cube never meets its bottom. This page is about solids in which every two faces share an edge. With more than four faces this is possible only if the solid has holes, like a ring.</p>
   <p>Such solids exist with 4, 7 and 11 faces and with every even number of faces from 8 on. The solids with 10 and 11 faces and the rule for the even numbers were found in this project in December 2026; no mathematician has reviewed the proof yet. With 5 or 6 faces there are none. With 9 faces there is probably none either: a complete computer search found nothing. Whether 13 or a larger odd number of faces is possible is an open question. The list also has a few solids in which some pairs of faces share no edge, and the Császár polyhedron, in which every two vertices are joined by an edge instead.</p>
-  <p class="muted">Drag to turn the model and scroll or pinch to zoom. Move it with the right mouse button or with two fingers. Pick a face to see which faces it touches. The Holes button switches the lights off and draws a loop of light through every hole. From there you can fly through the holes in a spaceship, with the autopilot or by hand.</p>
+  <p class="muted">Drag to turn the model and scroll or pinch to zoom. Move it with the right mouse button or with two fingers. Pick a face to see which faces it touches. The Holes button switches the lights off and draws a loop of light through every hole. From there you can fly through the holes in a spaceship, with the autopilot or by hand. The Pieces button takes the solid apart: equal faces lie in one stack, and with every click on a stack one of them flies back into the frame.</p>
   <form method="dialog">
     <span><a href="https://github.com/kaoalllex/polyhedrons#readme" target="_blank" rel="noopener">Read more</a> · <a href="https://github.com/kaoalllex/polyhedrons/tree/main/proofs" target="_blank" rel="noopener">Proofs</a> · <a href="research/12-faced-polyhedron/map/" target="_blank" rel="noopener">Research map</a></span>
     <button>Close</button>
@@ -393,6 +394,7 @@ let shown = []; // for every face: is it drawn?
 let lightsOff = false; // the view that shows the holes
 let loops = null; // a closed path through every hole, found when the lights go off
 let hole; // the picked loop
+let pattern = null; // the solid taken apart, see setPattern
 let rotating = false;
 let atHome = true; // The camera has not been moved, so the view follows the window size.
 let needsRender = true;
@@ -425,8 +427,8 @@ const edgeLines = new LineSegments2(new LineSegmentsGeometry(), new LineMaterial
 edgeLines.renderOrder = -1;
 const sharedLines = new LineSegments2(new LineSegmentsGeometry(), new LineMaterial({ linewidth: 5, transparent: true, vertexColors: true, depthTest: false }));
 sharedLines.renderOrder = 1;
-const vertexLabels = new THREE.Group();
-modelGroup.add(faceMesh, edgeLines, sharedLines, vertexLabels);
+const vertexLabels = new THREE.Group(), looseFaces = new THREE.Group();
+modelGroup.add(faceMesh, edgeLines, sharedLines, vertexLabels, looseFaces);
 
 // The loops through the holes glow like neon tubes, and show as thin lines where a face hides them. The glow is much wider
 // than its line, so every pixel of it asks the depth of the faces whether the middle of the line is hidden. The brighter of
@@ -608,7 +610,7 @@ function sortPieces(view = camera) {
   const { index } = faceMesh.geometry;
   let n = 0;
   drawnFaces = [];
-  for (const { face, start, points } of solid.pieces.filter(piece => shown[piece.face]).sort((p, q) => p.rank - q.rank)) {
+  for (const { face, start, points } of solid.pieces.filter(({ face }) => shown[face] && !pattern?.faces[face].mesh.visible).sort((p, q) => p.rank - q.rank)) {
     for (let i = 1; i < points.length - 1; i++) {
       index.array.set([start, start + i, start + i + 1], n);
       n += 3;
@@ -688,6 +690,195 @@ function removeVertexLabels() {
     material.dispose();
   }
   vertexLabels.clear();
+}
+
+/* Pattern */
+
+// All ways to lay the polygon b on the polygon a, turned or from behind: the corners of b in the order of the corners of a.
+function fits(a, b) {
+  const n = a.length;
+  if (b.length !== n) return [];
+  return [1, -1].flatMap(way => a.map((_, shift) => a.map((_, i) => b[(shift + way * i + n) % n])))
+    .filter(order => a.every((p, i) => a.every((q, j) => Math.abs(p.distanceTo(q) - order[i].distanceTo(order[j])) < RADIUS * 1e-4)));
+}
+
+// The turn that brings the directions of a polygon to those of an equal one.
+function turnOnto(points, target) {
+  const far = points.reduce((best, p, i) => p.distanceTo(points[0]) > points[best].distanceTo(points[0]) ? i : best, 0);
+  const axes = ([...list]) => {
+    const { normal } = facePlane(list), x = list[far].clone().sub(list[0]).normalize();
+    return new THREE.Matrix4().makeBasis(x, normal.clone().cross(x), normal);
+  };
+  return new THREE.Quaternion().setFromRotationMatrix(axes(target).multiply(axes(points).transpose()));
+}
+
+// The polygon flat on the table around its middle, turned so that it needs little room and is wider than deep.
+function layFlat(points) {
+  const { normal } = facePlane(points), x = points[1].clone().sub(points[0]).normalize(), y = normal.clone().cross(x);
+  let best;
+  for (let angle = 0; angle < Math.PI; angle += Math.PI / 60) {
+    const flat = points.map(p => new THREE.Vector3(p.dot(x), 0, -p.dot(y)).applyAxisAngle(camera.up, angle)), box = new THREE.Box3().setFromPoints(flat), { x: width, z: depth } = box.getSize(new THREE.Vector3());
+    if (width >= depth && !(best?.width * best?.depth <= width * depth)) best = { flat, width, depth, middle: box.getCenter(new THREE.Vector3()) };
+  }
+  return { ...best, flat: best.flat.map(p => p.sub(best.middle)) };
+}
+
+// Places for the stacks on a table: columns on both sides of the frame, the other stacks in rows in front of it. Of all such
+// arrangements the one that looks largest in the free part of the window is taken.
+const TILT = THREE.MathUtils.degToRad(50); // the camera looks down on the table at this angle
+const LAYER = RADIUS * .1; // from one face of a stack to the next
+function arrange(stacks, half) {
+  const gap = RADIUS * .16, sum = values => values.reduce((a, b) => a + b, 0), most = values => Math.max(0, ...values);
+  const inRows = (list, size) => Array.from({ length: Math.ceil(list.length / size) }, (_, i) => list.slice(i * size, (i + 1) * size));
+  let best;
+  for (let aside = 0; aside <= stacks.length; aside++) for (let high = 1; high <= Math.max(aside, 1); high++) for (let wide = 1; wide <= Math.max(stacks.length - aside, 1); wide++) {
+    const places = new Map(), reach = [half.x, half.x];
+    let front = half.z;
+    for (const side of [0, 1]) for (const column of inRows(stacks.slice(0, aside).filter((_, i) => i % 2 === side), high)) {
+      const width = most(column.map(stack => stack.width)), depth = sum(column.map(stack => stack.depth + gap)) - gap;
+      let z = -depth / 2;
+      for (const stack of column) {
+        places.set(stack, [(side ? 1 : -1) * (reach[side] + gap + width / 2), z + stack.depth / 2]);
+        z += stack.depth + gap;
+      }
+      reach[side] += gap + width;
+      front = Math.max(front, depth / 2);
+    }
+    const back = -front;
+    let widest = 0;
+    for (const row of inRows(stacks.slice(aside), wide)) {
+      const width = sum(row.map(stack => stack.width + gap)) - gap, depth = most(row.map(stack => stack.depth));
+      let x = (reach[1] - reach[0] - width) / 2;
+      for (const stack of row) {
+        places.set(stack, [x + stack.width / 2, front + gap + depth / 2]);
+        x += stack.width + gap;
+      }
+      front += gap + depth;
+      widest = Math.max(widest, width);
+    }
+    const size = Math.max(Math.max(widest, reach[0] + reach[1]) / free.width, ((front - back) * Math.sin(TILT) + half.y * Math.cos(TILT)) / free.height);
+    if (!(best?.size <= size)) best = { size, places };
+  }
+  return best.places;
+}
+
+function cutOut() {
+  const outlines = solid.faces.map(ids => ids.map(id => solid.vertices[id - 1])), stacks = [];
+  outlines.forEach((points, face) => {
+    const stack = stacks.find(({ faces }) => fits(outlines[faces[0]], points).length);
+    stack ? stack.faces.push(face) : stacks.push({ faces: [face] });
+  });
+  stacks.sort((a, b) => b.faces.length - a.faces.length);
+  for (const stack of stacks) Object.assign(stack, layFlat(outlines[stack.faces[0]]));
+
+  // The table is laid as the camera sees it now, and the frame stands on it.
+  const arm = camera.position.clone().sub(orbit.target), yaw = Math.atan2(arm.x, arm.z) - modelGroup.rotation.y;
+  const frame = solid.vertices.map(p => p.clone().applyAxisAngle(camera.up, -yaw)), reach = axis => Math.max(...frame.map(p => Math.abs(p[axis])));
+  const floor = Math.min(...frame.map(p => p.y)), half = { x: reach('x'), y: reach('y') * 2, z: reach('z') }, places = arrange(stacks, half);
+  const corners = [...frame], faces = [];
+  for (const stack of stacks) {
+    const [x, z] = places.get(stack);
+    stack.faces.forEach((face, level) => {
+      const points = outlines[face], home = middleOf(points), spread = stack.flat.map(p => p.clone().add(new THREE.Vector3(x, floor + level * LAYER, z)));
+      corners.push(...spread);
+      const target = spread.map(p => p.clone().applyAxisAngle(camera.up, yaw));
+      const { turn, order } = fits(points, target).map(order => ({ order, turn: turnOnto(points, order) })).reduce((a, b) => Math.abs(b.turn.w) > Math.abs(a.turn.w) ? b : a);
+      const mesh = new THREE.Mesh(new THREE.BufferGeometry().setFromPoints(solid.triangles.flatMap((triangle, i) => solid.owners[i] === face ? triangle.map(p => p.clone().sub(home)) : [])),
+        new THREE.MeshPhongMaterial({ color: faceColor(face), side: THREE.DoubleSide, flatShading: true, shininess: 30, specular: 0x222222, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
+      mesh.add(new LineSegments2(new LineSegmentsGeometry().setPositions(points.flatMap((p, i) => [...p.clone().sub(home), ...points[(i + 1) % points.length].clone().sub(home)])), edgeLines.material));
+      mesh.visible = false;
+      looseFaces.add(mesh);
+      const place = middleOf(order), way = home.clone().lerp(place, .4).add(new THREE.Vector3(0, RADIUS * .9, 0));
+      faces[face] = { mesh, stack, level, home, way, place, turn, away: 0, goal: 0, start: 0 }; // away: 0 in the solid, 1 on the table
+    });
+  }
+  return { stacks, faces, corners, yaw, floor, time: performance.now() };
+}
+
+const onTable = ({ faces }) => faces.map(face => pattern.faces[face]).filter(piece => piece.goal);
+
+// Send faces to the table, each on top of its stack, or back into the frame.
+function sendFaces(pieces, goal) {
+  const now = performance.now();
+  pieces.forEach((piece, i) => {
+    if (goal && !piece.goal) {
+      piece.level = onTable(piece.stack).length;
+      piece.place.y = pattern.floor + piece.level * LAYER;
+    }
+    Object.assign(piece, { goal, start: now + i * 70 });
+  });
+  pattern.time = now;
+}
+
+function setPattern(on) {
+  if (on && lightsOff) setLights(true);
+  if (on && !pattern) {
+    pick();
+    shown.fill(true);
+    pattern = cutOut();
+    showVisibility();
+  }
+  if (!pattern) return;
+  pattern.open = on;
+  $('pattern-toggle').setAttribute('aria-pressed', on);
+  $('faces').hidden = on;
+  if (on) {
+    pattern.before = { position: modelGroup.worldToLocal(camera.position.clone()), target: modelGroup.worldToLocal(orbit.target.clone()), atHome };
+    sendFaces(pattern.stacks.flatMap(({ faces }) => faces.map(face => pattern.faces[face]).sort((a, b) => a.level - b.level)), 1);
+  } else sendFaces(pattern.stacks.flatMap(onTable).sort((a, b) => b.level - a.level), 0);
+  showPicked();
+  fly(() => {
+    if (on) {
+      atHome = true;
+      return updateFrame();
+    }
+    const { position, target } = pattern.before;
+    camera.position.copy(modelGroup.localToWorld(position));
+    orbit.target.copy(modelGroup.localToWorld(target));
+    atHome = pattern.before.atHome;
+  });
+}
+
+// The top face of a stack flies into the frame, a face in the frame back to its stack. A click on a face in the air counts for
+// its stack, so that quick clicks take one face after the other. With the last face the solid is whole again.
+function moveFace(face) {
+  if (face === undefined || !pattern.open) return;
+  const piece = pattern.faces[face], left = onTable(piece.stack);
+  if (!piece.away) sendFaces([piece], 1);
+  else if (left.length) sendFaces([left.reduce((a, b) => b.level > a.level ? b : a)], 0);
+  if (pattern.faces.every(piece => !piece.goal)) setPattern(false);
+}
+
+function moveFaces(now) {
+  const step = still.matches ? 1 : Math.min(now - pattern.time, 50) / 1100;
+  pattern.time = now;
+  for (const piece of pattern.faces) {
+    const { mesh, home, way, place, turn, goal } = piece;
+    if (piece.away === goal || now < piece.start) continue;
+    piece.away = goal ? Math.min(piece.away + step, 1) : Math.max(piece.away - step, 0);
+    const part = piece.away ** 2 * (3 - 2 * piece.away), rest = 1 - part;
+    mesh.position.set(0, 0, 0).addScaledVector(home, rest * rest).addScaledVector(way, 2 * rest * part).addScaledVector(place, part * part);
+    mesh.quaternion.identity().slerp(turn, part);
+    if (mesh.visible !== piece.away > 0) sortedFor = ''; // the face changes between the solid and the table
+    mesh.visible = piece.away > 0;
+    needsRender = true;
+  }
+  if (!pattern.open && pattern.faces.every(piece => !piece.away)) clearPattern();
+}
+
+function clearPattern() {
+  if (!pattern) return;
+  for (const mesh of looseFaces.children) {
+    mesh.geometry.dispose();
+    mesh.material.dispose();
+    mesh.children[0].geometry.dispose();
+  }
+  looseFaces.clear();
+  pattern = null;
+  sortedFor = '';
+  $('pattern-toggle').setAttribute('aria-pressed', false);
+  $('faces').hidden = lightsOff;
+  needsRender = true;
 }
 
 /* Holes */
@@ -827,6 +1018,10 @@ function tightLoop({ mark, doors }) {
 
 function setLights(on) {
   if (hole !== undefined) pickHole();
+  if (pattern) {
+    clearPattern();
+    resetView();
+  }
   lightsOff = !on;
   $('holes-toggle').setAttribute('aria-pressed', lightsOff);
   $('theme-toggle').disabled = lightsOff;
@@ -1594,7 +1789,31 @@ function updateFrame() {
   needsRender = true;
 }
 
+// Look down on the table from the side from which it was laid, so near that the frame and all stacks just fit.
+function goToTable() {
+  const back = new THREE.Vector3(0, Math.sin(TILT), Math.cos(TILT)), right = new THREE.Vector3(1, 0, 0), up = back.clone().cross(right), target = new THREE.Vector3();
+  const scale = innerHeight / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / .94, middle = values => (Math.min(...values) + Math.max(...values)) / 2;
+  let distance;
+  for (let i = 0; i < 12; i++) {
+    const seen = pattern.corners.map(p => p.clone().sub(target)).map(p => [p.dot(right), p.dot(up), p.dot(back)]);
+    distance = Math.max(...seen.map(([x, y, z]) => z + scale * Math.max(Math.abs(x) / free.width, Math.abs(y) / free.height)));
+    target.addScaledVector(right, middle(seen.map(([x, , z]) => x / (distance - z))) * distance).addScaledVector(up, middle(seen.map(([, y, z]) => y / (distance - z))) * distance);
+  }
+  const turn = modelGroup.rotation.y + pattern.yaw;
+  standAt(target.clone().addScaledVector(back, distance).applyAxisAngle(camera.up, turn), target.applyAxisAngle(camera.up, turn));
+}
+
+function standAt(position, target) {
+  orbit.enableDamping = false; // drops the motion that is left from the last drag
+  orbit.update();
+  orbit.enableDamping = true;
+  orbit.target.copy(target);
+  camera.position.copy(position);
+  orbit.update();
+}
+
 function goHome() {
+  if (pattern?.open) return goToTable();
   const back = new THREE.Vector3(...(solid.model.view ?? HOME_DIRECTION)).normalize();
   const vertical = new THREE.Vector3(0, 1, 0), right = vertical.clone().cross(back).normalize(), up = back.clone().cross(right);
   const scale = innerHeight / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / .94;
@@ -1606,12 +1825,7 @@ function goHome() {
       distance = Math.max(distance, p.dot(back) + scale * Math.max(Math.abs(p.dot(right)) / free.width, Math.abs(p.dot(up)) / free.height));
     }
   }
-  orbit.enableDamping = false; // drops the motion that is left from the last drag
-  orbit.update();
-  orbit.enableDamping = true;
-  orbit.target.set(0, 0, 0);
-  camera.position.copy(back).multiplyScalar(distance);
-  orbit.update();
+  standAt(back.multiplyScalar(distance), new THREE.Vector3());
 }
 
 // Animate a change of the camera: its target moves straight and the camera swings around it.
@@ -1654,7 +1868,8 @@ function resetView() {
 function showModel(id) {
   if (ship) leaveShip(true);
   if (!Object.hasOwn(MODELS, id)) id = Object.keys(MODELS)[0];
-  const model = MODELS[id];
+  const model = MODELS[id], apart = pattern?.open;
+  clearPattern();
   solid = buildSolid(model);
   picked = [];
   shown = solid.faces.map(() => true);
@@ -1675,6 +1890,7 @@ function showModel(id) {
   modelGroup.rotation.y = 0;
   atHome = true;
   updateFrame();
+  if (apart) setPattern(true);
 }
 
 function describeSolid() {
@@ -1750,7 +1966,11 @@ function showPicked() {
     : `×2 means two edges shared with face ${face + 1}.`;
   $('caption-clear').hidden = face === undefined;
   $('fly').hidden = true;
-  if (face === undefined) {
+  if (pattern?.open) {
+    const shapes = pattern.stacks.length, all = solid.faces.length;
+    $('caption-text').textContent = shapes === all ? `${all} faces, all different. ${PICK} a face to put it back.`
+      : `${all} faces, ${shapes === 1 ? 'all of the same shape' : `${shapes} different shapes`}. ${PICK} ${shapes === 1 ? 'the' : 'a'} stack to put one face back.`;
+  } else if (face === undefined) {
     $('caption-text').textContent = `${PICK} a face to see which faces it touches`;
   } else if (other === undefined) {
     const touched = solid.faces.filter((_, i) => i !== face && sharedEdges(face, i)).length;
@@ -1772,7 +1992,8 @@ function togglePanel(open) {
 const raycaster = new THREE.Raycaster();
 function faceAt({ clientX, clientY }) {
   raycaster.setFromCamera(new THREE.Vector2(clientX / innerWidth * 2 - 1, 1 - clientY / innerHeight * 2), camera);
-  return drawnFaces[raycaster.intersectObject(faceMesh)[0]?.faceIndex];
+  const loose = pattern ? pattern.faces.map(({ mesh }) => mesh) : [], [hit] = raycaster.intersectObjects([faceMesh, ...loose.filter(mesh => mesh.visible)], false);
+  return hit && (hit.object === faceMesh ? drawnFaces[hit.faceIndex] : loose.indexOf(hit.object));
 }
 
 let press = null; // where a click may have started
@@ -1782,7 +2003,7 @@ canvas.addEventListener('pointerdown', event => {
   press = event.isPrimary && event.button === 0 ? event : null;
 });
 canvas.addEventListener('pointerup', event => {
-  if (press && Math.hypot(event.clientX - press.clientX, event.clientY - press.clientY) < 6) lightsOff ? pickHole(holeAt(event)) : pick(faceAt(event));
+  if (press && Math.hypot(event.clientX - press.clientX, event.clientY - press.clientY) < 6) lightsOff ? pickHole(holeAt(event)) : pattern ? moveFace(faceAt(event)) : pick(faceAt(event));
   press = null;
 });
 canvas.addEventListener('pointermove', event => {
@@ -1810,6 +2031,7 @@ addEventListener('hashchange', () => showModel(location.hash.slice(1)));
 $('panel-toggle').addEventListener('click', () => togglePanel($('panel-body').hidden));
 $('rotate-toggle').addEventListener('click', () => setRotating(!rotating));
 $('holes-toggle').addEventListener('click', () => setLights(lightsOff));
+$('pattern-toggle').addEventListener('click', () => setPattern(!pattern?.open));
 $('reset-view').addEventListener('click', () => {
   shown.fill(true);
   showVisibility();
@@ -1824,7 +2046,8 @@ for (const type of ['keydown', 'keyup']) addEventListener(type, event => { if (s
 addEventListener('keydown', event => {
   if (ship) return;
   if (event.key !== 'Escape' || $('about').open) return;
-  if (lightsOff && hole === undefined) setLights(true);
+  if (pattern) setPattern(false);
+  else if (lightsOff && hole === undefined) setLights(true);
   else release();
 });
 $('opacity-range').addEventListener('input', updateLook);
@@ -1858,6 +2081,7 @@ renderer.setAnimationLoop(time => {
     orbit.target.copy(target);
   }
   lastFrame = time;
+  if (pattern) moveFaces(performance.now());
   if (lightsOff && !still.matches) moveSparks(time);
   if (!orbit.update() && !rotating && !needsRender) return;
   needsRender = false;
