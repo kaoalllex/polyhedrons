@@ -40,7 +40,7 @@ def taken_off(solid):
     """The points that a solid loses, and the word for each reason."""
     off = {'edges': round(100 * solid['extra'] / solid['edges']),               # 1 point for every percent of the edges that are extra: two faces need only one common edge
            'no touch': round(200 * solid['missing'] / solid['pairs']),          # 2 points for every percent of the pairs of faces that do not touch
-           'thin': 0 if solid['thinnest'] >= 1 else 5 if solid['thinnest'] >= .1 else 10,     # the thinnest wall or gap of a model 20 cm across, in mm, rounded to 0.1; a hair has about 0.1 mm
+           'thin walls': 0 if solid['thinnest'] >= 1 else 5 if solid['thinnest'] >= .1 else 10,     # the thinnest wall or gap of a model 20 cm across, in mm, rounded to 0.1; a hair has about 0.1 mm
            'no symmetry': 10 if solid['shapes'] == solid['polygons'] else 0}          # all faces are different; in every other solid here equal faces are exchanged by a symmetry
     return {word: lost for word, lost in off.items() if lost}
 
@@ -124,7 +124,7 @@ def solids():
 
 # ---- the picture
 THEMES = {'light': ('#257de0', '#f47230', '#e6eaef', '#191919', '#666666'), 'dark': ('#338ced', '#e76624', '#262c36', '#efefef', '#9c9c9c')}      # ours, others, track, ink, second ink
-WIDTH, AUTHOR, LEFT, HUNDRED, ROW, BAR, FONT = 840, 128, 282, 170, 26, 14, 'system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif'
+WIDTH, AUTHOR, LEFT, HUNDRED, ROW, BAR, FONT = 840, 128, 270, 150, 26, 14, 'system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif'
 
 
 def picture(theme, full, partial):

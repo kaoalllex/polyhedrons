@@ -35,17 +35,17 @@ This project has also proved that there is no *symmetric* solid with nine faces.
 
 ## How close to perfect is each solid?
 
-This is a subjective rating: which facts count, and for how much, is a matter of taste. The rules are the same for every solid, and [this is the algorithm](images/scale.py) that measures the solids and counts the points. A perfect solid has 100 points. The words on the right say what was taken off.
+This is a subjective rating: which facts count, and for how much, is a matter of taste. The rules are the same for every solid, and [this is the algorithm](images/scale.py) that measures the solids and counts the points. A perfect solid has 100 points. The words next to each bar say what was taken off:
+
+* **edges**: 1 point for every percent of the edges that are extra, because two faces need only one common edge. This is also the distance from Euler's formula: when all faces touch, every hole too many means exactly 6 extra edges.
+* **no touch**: 2 points for every percent of the pairs of faces that do not touch.
+* **thin walls**: the thinnest wall or gap when the solid is 20 cm across, rounded to 0.1 mm. Below 1 mm: 5 points. Below 0.1 mm, thinner than a hair: 10 points.
+* **no symmetry**: 10 points when all faces have different shapes. In all the other solids here a symmetry exchanges the faces that are equal.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/scale-dark.svg">
   <img alt="Subjective rating: 100 points minus what is not perfect. Tetrahedron, Császár and Szilassi 100, Mizhaev 78, Röst and Vígh 78, Fransys P2 64, Fransys P1 59. From this project: 11 and 12 faces 68, 16 faces 61, 10 faces 60, 14 faces 52. Five partial solids 35 to 61" src="images/scale-light.svg">
 </picture>
-
-* **edges**: 1 point for every percent of the edges that are extra, because two faces need only one common edge. This is also the distance from Euler's formula: when all faces touch, every hole too many means exactly 6 extra edges.
-* **no touch**: 2 points for every percent of the pairs of faces that do not touch.
-* **thin**: the thinnest wall or gap when the solid is 20 cm across, rounded to 0.1 mm. Below 1 mm: 5 points. Below 0.1 mm, thinner than a hair: 10 points.
-* **no symmetry**: 10 points when all faces have different shapes. In all the other solids here a symmetry exchanges the faces that are equal.
 
 The same solids in the same order, to open in 3D. The Császár polyhedron is the mirror case: every two of its *vertices* share an edge.
 
