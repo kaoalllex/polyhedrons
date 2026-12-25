@@ -3,7 +3,7 @@
 "No solid with nine faces" rests on two programs ([E-261223-10](../../experiments/E-261223-10-all-arrangements-of-nine-planes/CONCLUSION.md), [E-261223-11](../../experiments/E-261223-11-nine-planes-second-program/CONCLUSION.md)) and on their controls. A control is worth what it catches.
 So 50 small errors were planted, one at a time, each making one rule a little too strong (29 in `search.hpp`, 21 in `second.cpp`), and every changed program had to pass the controls that the real one had passed. The errors are hypothetical; none is in the code that ran.
 
-**Result: the old controls catch 44 of 50. Three new controls catch the other six, and both unchanged programs pass the new ones too.** The claim stays what it was, UNSAT-SOLVER, and stands on better ground. One AI session planted the errors and wrote the new controls. A second one ran all six controls again on both real programs (passed) and planted P1-18 again (not seen by the old controls, caught by C4 and C5 with the same numbers). A third session that was to judge the report stopped at a usage limit, so its opinion is missing.
+**Result: the old controls catch 44 of 50. Three new controls catch the other six, and both unchanged programs pass the new ones too.** The claim stays what it was, UNSAT-SOLVER, and stands on better ground. One AI session planted the errors and wrote the new controls. A second one ran all six controls again on both real programs (passed) and planted P1-18 and P2-02 again: the old controls miss both, the new ones catch them with the same numbers. A third session that was to judge the report stopped at a usage limit, so its opinion is missing.
 
 | | Control | Catches |
 |---|---|---|
