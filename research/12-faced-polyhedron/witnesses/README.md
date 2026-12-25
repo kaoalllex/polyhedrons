@@ -166,7 +166,7 @@ found there by random sampling (a lower bound, not a complete count). Data licen
   * Never edit that block by hand. After changing `witnesses.json`, run `python3 witnesses/export_site.py`.
   * The order of `witnesses.json` is the order in the viewer's list: the most important object first. Models of other
     authors follow ours, from the newest to the oldest (owner, 2026-12-22); the older ones are written by hand in `index.html`.
-* **Points.** A new solid in the viewer also gets a line in `SOLIDS` of [`images/scale.py`](../../../images/scale.py): its author and the kind of check. The script measures the rest, draws the chart of the main README and prints the table of links; paste the table into the README.
+* **Points.** A new solid in the viewer also gets a line in `SOLIDS` of [`images/scale.py`](../../../images/scale.py): its author. The script measures the rest, draws the chart of the main README and prints the table of links; paste the table into the README.
 * **What checks it.** `verification/verify_all.py` runs `export_site.py --check`, so the site and this list
   cannot drift apart.
 * **Larger data.** The 247-realization archive (`experiments/E-261030-10-realization-archive-climb/results/arch/archive.json`) is a dataset, not a list of

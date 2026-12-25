@@ -1,6 +1,6 @@
 """How close to perfect is each solid of the viewer?  A subjective rating for the main README: 100 points, minus points for everything that is not perfect.
 
-The solids are read from the page (index.html) and measured here; only the author and the kind of check are written down by hand.  Which facts count, and for
+The solids are read from the page (index.html) and measured here; only the author is written down by hand.  Which facts count, and for
 how much, is a matter of taste.  The rules are the same for the solids of this project and for those of other authors.
 
 usage: python3 images/scale.py      draws scale-light.svg and scale-dark.svg next to this file and prints the table of links for the README"""
@@ -14,28 +14,24 @@ from fractions import Fraction
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 US = 'this project'
-CHECKS = {'decades': 0,         # known and checked for decades
-          'paper': 5,           # a new paper
-          'programs': 10,       # only computer programs, of different authors
-          'own': 15}            # only computer programs of this project
 SOLIDS = {
-    'tetrahedron': ('tetrahedron', 'decades'),
-    'csaszar': ('Császár, 1949', 'decades'),
-    'szilassi': ('Szilassi, 1977', 'decades'),
-    'mizhaev': ('Mizhaev, 2026', 'paper'),
-    'rost_vigh': ('Röst and Vígh, 2026', 'paper'),
-    'fransys_p1': ('Fransys P1, 2026', 'programs'),
-    'fransys_p2': ('Fransys P2, 2026', 'programs'),
-    'lab_s1_10_genus6': (US, 'programs'),
-    'lab_s1_11_genus8': (US, 'programs'),
-    'lab_s1_12_genus10': (US, 'programs'),
-    'lab_s1_14_genus15': (US, 'programs'),
-    'lab_s1_16_genus21': (US, 'programs'),
-    'fransys_8_torus': ('Fransys, 2026', 'programs'),
-    'fransys_8_genus2': ('Fransys, 2026', 'programs'),
-    'lab_s6_10_genus2': (US, 'own'),
-    'lab_type0_genus3': (US, 'own'),
-    'lab_solid_genus3': (US + ', dead end', 'own'),
+    'tetrahedron': 'tetrahedron',
+    'csaszar': 'Császár, 1949',
+    'szilassi': 'Szilassi, 1977',
+    'mizhaev': 'Mizhaev, 2026',
+    'rost_vigh': 'Röst and Vígh, 2026',
+    'fransys_p1': 'Fransys P1, 2026',
+    'fransys_p2': 'Fransys P2, 2026',
+    'lab_s1_10_genus6': US,
+    'lab_s1_11_genus8': US,
+    'lab_s1_12_genus10': US,
+    'lab_s1_14_genus15': US,
+    'lab_s1_16_genus21': US,
+    'fransys_8_torus': 'Fransys, 2026',
+    'fransys_8_genus2': 'Fransys, 2026',
+    'lab_s6_10_genus2': US,
+    'lab_type0_genus3': US,
+    'lab_solid_genus3': US + ', dead end',
 }
 MIRROR = 'csaszar'              # the mirror case: every two of its vertices share an edge, so its vertices count as faces
 
@@ -45,7 +41,7 @@ def taken_off(solid):
     off = {'edges': round(100 * solid['extra'] / solid['edges']),               # 1 point for every percent of the edges that are extra: two faces need only one common edge
            'no touch': round(200 * solid['missing'] / solid['pairs']),          # 2 points for every percent of the pairs of faces that do not touch
            'thin': 0 if solid['thinnest'] >= 1 else 5 if solid['thinnest'] >= .1 else 10,     # the thinnest wall or gap of a model 20 cm across, in mm, rounded to 0.1; a hair has about 0.1 mm
-           'checks': CHECKS[solid['check']]}
+           'no symmetry': 10 if solid['shapes'] == solid['polygons'] else 0}          # all faces are different; in every other solid here equal faces are exchanged by a symmetry
     return {word: lost for word, lost in off.items() if lost}
 
 
@@ -81,8 +77,14 @@ def over_face(v, face):
     return abs(height) * math.hypot(*normal) if inside else math.inf
 
 
+def same_shape(p, q):
+    """Can the polygon q be laid on p, turned or from behind?"""
+    distances = lambda walk: [math.dist(a, b) for a in walk for b in walk]
+    return len(p) == len(q) and any(max(abs(x - y) for x, y in zip(distances(p), distances(walk[k:] + walk[:k]))) < 1e-6 * max(distances(p)) for walk in (q, q[::-1]) for k in range(len(q)))
+
+
 def measure(vertices, faces, mirror):
-    """Count the edges and find the thinnest place: the smallest distance of two edges, or of a vertex and a face, that do not meet."""
+    """Count the edges and the shapes of the faces, and find the thinnest place: the smallest distance of two edges, or of a vertex and a face, that do not meet."""
     walks = [[v - 1 for v in face] for face in faces]
     sides = {}
     for f, walk in enumerate(walks):
@@ -93,23 +95,27 @@ def measure(vertices, faces, mirror):
     holes = (2 - len(vertices) + len(sides) - len(faces)) // 2
     near = [between_edges(*(vertices[v] for v in (*a, *b))) for a, b in itertools.combinations(sides, 2) if not a & b]
     near += [over_face(p, [vertices[v] for v in walk]) for walk in walks for k, p in enumerate(vertices) if k not in walk]
+    shapes = []
+    for polygon in ([vertices[v] for v in walk] for walk in walks):
+        if not any(same_shape(polygon, shape) for shape in shapes):
+            shapes.append(polygon)
     across = max(math.dist(a, b) for a, b in itertools.combinations(vertices, 2))
     return {'name': '%d %s, %s' % (count, 'vertices' if mirror else 'faces', '%d hole%s' % (holes, 's' * (holes > 1)) if holes else 'no holes'),
-            'edges': len(sides), 'extra': sum(common.values()) - len(common), 'pairs': math.comb(count, 2), 'missing': math.comb(count, 2) - len(common), 'thinnest': round(200 * min(near) / across, 1)}
+            'shapes': len(shapes), 'polygons': len(faces), 'edges': len(sides), 'extra': sum(common.values()) - len(common), 'pairs': math.comb(count, 2), 'missing': math.comb(count, 2) - len(common), 'thinnest': round(200 * min(near) / across, 1)}
 
 
 def solids():
     """All solids, the best first; the partial ones separately."""
     page = open(os.path.join(HERE, '..', 'index.html'), encoding='utf-8').read()
     out = []
-    for id, (author, check) in SOLIDS.items():
+    for id, author in SOLIDS.items():
         entry = page[page.index('\n  %s: {' % id):]
 
         def read(key):                                                          # a nested list, written as JSON or by hand
             start = re.search(r'\b%s"?: ?\[' % key, entry).end() - 1
             depth = itertools.accumulate((c == '[') - (c == ']') for c in entry[start:])
             return ast.literal_eval(re.sub(r'-?\d+/\d+(?=[,\]])', lambda m: repr(float(Fraction(m[0]))), entry[start:start + next(i for i, d in enumerate(depth) if not d) + 1]))
-        solid = {'id': id, 'author': author, 'check': check, 'links': read('links'), **measure(read('vertices'), read('faces'), id == MIRROR)}
+        solid = {'id': id, 'author': author, 'links': read('links'), **measure(read('vertices'), read('faces'), id == MIRROR)}
         solid['off'] = taken_off(solid)
         out.append({**solid, 'points': 100 - sum(solid['off'].values())})
     out.sort(key=lambda solid: (-solid['points'], -solid['thinnest']))
