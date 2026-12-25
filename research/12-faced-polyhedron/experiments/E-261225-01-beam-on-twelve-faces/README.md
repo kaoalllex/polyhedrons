@@ -10,7 +10,7 @@ produces: []
 preregistered: true
 ---
 
-> Scores T D F G R: 2 2 2 2 2, J 2, exploit | items 1a and 1b of the [week plan](../../ROADMAP.md#week-plan-15-faces-by-gluing-2026-12-25) | [`PLAN.md`](PLAN.md), runner [`beam.py`](beam.py); no result yet.
+> Scores T D F G R: 2 2 2 2 2, J 2, exploit | items 1a and 1b of the [week plan](../../ROADMAP.md#week-plan-15-faces-by-gluing-2026-12-25) | [`PLAN.md`](PLAN.md), runner [`beam.py`](beam.py). **Item 1a done 2026-12-25**: control passed (24 walks with a solid with 11 faces), no solid with 15 faces over the solid of the even rule ([amendment 1](PLAN.md#1-day-part-item-1a-2026-12-25-control-passed-no-solid-with-15-faces)). Night 1 is next.
 
 ## Goal
 

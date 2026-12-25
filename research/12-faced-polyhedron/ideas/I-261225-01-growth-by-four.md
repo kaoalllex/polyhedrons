@@ -21,3 +21,5 @@ No limit of exceptions from "a cell in both parts is solid, a cell in none is em
 
 **Control**: 11 faces blindly, about one walk with a solid in two core-minutes.
 **What would kill it** for 15 faces: both nights of [E-261225-01](../experiments/E-261225-01-beam-on-twelve-faces/README.md) without a solid while the control passes in each. That parks this form and excludes nothing.
+
+**2026-12-25, night**: the sharper question got a first answer, no beam found on the rule with 12 faces ([amendment 1](../experiments/E-261225-01-beam-on-twelve-faces/PLAN.md#1-day-part-item-1a-2026-12-25-control-passed-no-solid-with-15-faces), NUMERICAL, no exclusion). The other 493 types are for night 1.

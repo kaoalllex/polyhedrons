@@ -25,3 +25,5 @@ Since then solids are known for every even number of faces from 8 on (STATUS FD1
 2026-12-25, exploratory: stronger as a guess, no solid. The known solids with 11, 12 and 16 faces are glued from smaller ones ([I-261225-01](../ideas/I-261225-01-growth-by-four.md)), and 15 = 12 + 7 - 4 = 11 + 8 - 4 would be the next; the first searches of this kind for 15 faces found nothing and are far from complete ([blocks](../reviews/2026-12-25-blocks/README.md)).
 
 2026-12-25, evening ([final review](../reviews/strategy-review-2026-12-25-final.md)): those first searches carry no weight, because every walk began at the same planes and a filter lost the known solids. The pattern "even + 3" rests on 11 alone. The first run with a working control is [E-261225-01](../experiments/E-261225-01-beam-on-twelve-faces/README.md).
+
+2026-12-25, night ([E-261225-01](../experiments/E-261225-01-beam-on-twelve-faces/PLAN.md#1-day-part-item-1a-2026-12-25-control-passed-no-solid-with-15-faces), day part): with a valid blind control no beam was found on the solid of the even rule with 12 faces. That makes this one gluing less likely, it says nothing against 15 faces over other types.

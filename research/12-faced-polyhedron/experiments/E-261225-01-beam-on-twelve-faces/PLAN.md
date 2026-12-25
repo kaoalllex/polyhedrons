@@ -40,3 +40,21 @@ Before this commit the price runs of that page were made (22 core-minutes at 15 
 * **What changes**: STATUS 3cj and DR20, the ROADMAP row and week items 1a and 1b, H-261222-01, I-261225-01.
 
 ## Amendments
+
+### 1. Day part (item 1a), 2026-12-25: control passed, no solid with 15 faces
+
+Commit d440b0f2, 81 min wall, 10.84 core-hours, 128 units, none lost, no search cut ([records](results/day/results.jsonl), [log](results/day/day.log)). Everything here is NUMERICAL.
+
+| Phase | Walks | Walks per place, least and mean | Searches with a core | Walks with a solid |
+|---|---|---|---|---|
+| control, 11 faces | 29,373 | 151, 153 | 9,351 | **24** (needed 8), at all 8 right places and nowhere else |
+| rule-first | 1,227 | 147, 153 | 6,528 | 0 |
+| rule-rest | 2,754 | 16, 25 | 12,299 | 0 |
+
+* **Controls**: one solid with 11 faces of every control unit passes both exact checks (8 of 8). The damaged solid was rejected.
+* **Rate at a right place**: 24 walks of about 1,230, so 2.0 %; the plan assumed 1 %.
+* **What the day says** (CONJECTURE: 15 faces have the rate of 11). rule-first would have missed one right gluing with probability 0.05 at 1 % and 0.002 at 2 %. rule-rest is weaker than planned, because a walk cost 5.3 s and not 1.4 s: it finds one right gluing with 0.39 at 1 % and 0.63 at 2 %.
+  At 59 of the 112 other places no type of planes passed the two filters. This is also so at 156 of the 192 places of the control, at none of its 8 right ones.
+* **Not an exclusion**: nothing is said about other types with 12 faces, planes that fail the filters, or a much lower rate at 15 faces.
+* **Predictions**: control passes, yes; 12 to 30 walks with a solid, yes (24); at least 1,000 walks in rule-first, yes; a solid by day (8 %), no.
+* **Night 1** goes as planned. All 576 units and lists of places were made and match the hashes of the plan. Its price of 2.4 s for a walk is as rough as the one that was wrong by a factor of 4 here, so its power is to be stated from the walks per place that `status` shows, not from the 18 of the plan. Every place gets the same number of units, so a higher price costs power, not balance.
