@@ -27,7 +27,8 @@ The solid must not pass through itself, three faces meet at every vertex, and ev
 | 9 | **probably not** | | **this project**: a complete computer search [found none](proofs/nine-faces.md). It is not a proof yet, because nobody can check it without trusting the programs |
 | 10 | **yes** | 6 | **this project**: [see it](https://kaoalllex.github.io/polyhedrons/#lab_s1_10_genus6) |
 | 11 | **yes** | 8 | **this project**: [see it](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8) |
-| 12 | yes | 11, now **10** | [fransys-code](https://github.com/fransys-code/math-computations), 2026; **this project** with 10 holes: [see it](https://kaoalllex.github.io/polyhedrons/#lab_s1_12_genus10) |
+| 12 | **yes** | 10 | **this project**: [see it](https://kaoalllex.github.io/polyhedrons/#lab_s1_12_genus10) |
+| 12 | yes | 11 | [fransys-code](https://github.com/fransys-code/math-computations), 2026 |
 | 14, 16, 18, … | **yes, every even number** | 15, 21, 28, … | **this project**: [one formula for all of them](proofs/even-number-of-faces.md). See the solids with [14](https://kaoalllex.github.io/polyhedrons/#lab_s1_14_genus15) and [16 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_16_genus21) |
 | 13, 15, 17, … | open | | |
 
