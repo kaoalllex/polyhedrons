@@ -2,7 +2,7 @@
 id: I-261030-10
 title: Ladder over n with doubled rungs
 date: 2026-10-30
-status: open
+status: tried
 direction: [DR12]
 origin: [L:roestvigh2026]
 ---
@@ -18,3 +18,5 @@ From RV's polyhedron add a 9th sampled plane, solid-first maximizing pairs with 
 
 ## Source
 ideas/cross-field-ideas.md Round 3, L5
+
+2026-12-25: tried: E-261103-04 ([strategy review](../reviews/strategy-review-2026-12-25.md)).

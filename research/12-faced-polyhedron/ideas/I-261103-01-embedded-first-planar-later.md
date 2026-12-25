@@ -2,7 +2,7 @@
 id: I-261103-01
 title: Embedded first, planar later - flatten the faces of an embedded genus-6 surface with the target adjacency, never leaving embedding
 date: 2026-11-03
-status: open
+status: parked
 direction: [DR17]
 origin: [owner, H-261101-10, E-261102-03, E-261102-04]
 ---
@@ -47,3 +47,5 @@ surface); I-261103-05 proposes the starting surface.
 ## 2026-11-17 dialogue
 
 Owner's B3-Q2 (flattening flow from a smooth surface), `reviews/dialogue-2026-11-16-strategy.md` §3: park, marks 2 0 1 1 / 2 0 1 1, until a changed set-up is named (E-261103-06 is the last run). No next step this week.
+
+2026-12-25: parked: it serves an older target (the strict problem with 12 faces, or a fixed genus); not tried, not refuted ([strategy review](../reviews/strategy-review-2026-12-25.md)).

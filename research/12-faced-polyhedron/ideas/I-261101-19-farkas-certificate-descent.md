@@ -2,7 +2,7 @@
 id: I-261101-19
 title: Farkas-certificate descent - the exact gradient of offset infeasibility with respect to the normals
 date: 2026-11-01
-status: open
+status: parked
 direction: [DR2, DR4, DR17]
 origin: [FD8, FD9, I-261029-03, E-261030-11]
 ---
@@ -36,3 +36,5 @@ by 0.1 (UNSAT by the nights-4/5 control) must come back to SAT in a few steps.
 ## Source
 
 Strategy review follow-up 2026-11-01; `reviews/fresh-eyes-review.md` section 3 idea 4 (the certificate as data).
+
+2026-12-25: parked: it serves an older target (the strict problem with 12 faces, or a fixed genus); not tried, not refuted ([strategy review](../reviews/strategy-review-2026-12-25.md)).

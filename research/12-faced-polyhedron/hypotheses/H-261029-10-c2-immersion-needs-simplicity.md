@@ -2,7 +2,7 @@
 id: H-261029-10
 title: In every C2 class the immersion instance is UNSAT, and without face simplicity it is SAT
 date: 2026-10-29
-status: open
+status: parked
 origin: [owner]
 ---
 
@@ -21,3 +21,5 @@ UNSAT part: all 21 C2 classes UNSAT with DRAT proofs (FD6). SAT-without-simplici
 ## What would move it
 
 Run the 20 remaining C2 classes without SIMPLE (minutes each).
+
+2026-12-25: parked: it belongs to an older target (the strict problem with 12 faces, or a fixed genus); neither supported nor refuted by this ([strategy review](../reviews/strategy-review-2026-12-25.md)).

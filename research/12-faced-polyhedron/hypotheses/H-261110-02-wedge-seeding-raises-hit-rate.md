@@ -2,7 +2,7 @@
 id: H-261110-02
 title: Wedge seeding raises the hit rate of solid-first inside a fixed arrangement family
 date: 2026-11-10
-status: open
+status: parked
 origin: [I-261110-01, E-261103-05, H-261101-08]
 ---
 
@@ -27,3 +27,5 @@ first five random D2 arrangements; that is a stop at the first positive, not a r
 E-261110-03: ratio >= 2 inside a family with >= 10 positives in total -> supported, and wedge seeding is used in
 E-261110-04; ratio < 2 inside every family with >= 10 positives -> weakened, I-261110-01 parked with its rate; fewer
 than 10 positives in total -> UNDERPOWERED, no move. Every later witness reports its wedge covariate (E-261110-01).
+
+2026-12-25: parked: it belongs to an older target (the strict problem with 12 faces, or a fixed genus); neither supported nor refuted by this ([strategy review](../reviews/strategy-review-2026-12-25.md)).

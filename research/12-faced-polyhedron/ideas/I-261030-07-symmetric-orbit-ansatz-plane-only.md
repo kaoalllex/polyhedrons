@@ -2,7 +2,7 @@
 id: I-261030-07
 title: Symmetric orbit ansatz with plane-only construction (Roest-Vigh style)
 date: 2026-10-30
-status: open
+status: tried
 direction: [DR12]
 origin: [L:roestvigh2026]
 ---
@@ -18,3 +18,5 @@ Rediscover RV's polyhedron from random D2 two-orbit planes (engine calibration),
 
 ## Source
 ideas/cross-field-ideas.md Round 3, L2
+
+2026-12-25: tried: E-261103-05 ([strategy review](../reviews/strategy-review-2026-12-25.md)).

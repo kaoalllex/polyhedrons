@@ -2,7 +2,7 @@
 id: I-261101-08
 title: Arrangement first - symmetric plane arrangements with asymmetric solids, decided exactly per arrangement
 date: 2026-11-01
-status: open
+status: tried
 direction: [DR7, DR18]
 origin: [I-261030-07, I-261029-27, FD5, L:roestvigh2026, L:mizhaev2026]
 ---
@@ -48,3 +48,5 @@ wrong, not the idea.
 Strategy review 2026-11-01 (`reviews/strategy-review-2026-11-01.md` section 3 and 7, direction 4 made concrete).
 
 2026-12-09 (genus-reduction variant, [approved review](../reviews/strategy-review-2026-12-09-final.md)): one exact wall crossing gives six asymmetric neighbours across P1/P2. Park their whole-arrangement CP-SAT search (1/1/0/1/2, J=2). Reconsider after unhinted free-cell recovery on a parent within the unit cap.
+
+2026-12-25: tried: E-261103-05, E-261107-01 ([strategy review](../reviews/strategy-review-2026-12-25.md)).

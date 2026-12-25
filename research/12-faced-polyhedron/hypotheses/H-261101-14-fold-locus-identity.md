@@ -2,7 +2,7 @@
 id: H-261101-14
 title: A fold-map identity constrains the convex region of the Gauss map beyond the known counts
 date: 2026-11-01
-status: open
+status: parked
 origin: [I-261101-13, FD7]
 ---
 
@@ -24,3 +24,5 @@ None; the identity is conjectured from the smooth case.
 
 E-261101-21: compute the quantities on the 247 archived realizations and the controls, find the identity, test
 implication by adding it to the rank-3 encoding (E-261101-06) and counting models with and without it.
+
+2026-12-25: parked: it belongs to an older target (the strict problem with 12 faces, or a fixed genus); neither supported nor refuted by this ([strategy review](../reviews/strategy-review-2026-12-25.md)).

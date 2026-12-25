@@ -2,7 +2,7 @@
 id: I-261108-05
 title: Certified incremental SAT across the maps of one pattern - shared OM lemmas, selector literals, incremental proofs
 date: 2026-11-08
-status: open
+status: tried
 direction: [DR19, DR8]
 origin: [I-261101-12, E-261103-07]
 ---
@@ -27,3 +27,5 @@ makes it a variant of the (10, 4) speed-up benchmark.
 ## Source
 
 Lead review 2026-11-08d, §6 idea N2. Overlaps E-261101-20 (the S0 form).
+
+2026-12-25: tried: E-261108-03 ([strategy review](../reviews/strategy-review-2026-12-25.md)).

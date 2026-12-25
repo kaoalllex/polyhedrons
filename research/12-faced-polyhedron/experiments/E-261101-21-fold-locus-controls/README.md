@@ -2,7 +2,7 @@
 id: E-261101-21
 title: The Gauss map as a fold map - find the identity on the controls, then add it to the rank-3 encoding
 date: 2026-11-01
-status: planned
+status: parked
 direction: [DR9, DR3]
 origin: [I-261101-13, E-261030-10, E-261101-06]
 tests: [H-261101-14]
@@ -33,3 +33,5 @@ its clause form, or a written statement that the local identities already imply 
   surfaces, deg * chi(target) = chi(M+) - chi(M-) + (signed cusps) (Quine 1978).
 * Negative control: a random sign vector with the right counts (c, s) that is not the gauge of any realization should
   violate the identity in most cases, otherwise the identity has no pruning power.
+
+2026-12-25: parked, never run: it serves an older target (the strict problem with 12 faces, or a fixed genus) ([strategy review](../../reviews/strategy-review-2026-12-25.md)).

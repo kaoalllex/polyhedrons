@@ -2,7 +2,7 @@
 id: E-261101-04
 title: Power of normals first: how often is the control SAT at radius r?
 date: 2026-11-01
-status: planned
+status: parked
 direction: [DR2]
 origin: [I-261101-01, E-261030-08, E-261030-11]
 tests: [H-261101-04, H-261029-09]
@@ -28,3 +28,5 @@ Hypothesis H0: at in-class seeds the offset problem is generically SAT near the 
 0.02, 0.05}, z3 timeout 600 s. Outcomes: control SAT rate p >= 0.3 at some r -> the night-4/5 UNSATs at that r
 are real evidence of an obstruction between levels (then E-261101-05 on them); p ~ 0 -> normals-first sampling is
 blind, retire the UNSAT counts as evidence; timeouts dominate -> encoding cost problem, not geometry.
+
+2026-12-25: parked, never run: it serves an older target (the strict problem with 12 faces, or a fixed genus) ([strategy review](../../reviews/strategy-review-2026-12-25.md)).

@@ -2,7 +2,7 @@
 id: I-261030-18
 title: Voltage-graph lifting for symmetric relaxed maps
 date: 2026-10-30
-status: open
+status: tried
 direction: [DR12]
 origin: [owner]
 ---
@@ -24,3 +24,5 @@ ideas/brainstorm-2026-10-30-analysis.md section 3, B2
 Nine-face part taken up by E-261119-02 (week item 2, the main investment): a symmetric nine-face census (C3 3+3+3 and
 C2 4 x 2 + 1, lifting the C3 exact cover of E-261103-01) with per-map symmetric formulas (C3 clauses in the standard
 chart, plane-only C2 in a moved chart).
+
+2026-12-25: tried: E-261117-01, E-261119-02 ([strategy review](../reviews/strategy-review-2026-12-25.md)).

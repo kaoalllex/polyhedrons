@@ -2,7 +2,7 @@
 id: I-261031-02
 title: Cube-and-conquer with cubes on the rank-3 variables and DRAT per cube
 date: 2026-10-31
-status: open
+status: tried
 direction: [DR8]
 origin: [L:pirozhkov2026, L:schewe2010]
 ---
@@ -22,3 +22,5 @@ Pilot on 3 types, one night; metric refuted fraction per core-hour.
 ## Source
 
 internal audit 2026-10-31 E3.
+
+2026-12-25: tried: E-261108-03, E-261110-06, E-261113-04 ([strategy review](../reviews/strategy-review-2026-12-25.md)).

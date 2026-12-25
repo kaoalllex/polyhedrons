@@ -2,7 +2,7 @@
 id: I-261114-02
 title: Bridge recovery control - does the SAT-to-coordinates bridge recover chirotopes that are known to be realizable
 date: 2026-11-14
-status: open
+status: tried
 direction: [DR19]
 origin: [E-261113-02, I-261029-57]
 ---
@@ -20,3 +20,5 @@ remedy; recovery <= 0.3 means the realizer needs a session before any target SAT
 test: E-261114-02, under 1 core-h. Untested proposal.
 
 Source: `reviews/strategy-review-2026-11-14.md` §2 item 3; approved by the owner on 2026-11-14.
+
+2026-12-25: tried: E-261114-02 ([strategy review](../reviews/strategy-review-2026-12-25.md)).

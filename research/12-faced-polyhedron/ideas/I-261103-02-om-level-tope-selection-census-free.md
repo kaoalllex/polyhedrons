@@ -2,7 +2,7 @@
 id: I-261103-02
 title: Census-free exact search - select the solid's topes inside the oriented matroid, chirotope and cell set in one SAT instance
 date: 2026-11-03
-status: open
+status: tried
 direction: [DR19, DR7, DR8]
 origin: [I-261029-27, I-261101-08, L:roestvigh2026]
 ---
@@ -49,3 +49,5 @@ E-261116-07 (CONCLUSION / STATUS 3aw): the seven-plane cheapest test passed (Szi
 the eight-plane rung found no model in 16 cubes x 560 s, also in the cube that contains both known (8, 3) chirotopes.
 Parked (ROADMAP "Parked methods"), not refuted; status stays open. A rerun must change the search and measure its time
 to a model on that cube first.
+
+2026-12-25: tried: it became the one-formula program of E-261223-01 and the exact search of E-261223-10 ([strategy review](../reviews/strategy-review-2026-12-25.md)).

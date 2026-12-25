@@ -2,7 +2,7 @@
 id: I-261110-06
 title: Chart normalisation at a hull vertex - fix the plane at infinity next to a convex-hull vertex
 date: 2026-11-10
-status: open
+status: tried
 direction: [DR19, DR8]
 origin: [I-261029-43, I-261030-12, I-261030-30]
 ---
@@ -44,3 +44,5 @@ not 3 (F - 3). Planned as E-261114-03, conditional on E-261114-01.
 ## Source
 
 Handoff of the 2026-11-10 strategy session (`reviews/HANDOFF_PROMPT_2026-11-10-wedges.md` §4 I-F). Untested.
+
+2026-12-25: tried: E-261114-03 ([strategy review](../reviews/strategy-review-2026-12-25.md)).

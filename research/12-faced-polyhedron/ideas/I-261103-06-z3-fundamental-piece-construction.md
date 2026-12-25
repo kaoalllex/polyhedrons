@@ -2,7 +2,7 @@
 id: I-261103-06
 title: Z3 fundamental piece - build a C3-symmetric (9, 3) polyhedron as three copies of a planar-faced patch whose boundary matches its rotated image
 date: 2026-11-03
-status: open
+status: parked
 direction: [DR19, DR12]
 origin: [I-261030-18, I-261030-04, H-261103-02]
 ---
@@ -29,3 +29,5 @@ then the first C3 (9, 3) map of `reviews/strategy-review-2026-11-03-maps.json`.
 ## Source
 
 Strategy review 2026-11-03 (`reviews/strategy-review-2026-11-03.md` section 4, idea 5).
+
+2026-12-25: parked: it serves an older target (the strict problem with 12 faces, or a fixed genus); not tried, not refuted ([strategy review](../reviews/strategy-review-2026-12-25.md)).

@@ -2,7 +2,7 @@
 id: H-261101-15
 title: The obstruction is local in faces - every type has an UNSAT sub-instance on at most nine faces
 date: 2026-11-01
-status: open
+status: parked
 origin: [I-261101-18, H-261101-02]
 ---
 
@@ -36,3 +36,5 @@ sub-instances SAT on three types weakens it, and their models feed face-CEGAR.
 
 E-261114-04: eight-face V1 face-group analogue concluded; see its CONCLUSION.md.
 No change to this twelve-face statement; status remains open.
+
+2026-12-25: parked: it belongs to an older target (the strict problem with 12 faces, or a fixed genus); neither supported nor refuted by this ([strategy review](../reviews/strategy-review-2026-12-25.md)).

@@ -2,7 +2,7 @@
 id: I-261110-07
 title: Edge-convexity bits as the cube basis - 66 edge signs determine the 44 vertex types
 date: 2026-11-10
-status: open
+status: parked
 direction: [DR8, DR9]
 origin: [I-261031-02, E-261101-15, I-261101-20]
 ---
@@ -36,3 +36,5 @@ separate experiment.
 ## Source
 
 Handoff of the 2026-11-10 strategy session (`reviews/HANDOFF_PROMPT_2026-11-10-wedges.md` §4 I-G).
+
+2026-12-25: parked: it serves an older target (the strict problem with 12 faces, or a fixed genus); not tried, not refuted ([strategy review](../reviews/strategy-review-2026-12-25.md)).

@@ -2,7 +2,7 @@
 id: I-261108-10
 title: Defect-bounded boundary census - the non-cubic (8, 2) / (9, 3) maps as at most s edge contractions of cubic precursor maps
 date: 2026-11-08
-status: open
+status: parked
 direction: [DR19]
 origin: [I-261108-09, E-261103-01]
 ---
@@ -38,3 +38,5 @@ coverage is repaired.
 
 Review `reviews/strategy-review-2026-11-08e.md` §3 (defect identity) and §5; fallback of I-261108-09 (owner
 2026-11-08). Not a gate of the cubic note.
+
+2026-12-25: parked: it serves an older target (the strict problem with 12 faces, or a fixed genus); not tried, not refuted ([strategy review](../reviews/strategy-review-2026-12-25.md)).

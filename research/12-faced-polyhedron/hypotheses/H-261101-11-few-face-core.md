@@ -2,7 +2,7 @@
 id: H-261101-11
 title: The symmetric obstructions have cores on at most six faces that recur across classes
 date: 2026-11-01
-status: open
+status: parked
 origin: [I-261101-10, H-261101-02]
 ---
 
@@ -26,3 +26,5 @@ faces (E-261108-02); the (9, 3) UNSATs look global. Status unchanged.
 ## What would move it
 
 E-261101-18. A recurring small core also yields the asymmetric sub-instance test described there.
+
+2026-12-25: parked: it belongs to an older target (the strict problem with 12 faces, or a fixed genus); neither supported nor refuted by this ([strategy review](../reviews/strategy-review-2026-12-25.md)).

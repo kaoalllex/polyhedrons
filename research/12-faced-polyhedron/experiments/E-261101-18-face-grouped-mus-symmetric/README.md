@@ -2,7 +2,7 @@
 id: E-261101-18
 title: Face-grouped minimal unsatisfiable cores of the 50 certified symmetric instances
 date: 2026-11-01
-status: planned
+status: parked
 direction: [DR10, DR11]
 origin: [I-261101-10, E-261029-13, E-261029-15]
 tests: [H-261101-11, H-261101-02]
@@ -41,3 +41,5 @@ and the second half is skipped).
 * Outcomes: a recurring core on <= 6 faces supports H-261101-11; the asymmetric sub-instances on those face sets are
   then the first runs of E-261101-23 (which owns the asymmetric k-face sweep). Cores of >= 10 faces weaken
   H-261101-11 and H-261101-02.
+
+2026-12-25: parked, never run: it serves an older target (the strict problem with 12 faces, or a fixed genus) ([strategy review](../../reviews/strategy-review-2026-12-25.md)).

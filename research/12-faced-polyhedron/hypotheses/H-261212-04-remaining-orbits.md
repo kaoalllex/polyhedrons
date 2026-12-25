@@ -2,7 +2,7 @@
 id: H-261212-04
 title: A remaining orientation orbit on P1 or P2 admits a twelve-face S1 solid of genus at most ten
 date: 2026-12-12
-status: open
+status: weakened
 origin: [I-261212-05]
 ---
 
@@ -17,3 +17,5 @@ the hypothesis. No probability is assigned.
 
 **2026-12-12**, [E-261212-03](../experiments/E-261212-03-orbit-sweep/CONCLUSION.md): all 224 attempted, 219 UNSAT-SOLVER with passing
 controls and no checked proof. P1 masks 245, 247 and P2 masks 241, 245, 247 are UNKNOWN. The hypothesis stays open.
+
+2026-12-25: weakened: no solid on the orientations of P1 and P2 decided so far: 231 of 236 UNSAT-SOLVER, five open (STATUS 3bu) ([strategy review](../reviews/strategy-review-2026-12-25.md)).

@@ -2,7 +2,7 @@
 id: E-261101-15
 title: Cube-and-conquer pilot on 3 types (after E-261101-06 and -09)
 date: 2026-11-01
-status: planned
+status: parked
 direction: [DR8]
 origin: [I-261031-02, E-261101-06, E-261101-09]
 tests: [H-261101-06, H-261101-01]
@@ -37,3 +37,5 @@ handling. Revised 2026-11-01: the 2,000 core-h threshold is not the gate any mor
 Proposed replacement of the split basis: the 66 edge-convexity bits instead of the 44 vertex-type bits, if
 E-261110-01 confirms on data that the edge signs determine the vertex types (statements 1 and 2 of I-261110-07;
 statement 2 is unchecked). No new experiment: this row takes the basis that survives that check.
+
+2026-12-25: parked, never run: it serves an older target (the strict problem with 12 faces, or a fixed genus) ([strategy review](../../reviews/strategy-review-2026-12-25.md)).

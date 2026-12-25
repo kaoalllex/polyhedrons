@@ -2,7 +2,7 @@
 id: I-261110-02
 title: Multiplicity-free face-minimal ladder - duals of the vertex-minimal triangulations, single adjacencies at every rung
 date: 2026-11-10
-status: open
+status: tried
 direction: [DR19, DR8]
 origin: [owner, I-261101-07, L:schewe2010, L:hlz2010]
 ---
@@ -51,3 +51,5 @@ lists); the prep fetches Lutz's list as untrusted data, checks it and converts i
 ## Source
 
 Handoff of the 2026-11-10 strategy session (`reviews/HANDOFF_PROMPT_2026-11-10-wedges.md` §3 T2, §4 I-B).
+
+2026-12-25: tried: E-261110-02 ([strategy review](../reviews/strategy-review-2026-12-25.md)).

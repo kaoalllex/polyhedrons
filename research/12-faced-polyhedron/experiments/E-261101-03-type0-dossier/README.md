@@ -2,7 +2,7 @@
 id: E-261101-03
 title: Type-0 genus-3 dossier: is the best result correct and new?
 date: 2026-11-01
-status: planned
+status: parked
 direction: [DR1]
 origin: [I-261031-04, E-261030-03, E-261101-02]
 tests: [H-261101-05]
@@ -33,3 +33,5 @@ Szilassi, Roest-Vigh (positive) and the genus-4 attempts and mutated copies (neg
 certificate; (4) novelty search: genus-3 maps with 12 faces (Wedd's list, Conder's census), known R^3
 realizations; (5) a 2-page dossier: theorem, certificates, limits, questions for a mathematician.
 Outcomes: all pass -> shareable result #2 in `STATUS.md`; any mismatch -> a bug in FD10, top priority.
+
+2026-12-25: parked, never run: it serves an older target (the strict problem with 12 faces, or a fixed genus) ([strategy review](../../reviews/strategy-review-2026-12-25.md)).

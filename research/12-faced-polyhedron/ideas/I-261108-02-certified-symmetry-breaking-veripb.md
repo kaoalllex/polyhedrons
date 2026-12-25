@@ -2,7 +2,7 @@
 id: I-261108-02
 title: Certified symmetry breaking - lex-leader clauses with VeriPB proofs for the (9, 3) maps with a map automorphism
 date: 2026-11-08
-status: open
+status: parked
 direction: [DR19, DR8]
 origin: [I-261029-43, E-261103-03]
 ---
@@ -26,3 +26,5 @@ only after a >= 3x speed-up.
 ## Source
 
 Strategy review 2026-11-08, §7.4.
+
+2026-12-25: parked: it serves an older target (the strict problem with 12 faces, or a fixed genus); not tried, not refuted ([strategy review](../reviews/strategy-review-2026-12-25.md)).

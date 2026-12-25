@@ -2,7 +2,7 @@
 id: E-261101-11
 title: External human review of FD5/FD6 and the type-0 dossier
 date: 2026-11-01
-status: planned
+status: parked
 origin: [I-261101-06, E-261029-13, E-261029-15, E-261101-03]
 tests: []
 produces: []
@@ -37,3 +37,5 @@ Stop rule: a reply, or 4 weeks without one -> next reviewer
    institute: the natural readers of Lemma A, Lemma B and the type-0 dossier.
 3. **Juergen Bokowski** (TU Darmstadt) and **Kevin H.** (CodeParade): the authors of the only published attempt at the
    face version (numerical) and of the vertex-version impossibility machinery.
+
+2026-12-25: parked, never run: it serves an older target (the strict problem with 12 faces, or a fixed genus) ([strategy review](../../reviews/strategy-review-2026-12-25.md)).

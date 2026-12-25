@@ -2,7 +2,7 @@
 id: H-261202-01
 title: Eight mutually adjacent faces at genus 4, (8, 4), exist as an embedded cubic polyhedron
 date: 2026-12-02
-status: open
+status: weakened
 origin: [owner, L:mizhaev2026b, L:mizhaev2026, L:roestvigh2026]
 ---
 
@@ -33,3 +33,5 @@ No UNSAT-SOLVER entry is a negative result (SPEC §4).
 
 `verify_candidate.py FILE --all-pairs` PASS with (28, 42, 8, -6), then `candidate-check`, proves it. All C4 and free
 Klein-four classes UNSAT-SOLVER (E-261202-01) weakens it for those slices only.
+
+2026-12-25: weakened: the complete list of eight planes has solids of genus 3 only (E-261223-08, UNSAT-SOLVER) ([strategy review](../reviews/strategy-review-2026-12-25.md)).

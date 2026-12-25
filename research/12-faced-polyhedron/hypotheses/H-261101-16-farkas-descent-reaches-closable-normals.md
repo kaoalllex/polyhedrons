@@ -2,7 +2,7 @@
 id: H-261101-16
 title: Guided by the Farkas certificate, the normals reach offset-feasible configurations that annealing never found
 date: 2026-11-01
-status: open
+status: parked
 origin: [I-261101-19, E-261030-11, H-261101-09]
 ---
 
@@ -25,3 +25,5 @@ None. The period-defect annealing of night 2 decreased a float defect slowly (17
 
 E-261101-24: a monotone decrease with SATs on the positive control and on some seeds supports it; oscillation
 without SAT on the control means the engine is wrong, on the seeds alone it weakens the hypothesis.
+
+2026-12-25: parked: it belongs to an older target (the strict problem with 12 faces, or a fixed genus); neither supported nor refuted by this ([strategy review](../reviews/strategy-review-2026-12-25.md)).

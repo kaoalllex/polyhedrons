@@ -2,7 +2,7 @@
 id: I-261108-01
 title: Concentrated-multiplicity obstruction - a local cause for the fast UNSAT of (9, 3) maps whose extra segments meet at one face
 date: 2026-11-08
-status: open
+status: parked
 direction: [DR19, DR10]
 origin: [E-261103-03, H-261101-02]
 ---
@@ -37,3 +37,5 @@ Strategy review 2026-11-08, §7.1.
 E-261108-02 found no UNSAT sub-formula on <= 6 faces (STATUS 3d), so the face-local form of this idea is parked at
 that grouping. The clause-family form (does the refutation need `SEGMENT_DISJOINT`, or the global triples at all) is
 I-261110-04, hypothesis H-261110-01, experiment E-261110-05.
+
+2026-12-25: parked: it serves an older target (the strict problem with 12 faces, or a fixed genus); not tried, not refuted ([strategy review](../reviews/strategy-review-2026-12-25.md)).

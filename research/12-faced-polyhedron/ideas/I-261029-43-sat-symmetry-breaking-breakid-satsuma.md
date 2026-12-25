@@ -2,7 +2,7 @@
 id: I-261029-43
 title: Symmetry breaking for the chirotope SAT (BreakID, satsuma)
 date: 2026-10-29
-status: open
+status: parked
 direction: [DR8]
 origin: []
 ---
@@ -18,3 +18,5 @@ Compare solve time and proof size on the F = 7 control.
 
 ## Source
 literature/scout-leads.md lead 3
+
+2026-12-25: parked: it serves an older target (the strict problem with 12 faces, or a fixed genus); not tried, not refuted ([strategy review](../reviews/strategy-review-2026-12-25.md)).

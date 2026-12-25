@@ -2,7 +2,7 @@
 id: I-261029-16
 title: Generalized winding number test of embeddedness
 date: 2026-10-29
-status: open
+status: tried
 origin: []
 ---
 
@@ -17,3 +17,5 @@ Q17 (see source).
 
 ## Source
 ideas/cross-field-ideas.md Y10
+
+2026-12-25: tried: E-261029-17 ([strategy review](../reviews/strategy-review-2026-12-25.md)).

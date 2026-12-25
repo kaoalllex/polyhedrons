@@ -2,7 +2,7 @@
 id: I-261110-03
 title: Genus-free relaxed targets - every pair of faces adjacent, multiplicities and genus left to the inner solver
 date: 2026-11-10
-status: open
+status: tried
 direction: [DR12, DR7, DR18]
 origin: [I-261030-06, I-261030-07, E-261101-08, E-261107-01]
 ---
@@ -52,3 +52,5 @@ E-261110-03 at 8 planes with E free (36 or 42): the family and its hit rate on a
 ## Source
 
 Handoff of the 2026-11-10 strategy session (`reviews/HANDOFF_PROMPT_2026-11-10-wedges.md` §3 T1, T3, §4 I-C).
+
+2026-12-25: tried: it became the present target (solids with n pairwise adjacent faces, any genus) ([strategy review](../reviews/strategy-review-2026-12-25.md)).

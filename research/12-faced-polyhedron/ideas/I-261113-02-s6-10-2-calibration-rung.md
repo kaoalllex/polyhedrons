@@ -2,7 +2,7 @@
 id: I-261113-02
 title: The (10, 2) maps as a calibration rung for S6 - time to SAT over seeds and the bridge realization rate
 date: 2026-11-13
-status: open
+status: tried
 direction: [DR19, DR8]
 origin: [I-261110-02, E-261110-02]
 ---
@@ -22,3 +22,5 @@ light-tailed distribution makes "probably UNSAT" the planning reading of the (10
 heavy tail argues for seed portfolios instead of longer caps. Untested proposal.
 
 Source: `reviews/strategy-review-2026-11-13.md` §6 (N4); approved by the owner on 2026-11-13.
+
+2026-12-25: tried: E-261113-02 ([strategy review](../reviews/strategy-review-2026-12-25.md)).

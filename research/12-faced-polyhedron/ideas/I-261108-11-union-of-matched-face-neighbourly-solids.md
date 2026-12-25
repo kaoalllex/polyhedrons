@@ -2,7 +2,7 @@
 id: I-261108-11
 title: Boolean union of two projectively matched face-neighbourly solids - a direct genus source for (10, 4) and, in stage 2, for the 12-face target
 date: 2026-11-08
-status: open
+status: tried
 direction: [DR19]
 origin: [owner, L:szilassi1977, L:mizhaev2026, L:roestvigh2026]
 ---
@@ -80,3 +80,5 @@ to other pieces and to the 12-face target after the owner's question "why only S
 ## Stage 1 result (2026-11-09)
 
 E-261109-04: 0 of 128 Szilassi + Szilassi (k = 4) and 0 of 128 Szilassi + tetrahedron (k = 1) samples give 10 simple faces with genus 4; both sources parked at this resolution (STATUS 3ab).
+
+2026-12-25: tried: E-261109-04 ([strategy review](../reviews/strategy-review-2026-12-25.md)).

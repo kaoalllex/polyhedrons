@@ -2,7 +2,7 @@
 id: E-261101-19
 title: Barrier continuation from genus-3 realizations towards an in-class handle (replaces E-261101-07)
 date: 2026-11-01
-status: planned
+status: parked
 direction: [DR17, DR3]
 origin: [I-261101-11, E-261101-07, E-261030-11, E-261030-06]
 tests: [H-261101-10, H-261101-03]
@@ -44,3 +44,5 @@ written argument why none exists (H-261101-10 towards a lemma).
 * Outcomes: a SAT offset problem = a genus-4 candidate (candidate-check); k_tau = -1 reached but offsets UNSAT
   everywhere = the class is reachable and insufficient (moves H-261101-03 down); never reached on 40 realizations =
   H-261101-10 supported, write the argument.
+
+2026-12-25: parked, never run: it serves an older target (the strict problem with 12 faces, or a fixed genus) ([strategy review](../../reviews/strategy-review-2026-12-25.md)).

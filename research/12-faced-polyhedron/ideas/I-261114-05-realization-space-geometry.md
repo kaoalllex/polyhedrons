@@ -2,7 +2,7 @@
 id: I-261114-05
 title: Geometry of realization spaces - regions, quotients and transitions instead of single coordinate solutions
 date: 2026-11-14
-status: open
+status: parked
 direction: [DR10, DR13, DR17]
 origin: [owner, I-261101-05, I-261101-09]
 ---
@@ -25,3 +25,5 @@ transitions from a realized parent (I-261114-04). A datum: E-261113-03 found two
 over the same seven planes. The literature addendum is not checked (CLAIMED at most).
 
 Source: `reviews/strategy-review-2026-11-14.md` §3, §6 (N5).
+
+2026-12-25: parked: it serves an older target (the strict problem with 12 faces, or a fixed genus); not tried, not refuted ([strategy review](../reviews/strategy-review-2026-12-25.md)).

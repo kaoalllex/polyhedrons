@@ -2,7 +2,7 @@
 id: I-261101-18
 title: The face ladder is monotone, the genus ladder is not - k-face sub-instances and face-CEGAR seeds
 date: 2026-11-01
-status: open
+status: tried
 direction: [DR8, DR11, DR1]
 origin: [I-261029-11, I-261101-10, E-261030-03, FD2]
 ---
@@ -40,3 +40,5 @@ of UNSAT / SAT / timeout, and one realized SAT model.
 ## Source
 
 Strategy review follow-up 2026-11-01 (dialogue with the owner): monotonicity argument.
+
+2026-12-25: tried: E-261101-23, E-261101-25, E-261102-01, E-261118-04 ([strategy review](../reviews/strategy-review-2026-12-25.md)).

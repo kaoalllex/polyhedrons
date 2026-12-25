@@ -2,7 +2,7 @@
 id: I-261114-04
 title: Handle-neighbourhood SAT - solve a (10, 3) formula from the chirotope of a realized (10, 2) parent
 date: 2026-11-14
-status: open
+status: parked
 direction: [DR19, DR13, DR17]
 origin: [E-261101-25, E-261113-02, owner]
 ---
@@ -20,3 +20,5 @@ answers first: genus-2 parents of genus-3 archive realizations. Only if (10, 3) 
 E-261114-01 and E-261114-03. Untested proposal.
 
 Source: `reviews/strategy-review-2026-11-14.md` §6 (N4).
+
+2026-12-25: parked: it serves an older target (the strict problem with 12 faces, or a fixed genus); not tried, not refuted ([strategy review](../reviews/strategy-review-2026-12-25.md)).

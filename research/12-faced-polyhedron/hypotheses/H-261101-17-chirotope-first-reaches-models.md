@@ -2,7 +2,7 @@
 id: H-261101-17
 title: Core-guided SAT under rank-3 assumptions reaches embedding models of the full 12-face instance in minutes
 date: 2026-11-01
-status: open
+status: parked
 origin: [I-261101-21, H-261101-12, H-261101-01]
 ---
 
@@ -37,3 +37,5 @@ minutes" part fails at 120 min on known maps (`CONCLUSION.md` of E-261102-03).
 ## What would move it
 
 E-261101-25 pilot: per-call solve times, core sizes, number of releases to the first model, realization success.
+
+2026-12-25: parked: it belongs to an older target (the strict problem with 12 faces, or a fixed genus); neither supported nor refuted by this ([strategy review](../reviews/strategy-review-2026-12-25.md)).

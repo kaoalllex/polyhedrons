@@ -2,7 +2,7 @@
 id: I-261030-06
 title: Relaxed 12-face target with collinear doubled pairs
 date: 2026-10-30
-status: open
+status: tried
 direction: [DR12]
 origin: [L:mizhaev2026, L:roestvigh2026]
 ---
@@ -25,3 +25,5 @@ Cubic counting gives g = 1 + (E - 3F) / 6, so at 12 faces E = 72 (six extra segm
 relaxed case and E = 78 (twelve, genus 8) the next: the d = 6 and d = 12 of this file. The E-261101-08 row said "three
 doubled pairs, genus 7"; that was a miscount and is corrected there. The genus-free form of this target, its 9- and
 10-face relatives and the arrangement families are I-261110-03.
+
+2026-12-25: tried: answered: solids with 12 pairwise adjacent faces exist (P1, P2, the even rule) ([strategy review](../reviews/strategy-review-2026-12-25.md)).

@@ -2,7 +2,7 @@
 id: E-261101-06
 title: Rank-3 (normals-only) SAT per type
 date: 2026-11-01
-status: planned
+status: parked
 direction: [DR9]
 origin: [I-261030-29, I-261031-01]
 tests: [H-261101-02, H-261101-03]
@@ -40,3 +40,5 @@ Refinements 2026-11-01 (strategy review follow-up):
   and an UNSAT is a readable statement about a type.
 * Realize a few rank-3 models numerically (12 vectors, hinge loss): their normals are inputs for E-261101-16 and
   E-261101-24.
+
+2026-12-25: parked, never run: it serves an older target (the strict problem with 12 faces, or a fixed genus) ([strategy review](../../reviews/strategy-review-2026-12-25.md)).

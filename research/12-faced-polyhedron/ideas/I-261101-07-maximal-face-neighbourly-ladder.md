@@ -2,7 +2,7 @@
 id: I-261101-07
 title: Maximal face-neighbourly cubic polyhedra per genus
 date: 2026-11-01
-status: open
+status: tried
 direction: [DR12]
 origin: [owner, L:mizhaev2026, L:roestvigh2026]
 ---
@@ -28,3 +28,5 @@ owner question 2026-11-01.
 Every rung of this ladder below (12, 6) needs multiple adjacencies; (8, 2) and (9, 3) are now excluded at formula
 scope (STATUS 3d). The ladder with single adjacencies at every rung (duals of the vertex-minimal triangulations:
 (10, 3), (11, 4), (12, 5), then S0) is I-261110-02.
+
+2026-12-25: tried: E-261103-01, E-261103-07 ([strategy review](../reviews/strategy-review-2026-12-25.md)).

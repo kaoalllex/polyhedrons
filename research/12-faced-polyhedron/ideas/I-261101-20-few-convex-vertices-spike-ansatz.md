@@ -2,7 +2,7 @@
 id: I-261101-20
 title: Few convex vertices - both known 8-face objects have exactly 4, the covering minimum; search and encode that first
 date: 2026-11-01
-status: open
+status: tried
 direction: [DR9, DR18, DR12]
 origin: [L:roestvigh2026, L:mizhaev2026, FD7, I-261101-14]
 ---
@@ -67,3 +67,5 @@ are 16 + 5 (Szilassi), 20 + 16 (Roest-Vigh), 22 + 14 (Mizhaev); the vertex count
 has mixed edge signs. The sharpest convex edges form disjoint face pairs, but a null model puts that near chance. The
 follow-ups are separate files: I-261110-01 (wedge-plate ansatz), I-261110-07 (edge bits as a cube basis), and
 E-261110-01, which recomputes all of this exactly from committed code.
+
+2026-12-25: tried: E-261103-05 ([strategy review](../reviews/strategy-review-2026-12-25.md)).
