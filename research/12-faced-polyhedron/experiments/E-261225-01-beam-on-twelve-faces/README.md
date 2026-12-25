@@ -2,7 +2,7 @@
 id: E-261225-01
 title: Fifteen pairwise adjacent faces as a solid with 12 faces and a beam of three planes
 date: 2026-12-25
-status: planned
+status: running
 direction: [DR20]
 origin: [I-261225-01, H-261222-01]
 tests: [H-261222-01]
@@ -10,7 +10,7 @@ produces: []
 preregistered: true
 ---
 
-> Scores T D F G R: 2 2 2 2 2, J 2, exploit | items 1a and 1b of the [week plan](../../ROADMAP.md#week-plan-15-faces-by-gluing-2026-12-25) | not run yet, `PLAN.md` comes first.
+> Scores T D F G R: 2 2 2 2 2, J 2, exploit | items 1a and 1b of the [week plan](../../ROADMAP.md#week-plan-15-faces-by-gluing-2026-12-25) | [`PLAN.md`](PLAN.md), runner [`beam.py`](beam.py); no result yet.
 
 ## Goal
 
