@@ -9,7 +9,7 @@ One session with the highest effort, on the [briefing](../2026-12-26-for-the-nex
 * **Balance is no law.** The new solid is 36 to 60 steps away from it, and every second known type with 12 faces is 8 or 12 steps away. The gluing search for 15 keeps only planes in exact balance, so night 1 and night 2 look at a narrower class than we thought.
 * **The descent with 15 planes was nearly blind**: its limit of 300 nodes hid 99 of 104 better neighbours. "Stops at 4 missing orbits" says nothing about 15 faces.
 * **The list of the 12 types with 11 faces is closed**: the eight open sign patterns have no planes (EXACT, a proof of four lines).
-* The hub is a good place to search, not an explanation: every second random set of planes fits the frame as well as the 12 types do.
+* The hub is no explanation, every second random set of planes fits the frame as well as the 12 types do. But it is the best place to search: 13 solids with 12 faces against one without it.
 
 ## The ten points of the briefing
 
@@ -32,7 +32,7 @@ One more: "the step by four is seen three times" (idea 4) counts the solids with
 
 [`s1_12_genus8.json`](../../witnesses/s1_12_genus8.json): planes with whole numbers up to 38, a half-turn, narrowest gap 2.1e-3 of the diameter. 54 pairs of faces share one edge, 12 share two. Origin, checks and scope: [witness list](../../witnesses/README.md#s1-with-12-faces-genus-8-provenance-and-scope).
 
-* **How it was found**: `an19.cpp` with 12 random planes and a half-turn ([runner](../../experiments/E-261226-04-annealing-without-filters/anneal.py)), first with all planes near a hub. The hub was the occasion, not the reason: without it the same family came up in ten minutes, too. On 2026-12-22 an older engine had made 6.2e9 steps with 12 planes and one half-turn without a hit; `an19.cpp` had not been tried.
+* **How it was found**: `an19.cpp` with 12 random planes and a half-turn ([runner](../../experiments/E-261226-04-annealing-without-filters/anneal.py)), first with all planes near a hub. The same family comes up without it, but the hub is much faster: 13 solids with 12 faces against one in the same time ([amendment 1](../../experiments/E-261226-04-annealing-without-filters/PLAN.md#1-result-of-tune-12-and-a-second-part-by-day-2026-12-26-written-before-its-run)). On 2026-12-22 an older engine had made 6.2e9 steps with 12 planes and one half-turn without a hit; `an19.cpp` had not been tried.
 * **It is a family**: a walk of 45 s over neighbouring types met 77, each with a solid of genus 8, V 52 and the same face sizes ([`family.cpp`](family.cpp)); all 77 pass both exact checks, 39 of them only after another choice of the plane at infinity. Most of those looked at (4 of 6) are again two solids with 8 faces over four common planes.
 * **The numbers are not new, the property may be** (pages named by the owner): R. Mizhaev published a [solid with 12 faces and 8 holes](https://www.researchsquare.com/article/rs-8536858/v1) in January 2026, V 52, E 78 as here. [One page](https://www.orchidpalms.com/polyhedra/toroids/toroids1.html) lists it as face-neighbourly. Its file says no: 60 of 66 pairs share an edge, six pairs do not meet ([`offcheck.py`](offcheck.py), exact arithmetic, and a second count from the vertices). [fransys-code](https://totocaedres.fransys.io/en/totocaedres) (CLAIMED) has a third solid with the same numbers and a threefold rotation, again with 60 of 66 pairs, and its solids with all pairs have 11 holes. So of three solids with these numbers only ours has all 66 pairs. A few web searches found nothing else; that is no proof of novelty.
 * **It is not the strict problem** (genus 6, one edge per pair), which has no solution with a half-turn (FD5).
@@ -55,7 +55,7 @@ So of the 102 types next to the 12 none has a solid and planes: 96 carry no soli
 
 * **15 = 11 + 8 - 4** (old item 9): 23,040 places, 1.7 s for a walk, so 11 core-hours for one visit to each, 5.4 with the solid of Röst and Vígh alone. Control 7 + 8 - 4 = 11: 33 of 1,102 walks at the right places find a solid. The 96 places that look like those of the 11 never come near balance, the 80 that look like those of the 12 repeat night 1 ([`places.py`](places.py)).
 * **Descent in the hub with 11 planes** (four points, one copy): five solids in 5.3 core-minutes, blind except for the form.
-* **Annealing without filters**, one core: 8 faces 880 solids in a minute (hub). 12 faces one in 5 to 10 minutes, with or without the hub. 11 faces none in 20 minutes (the rate of 2026-12-22 was one in 111). 15 faces: lowest energy 3.2 in ten minutes (0 is a solid, a missing pair costs 1, a face in two pieces 1.6).
+* **Annealing without filters**, one core: 8 faces 880 solids in a minute (hub). 12 faces one in 4 minutes in the hub, one in 23 without it (pilots included). 11 faces none in 20 minutes (the rate of 2026-12-22 was one in 111). 15 faces: lowest energy 3.2 in ten minutes (0 is a solid, a missing pair costs 1, a face in two pieces 1.6).
 * **Site of fransys-code** (old item 8, read through a reading agent, CLAIMED): 11 faces "674,000 | nothing", so not found and not called impossible. The same table has "nothing" for 10, 14 and 16 faces, where solids exist, so its "nothing" for 13 and 15 is no evidence.
 
 ## Corrected order

@@ -22,9 +22,14 @@ UNIT = 600                                    # seconds
 BASE = dict(RB='1', PR='.5', PD='.5', MD='1', EM='3.3', S2='300000', T2A='.35', T2B='.48', TRY='60', ZM='.15', TD='1e-9', TV='1e-11', PW='.6')
 # DL: all planes within this distance of one point and its image; T: first and last temperature of a run; steps: length of a run; the rest goes to the engine as it is
 VARIANTS = {'free': {}, 'hub-02': {'DL': '.02'}, 'hub-10': {'DL': '.1'}, 'long': {'steps': '3000000', 'S2': '1000000'}, 'short': {'steps': '300000', 'S2': '100000'},
-            'starts': {'PR': '1'}, 'restarts': {'PR': '.2'}, 'cool': {'T': ('.45', '.35'), 'T2A': '.3', 'T2B': '.42'}}
+            'starts': {'PR': '1'}, 'restarts': {'PR': '.2'}, 'cool': {'T': ('.45', '.35'), 'T2A': '.3', 'T2B': '.42'},
+            # two steps (amendment 1), for odd numbers: near-solids without the plane across the axis, energy at most ES, then this plane at every height (addx.cpp)
+            'steps-hub': {'ES': '2.7', 'DL': '.02'},
+            'hub-005': {'DL': '.005'}, 'hub-001': {'DL': '.001'}, 'hub-cool': {'DL': '.02', 'T': ('.45', '.35'), 'T2A': '.3', 'T2B': '.42'}, 'hub-short': {'DL': '.02', 'steps': '300000', 'S2': '100000'}}
 # phase: faces, variants (taken in turn), units, first seed
-PHASES = {'tune-12': (12, list(VARIANTS), 40, 1001)}
+PHASES = {'tune-12': (12, ['free', 'hub-02', 'hub-10', 'long', 'short', 'starts', 'restarts', 'cool'], 40, 1001),
+          'scale-12': (12, ['hub-005', 'hub-001', 'hub-cool', 'hub-short'], 16, 2001), 'rung-11': (11, ['hub-02', 'steps-hub'], 12, 3001),
+          'first-13': (13, ['hub-02'], 6, 4001), 'first-15': (15, ['hub-02'], 6, 5001)}
 OPEN = (13, 15)                               # a solid with so many faces stops everything
 LINE = re.compile(r'runs (\d+) steps ([\d.e+]+)M .*?hits (\d+) .*?best:((?: [\d.]+:\d+)*)')
 PATCH = (
@@ -54,10 +59,53 @@ def engine(san=False):
     return exe
 
 
+def addx(n, san=False):
+    """the program of the second step for n planes"""
+    here = os.path.join(ROOT, 'reviews', '2026-12-26-judgement', 'addx.cpp')
+    deps = [here] + [os.path.join(ROOT, 'reviews', *p) for p in (('2026-12-25-blocks', 'blocks.hpp'), ('2026-12-24-balanced-planes', 'grp.hpp'))]
+    exe = os.path.join(WORK, 'addx%d%s-%s' % (n, '-san' if san else '', hashlib.sha256(b''.join(open(f, 'rb').read() for f in deps)).hexdigest()[:8]))
+    if not os.path.exists(exe):
+        tmp = '%s.%d' % (exe, os.getpid())
+        subprocess.run(['bash', os.path.join(ROOT, 'reviews', '2026-12-24-balanced-planes', 'cc.sh'), tmp, here, str(n)], check=True, env={**os.environ, 'SAN': '1' if san else ''})
+        os.replace(tmp, exe)
+    return exe
+
+
+def two_steps(exe, n, v, seed, sec, folder, second=None):
+    """annealing with n - 1 planes for 70 % of the time, then the second step on its states of low energy, the lowest first; solids go to a9_steps.txt"""
+    t0 = time.time()
+    p = subprocess.run(['nice', '-n', '5', exe, 'C2', ','.join('g' * (n // 2)), str(int(.7 * sec)), str(seed), '.5', '.4', '1000000', '.93', '1', '1.6', '1.6', '1'],
+                       cwd=folder, env={**os.environ, **BASE, 'EVERY': '1', **v, **({'BASES': 'q' * (n // 2)} if 'DL' in v else {})}, capture_output=True, text=True, timeout=sec + 300)
+    states = [x.rsplit(' ', 1) for f in glob.glob(os.path.join(folder, 'ev_*.txt')) for x in open(f).read().splitlines()] + [(x, '0') for x in solids(folder)]
+    for f in glob.glob(os.path.join(folder, 'a9_*.txt')):      # solids with n - 1 faces are starts, not hits
+        os.rename(f, os.path.join(folder, 'even_' + os.path.basename(f)))
+    states.sort(key=lambda t: float(t[1]))
+    total = collections.Counter()
+    for i in range(0, len(states), 20):
+        if time.time() - t0 > sec:
+            break
+        with open(os.path.join(folder, 'states.txt'), 'w') as f:
+            f.write(''.join(x + '\n' for x, _ in states[i:i + 20]))
+        q = subprocess.run(['nice', '-n', '5', second or addx(n), 'states.txt', '1', '20000', 'x.txt'], cwd=folder, capture_output=True, text=True, timeout=sec + 300)
+        m = re.search(r'(\d+) states, (\d+) with a place for x; (\d+) places, (\d+) cut', q.stdout)
+        if q.returncode or not m:
+            return subprocess.CompletedProcess(p.args, 1, p.stdout, 'second step: ' + (q.stderr + q.stdout)[-250:])
+        total.update(dict(zip(('states', 'repaired', 'places', 'cut'), map(int, m.groups()))))
+    if os.path.exists(os.path.join(folder, 'x.txt')):
+        with open(os.path.join(folder, 'a9_steps.txt'), 'w') as f:
+            for x in open(os.path.join(folder, 'x.txt')):
+                _, planes, cells = x.split('|')
+                f.write('%s cells %s\n' % (planes.strip(), cells.strip()))
+    p.second = {**total, 'kept': len(states)}
+    return p
+
+
 def anneal(exe, n, variant, seed, sec, folder):
     """one process; it writes its solids to a9_*.txt in its own folder"""
     os.makedirs(folder, exist_ok=True)
     v = dict(VARIANTS[variant])
+    if variant.startswith('steps'):
+        return two_steps(exe, n, v, seed, sec, folder)
     hot, cold = v.pop('T', ('.5', '.4'))
     steps = v.pop('steps', '1000000')
     if 'DL' in v:
@@ -119,7 +167,7 @@ def run(shard, shards):
             except Exception as err:          # one odd line must not end the run; it stays in the raw file
                 checks.append({'pass': False, 'error': repr(err)[:200]})
         rec = {'unit': unit, 'phase': name, 'faces': n, 'variant': variant, 'seed': seed, 'lost': not m, 'exact': checks}
-        rec.update({'runs': int(m[1]), 'msteps': float(m[2]), 'hits': int(m[3]), 'lowest': dict(x.split(':') for x in m[4].split())} if m else {'error': (p.stderr + p.stdout)[-300:]})
+        rec.update({'runs': int(m[1]), 'msteps': float(m[2]), 'hits': int(m[3]), 'lowest': dict(x.split(':') for x in m[4].split()), **getattr(p, 'second', {})} if m else {'error': (p.stderr + p.stdout)[-300:]})
         with open(os.path.join(HERE, 'results', str(shard), 'results.jsonl'), 'a') as f:
             f.write(json.dumps(rec) + '\n')
         print(time.strftime('%H:%M'), unit, variant, 'hits', rec.get('hits'), 'lowest', rec.get('lowest'), rec.get('error', ''), flush=True)
@@ -146,7 +194,12 @@ def test():
     import tempfile
     ok = True
     with tempfile.TemporaryDirectory(dir=WORK) as t:
-        for exe, n, v, sec in [(engine(True), 8, 'hub-02', 15), (engine(), 15, 'free', 3)] + [(engine(), 8, v, 3) for v in VARIANTS]:
+        p = subprocess.run([addx(11, san=True), os.path.join(HERE, 'near-10-known.txt'), '1', '0', os.path.join(t, 'x.txt')], capture_output=True, text=True)
+        lines = ['%s cells %s' % tuple(y.strip() for y in x.split('|')[1:]) for x in open(os.path.join(t, 'x.txt'))][:2]
+        good = p.returncode == 0 and '16 states, 16 with a place for x' in p.stdout and all(exact(x, 'test')['pass'] and not exact(x, 'test-damaged', drop=1)['pass'] for x in lines)
+        print('second step on 16 near-solids from known solids with 11 faces:', 'ok' if good else 'FAILED ' + (p.stdout + p.stderr)[-500:], flush=True)
+        ok &= good
+        for exe, n, v, sec in [(engine(True), 8, 'hub-02', 15), (engine(), 15, 'free', 3), (engine(), 11, 'steps-hub', 10)] + [(engine(), 8, v, 3) for v in VARIANTS if not v.startswith('steps')]:
             folder = os.path.join(t, '%s-%d-%s' % (os.path.basename(exe), n, v))
             p = anneal(exe, n, v, 1, sec, folder)
             raw = solids(folder)[:2]

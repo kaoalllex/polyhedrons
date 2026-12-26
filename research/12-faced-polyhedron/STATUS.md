@@ -864,7 +864,7 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 * Found by joint annealing from random planes, with all planes near one point and its image; without this restriction the same family came up, too (pilots of [E-261226-04](experiments/E-261226-04-annealing-without-filters/PLAN.md)). All nine solids with 12 faces of the pilots stand on types of planes that our list did not have (nor 6 of 24 older solids with three half-turns), so the list (2,647 types, made by walks from known solids) is far from complete.
 * **Balance is no law** (3cj, night filter of E-261225-01): the new family is 36 to 60 steps away from it.
 * **The list of the 12 types with 11 faces is closed** under steps across one wall: the eight open sign patterns have no planes, with or without a half-turn (EXACT, [proof of four lines](reviews/2026-12-26-judgement/README.md#no-planes-for-the-eight-sign-patterns); that the other 96 neighbours carry no solid is UNSAT-SOLVER).
-* The descent with 15 planes of E-261226-03 was underpowered: its node limit hid better steps. The frame of the hub fits every second random set of planes, so it explains little; as exact limits it holds all four solids with 8 faces and two with 12.
+* The descent with 15 planes of E-261226-03 was underpowered: its node limit hid better steps. The frame of the hub fits every second random set of planes, so it explains little; as exact limits it holds all four solids with 8 faces and two with 12. As a place to search it is good: 13 solids with 12 faces against one without it in the same time ([amendment 1](experiments/E-261226-04-annealing-without-filters/PLAN.md#1-result-of-tune-12-and-a-second-part-by-day-2026-12-26-written-before-its-run)).
 
 ## 4. What may and may not be claimed
 

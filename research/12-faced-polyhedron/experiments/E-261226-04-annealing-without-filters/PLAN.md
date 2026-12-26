@@ -27,3 +27,18 @@ From week plan item 6 ([page](../../reviews/2026-12-26-judgement/README.md)). Co
 * **Stop rule**: the 40 units.
 
 ## Amendments
+
+### 1. Result of tune-12 and a second part by day (2026-12-26, written before its run)
+
+* **tune-12**: 40 units, 6.7 core-hours, none lost. 30 solids with 12 faces, all pass both exact checks, so the control (10) is passed: 16 of genus 10, 7 of genus 8, 7 of genus 11. For five units each: `hub-02` 13, `cool` 8, `hub-10` 5, `restarts` 3, `free` 1, `long`, `short` and `starts` none.
+* **The hub helps after all**: `hub-02` and `cool` have at least five solids more than `free`, as asked. A tight hub is better than a loose one.
+* **New second step** ([`addx.cpp`](../../reviews/2026-12-26-judgement/addx.cpp)): every known solid with 11 faces is a near-solid with 10 faces and one plane across the axis ([I-261223-17](../../ideas/I-261223-17-repair-plane.md)). `steps-hub` anneals n - 1 planes for 70 % of a unit and then tries this plane at every height, with the cells near it free. Control in `run.sh test`: 16 of 16 near-solids made from known solids are repaired, and the solids pass both exact checks.
+
+| Phase | Faces | Variants | Units | Seeds |
+|---|---|---|---|---|
+| scale-12 | 12 | hub within .005 and .001, cooler, shorter runs | 16 | 2001 to 2016 |
+| rung-11 | 11 | `hub-02` and `steps-hub` | 12 | 3001 to 3012 |
+| first-13, first-15 | 13, 15 | `hub-02` | 6 and 6 | 4001, 5001 |
+
+* 40 units, 50 min on 8 cores. **Choice for the night**: the variant with the most solids with 12 faces for a unit; `steps-hub` gets half of the units if it finds at least three solids with 11 faces more than `hub-02`.
+* **Predictions**: a tighter hub beats .02 (50 %); at least one solid with 11 faces (60 %); one with 13 or 15 (2 %).
