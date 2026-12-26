@@ -30,3 +30,17 @@ Before this commit, with other seeds: 4,387 types of planes to 15 faces without 
   * no solid, valid control: no exclusion; the owner decides about a night with the same command and more units;
   * failed control: nothing is said about 15 faces.
 * **Stop rule**: a verified solid or the 80 units. A unit without an end 10 min after its time is counted as lost.
+
+## Amendments
+
+### 1. The same step to 13 faces (2026-12-26, before the run)
+
+* `grow.cpp` has a mode without the half-turn (`-DFREE`): only the thin plate (b, 0') gets two sheets, so 11 becomes 13 faces as 8 becomes 10 in the rule. It costs 3 ms per type of planes. Hypothesis: H-261223-02 (13 faces).
+* **What is different from E-261223-05**: that run gave no solution for ten planes of four solids, with new sheets that lie like the old ones. Here all 30 solids and sheets with lines of their own.
+* **Phases**, before the ones above: control-10, the eight inner planes to 10 faces, 8 units of 30 s, seeds 3001 to 3008; target-13, the 30 solids to 13 faces, 24 units of 300 s, seeds 4001 to 4024. The units of the plan are now called control-12 and target-15.
+* **Control**: at least 20 types with a solid with 10 faces (about 65 expected from 8 in 71,568), all pass both exact checks.
+* **Price runs before this commit**: 9,058 types to 13 faces at the thin plate and 12,522 at a thick one, no solid. The thick plates also failed in the controls inside 11 faces (0 of 76,149 to 10 faces), so they are left out.
+* **Power** (CONJECTURE as above): about 70,000 types for each starting solid; one that works is found with probability above 0.99, at a tenth of the rate with 0.54.
+* **Prediction**: a solid with 13 faces, 3 %. A step that adds 2n vertices, as in the rule, is impossible here by [parity](../../../../proofs/parity.md); another number of vertices is not excluded.
+* **Outcomes**: a solid stops the run, `candidate-check`. None: no exclusion, but this way to 13 is then closed for planning.
+* **Budget**: 62 min on 8 cores for all phases, 8.2 core-hours.

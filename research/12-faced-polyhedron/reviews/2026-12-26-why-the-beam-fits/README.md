@@ -60,8 +60,10 @@ Not decided. [E-261223-05](../../experiments/E-261223-05-growth-from-plates/CONC
 | rule (2, 2, 2, 2), blind | 57,166 | 13, all genus 10 |
 | the eight planes inside the solids with 11 faces, blind | 54,541 | 4 |
 | solids with 11 faces, to 15 | 4,387 | 0, far too few |
+| the eight planes inside, one plate and no half-turn, to 10 faces | 71,568 | 8 |
+| solids with 11 faces, the same, to 13 | 9,058 | 0, too few |
 
-Next: [E-261226-01](../../experiments/E-261226-01-thin-plates-with-four-sheets/PLAN.md), the last row with enough types.
+Next: [E-261226-01](../../experiments/E-261226-01-thin-plates-with-four-sheets/PLAN.md), the rows to 13 and 15 with enough types.
 
 **For 13 faces** ([I-261225-02](../../ideas/I-261225-02-beam-on-ten-faces.md)): the beam has to be laid on one sheet of each bundle of (4, 2, 2, 2), not on two plates.
 
@@ -74,6 +76,7 @@ Next: [E-261226-01](../../experiments/E-261226-01-thin-plates-with-four-sheets/P
     python3 beam_frame.py plates && python3 beam_frame.py signs && python3 beam_frame.py walk $T 1 45
     python3 beam_frame.py small $T $T && python3 beam_frame.py touch $T 9 && python3 beam_frame.py bases $T $T
     python3 beam_frame.py frame file | $T/thin 1 1 0 4
+    $CC $T/free10 grow.cpp 10 -DFREE && $T/free10 $T/b8.txt 2 30 $T/ten.txt 2 6
     $T/grow12 $T/rule.txt 1 45 $T/twelve.txt 2 6 && $T/grow12 $T/b8.txt 2 45 $T/twelve.txt 2 6
 
 `beam_frame.py` needs numpy and sympy. Compute of all checks: under one core-hour, no run longer than a minute, at most six processes.

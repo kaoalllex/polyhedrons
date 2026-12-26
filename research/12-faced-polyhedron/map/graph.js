@@ -2115,7 +2115,7 @@ window.GRAPH = {
   {
    "id": "E-261226-01",
    "kind": "experiment",
-   "title": "Fifteen pairwise adjacent faces as a solid with 11 faces whose two thin plates get four sheets each",
+   "title": "Thirteen and fifteen pairwise adjacent faces from the solids with 11 faces, whose thin plates get four sheets each",
    "status": "planned",
    "date": "2026-12-26",
    "concluded": "",
@@ -8628,6 +8628,11 @@ window.GRAPH = {
   {
    "from": "E-261226-01",
    "to": "H-261222-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261226-01",
+   "to": "H-261223-02",
    "kind": "tests"
   },
   {

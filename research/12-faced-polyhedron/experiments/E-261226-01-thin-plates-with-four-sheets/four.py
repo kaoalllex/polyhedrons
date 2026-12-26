@@ -1,4 +1,4 @@
-"""E-261226-01 (PLAN.md): two new sheets in each of the two thin plates of every known solid with 11 faces, to 15 faces; control: the same step from 8 to 12 faces.
+"""E-261226-01 (PLAN.md): two new sheets in one thin plate of every known solid with 11 faces, to 13 faces, or in both, to 15 faces; controls: the same steps from 8 to 10 and to 12 faces.
 usage: four.py run SHARD SHARDS | four.py status | four.py test
 A unit is one process of reviews/2026-12-26-why-the-beam-fits/grow.cpp with its own seed and adds one record to results/<SHARD>/results.jsonl; units with a record never run again.
 Binaries, starting solids and raw hits stay in overnight/work/E-261226-01/, which is not in git; solids that pass both exact checks go to results/solids/."""
@@ -18,15 +18,17 @@ STOP = os.path.join(HERE, 'results', 'stop.requested')
 sys.path.insert(0, os.path.join(ROOT, 'experiments', 'E-261225-01-beam-on-twelve-faces'))
 import beam  # noqa: E402   make() and the exact checks
 beam.WORK = WORK = os.path.join(ROOT, 'overnight', 'work', 'E-261226-01')
-PASS, GRACE = 4, 600                 # solids with 12 faces that the control needs, seconds a last search may take longer
-PHASES = {'control': (12, 'b8.txt', 8, 60, 1001), 'target': (15, 'b11.txt', 72, 300, 2001)}      # faces, starting solids, units, seconds of a unit, first seed
+GRACE = 600                          # seconds a last search may take longer
+# faces, starting solids, units, seconds of a unit, first seed, types with a solid that a control needs
+PHASES = {'control-10': (10, 'b8.txt', 8, 30, 3001, 20), 'target-13': (13, 'b11.txt', 24, 300, 4001, 0),
+          'control-12': (12, 'b8.txt', 8, 60, 1001, 4), 'target-15': (15, 'b11.txt', 72, 300, 2001, 0)}
 LINE = re.compile(r': (\d+) types, (\d+) with a solid \((\d+) solids\), .*? \| (.*)')
 
 
 def binary(src, n, san=False):
     head = [os.path.join(os.path.dirname(CC), f) for f in ('grp.hpp', 'arr21.hpp')]
     name = '%s%d%s' % (os.path.basename(src)[:-4], n, '-san' if san else '')
-    return beam.make(name, lambda t: subprocess.run(['bash', CC, t, src, str(n)], check=True, env={**os.environ, **({'SAN': '1'} if san else {})}), ''.join(map(beam.sha, [src, *head])))
+    return beam.make(name, lambda t: subprocess.run(['bash', CC, t, src, str(n), *(['-DFREE'] if n in (10, 13) else [])], check=True, env={**os.environ, **({'SAN': '1'} if san else {})}), ''.join(map(beam.sha, [src, *head])))
 
 
 def starts(name):
@@ -62,7 +64,7 @@ def records():
 
 
 def hit():
-    return [r['unit'] for r in records() if r['phase'] == 'target' and any(e['pass'] for e in r['exact'])]
+    return [r['unit'] for r in records() if r['phase'].startswith('target') and any(e['pass'] for e in r['exact'])]
 
 
 def check(line, tag, keep):
@@ -78,7 +80,7 @@ def check(line, tag, keep):
 
 
 def run_unit(phase, k, out):
-    n, solids, _, sec, seed = PHASES[phase]
+    n, solids, _, sec, seed, _ = PHASES[phase]
     tag = '%s-%d' % (phase, k)
     raw = os.path.join(WORK, tag + '.txt')
     if os.path.exists(raw):          # an attempt that was killed
@@ -95,7 +97,7 @@ def run_unit(phase, k, out):
         rec['error'] = 'no end %d s after its time' % GRACE
     rec['seconds'] = round(time.monotonic() - t)
     found = open(raw).read().splitlines() if os.path.exists(raw) else []
-    rec['exact'] = [check(x, '%s-%d' % (tag, i), phase == 'target') for i, x in enumerate(found)]
+    rec['exact'] = [check(x, '%s-%d' % (tag, i), phase.startswith('target')) for i, x in enumerate(found)]
     with open(os.path.join(out, 'results.jsonl'), 'a') as f:
         f.write(json.dumps(rec) + '\n')
     print(time.strftime('%H:%M'), tag, rec.get('error') or '%d types, %d with a solid' % (rec['types'], rec['hits']), rec['exact'] or '', flush=True)
@@ -111,17 +113,17 @@ def run(shard, shards):
 
 def status():
     R = records()
-    for phase, (n, _, count, _, _) in PHASES.items():
+    for phase, (n, _, count, _, _, need) in PHASES.items():
         r = [x for x in R if x['phase'] == phase]
         ok = [x for x in r if not x['lost']]
         per = [sum(int(s.split('/')[1]) for s in c) for c in zip(*(x['starts'] for x in ok))]
         e = [y['pass'] for x in r for y in x['exact']]
-        print('%-8s to %d faces: %d of %d units, %d lost, %d types of planes, %d with a solid; exact checks passed %d of %d; types per starting solid: least %d, mean %d'
+        print('%-10s to %d faces: %d of %d units, %d lost, %d types of planes, %d with a solid; exact checks passed %d of %d; types per starting solid: least %d, mean %d'
               % (phase, n, len(r), count, len(r) - len(ok), sum(x['types'] for x in ok), sum(x['hits'] for x in ok), sum(e), len(e), min(per, default=0), sum(per) / max(len(per), 1)))
-        if phase == 'control' and len(r) == count:
-            print('control', 'PASSED' if sum(x['hits'] for x in ok) >= PASS and all(e) else 'FAILED: the run is not valid', '(needed %d, all exact)' % PASS)
+        if need and len(r) == count:
+            print('          ', 'control PASSED' if sum(x['hits'] for x in ok) >= need and all(e) else 'control FAILED: the next line says nothing', '(needed %d, all exact)' % need)
     if hit():
-        print('SOLID WITH 15 FACES, both exact checks passed:', hit(), 'Next: candidate-check')
+        print('SOLID WITH 13 OR 15 FACES, both exact checks passed:', hit(), 'Next: candidate-check')
 
 
 def sanitized(job):
@@ -133,13 +135,13 @@ def sanitized(job):
     E = [(check(x, 'test-%d' % n, False)['pass'], beam.exact(x, os.path.join(WORK, 'test-%d-damaged.json' % n), drop=1)['pass']) for x in L]
     clean = p.returncode == 0 and bool(LINE.search(p.stdout))
     print('sanitized growth to %d faces: %s; %d solids, exact %s' % (n, 'clean' if clean else p.stderr[-600:], len(L), E), flush=True)
-    return clean and all(a and not b for a, b in E) and (n == 15 or bool(L))
+    return clean and all(a and not b for a, b in E) and (n > 12 or bool(L))
 
 
 def test():
     """beam.test() covers all known solids, those with a small gap and damaged copies"""
-    with ThreadPoolExecutor(2) as ex:
-        return beam.test() and all(list(ex.map(sanitized, (('rule.txt', 12, 40), ('b11.txt', 15, 40)))))
+    with ThreadPoolExecutor(4) as ex:
+        return beam.test() and all(list(ex.map(sanitized, (('rule.txt', 10, 30), ('b11.txt', 13, 20), ('rule.txt', 12, 40), ('b11.txt', 15, 40)))))
 
 
 if __name__ == '__main__':
