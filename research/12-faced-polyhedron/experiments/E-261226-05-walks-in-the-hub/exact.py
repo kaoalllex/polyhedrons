@@ -14,7 +14,7 @@ from scipy.optimize import linprog
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
-sys.path.insert(0, os.path.join(ROOT, 'reviews', '2026-12-22-joint-annealing'))
+sys.path[:0] = [os.path.join(ROOT, 'reviews', '2026-12-22-joint-annealing'), os.path.join(ROOT, 'code')]
 import tocand  # noqa: E402   links of a solid from planes and cells
 mp.mp.dps = 120
 
