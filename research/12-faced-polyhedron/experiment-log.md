@@ -1284,3 +1284,5 @@ Also: [50 planted errors](reviews/2026-12-25-planted-errors/README.md) in the tw
 2026-12-26 — Two fresh AI sessions without our ideas ([page](reviews/2026-12-26-fresh-look-15/README.md)). One found the hub: a recipe that builds solids with 11 faces from the planes of solids with 7. Repeated with our own programs, 158 solids from 3,600 plane sets, all exact. No solid with 15 faces.
 
 2026-12-26 — The hub taken apart ([page](reviews/2026-12-26-hub/README.md)), well under one core-hour: exact limit, the 12 types with 11 faces are 3 x 2 x 2, closed under single mutations except for 8 sign patterns without known planes. Descent inside the limit: 7 faces at once, 11 blindly (2 solids in 100 s), 15 not reached.
+
+2026-12-26 — Evening, hand-over: [briefing](reviews/2026-12-26-for-the-next-session.md) with the finds of the day, ten points that may be wrong and the ideas in order; week plan items 6 to 10 added at the owner's word. Night 2 of E-261225-01 runs on 6 cores since 18:19.

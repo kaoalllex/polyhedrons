@@ -27,3 +27,5 @@ No limit of exceptions from "a cell in both parts is solid, a cell in none is em
 **2026-12-26**: night 1 found no beam at the first places of the 494 types ([conclusion](../experiments/E-261225-01-beam-on-twelve-faces/CONCLUSION.md)). Night 2 takes their other places.
 
 **2026-12-26, later**: why the beam fits ([I-261226-01](I-261226-01-one-sheet-of-every-plate.md)): it takes one sheet of each plate. "Laid along the line where two thin plates cross" is only how it looks.
+
+**2026-12-26, evening**: the other sum, 15 = 11 + 8 - 4, was never tested with the repaired search (one run of 45 min with the old start and `EXC=12`). It is the step by four that 11, 12 and 16 show; week plan item 9.
