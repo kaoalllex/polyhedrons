@@ -173,6 +173,8 @@ SOLIDS = {
             lambda: from_witness('s1_10_genus6_polished.json')),
     'eleven': ('The solid with 11 faces and genus 8, `witnesses/s1_11_genus8_polished.json`.',
                lambda: from_witness('s1_11_genus8_polished.json')),
+    'twelve': ('The solid with 12 faces and genus 8, `witnesses/s1_12_genus8_polished.json`.',
+               lambda: from_witness('s1_12_genus8_polished.json')),
 }
 A = (0, 0), (4, 0), (0, 4), (1, 1)      # the corners and the centre of a triangle, all pairs joined by straight lines
 Q = Fraction(1, 4)
