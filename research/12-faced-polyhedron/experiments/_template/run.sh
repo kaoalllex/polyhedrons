@@ -6,6 +6,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"                 # research/12-faced-polyhedron
 SHARD="${1:-0}"
+if [[ "$SHARD" == test ]]; then echo "EDIT: exact checks on all known solids, short SAN=1 units" >&2; exit 1; fi      # called by overnight/preflight.sh
 SHARDS="${SHARDS:-1}"
 WORKERS="${WORKERS:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 1)}"
 OUT="$HERE/results/$SHARD"

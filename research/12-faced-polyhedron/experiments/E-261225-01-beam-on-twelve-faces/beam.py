@@ -15,7 +15,7 @@ import subprocess
 import sys
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
@@ -159,7 +159,7 @@ def exact(line, path, drop=0):
     return pilot.exact('%d %s - %s' % (n, ' '.join(','.join('%.17g' % x for x in p) for p in A), ' '.join(map(str, sorted(C)))), path, drop)
 
 
-def save(line, tag):
+def save(line, tag, keep=True):
     d = os.path.join(HERE, 'results', 'solids')
     os.makedirs(d, exist_ok=True)
     tmp = os.path.join(WORK, 'check-%s.json' % tag)
@@ -167,7 +167,7 @@ def save(line, tag):
         e = exact(line, tmp)
     except Exception as x:           # one odd line must not end the run; it stays in the raw file of the unit
         return {'pass': False, 'error': repr(x)[:200]}
-    if e['pass']:
+    if e['pass'] and keep:
         os.replace(tmp, os.path.join(d, '%s.json' % tag))
     return e
 
@@ -198,7 +198,7 @@ def run_unit(u, out):
         rec['error'] = 'no end %d s after its time' % GRACE
     rec['seconds'] = round(time.monotonic() - t)
     found = open(raw).read().splitlines() if os.path.exists(raw) else []
-    rec['exact'] = [save(x, '%s-%d-%d' % (phase, k, i)) for i, x in enumerate(found[:20 if n == 15 else 1])]
+    rec['exact'] = [save(x, '%s-%d-%d' % (phase, k, i), n == 15 or i == 0) for i, x in enumerate(found[:20])]
     with open(os.path.join(out, 'results.jsonl'), 'a') as f:
         f.write(json.dumps(rec) + '\n')
     print('%s %s: %s%s' % (time.strftime('%H:%M'), rec['unit'], rec.get('error') or '%d walks, %d types, %d searched, %d walks with a solid' % (rec['walks'], rec['types'], rec['searched'], rec['hitwalks']),
@@ -217,12 +217,32 @@ def control_passed(name):
     return w >= PASS and ok
 
 
+def both(line):
+    tag = hashlib.sha256(line.encode()).hexdigest()[:12]
+    return exact(line, os.path.join(WORK, 'test-%s.json' % tag))['pass'], exact(line, os.path.join(WORK, 'damaged-%s.json' % tag), drop=1)['pass']
+
+
 def test():
-    """The exact checks accept a known solid with 11 faces and reject it without one of its cells."""
-    line = open(os.path.join(REV, '2026-12-24-words-for-fifteen', 'solids-11.txt')).readline()
-    good, bad = exact(line, os.path.join(WORK, 'test.json')), exact(line, os.path.join(WORK, 'test-damaged.json'), drop=1)
-    print('known solid', good, '; one cell taken away', bad, flush=True)
-    return good['pass'] and not bad['pass']
+    """The exact checks accept all known solids with 11 faces, and nine of the control whose gap to the plane at infinity is below 0.005, and refuse each of them without one of its cells."""
+    L = [x for f in (os.path.join(REV, '2026-12-24-words-for-fifteen', 'solids-11.txt'), os.path.join(HERE, 'thin-gap-11.txt')) for x in open(f)]
+    with ProcessPoolExecutor(6) as ex:
+        R = list(ex.map(both, L))
+    print('known solids: %d of %d accepted; with one cell taken away: %d accepted' % (sum(g for g, _ in R), len(R), sum(b for _, b in R)), flush=True)
+    return all(g and not b for g, b in R)
+
+
+def sanitized(sec=20):
+    """The search for 11 and 15 faces in binaries that stop at an array overrun or an overflow (SAN=1 of cc.sh)."""
+    def one(n):
+        src = os.path.join(BLOCKS, 'glue.cpp')
+        exe = make('glue%d-san' % n, lambda t: subprocess.run(['bash', os.path.join(REV, '2026-12-24-balanced-planes', 'cc.sh'), t, src, str(n), '-DNA=%d' % (n - 3), '-DNB=7'], check=True, env={**os.environ, 'SAN': '1'}),
+                   ''.join(map(sha, (src, os.path.join(BLOCKS, 'blocks.hpp'), os.path.join(REV, '2026-12-24-balanced-planes', 'grp.hpp')))))
+        solids = os.path.join(BLOCKS, 'solids-8.txt' if n == 11 else 'solid-12-rule.txt')
+        p = subprocess.run([exe, solids, write('s7.txt', open(os.path.join(BLOCKS, 'solids-7.txt')).readline()), '1', str(sec), os.devnull], env={**os.environ, **ENV}, capture_output=True, text=True, timeout=sec + GRACE)
+        print('sanitized search, %d faces: %s' % (n, 'clean' if p.returncode == 0 and TOTAL.search(p.stdout) else p.stderr[-600:]), flush=True)
+        return p.returncode == 0
+    with ThreadPoolExecutor(2) as ex:
+        return all(list(ex.map(one, (11, 15))))
 
 
 def day(cores):
@@ -282,6 +302,6 @@ if __name__ == '__main__':
     elif a[1] == 'night':
         night(int(a[2]), int(a[3]))
     elif a[1] == 'test':
-        sys.exit(not test())
+        sys.exit(not (test() and sanitized()))
     else:
         status()

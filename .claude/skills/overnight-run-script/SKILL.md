@@ -111,5 +111,11 @@ Reference implementations: `research/12-faced-polyhedron/experiments/_template/r
   commits `results/` periodically and forced on important findings (CANDIDATE / UNSAT).
 - Long per-task loops take their own `minutes` budget and check `time.monotonic()`.
 - Exact re-check before saving anything as a CANDIDATE.
-- Verify with `bash -n` and `python3 -m py_compile`; do not run the real night job to test (use `--only` and a
-  tiny `--hours`). No pty tricks.
+- **Preflight before every hand-over** (owner, 2026-12-26): `bash overnight/preflight.sh experiments/<ID>-<slug>`, about a
+  minute. It runs `ruff` and `shellcheck`, then `run.sh test`, which every new `run.sh` has: (a) each exact check of the
+  runner on known solids **and on the hard ones** (smallest gaps, most cells), and on a damaged copy of each; (b) a short
+  unit of every C++ program built with `SAN=1` (`cc.sh`). Night 1 of E-261225-01 refused a correct control solid: the
+  30 known solids would not have shown the fault, nine solids with a small gap (`thin-gap-11.txt` there) do.
+- **Check every control hit, not the first one.** A refused control solid is a fault of the checker until shown otherwise;
+  add it to the test set.
+- Do not run the real night job to test (use `--only` and a tiny `--hours`). No pty tricks.

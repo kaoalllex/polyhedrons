@@ -7,7 +7,8 @@ set -euo pipefail
 [[ -d "$HOME/.venvs/polyhedra/bin" ]] && export PATH="$HOME/.venvs/polyhedra/bin:$PATH"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"                 # research/12-faced-polyhedron
-SHARD="${1:?day or the number of a shard}"
+SHARD="${1:?day, test or the number of a shard}"
+if [[ "$SHARD" == test ]]; then exec python3 "$HERE/beam.py" test; fi      # overnight/preflight.sh
 SHARDS="${SHARDS:-1}"
 [[ "$SHARD" == day ]] && WORKERS="${WORKERS:-8}" || WORKERS=1
 OUT="$HERE/results/$SHARD"
