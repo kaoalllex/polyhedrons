@@ -1282,3 +1282,5 @@ Also: [50 planted errors](reviews/2026-12-25-planted-errors/README.md) in the tw
 2026-12-26 — E-261226-03: descents from glued solids, 5.0 core-hours. Control passed (17 solids with 11 faces in one core-hour), no solid with 15 faces, best walks at 4 missing pair orbits. [Conclusion](experiments/E-261226-03-descent-from-glued-solids/CONCLUSION.md).
 
 2026-12-26 — Two fresh AI sessions without our ideas ([page](reviews/2026-12-26-fresh-look-15/README.md)). One found the hub: a recipe that builds solids with 11 faces from the planes of solids with 7. Repeated with our own programs, 158 solids from 3,600 plane sets, all exact. No solid with 15 faces.
+
+2026-12-26 — The hub taken apart ([page](reviews/2026-12-26-hub/README.md)), well under one core-hour: exact limit, the 12 types with 11 faces are 3 x 2 x 2, closed under single mutations except for 8 sign patterns without known planes. Descent inside the limit: 7 faces at once, 11 blindly (2 solids in 100 s), 15 not reached.

@@ -856,6 +856,7 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 * Found by a fresh AI session that saw only solids with 7 and 11 faces: one plane of every pair and the fixed plane pass almost through one point. A short recipe follows, five planes with a few free numbers ([page](reviews/2026-12-26-fresh-look-15/README.md)).
 * Repeated with our own programs: 158 of 3,600 random plane sets carry a solid with 11 faces, all pass both exact checks (EXACT), rate NUMERICAL. Known types only. The ranges of the numbers come from known solids.
 * No solid with 15 faces from one more step of this kind (reported by the session, not repeated). Next: the limit as a finite list ([I-261226-03](ideas/I-261226-03-hub.md)).
+* First step the same evening ([page](reviews/2026-12-26-hub/README.md), NUMERICAL): the 12 known types are 3 x 2 x 2, three exact limits and two independent switches. Single mutations through types with a solid lead from them to 8 further sign patterns only, for which no planes were found (no proof that there are none).
 
 ## 4. What may and may not be claimed
 
