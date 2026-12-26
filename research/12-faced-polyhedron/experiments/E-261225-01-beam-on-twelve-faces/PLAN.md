@@ -65,3 +65,13 @@ Commit d440b0f2, 81 min wall, 10.84 core-hours, 128 units, none lost, no search 
 * At the planned price this is about 29 walks per place instead of 18, so one right gluing is found with probability 0.44 instead of 0.30 at a rate of 1 %, and with 0.69 instead of 0.52 at 2 %.
 * The night is valid with at least as many control walks with a solid as control units that ended (8 for 8 before, 13 for 13 now; about 39 expected at the rate of the day).
 * A night that ends early keeps whole rounds first, so the places stay nearly equal. On fewer cores the rest of the units is left for another start.
+
+### 3. Night 2 (2026-12-26, prepared)
+
+* **Why now**: the control inside night 1 was valid ([conclusion](CONCLUSION.md)), which was the condition. The owner starts it.
+* **Places**: the other 55,328 places of the 494 types in 240 random groups, every group once in each of 3 rounds, 720 units (seeds 20001 to 20720) and 12 control units (seeds 5001 to 5012). Same settings and unit of 300 s. 61 core-hours, 7.6 h on 8 cores.
+* **Price**: measured at 0.54 s per walk (360 random places of this list, 672 walks, 6 core-minutes, no solid). That is about 7 walks per place.
+* **Power** (same CONJECTURE): one right gluing with probability 0.14 at a rate of 1 % and 0.22 at 1.7 %, ten with 0.77 and 0.92. Weaker for a single place than night 1, but over 14 times as many places.
+* **Valid** with at least 12 control walks with a solid (about 31 expected). Prediction: a solid with 15 faces, 5 %.
+* **After it**: without a solid this form is parked with its walks per place, as registered.
+* `beam.py` changed in two places: the list of units (those of night 1 are the same as before) and the search for the plane at infinity. Six short units with other seeds ran as a test; one gave a solid with 11 faces that passed both exact checks.

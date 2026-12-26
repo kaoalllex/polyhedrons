@@ -2110,7 +2110,7 @@ window.GRAPH = {
    ],
    "verdict": "",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: LOW-YIELD@78 core-h on the first places."
   },
   {
    "id": "FD11",

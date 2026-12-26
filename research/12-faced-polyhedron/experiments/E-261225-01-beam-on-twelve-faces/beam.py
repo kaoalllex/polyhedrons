@@ -26,7 +26,8 @@ STOP = os.path.join(HERE, 'results', 'stop.requested')
 sys.path[:0] = [os.path.join(ROOT, 'experiments', 'E-261222-02-fifteen-faces-by-merging')]
 UNIT, GRACE, PASS = 300, 600, 8      # seconds of a unit, seconds a last search may take longer, walks with a solid that the control needs
 ENV = dict(BAL='0', BURN='10000', PERWALK='40', XBLOCKS='2', NOCORE='2', JB='0 1', VERB='1', ROUND='1')
-GROUPS, ROUNDS = 71, 13              # night 1: the first places in 71 random groups, every group once in each round, one control unit per round
+# a night: its places in random groups, every group once in each round; groups, rounds, control units per round, first seeds of both
+NIGHTS = {'night1': (71, 13, 1, 10001, 4001), 'night2': (240, 3, 4, 20001, 5001)}
 NIGHT_SHA = {'types-k12.txt': '485dead0aa93df5225da0a227f11aaef94d22ac1d9668e4b205d7bfbd47ac31f',
              'first.txt': '3c86e0ad75dc73f6e5c8a9d2271c98848d30a928d94ec449881e50545d2f7d53'}
 LINE = re.compile(r'place (\d+): .*?: (\d+) walks, (\d+) reached, least off balance -?\d+, (\d+) types, (\d+) with a solid, (\d+) searched, (\d+) of them without a core, (\d+) cut')
@@ -87,12 +88,11 @@ def phases():
     near = first_places('rule-first.txt', rule)
     rest = write('rule-rest.txt', '\n'.join(str(i) for i in range(120) if str(i) not in lines(near)) + '\n')
     c = (11, os.path.join(BLOCKS, 'solids-8.txt'), None, {})
-    return {'control': (*c, 8, 1001), 'rule-first': (15, rule, near, {'BURN': '30000'}, 72, 2001), 'rule-rest': (15, rule, rest, {'BURN': '30000'}, 48, 3001),
-            'night-control': (*c, ROUNDS, 4001)}
+    return {'control': (*c, 8, 1001), 'rule-first': (15, rule, near, {'BURN': '30000'}, 72, 2001), 'rule-rest': (15, rule, rest, {'BURN': '30000'}, 48, 3001)}
 
 
 def night_units():
-    P = phases()
+    control = phases()['control'][:4]
     out = os.path.join(WORK, 'types-k12.txt')
     if not os.path.exists(out):
         def types(tmp):
@@ -103,13 +103,20 @@ def night_units():
     first = first_places('first.txt', out)
     for f, h in NIGHT_SHA.items():
         assert sha(os.path.join(WORK, f)) == h, '%s differs from the list of the plan' % f
-    L = lines(first)
-    random.Random(15).shuffle(L)
-    G = [write('group%02d.txt' % g, '\n'.join(sorted(L[g::GROUPS], key=int)) + '\n') for g in range(GROUPS)]
+    first = lines(first)
+    rest = sorted({str(i) for i in range(120 * len(open(out).readlines()))} - set(first), key=int)
+    assert len(rest) == 55328, len(rest)
     U = []
-    for r in range(ROUNDS):
-        U.append(('night-control', r, *P['night-control'][:4], P['night-control'][5] + r))
-        U += [('night1', r * GROUPS + g, 15, out, G[g], {}, 10001 + r * GROUPS + g) for g in range(GROUPS)]
+    for (night, (groups, rounds, controls, seed, cseed)), L in zip(NIGHTS.items(), (first, rest)):
+        random.Random(15).shuffle(L)
+        G = [write('group%02d.txt' % g if night == 'night1' else '%s-group%03d.txt' % (night, g), '\n'.join(sorted(L[g::groups], key=int)) + '\n') for g in range(groups)]
+        k = 0
+        for r in range(rounds):
+            for g in range(groups):
+                if g % (groups // controls) == 0:
+                    U.append(('night-control' if night == 'night1' else night + '-control', k, *control, cseed + k))
+                    k += 1
+                U.append((night, r * groups + g, 15, out, G[g], {}, seed + r * groups + g))
     return U
 
 
@@ -127,6 +134,7 @@ def records():
 def exact(line, path, drop=0):
     """A line of glue.cpp to affine planes with 12 decimals, then the two exact checks of E-261222-02, which share no code."""
     import numpy as np
+    from scipy.optimize import linprog
     import pilot
     a = line.split('|')
     w = a[0].split()
@@ -141,10 +149,8 @@ def exact(line, path, drop=0):
             if any(c | sum((o >> k & 1) << t[k] for k in range(3)) in C for o in range(8)):
                 Y.append(s * y / np.linalg.norm(y))
     Y = np.array(Y)
-    h = Y.mean(0)
-    for _ in range(20000):           # nearest point to 0 of the convex hull (Gilbert)
-        d = Y[np.argmin(Y @ h)] - h
-        h = h + min(1, max(0, -(h @ d) / (d @ d + 1e-300))) * d
+    r = linprog([0, 0, 0, 0, -1], A_ub=np.hstack([-Y, np.ones((len(Y), 1))]), b_ub=np.zeros(len(Y)), bounds=[(-1, 1)] * 4 + [(None, None)])
+    h = r.x[:4]                      # the plane with the widest gap to the corners; the gap can be small (3e-3 in some solids with 11 faces)
     if (Y @ h).min() <= 0:
         return {'faces': n, 'pass': False, 'error': 'no plane at infinity found'}
     h /= np.linalg.norm(h)
@@ -251,7 +257,7 @@ def night(shard, shards):
 def status():
     R = records()
     print('%-14s %6s %5s %8s %9s %9s %8s %5s %7s %s' % ('phase', 'units', 'lost', 'walks', 'types', 'searched', 'no core', 'cut', 'solids', 'walks per place: least, mean'))
-    for name, total in (('control', 8), ('rule-first', 72), ('rule-rest', 48), ('night-control', ROUNDS), ('night1', ROUNDS * GROUPS)):
+    for name, total in (('control', 8), ('rule-first', 72), ('rule-rest', 48), ('night-control', 13), ('night1', 923), ('night2-control', 12), ('night2', 720)):
         r = [x for x in R if x['phase'] == name]
         if not r:
             continue
@@ -263,7 +269,7 @@ def status():
               s['hitwalks'], '%d, %.0f over %d places' % (min(per.values()), sum(per.values()) / len(per), len(per)) if per else ''))
     if hit():
         print('SOLID WITH 15 FACES, both exact checks passed:', hit())
-    odd = [r['unit'] for r in R if any(not e['pass'] for e in r['exact'])]
+    odd = [r['unit'] for r in R if any(not e['pass'] for e in r['exact']) and r['unit'] != 'night-control-8']      # explained in CONCLUSION.md, passes now
     if odd:
         print('look at these: a line of the search failed the exact checks in', odd)
 

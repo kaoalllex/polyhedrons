@@ -27,3 +27,5 @@ Since then solids are known for every even number of faces from 8 on (STATUS FD1
 2026-12-25, evening ([final review](../reviews/strategy-review-2026-12-25-final.md)): those first searches carry no weight, because every walk began at the same planes and a filter lost the known solids. The pattern "even + 3" rests on 11 alone. The first run with a working control is [E-261225-01](../experiments/E-261225-01-beam-on-twelve-faces/README.md).
 
 2026-12-25, night ([E-261225-01](../experiments/E-261225-01-beam-on-twelve-faces/PLAN.md#1-day-part-item-1a-2026-12-25-control-passed-no-solid-with-15-faces), day part): with a valid blind control no beam was found on the solid of the even rule with 12 faces. That makes this one gluing less likely, it says nothing against 15 faces over other types.
+
+2026-12-26 ([E-261225-01, night 1](../experiments/E-261225-01-beam-on-twelve-faces/CONCLUSION.md)): no beam at the first places of all 494 types either, with a valid control. If 15 faces are as easy to hit as 11, few right gluings are left there; nothing is excluded.
