@@ -42,3 +42,12 @@ From week plan item 6 ([page](../../reviews/2026-12-26-judgement/README.md)). Co
 
 * 40 units, 50 min on 8 cores. **Choice for the night**: the variant with the most solids with 12 faces for a unit; `steps-hub` gets half of the units if it finds at least three solids with 11 faces more than `hub-02`.
 * **Predictions**: a tighter hub beats .02 (50 %); at least one solid with 11 faces (60 %); one with 13 or 15 (2 %).
+
+**Result of the second part** (21:06 to 21:57, 40 units, 6.4 core-hours, none lost; all raw solids pass both exact checks):
+
+* scale-12: 34 solids. For a unit `hub-005`, `hub-cool` and `hub-short` give 2.5, `hub-001` 1.0; `hub-02` had 2.6. No setting is better than .02, .001 is too tight.
+* rung-11: **no solid with 11 faces**, neither with `hub-02` nor with `steps-hub`, in one core-hour each. Every unit stops at one missing pair orbit. So `steps-hub` gets no share of a night.
+* first-13: no solid, four of six units at one missing pair orbit. first-15: no solid, lowest energy 3.0.
+* Predictions: all three wrong or empty (a tighter hub is not better; no 11 faces; no 13 or 15).
+* Both parts together: 64 solids with 12 faces in [`results/solids-12.txt`](results/solids-12.txt): 22 of genus 8 with one and the same face map, 34 of genus 10 with 26 maps, 8 of genus 11 with 4 maps, none of genus 7 or 9.
+* **Consequence**: this annealing has no working control at 11 faces, so a night for 13 and 15 with it would say nothing. The walks of E-261226-02 find 11 faces from random planes (17 solids in 5.0 core-hours). A night is worth it for 12 faces with 7 holes only; it needs amendment 2.

@@ -15,3 +15,7 @@ preregistered: true
 ## Goal
 
 Search for 13 and 15 faces without any rule taken from known solids: planes and cells move together from random planes with a half-turn. First 12 faces, to find the best setting and its rate.
+
+## Results so far (2026-12-26, two parts, 13.1 core-hours)
+
+64 solids with 12 faces from random planes: 22 of genus 8 (one face map), 34 of genus 10 (26 maps), 8 of genus 11 (4 maps). No solid with 11, 13 or 15 faces in 2.0, 1.0 and 1.0 core-hours; no exclusion. Details in [`PLAN.md`](PLAN.md), amendment 1. Open: a night for 12 faces with 7 holes (week plan item 8).

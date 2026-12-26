@@ -12,7 +12,7 @@ Use the handover below and follow `PROTOCOL.md` §8 to choose and carry out the 
 ## Hand-over (2026-12-26, night: week plan item 6 is done, the order of items 7 to 13 is new)
 
 * Open `lab/2026-12-25`, nothing pushed since PR #31. **Push, PR, merge and release wait for the owner's word** (item 7); then `verify_all.py --quick` once before the push.
-* **Next**: item 8 (12 faces with 7 holes) and item 9 (night for 15 and 13 faces), both [E-261226-04](experiments/E-261226-04-annealing-without-filters/PLAN.md). First read its second part (`bash research/12-faced-polyhedron/overnight/launch.sh 1226-04 status`; outcome in the PLAN, amendment 1, if already written there), then write amendment 2, commit it, 50 min by the session, the night by the owner.
+* **Next**: item 8, 12 faces with 7 holes ([E-261226-04](experiments/E-261226-04-annealing-without-filters/PLAN.md), both parts are read, results in amendment 1): write amendment 2 with the price on corners (`MU`), commit it, 50 min by the session, the night by the owner. Then item 9: a control at 11 faces that works, before any night for 13 and 15.
 * Any solid with 13 or 15 faces, or with 12 faces and 6 or 7 holes: `candidate-check` first, everything else stops.
 * **The find of the day**: 12 faces, 8 holes, all 66 pairs ([witness](witnesses/README.md#s1-with-12-faces-genus-8-provenance-and-scope), [page](reviews/2026-12-26-judgement/README.md)). The shape on the site was chosen by the owner; the numbers (12, 8, 52, 78) are not new, all 66 pairs may be. Never call it the strict problem.
 * **The hub** is a good place to search (13 solids against 1 without it), not an explanation.

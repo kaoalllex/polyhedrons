@@ -1,7 +1,7 @@
 # Status ledger (single source of truth for "where are we")
 
 As of **2026-12-26** (owner's decisions of [2026-12-22](reviews/strategy-review-2026-12-22.md#owners-decisions-2026-12-22) and [2026-12-25](reviews/strategy-review-2026-12-25-final.md)).
-Latest completed experiments E-261225-01 and E-261226-03; E-261226-04 runs. Latest results: an S1 solid with 12 faces and genus 8 (3co, EXACT); the solids with 10 and 11 faces proved in Lean; no S1 solid with nine faces in the complete list of arrangements (UNSAT-SOLVER, two programs); S1 solids for every even number of faces from 8 on (FD13, PROVED-1).
+Latest completed experiments E-261225-01 and E-261226-03; E-261226-04 has done its two day parts, its night is open. Latest results: an S1 solid with 12 faces and genus 8 (3co, EXACT); the solids with 10 and 11 faces proved in Lean; no S1 solid with nine faces in the complete list of arrangements (UNSAT-SOLVER, two programs); S1 solids for every even number of faces from 8 on (FD13, PROVED-1).
 Next step: the week plan in `ROADMAP.md`. See `SPEC.md` for definitions,
 `STRATEGY.md` for targets, `ROADMAP.md` for next steps and `experiment-log.md` for chronology.
 
@@ -865,6 +865,7 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 * **Balance is no law** (3cj, night filter of E-261225-01): the new family is 36 to 60 steps away from it.
 * **The list of the 12 types with 11 faces is closed** under steps across one wall: the eight open sign patterns have no planes, with or without a half-turn (EXACT, [proof of four lines](reviews/2026-12-26-judgement/README.md#no-planes-for-the-eight-sign-patterns); that the other 96 neighbours carry no solid is UNSAT-SOLVER).
 * The descent with 15 planes of E-261226-03 was underpowered: its node limit hid better steps. The frame of the hub fits every second random set of planes, so it explains little; as exact limits it holds all four solids with 8 faces and two with 12. As a place to search it is good: 13 solids with 12 faces against one without it in the same time ([amendment 1](experiments/E-261226-04-annealing-without-filters/PLAN.md#1-result-of-tune-12-and-a-second-part-by-day-2026-12-26-written-before-its-run)).
+* [E-261226-04](experiments/E-261226-04-annealing-without-filters/PLAN.md) (NUMERICAL, 13.1 core-hours, each solid exact): 64 solids with 12 faces from random planes, 22 of genus 8 (one face map), 34 of genus 10 (26 maps), 8 of genus 11 (4 maps), none of genus 7 or 9. None with 11, 13 or 15 faces in 2.0, 1.0 and 1.0 core-hours: no control for odd numbers, no exclusion.
 
 ## 4. What may and may not be claimed
 

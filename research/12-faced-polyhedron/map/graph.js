@@ -6338,7 +6338,7 @@ window.GRAPH = {
    "status": "",
    "date": "",
    "concluded": "",
-   "path": "witnesses/s1_12_genus8.json",
+   "path": "witnesses/s1_12_genus8_polished.json",
    "direction": [],
    "verdict": "",
    "preregistered": ""
