@@ -2143,6 +2143,21 @@
    "conclusion": "Verdict: PROMISING, as a method."
   },
   {
+   "id": "E-261226-03",
+   "kind": "experiment",
+   "title": "Fifteen faces - a descent led by the number of missing pairs, from a solid with 12 faces and a beam",
+   "status": "running",
+   "date": "2026-12-26",
+   "concluded": "",
+   "path": "experiments/E-261226-03-descent-from-glued-solids/README.md",
+   "direction": [
+    "DR20"
+   ],
+   "verdict": "",
+   "preregistered": "true",
+   "conclusion": ""
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
@@ -8664,6 +8679,16 @@
   },
   {
    "from": "E-261226-02",
+   "to": "E-261226-03",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261226-02",
+   "to": "H-261222-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261226-03",
    "to": "H-261222-01",
    "kind": "tests"
   },
@@ -10474,6 +10499,11 @@
   },
   {
    "from": "I-261225-01",
+   "to": "E-261226-03",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261225-01",
    "to": "I-261225-02",
    "kind": "origin"
   },
@@ -10495,6 +10525,11 @@
   {
    "from": "I-261226-02",
    "to": "E-261226-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261226-02",
+   "to": "E-261226-03",
    "kind": "origin"
   },
   {
