@@ -71,8 +71,7 @@ Written into [`ROADMAP.md`](../../ROADMAP.md#week-plan-15-faces-by-gluing-2026-1
     bash $CC $T/types11 types.cpp 11 && $T/types11 closure $T/frames.txt $T/types.txt && python3 no_planes.py $T/types.txt
     bash $CC $T/types12 types.cpp 12 && $T/types12 count $B/state/s12.txt
     bash $CC $T/corners corners.cpp 12 && EX=1 $T/corners $W/solids-11.txt && EX=1 $T/corners random 11 20000 1 && python3 squeeze.py
-    python3 probe.py $T 1 3
     python3 places.py $T $B/state/s12.txt
     bash $CC $T/family12 family.cpp 12 && $T/family12 start-12-genus8.txt 1 45 $T/family.txt && bash $CC $T/laws12 laws.cpp 12 && $T/laws12 $T/family.txt
 
-`state/s12.txt` (outside git) is made as on the [blocks page](../2026-12-25-blocks/README.md#files), the starts for `probe.py` by `descend.py test` of E-261226-03. Python with numpy.
+`state/s12.txt` (outside git) is made as on the [blocks page](../2026-12-25-blocks/README.md#files). `python3 probe.py $T 1 3` (point 6) works only on the laptop that ran E-261226-03: it reads two of the starts of that run, which are not in git. Python with numpy.

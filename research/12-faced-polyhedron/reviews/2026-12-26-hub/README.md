@@ -70,6 +70,7 @@ Point 1 is answered: the four solids with 8 faces and the solid of the rule with
     $CC $T/flip flip.cpp 11 && $T/flip $T/frames.txt
     $CC $T/closure closure.cpp 11 && $T/closure $T/frames.txt 1 $T/new.txt
     python3 realize.py $T/frames.txt 12
+    (mkdir -p ../../overnight/work/E-261226-03 && cd ../../experiments/E-261226-03-descent-from-glued-solids && python3 -c "import descend; descend.binaries(11)")
     $CC $T/hub11 hubwalk.cpp 11 -I ../../overnight/work/E-261226-03 -I ../2026-12-24-balanced-planes && $T/hub11 1 50 5000 14 0.25 3000 $T/solids.txt "0" $K
 
-`hubwalk.cpp` needs the patched headers that `descend.py test` of E-261226-03 makes in that folder. Python with numpy and scipy.
+The line before the last makes the patched headers that `hubwalk.cpp` needs. Python with numpy and scipy.
