@@ -1,0 +1,5 @@
+New material for the same question. The five files with 11 faces that you had were too much alike: they all have one face map. The folder more/ now holds every type of plane arrangement with 11 faces that is known to us, 12 types, one solid each (11-faces-typeNN.json), and for eight of them a second solid on the same planes with another face map (11-faces-typeNN-second.json). The order of the planes is random.
+
+* Go back to your descriptions: which survive on all 20 solids, which fail, and is there a sharper one that you could not see before? Look at the geometry too (which planes lie close together, which parts are thin, which smaller solids are carried by some of the planes; tool/solids7 can test seven planes), not only at counts.
+* Then again: what should a solid with 15 faces look like? One construction or search that is more specific than "add random planes", and its cheapest test. First show that the same construction finds a solid with 11 faces from smaller parts.
+* The rules of PROMPT.md stay the same. Take the time: up to 90 minutes, one computing process at a time. Write report2.md, at most 150 lines, the most important finding first.

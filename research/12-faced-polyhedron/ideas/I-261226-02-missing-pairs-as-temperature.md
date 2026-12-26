@@ -18,3 +18,5 @@ With 15 planes random starts have more than 14 missing orbits, so they would hav
 **If it passes**: 15 faces from the planes of a solid with 12 and a beam, or of one with 11 and four planes.
 
 **2026-12-26, gate passed** ([E-261226-02](../experiments/E-261226-02-missing-pairs-as-temperature/CONCLUSION.md)): 17 solids with 11 faces in 300 core-minutes. Most walks stop at two missing orbits, so a finer temperature would help most.
+
+**2026-12-26, evening** ([E-261226-03](../experiments/E-261226-03-descent-from-glued-solids/CONCLUSION.md)): from glued starts 11 faces come five times faster. With 15 planes the best of 171 walks stop at 4 missing orbits, and more than half of the searches hit their limit. Still open: a finer temperature.

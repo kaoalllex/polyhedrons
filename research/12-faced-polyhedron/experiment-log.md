@@ -1278,3 +1278,7 @@ Also: [50 planted errors](reviews/2026-12-25-planted-errors/README.md) in the tw
 2026-12-26 — Item 5, second session: the definition in Lean read blind by a fresh session (Opus high). Verdict: it says S1. Two comments corrected, two tests added, the definition unchanged ([page](lean/README.md)).
 
 2026-12-26 — Lean: the solid with 11 faces proved too. A wrong sign in the helper plane `join` made the search for paths miss them; no proof was affected. The contours of the even rule (k, 2, 2, 2) written as explicit sequences, equal to the exact solids for n = 8 to 20; [plan for a proof in Lean](lean/EVEN_RULE.md).
+
+2026-12-26 — E-261226-03: descents from glued solids, 5.0 core-hours. Control passed (17 solids with 11 faces in one core-hour), no solid with 15 faces, best walks at 4 missing pair orbits. [Conclusion](experiments/E-261226-03-descent-from-glued-solids/CONCLUSION.md).
+
+2026-12-26 — Two fresh AI sessions without our ideas ([page](reviews/2026-12-26-fresh-look-15/README.md)). One found the hub: a recipe that builds solids with 11 faces from the planes of solids with 7. Repeated with our own programs, 158 solids from 3,600 plane sets, all exact. No solid with 15 faces.

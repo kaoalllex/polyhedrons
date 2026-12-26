@@ -111,7 +111,7 @@ No direction is REFUTED today.
 | DR17 | Configuration-space planning / rigidity (stress matrices) / homotopy continuation between levels | proposed, not tested | 0 | OPEN: E-261101-19 (barrier continuation with a non-saturating measure) and E-261101-17 (geometry of the realization spaces) are its first cheap tests |
 | DR18 | Arrangement first, with free chamber choices | Pure patches parked (3br). Ordered discovery passed its registered controls (PROVED-1), 231 of 236 orientation orbits UNSAT-SOLVER, five UNKNOWN (3bs–3bu). The eleven-line cut library missed its cost gate (3bt) | see 3br–3bu | OPEN, next step with the lead. The S0 catalogue stays parked. |
 | DR19 | S5 exact pipeline: census of the candidate maps (E-261103-01), OM-SAT per map with multiple adjacencies and symmetry clauses (E-261103-02, -03), realization or final polynomial; the dress rehearsal of the S0 pipeline at 10 elements | E-261103-01 census complete (section 3c); E-261103-02 multi-adjacency encoder controls pass (EXACT), soundness PROVED-1; free C2/C3 calibrated, fixed-face C2/D3 uniformity obstruction documented, both plain (8,2) formulas now UNSAT-VERIFIED in E-261103-03 (section 3d), partial (9,3) decisions (sections 3e-3f) | ~0.4 core-h (sampler) + 0.02273 recorded (census) + 0.058735 recorded (encoder controls) + 0.009883 recorded (decision pilot; control recheck separately manifested) | PROMISING (the queue since 2026-11-03) |
-| DR20 | Growth by gluing: a known solid keeps its type, a smaller solid is laid over four of its planes | all 12 known types with 11 faces are 8 + 7 - 4, two thirds of the 3,350 types with 12 faces are 8 + 8 - 4 (3cj); no solid with 15 faces yet | review checks, about 25 core-h (estimate), nearly blind; E-261225-01, day and night 1, 89 core-h, and E-261226-01, 8 core-h, valid controls | OPEN: no beam found on the solid of the even rule with 12 faces, nor at the first places of all 494 types (3cj); night 2 over their other places is ready; the beam uses one sheet of each plate, and the thin plates of the solids with 11 faces took no further sheets (3ck) |
+| DR20 | Growth by gluing: a known solid keeps its type, a smaller solid is laid over four of its planes | all 12 known types with 11 faces are 8 + 7 - 4, two thirds of the 3,350 types with 12 faces are 8 + 8 - 4 (3cj); no solid with 15 faces yet | review checks, about 25 core-h (estimate), nearly blind; E-261225-01, day and night 1, 89 core-h, E-261226-01, 8 core-h, and E-261226-03, 5 core-h, valid controls | OPEN: no beam found on the solid of the even rule with 12 faces, nor at the first places of all 494 types (3cj); night 2 over their other places is ready; the beam uses one sheet of each plate, and the thin plates of the solids with 11 faces took no further sheets (3ck) |
 
 ## 3a. Competing hypotheses
 
@@ -849,7 +849,13 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 
 * The exact search can say how many pairs are missing instead of yes or no. Walks led by this number found 17 solids with 11 faces from random planes with a half-turn in 5 core-hours; every solid passes both exact checks (EXACT), the rate is NUMERICAL ([conclusion](experiments/E-261226-02-missing-pairs-as-temperature/CONCLUSION.md)).
 * That is one solid in 18 core-minutes; the annealing of 2026-12-22, which also began at random planes, needed about 111. All 17 lie on 7 of the 12 known types of planes, a hint that the list is complete for solids with a half-turn.
-* Nothing is known yet about its use for 15 faces.
+* From glued starts (E-261226-03) it finds 11 faces five times faster, 17 solids in one core-hour. With 15 planes 171 descents from a solid with 12 faces and a beam stopped at 4 or more missing pair orbits; no solid, no exclusion ([conclusion](experiments/E-261226-03-descent-from-glued-solids/CONCLUSION.md)).
+
+## 3cn. A recipe from 7 to 11 faces: the hub (2026-12-26)
+
+* Found by a fresh AI session that saw only solids with 7 and 11 faces: one plane of every pair and the fixed plane pass almost through one point. A short recipe follows, five planes with a few free numbers ([page](reviews/2026-12-26-fresh-look-15/README.md)).
+* Repeated with our own programs: 158 of 3,600 random plane sets carry a solid with 11 faces, all pass both exact checks (EXACT), rate NUMERICAL. Known types only. The ranges of the numbers come from known solids.
+* No solid with 15 faces from one more step of this kind (reported by the session, not repeated). Next: the limit as a finite list ([I-261226-03](ideas/I-261226-03-hub.md)).
 
 ## 4. What may and may not be claimed
 

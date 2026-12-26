@@ -2146,16 +2146,16 @@ window.GRAPH = {
    "id": "E-261226-03",
    "kind": "experiment",
    "title": "Fifteen faces - a descent led by the number of missing pairs, from a solid with 12 faces and a beam",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-26",
-   "concluded": "",
+   "concluded": "2026-12-26",
    "path": "experiments/E-261226-03-descent-from-glued-solids/README.md",
    "direction": [
     "DR20"
    ],
-   "verdict": "",
+   "verdict": "LOW-YIELD@4 core-h at 15 faces, best walks at 4 missing pair orbits; control passed with 17 solids with 11 faces",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: LOW-YIELD@4 core-h at 15 faces; as a method for 11 faces it works."
   },
   {
    "id": "FD11",
@@ -5964,6 +5964,18 @@ window.GRAPH = {
    "date": "2026-12-26",
    "concluded": "",
    "path": "ideas/I-261226-02-missing-pairs-as-temperature.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261226-03",
+   "kind": "idea",
+   "title": "The hub - solids with 11 faces grow from a point through which one plane of every pair almost passes",
+   "status": "open",
+   "date": "2026-12-26",
+   "concluded": "",
+   "path": "ideas/I-261226-03-hub.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -10373,6 +10385,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261223-11",
+   "to": "I-261226-03",
+   "kind": "origin"
+  },
+  {
    "from": "I-261223-12",
    "to": "E-261223-08",
    "kind": "origin"
@@ -10520,6 +10537,11 @@ window.GRAPH = {
   {
    "from": "I-261226-01",
    "to": "E-261226-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261226-01",
+   "to": "I-261226-03",
    "kind": "origin"
   },
   {
@@ -11415,6 +11437,11 @@ window.GRAPH = {
   {
    "from": "owner",
    "to": "I-261226-02",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "I-261226-03",
    "kind": "origin"
   }
  ],
