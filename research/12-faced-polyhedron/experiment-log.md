@@ -1274,3 +1274,5 @@ Also: [50 planted errors](reviews/2026-12-25-planted-errors/README.md) in the tw
 2026-12-26 — Item 5 of the week plan, first session: the definition in Lean 4 with Mathlib, committed before any proof; then checked proofs that solids with 4, 7 and 10 pairwise adjacent faces exist, and tests with objects that must be refused ([page](lean/README.md)). Next: a second session reads the definition back.
 
 2026-12-26 — E-261226-02, at the owner's word: walks from random planes led by the number of missing pairs found 17 solids with 11 faces in 5.0 core-hours (gate 15), all on known types of planes. [Conclusion](experiments/E-261226-02-missing-pairs-as-temperature/CONCLUSION.md). The owner stopped night 2 of E-261225-01 for it at 15:53, after 70 of 720 units; it goes on with the same command.
+
+2026-12-26 — Item 5, second session: the definition in Lean read blind by a fresh session (Opus high). Verdict: it says S1. Two comments corrected, two tests added, the definition unchanged ([page](lean/README.md)).

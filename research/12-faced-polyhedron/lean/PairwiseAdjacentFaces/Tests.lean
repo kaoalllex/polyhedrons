@@ -91,6 +91,26 @@ theorem three_le_of_exists {n : ℕ} (h : ExistsWithFaces n) : 3 ≤ n := by
   rw [← this]
   exact (Set.ncard_le_card _).trans (by simp)
 
+/-- Different indices are different faces: `n` counts faces, not repetitions. -/
+theorem faces_differ {n : ℕ} {F : Fin n → Face} (h : IsClosedPolyhedron F) : Function.Injective F := by
+  intro i j hij
+  by_contra hne
+  have h3 := h.threeAtCorner i 0
+  obtain ⟨c, hc, hcn⟩ : ∃ c ∈ {j | (F i).polygon 0 ∈ range (F j).polygon}, c ∉ ({i, j} : Set (Fin n)) := by
+    apply Set.exists_mem_notMem_of_ncard_lt_ncard
+    · rw [h3, Set.ncard_pair hne]; norm_num
+    · exact Set.toFinite _
+  simp only [mem_insert_iff, mem_singleton_iff, not_or] at hcn
+  have mem : ∀ (A : Face) (k : Fin A.size), A.polygon k ∈ A.region := fun A k =>
+    Or.inl (mem_iUnion.2 ⟨k, left_mem_affineSegment ℝ _ _⟩)
+  obtain ⟨m, hm⟩ := hc
+  obtain ⟨s, ⟨⟨k, hk⟩, l, hl⟩, -⟩ :=
+    h.embedded i c (Ne.symm hcn.1) _ ⟨mem (F i) 0, hm ▸ mem (F c) m⟩
+  obtain ⟨d, -, hd⟩ := h.closed i k
+  have e1 := hd c ⟨hcn.1, l, by rw [hl, hk]⟩
+  have e2 := hd j ⟨Ne.symm hne, by rw [← hij]; exact ⟨k, rfl⟩⟩
+  exact hcn.2 (e1.trans e2.symm)
+
 /-- A prism is a closed polyhedron, but two of its faces share no edge. -/
 theorem prism_accepted_but_not_adjacent :
     IsClosedPolyhedron prism.face ∧ ¬ PairwiseAdjacent prism.face := by
@@ -108,7 +128,7 @@ theorem prism_accepted_but_not_adjacent :
   have : ∀ k, dot (prism.plane 1) (prism.corner 0 k) ≠ 0 := by decide +kernel
   exact this k v
 
-/-- Six upright walls satisfy every clause except `closed`: their upper and lower edges are free, and
+/-- Six upright walls satisfy every clause of `IsClosedPolyhedron` except `closed`: their upper and lower edges are free, and
 three walls meet at every upright edge. -/
 theorem walls_only_not_closed :
     (0 < 6 ∧ (∀ i, (walls.face i).Planar) ∧ (∀ i, (walls.face i).ProperCorners) ∧
@@ -136,8 +156,8 @@ theorem walls_only_not_closed :
       dot (walls.plane j) (walls.corner 0 (0 + 1)) ≠ 0 := by decide +kernel
   exact this j hj v v'
 
-/-- Two tetrahedra that pass through each other satisfy every clause except `embedded`. The common point
-used here is inside a face of the first and on an edge of the second. -/
+/-- Two tetrahedra that pass through each other satisfy every clause of `IsClosedPolyhedron` except
+`embedded`. The common point used here is inside a face of the first and on an edge of the second. -/
 theorem crossing_only_not_embedded :
     (0 < 8 ∧ (∀ i, (crossing.face i).Planar) ∧ (∀ i, (crossing.face i).ProperCorners) ∧
       (∀ i, (crossing.face i).Simple) ∧
@@ -175,6 +195,32 @@ theorem pyramid_refused :
   have := h 1 (2 : Fin (pyramid.corners 1).length)
   rw [facesAtCorner h1 1 2 (by decide +kernel)] at this
   exact absurd this (by decide +kernel)
+
+/-- The pyramid breaks `embedded` as well: two opposite side faces have only the top in common. -/
+theorem pyramid_not_embedded :
+    ¬ ∀ i j, i ≠ j → ∀ p ∈ (pyramid.face i).region ∩ (pyramid.face j).region,
+      ∃ s, IsCommonEdge (pyramid.face i) (pyramid.face j) s ∧ p ∈ s := by
+  intro h
+  have h1 : pyramid.OnPlanes := by decide +kernel
+  have mem : ∀ (A : Face) (k : Fin A.size), A.polygon k ∈ A.region := fun A k =>
+    Or.inl (mem_iUnion.2 ⟨k, left_mem_affineSegment ℝ _ _⟩)
+  obtain ⟨m, hm⟩ : ∃ m, pyramid.corner 3 m = pyramid.corner 1 (2 : Fin (pyramid.corners 1).length) := by
+    decide +kernel
+  have e : (pyramid.face 3).polygon m = (pyramid.face 1).polygon (2 : Fin (pyramid.corners 1).length) :=
+    congrArg V4.pt hm
+  obtain ⟨s, ⟨⟨k, hk⟩, l, hl⟩, -⟩ := h 1 3 (by decide) _ ⟨mem _ _, e ▸ mem (pyramid.face 3) m⟩
+  change Fin (pyramid.corners 1).length at k
+  change Fin (pyramid.corners 3).length at l
+  rw [face_edge h1] at hk hl
+  have a := pt_mem_seg ((h1 1).2 k).1 (pyramid.corner 1 (k + 1))
+  have b := pt_mem_seg ((h1 1).2 (k + 1)).1 (pyramid.corner 1 k)
+  rw [seg_comm] at b
+  rw [hk, ← hl] at a b
+  have v := (val_pt_eq_zero ((h1 1).2 _).1 _).1 (seg_val ((h1 3).2 l).2 ((h1 3).2 (l + 1)).2 a)
+  have w := (val_pt_eq_zero ((h1 1).2 _).1 _).1 (seg_val ((h1 3).2 l).2 ((h1 3).2 (l + 1)).2 b)
+  have key : ∀ k, dot (pyramid.plane 3) (pyramid.corner 1 k) ≠ 0 ∨
+    dot (pyramid.plane 3) (pyramid.corner 1 (k + 1)) ≠ 0 := by decide +kernel
+  exact (key k).elim (fun f => f v) (fun f => f w)
 
 /-! ### Single faces -/
 

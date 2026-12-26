@@ -842,7 +842,7 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 ## 3cl. A solid with 10 pairwise adjacent faces, proved in Lean (2026-12-26, item 5 of the week plan)
 
 * Lean 4 with Mathlib accepts `ExistsWithFaces 10` (also 4 and 7) with the three standard axioms only: the solid of `witnesses/s1_10_genus6_polished.json` satisfies the [definition](lean/PairwiseAdjacentFaces/Definition.lean), which was committed before any proof.
-* It confirms the known EXACT result by a third program; no new number of faces. What is left to trust is the definition. It passed its [tests](lean/README.md#tests-of-the-definition), but no person and no second session has read it.
+* It confirms the known EXACT result by a third program; no new number of faces. What is left to trust is the definition. It passed its [tests](lean/README.md#tests-of-the-definition); a second AI session read it blind and found that it says S1. No person has read it.
 * Not done: the even rule (FD13) in Lean. The checker decides one solid at a time.
 
 ## 3cm. Solids with 11 faces from random planes (2026-12-26, E-261226-02)
