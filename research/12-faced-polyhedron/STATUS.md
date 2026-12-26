@@ -845,7 +845,7 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 * It confirms the known EXACT result by a third program; no new number of faces. What is left to trust is the definition. It passed its [tests](lean/README.md#tests-of-the-definition), but no person and no second session has read it.
 * Not done: the even rule (FD13) in Lean. The checker decides one solid at a time.
 
-## 3cl. Solids with 11 faces from random planes (2026-12-26, E-261226-02)
+## 3cm. Solids with 11 faces from random planes (2026-12-26, E-261226-02)
 
 * The exact search can say how many pairs are missing instead of yes or no. Walks led by this number found 17 solids with 11 faces from random planes with a half-turn in 5 core-hours; every solid passes both exact checks (EXACT), the rate is NUMERICAL ([conclusion](experiments/E-261226-02-missing-pairs-as-temperature/CONCLUSION.md)).
 * That is one solid in 18 core-minutes; the annealing of 2026-12-22, which also began at random planes, needed about 111. All 17 lie on 7 of the 12 known types of planes, a hint that the list is complete for solids with a half-turn.

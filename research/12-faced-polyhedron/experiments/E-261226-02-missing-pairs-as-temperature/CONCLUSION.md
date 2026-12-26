@@ -15,5 +15,5 @@
 * **Price**: one solid in 18 core-minutes. The annealing of planes and cells together (2026-12-22), also from random planes, needed about [111](../../ideas/I-261223-17-repair-plane.md). The gluing search needs about two, but it is told which solids to lay over each other. One walk in 200 succeeds; most stay at two missing orbits.
 * **What may NOT be claimed**: anything about 15 faces; that the method works at larger n; that no other type with 11 faces exists.
 * **Verdict**: PROMISING, as a method.
-* **Next step**: as registered, a plan for 15 faces that starts at glued solids, because random starts with 15 planes have more than 14 missing orbits. It needs its own control first: 12 faces, or 11 faces from glued starts, faster than here.
-* **Rows updated**: STATUS 3cl, ROADMAP, I-261226-02, experiment-log (2026-12-26).
+* **Next step**: as registered, a plan for 15 faces that starts at glued solids. Random planes are no start there: six walks of 50 s ended at 10 to 16 missing orbits, and most searches hit the limit of 5,000 nodes (exploratory). It needs its own control first: 12 faces, or 11 faces from glued starts, faster than here.
+* **Rows updated**: STATUS 3cm, ROADMAP, I-261226-02, experiment-log (2026-12-26).

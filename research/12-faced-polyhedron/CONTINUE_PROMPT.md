@@ -9,7 +9,7 @@ Continue the 12-face research in `research/12-faced-polyhedron/`.
 
 Use the handover below and follow `PROTOCOL.md` §8 to choose and carry out the current stage.
 
-## Hand-over (2026-12-26: items 1b (night 1), 2, 3 and 4 E-261226-01 and E-261226-02 are done; night 2 is stopped half-way)
+## Hand-over (2026-12-26: items 1b (night 1), 2, 3 and 4, E-261226-01 and E-261226-02 are done; night 2 is stopped half-way)
 
 * Open `lab/2026-12-25`. `main` holds everything up to PR #31; newer commits are local until the owner says push. `verify` runs on GitHub for a PR and for `main`, not for a push to a lab branch. The [release `state-2026-12-24`](https://github.com/kaoalllex/polyhedrons/releases/tag/state-2026-12-24) is older than PR #30 (leave the release of 2026-11-01 as it is).
 * **Night 2 of [E-261225-01](experiments/E-261225-01-beam-on-twelve-faces/PLAN.md#3-night-2-2026-12-26-prepared) is stopped after 70 of 720 units**, nothing lost; the owner starts it again: `bash research/12-faced-polyhedron/overnight/launch.sh 1225-01 start 8`, about 6.9 h. First look: the same command with `status`. Valid with at least 12 walks with a solid in the row `night2-control`; then the walks per place in the row `night2`. Shards 8 and 9 (`ended rc=1`) are left from the first start of night 1. The manifests name the commit of night 1 (aa781132); night 2 runs on later ones, `beam.py` unchanged since 7b3e9733.
