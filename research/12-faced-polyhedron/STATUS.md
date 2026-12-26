@@ -111,7 +111,7 @@ No direction is REFUTED today.
 | DR17 | Configuration-space planning / rigidity (stress matrices) / homotopy continuation between levels | proposed, not tested | 0 | OPEN: E-261101-19 (barrier continuation with a non-saturating measure) and E-261101-17 (geometry of the realization spaces) are its first cheap tests |
 | DR18 | Arrangement first, with free chamber choices | Pure patches parked (3br). Ordered discovery passed its registered controls (PROVED-1), 231 of 236 orientation orbits UNSAT-SOLVER, five UNKNOWN (3bs–3bu). The eleven-line cut library missed its cost gate (3bt) | see 3br–3bu | OPEN, next step with the lead. The S0 catalogue stays parked. |
 | DR19 | S5 exact pipeline: census of the candidate maps (E-261103-01), OM-SAT per map with multiple adjacencies and symmetry clauses (E-261103-02, -03), realization or final polynomial; the dress rehearsal of the S0 pipeline at 10 elements | E-261103-01 census complete (section 3c); E-261103-02 multi-adjacency encoder controls pass (EXACT), soundness PROVED-1; free C2/C3 calibrated, fixed-face C2/D3 uniformity obstruction documented, both plain (8,2) formulas now UNSAT-VERIFIED in E-261103-03 (section 3d), partial (9,3) decisions (sections 3e-3f) | ~0.4 core-h (sampler) + 0.02273 recorded (census) + 0.058735 recorded (encoder controls) + 0.009883 recorded (decision pilot; control recheck separately manifested) | PROMISING (the queue since 2026-11-03) |
-| DR20 | Growth by gluing: a known solid keeps its type, a smaller solid is laid over four of its planes | all 12 known types with 11 faces are 8 + 7 - 4, two thirds of the 3,350 types with 12 faces are 8 + 8 - 4 (3cj); no solid with 15 faces yet | review checks, about 25 core-h (estimate), nearly blind; E-261225-01, day and night 1, 89 core-h, valid controls | OPEN: no beam found on the solid of the even rule with 12 faces, nor at the first places of all 494 types (3cj); night 2 over their other places is ready |
+| DR20 | Growth by gluing: a known solid keeps its type, a smaller solid is laid over four of its planes | all 12 known types with 11 faces are 8 + 7 - 4, two thirds of the 3,350 types with 12 faces are 8 + 8 - 4 (3cj); no solid with 15 faces yet | review checks, about 25 core-h (estimate), nearly blind; E-261225-01, day and night 1, 89 core-h, valid controls | OPEN: no beam found on the solid of the even rule with 12 faces, nor at the first places of all 494 types (3cj); night 2 over their other places is ready; the beam uses one sheet of each plate (3ck) |
 
 ## 3a. Competing hypotheses
 
@@ -831,6 +831,13 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 * E-261225-01, day part (2026-12-25, NUMERICAL): the blind control passed (24 walks with a solid with 11 faces, 8 needed). The solid of the even rule with 12 faces and a beam of three planes gave no solid with 15 faces at its 8 first places (153 walks each) nor at its other 112 (25 each). No exclusion; numbers and power in [amendment 1](experiments/E-261225-01-beam-on-twelve-faces/PLAN.md#1-day-part-item-1a-2026-12-25-control-passed-no-solid-with-15-faces).
 * E-261225-01, night 1 (2026-12-26, NUMERICAL): valid control, no solid with 15 faces at the 3,952 first places of all 494 types, about 24 walks each. No exclusion; power and scope in the [conclusion](experiments/E-261225-01-beam-on-twelve-faces/CONCLUSION.md).
 * Next: night 2, the other 55,328 places.
+
+## 3ck. All known solids with 11 faces are one shape over the even rule (2026-12-26, item 3 of the week plan)
+
+* The eight inner planes of all 12 types are the arrangement of the rule (2, 2, 2, 2). Beam and Szilassi polyhedron share **one sheet of each of the four plates**, not two whole plates as the pages of 2026-12-25 say ([page](reviews/2026-12-26-why-the-beam-fits/README.md), NUMERICAL).
+* Nine positive numbers describe the planes, 119 inequalities are common to all types, four more expressions tell them apart. One example has coefficients up to 16 and passes both exact checks (EXACT; the face maps were known).
+* Two of the four plates can be as thin as one likes, the other two cannot, so a formula with four thin plates does not give these solids.
+* Whether the thin plates take four sheets (15 faces) is open: E-261226-01, planned.
 
 ## 4. What may and may not be claimed
 

@@ -2113,6 +2113,21 @@ window.GRAPH = {
    "conclusion": "Verdict: LOW-YIELD@78 core-h on the first places."
   },
   {
+   "id": "E-261226-01",
+   "kind": "experiment",
+   "title": "Fifteen pairwise adjacent faces as a solid with 11 faces whose two thin plates get four sheets each",
+   "status": "planned",
+   "date": "2026-12-26",
+   "concluded": "",
+   "path": "experiments/E-261226-01-thin-plates-with-four-sheets/README.md",
+   "direction": [
+    "DR20"
+   ],
+   "verdict": "",
+   "preregistered": "true",
+   "conclusion": ""
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
@@ -5900,6 +5915,18 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261226-01",
+   "kind": "idea",
+   "title": "The beam makes the tetrahedron of the even rule into the Szilassi polyhedron, and all known solids with 11 faces are one shape",
+   "status": "open",
+   "date": "2026-12-26",
+   "concluded": "",
+   "path": "ideas/I-261226-01-one-sheet-of-every-plate.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -8515,6 +8542,11 @@ window.GRAPH = {
   },
   {
    "from": "E-261223-05",
+   "to": "E-261226-01",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-05",
    "to": "H-261223-02",
    "kind": "tests"
   },
@@ -8590,6 +8622,11 @@ window.GRAPH = {
   },
   {
    "from": "E-261225-01",
+   "to": "H-261222-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261226-01",
    "to": "H-261222-01",
    "kind": "tests"
   },
@@ -10396,6 +10433,16 @@ window.GRAPH = {
   {
    "from": "I-261225-01",
    "to": "I-261225-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261225-01",
+   "to": "I-261226-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261226-01",
+   "to": "E-261226-01",
    "kind": "origin"
   },
   {

@@ -9,12 +9,13 @@ Continue the 12-face research in `research/12-faced-polyhedron/`.
 
 Use the handover below and follow `PROTOCOL.md` §8 to choose and carry out the current stage.
 
-## Hand-over (2026-12-26: night 1 is read, night 2 is ready)
+## Hand-over (2026-12-26: night 1 is read, night 2 and a run of 46 minutes are ready)
 
 * Open `lab/2026-12-25`. `main` holds everything up to PR #31; newer commits are local until the owner says push. `verify` runs on GitHub for a PR and for `main`, not for a push to a lab branch. The [release `state-2026-12-24`](https://github.com/kaoalllex/polyhedrons/releases/tag/state-2026-12-24) is older than PR #30 (leave the release of 2026-11-01 as it is).
 * **Night 1 is done**: valid control, no solid with 15 faces, no exclusion ([conclusion](experiments/E-261225-01-beam-on-twelve-faces/CONCLUSION.md)).
 * **Night 2 is ready**, started by the owner: `bash research/12-faced-polyhedron/overnight/launch.sh 1225-01 start 8` (7.6 h on 8 cores, [amendment 3](experiments/E-261225-01-beam-on-twelve-faces/PLAN.md#3-night-2-2026-12-26-prepared)). In the morning the same with `status`: at least 12 control walks with a solid in the row `night2-control`, then the walks per place; a line with 15 faces goes to `candidate-check`. After an empty night this form is parked.
-* **By day**: items 3, 2, 4 in this order.
+* **Item 3, first session done** ([page](reviews/2026-12-26-why-the-beam-fits/README.md)): the beam uses one sheet of each plate. Follow-up [E-261226-01](experiments/E-261226-01-thin-plates-with-four-sheets/PLAN.md) waits for the owner's one-line permission: `bash research/12-faced-polyhedron/overnight/launch.sh 1226-01 start 8`, 46 min, not at the same time as night 2. Then items 2 (with the correction in its idea file) and 4.
+* **Before every hand-over of a long run**: `bash overnight/preflight.sh experiments/<ID>-<slug>` (skill `overnight-run-script`). It has passed for both runs above.
 * **Only the settings of the [final checks](reviews/2026-12-25-final-checks/README.md)**: without `BURN` every walk begins at the same planes, and `EXC=12` loses the known solids. The 3,350 types with 12 faces are in `reviews/2026-12-25-blocks/state/s12.txt` on the laptop, outside git.
 * Item 5 (Lean) comes after the nights.
 * **Codex** (gpt-6-astra high) reads the one page [rotations](../../proofs/rotations.md) and nothing else, when its weekly limit has been renewed (the owner starts it).
