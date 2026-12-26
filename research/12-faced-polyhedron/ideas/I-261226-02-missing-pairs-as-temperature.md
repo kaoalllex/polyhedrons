@@ -16,3 +16,5 @@ With 15 planes random starts have more than 14 missing orbits, so they would hav
 
 **What would kill it**: the gate of [E-261226-02](../experiments/E-261226-02-missing-pairs-as-temperature/PLAN.md).
 **If it passes**: 15 faces from the planes of a solid with 12 and a beam, or of one with 11 and four planes.
+
+**2026-12-26, gate passed** ([E-261226-02](../experiments/E-261226-02-missing-pairs-as-temperature/CONCLUSION.md)): 17 solids with 11 faces in 300 core-minutes. Most walks stop at two missing orbits, so a finer temperature would help most.

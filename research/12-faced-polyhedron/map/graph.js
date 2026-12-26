@@ -2131,16 +2131,16 @@ window.GRAPH = {
    "id": "E-261226-02",
    "kind": "experiment",
    "title": "The number of missing pairs as temperature - do walks from random planes reach solids with 11 faces?",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-26",
-   "concluded": "",
+   "concluded": "2026-12-26",
    "path": "experiments/E-261226-02-missing-pairs-as-temperature/README.md",
    "direction": [
     "DR20"
    ],
-   "verdict": "",
+   "verdict": "PROMISING as a method, 17 solids with 11 faces from random planes in 5 core-h, gate passed",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: PROMISING, as a method."
   },
   {
    "id": "FD11",
