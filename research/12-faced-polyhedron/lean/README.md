@@ -1,8 +1,8 @@
 # Pilot in Lean
 
-The question "is there a closed polyhedron with n faces, every two of which share an edge?" written in Lean 4 with Mathlib, and a checked proof for n = 4, 7, 10, 11 and 12.
+The question "is there a closed polyhedron with n faces, every two of which share an edge?" written in Lean 4 with Mathlib, and a checked proof for n = 4, 7, 10, 11 and 12. A second statement counts corners and edges and so the holes: 12 faces with 8 holes, 11 with 8, 10 with 6.
 
-**What a person has to read:** [`Definition.lean`](PairwiseAdjacentFaces/Definition.lean), about 100 lines, and the five statements in [`Solids.lean`](PairwiseAdjacentFaces/Solids.lean).
+**What a person has to read:** [`Definition.lean`](PairwiseAdjacentFaces/Definition.lean), about 100 lines, [`Holes.lean`](PairwiseAdjacentFaces/Holes.lean), 25 lines, and the statements in [`Solids.lean`](PairwiseAdjacentFaces/Solids.lean).
 Lean checks the rest. The proofs use only the three standard axioms of Lean, no `native_decide` and no `sorry`. The definition uses these notions of Mathlib: `Polygon` with `edgeSet`, `boundary` and
 `HasNondegenerateVertices`, `affineSpan`, `Coplanar`, `connectedComponentIn`, `Bornology.IsBounded`.
 
@@ -12,8 +12,9 @@ Lean checks the rest. The proofs use only the three standard axioms of Lean, no 
 |---|---|
 | `Definition.lean` | the definition, committed before any proof (3fcff02b) and not changed since |
 | `Solids.lean` | the tetrahedron, Szilassi's polyhedron, the solids with 10 faces, genus 6 ([witness](../witnesses/s1_10_genus6_polished.json)), 11 faces, genus 8 ([witness](../witnesses/s1_11_genus8_polished.json)), and 12 faces, genus 8 ([witness](../witnesses/s1_12_genus8_polished.json)) |
+| `Holes.lean` | corners and edges as sets of points and of segments, Euler's formula with g holes; written on 2026-12-27, after the definition, which it leaves as it is |
 | `Tests.lean` | does the definition mean what it should? See below |
-| `Geometry.lean`, `Checker.lean` | a finite check on integers, and the proof that it is sufficient |
+| `Geometry.lean`, `Checker.lean`, `Counting.lean` | a finite check on integers, and the proof that it is sufficient |
 | `Data.lean`, `WrongData.lean` | certificates, written by `generate.py`; nothing in them has to be trusted |
 | [`EVEN_RULE.md`](EVEN_RULE.md), `even_rule.py` | what a proof for every even n >= 8 would need |
 
@@ -22,6 +23,17 @@ Lean checks the rest. The proofs use only the three standard axioms of Lean, no 
     lake build
 
 This needs [elan](https://github.com/leanprover/elan) and about 8 GB of disk space; the build itself takes two minutes.
+
+## Two verified kernels
+
+Lean's own kernel is a large program that nobody has proved right. Two smaller ones are proved never to accept a proof of a contradiction: [con-leche](https://github.com/leanprover/con-leche), written in Lean, and [con-ron](https://github.com/leanprover/con-ron), its port to Rust. Both come with Lean 4.37.1 and accept all theorems of `Solids.lean`
+with everything they rest on, 26,649 declarations (2026-12-27; 25 and 45 seconds). They must report this number: a file without declarations is accepted too.
+
+    export PATH="$HOME/.elan/toolchains/leanprover--lean4---v4.37.1/bin:$PATH"
+    export P=PairwiseAdjacentFaces
+    lake env leanexport $P.Solids -- $P.exists_with_10_faces_6_holes $P.exists_with_11_faces_8_holes $P.exists_with_12_faces_8_holes > solids.ndjson
+    con-ron solids.ndjson
+    con-leche solids.ndjson
 
 ## Tests of the definition
 
@@ -42,4 +54,4 @@ This needs [elan](https://github.com/leanprover/elan) and about 8 GB of disk spa
   each end of their common edge into the same plane, then all faces, and a closed surface does not fit into a plane. For the five solids here the planes are different.
 * The definition counts the faces at a corner, not the planes. The plane of a fourth, distant face may pass through a corner, which `SPEC.md` section 3 does not allow. By a hand argument this changes nothing for existence, because the planes can be moved a little. In the five solids here every corner lies on exactly three planes.
 * That the inside of a face is right is proved for a triangle only. For other polygons it is the Jordan curve theorem.
-* The genus is not part of the statement.
+* The genus is not part of the definition. `HasHoles` counts corners and edges; that a connected closed surface with V - E + n = 2 - 2g has g holes is the classification of surfaces and not proved here. The surface is connected because every two faces share an edge.

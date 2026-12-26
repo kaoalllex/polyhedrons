@@ -213,13 +213,22 @@ def lean(name, doc, s, cert):
     return '\n'.join(out) + '\n' + ',\n'.join(rows) + '].getD (%d * i.val + j.val) (.common, [])\n' % n
 
 
-def write(name, title, solids):
-    body = '\n'.join(lean(k, doc, f(), cert) for k, (doc, f, cert) in solids.items())
+def count(name, s):
+    """every corner and every edge once"""
+    corners = sorted({p for c in s.C for p in c})
+    edges = sorted({tuple(sorted(e)) for c in s.E for e in c})
+    edges = [e if any(e in c for c in s.E) else e[::-1] for e in edges]
+    return '\n/-- Every corner once. -/\ndef %sCorners : List V4 := [\n    %s]\n' % (name, ',\n    '.join(map(vec, corners))) + \
+        '\n/-- Every edge once. -/\ndef %sEdges : List (V4 × V4) := [\n    %s]\n' % (name, ',\n    '.join('(%s, %s)' % (vec(a), vec(b)) for a, b in edges))
+
+
+def write(name, title, solids, counted=False):
+    body = '\n'.join(lean(k, doc, s, cert) + (count(k, s) if counted else '') for k, (doc, f, cert) in solids.items() for s in [f()])
     open(os.path.join(HERE, 'PairwiseAdjacentFaces', name), 'w').write(
         'import PairwiseAdjacentFaces.Checker\n\n/-!\n# %s\n\nWritten by `generate.py`; not meant for reading.\n-/\n\n'
         'namespace PairwiseAdjacentFaces\n\nopen Model\n\n' % title + body + '\nend PairwiseAdjacentFaces\n')
 
 
 if __name__ == '__main__':
-    write('Data.lean', 'Certificates of the solids', {k: (d, f, True) for k, (d, f) in SOLIDS.items()})
+    write('Data.lean', 'Certificates of the solids', {k: (d, f, True) for k, (d, f) in SOLIDS.items()}, counted=True)
     write('WrongData.lean', 'Objects that are not such polyhedra', WRONG)

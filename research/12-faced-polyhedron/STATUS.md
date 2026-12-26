@@ -839,10 +839,11 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 * Two of the four plates can be as thin as one likes, the other two cannot, so a formula with four thin plates does not give these solids.
 * E-261226-01 (2026-12-26, NUMERICAL): two more sheets in one thin plate gave no solid with 13 faces, in both none with 15, for all 30 known solids with 11 faces and with valid controls. No exclusion; the power for 13 is weak ([conclusion](experiments/E-261226-01-thin-plates-with-four-sheets/CONCLUSION.md)).
 
-## 3cl. Solids with 10 and 11 pairwise adjacent faces, proved in Lean (2026-12-26, item 5 of the week plan)
+## 3cl. Solids with 10, 11 and 12 pairwise adjacent faces, proved in Lean (2026-12-26 and 27, items 5, 10 and 16 of the week plan)
 
 * Lean 4 with Mathlib accepts `ExistsWithFaces 10` and `ExistsWithFaces 11` (also 4 and 7) with the three standard axioms only: the solids of `witnesses/s1_10_genus6_polished.json` and `s1_11_genus8_polished.json` satisfy the [definition](lean/PairwiseAdjacentFaces/Definition.lean), which was committed before any proof.
 * It confirms the known EXACT result by a third program; no new number of faces. What is left to trust is the definition. It passed its [tests](lean/README.md#tests-of-the-definition); a second AI session read it blind and found that it says S1. No person has read it.
+* **2026-12-27**: `ExistsWithFaces 12` (solid with genus 8), and a [second statement](lean/PairwiseAdjacentFaces/Holes.lean) that counts corners and edges as sets in space: 12 faces with 8 holes, 11 with 8, 10 with 6. That these numbers mean holes is the classification of surfaces, not proved there. Two kernels that are proved sound, con-leche and con-ron, accept all of it ([commands](lean/README.md#two-verified-kernels)).
 * Not done: the even rule (FD13) in Lean. The checker decides one solid at a time. The contours of all faces for (k, 2, 2, 2) are explicit, checked for n = 8 to 20 ([plan](lean/EVEN_RULE.md)).
 
 ## 3cm. Solids with 11 faces from random planes (2026-12-26, E-261226-02)
