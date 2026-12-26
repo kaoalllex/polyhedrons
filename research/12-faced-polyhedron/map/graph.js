@@ -2116,16 +2116,16 @@ window.GRAPH = {
    "id": "E-261226-01",
    "kind": "experiment",
    "title": "Thirteen and fifteen pairwise adjacent faces from the solids with 11 faces, whose thin plates get four sheets each",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-26",
-   "concluded": "",
+   "concluded": "2026-12-26",
    "path": "experiments/E-261226-01-thin-plates-with-four-sheets/README.md",
    "direction": [
     "DR20"
    ],
-   "verdict": "",
+   "verdict": "LOW-YIELD@8.2 core-h, no solid with 13 or 15 faces, both controls valid",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: LOW-YIELD@8.2 core-h. One thin plate to 13 faces is closed for planning, as registered. Two thin plates to 15 stay open and weaker."
   },
   {
    "id": "FD11",

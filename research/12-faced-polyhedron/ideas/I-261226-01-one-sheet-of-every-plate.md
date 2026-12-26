@@ -18,3 +18,5 @@ Two plates can be as thin as one likes, the other two cannot. One example has co
 * A formula in which all four plates are thin cannot give these solids with 11 faces.
 
 **What would kill it** as a way to 15: a complete search over the positions of the new sheets for all 30 solids without a solution.
+
+**2026-12-26, tried**: the thin plates took no further sheets, neither one to 13 faces nor both to 15 ([E-261226-01](../experiments/E-261226-01-thin-plates-with-four-sheets/CONCLUSION.md), NUMERICAL). The search over the positions was random, so the idea is weaker, not dead.

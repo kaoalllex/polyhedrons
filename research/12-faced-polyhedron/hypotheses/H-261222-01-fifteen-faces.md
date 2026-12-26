@@ -29,3 +29,5 @@ Since then solids are known for every even number of faces from 8 on (STATUS FD1
 2026-12-25, night ([E-261225-01](../experiments/E-261225-01-beam-on-twelve-faces/PLAN.md#1-day-part-item-1a-2026-12-25-control-passed-no-solid-with-15-faces), day part): with a valid blind control no beam was found on the solid of the even rule with 12 faces. That makes this one gluing less likely, it says nothing against 15 faces over other types.
 
 2026-12-26 ([E-261225-01, night 1](../experiments/E-261225-01-beam-on-twelve-faces/CONCLUSION.md)): no beam at the first places of all 494 types either, with a valid control. If 15 faces are as easy to hit as 11, few right gluings are left there; nothing is excluded.
+
+2026-12-26 ([E-261226-01](../experiments/E-261226-01-thin-plates-with-four-sheets/CONCLUSION.md)): two more sheets in both thin plates gave no solid with 15 faces for any of the 30 known solids with 11 faces, about 11,000 types of planes each, valid control. One start that works would have been found with probability about 0.7 if it is as easy as from 8 to 12 faces. Little weight, no exclusion.
