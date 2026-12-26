@@ -27,13 +27,15 @@
     "id": "lab_s1_12_genus8",
     "label": "12 faces, 8 holes",
     "title": "12 faces, every two share an edge, only 8 holes",
-    "source": "witnesses/s1_12_genus8.json",
+    "source": "witnesses/s1_12_genus8_polished.json",
     "target": "S1",
     "genus": 8,
     "checked": "witnesses/README.md#s1-with-12-faces-genus-8-provenance-and-scope",
     "links": [["How it was found", "reviews/2026-12-26-judgement/README.md#the-new-solid"]],
+    "view": [-0.9236, 0.3835, 0.0],
+    "colors": [4, 0, 13, 8, 14, 1, 6, 3, 9, 2, 5, 7],
     "summary": "Found in this project on 26 December 2026. The other solids of this kind with 12 faces that I know have 10 or 11 holes; this one has 8. Four independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.",
-    "note": "54 of the 66 pairs of faces share one edge, 12 share two. The solid has a half-turn symmetry, and its twelve planes have integer coefficients of at most 38. The strict 12-face problem asks for 6 holes and exactly one edge per pair, so this solid does not solve it. Two other solids with 12 faces and 8 holes were published in 2026, by Ruslan Mizhaev and by fransys-code; in both of them six pairs of faces do not touch."
+    "note": "54 of the 66 pairs of faces share one edge, 12 share two. The solid has a half-turn symmetry, and its twelve planes have integer coefficients of at most 94 (another version has at most 38). The strict 12-face problem asks for 6 holes and exactly one edge per pair, so this solid does not solve it. Two other solids with 12 faces and 8 holes were published in 2026, by Ruslan Mizhaev and by fransys-code; in both of them six pairs of faces do not touch."
   },
   {
     "id": "lab_s1_12_genus10",
