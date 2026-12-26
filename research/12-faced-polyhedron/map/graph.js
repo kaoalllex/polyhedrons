@@ -2128,6 +2128,21 @@ window.GRAPH = {
    "conclusion": "Verdict: LOW-YIELD@8.2 core-h. One thin plate to 13 faces is closed for planning, as registered. Two thin plates to 15 stay open and weaker."
   },
   {
+   "id": "E-261226-02",
+   "kind": "experiment",
+   "title": "The number of missing pairs as temperature - do walks from random planes reach solids with 11 faces?",
+   "status": "running",
+   "date": "2026-12-26",
+   "concluded": "",
+   "path": "experiments/E-261226-02-missing-pairs-as-temperature/README.md",
+   "direction": [
+    "DR20"
+   ],
+   "verdict": "",
+   "preregistered": "true",
+   "conclusion": ""
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
@@ -5927,6 +5942,18 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261226-02",
+   "kind": "idea",
+   "title": "Warmer or colder - walk over arrangements of planes, led by the least number of missing pairs",
+   "status": "open",
+   "date": "2026-12-26",
+   "concluded": "",
+   "path": "ideas/I-261226-02-missing-pairs-as-temperature.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -8636,6 +8663,11 @@ window.GRAPH = {
    "kind": "tests"
   },
   {
+   "from": "E-261226-02",
+   "to": "H-261222-01",
+   "kind": "tests"
+  },
+  {
    "from": "FD15",
    "to": "I-261225-04",
    "kind": "origin"
@@ -10376,6 +10408,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261223-15",
+   "to": "I-261226-02",
+   "kind": "origin"
+  },
+  {
    "from": "I-261223-16",
    "to": "I-261223-17",
    "kind": "origin"
@@ -10446,8 +10483,18 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261225-01",
+   "to": "I-261226-02",
+   "kind": "origin"
+  },
+  {
    "from": "I-261226-01",
    "to": "E-261226-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261226-02",
+   "to": "E-261226-02",
    "kind": "origin"
   },
   {
@@ -11328,6 +11375,11 @@ window.GRAPH = {
   {
    "from": "owner",
    "to": "I-261222-04",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "I-261226-02",
    "kind": "origin"
   }
  ],
