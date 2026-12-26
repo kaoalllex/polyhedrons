@@ -837,7 +837,7 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 * The eight inner planes of all 12 types are the arrangement of the rule (2, 2, 2, 2). Beam and Szilassi polyhedron share **one sheet of each of the four plates**, not two whole plates as the pages of 2026-12-25 say ([page](reviews/2026-12-26-why-the-beam-fits/README.md), NUMERICAL).
 * Nine positive numbers describe the planes, 119 inequalities are common to all types, four more expressions tell them apart. One example has coefficients up to 16 and passes both exact checks (EXACT; the face maps were known).
 * Two of the four plates can be as thin as one likes, the other two cannot, so a formula with four thin plates does not give these solids.
-* Whether the thin plates take four sheets (one plate: 13 faces, both: 15) is open: E-261226-01, planned.
+* Whether the thin plates take four sheets (one plate: 13 faces, both: 15) is open: E-261226-01, started by the owner.
 
 ## 4. What may and may not be claimed
 

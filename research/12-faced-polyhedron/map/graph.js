@@ -2116,7 +2116,7 @@ window.GRAPH = {
    "id": "E-261226-01",
    "kind": "experiment",
    "title": "Thirteen and fifteen pairwise adjacent faces from the solids with 11 faces, whose thin plates get four sheets each",
-   "status": "planned",
+   "status": "running",
    "date": "2026-12-26",
    "concluded": "",
    "path": "experiments/E-261226-01-thin-plates-with-four-sheets/README.md",

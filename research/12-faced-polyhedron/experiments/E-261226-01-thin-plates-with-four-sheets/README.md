@@ -2,7 +2,7 @@
 id: E-261226-01
 title: Thirteen and fifteen pairwise adjacent faces from the solids with 11 faces, whose thin plates get four sheets each
 date: 2026-12-26
-status: planned
+status: running
 direction: [DR20]
 origin: [I-261226-01, E-261223-05]
 tests: [H-261222-01, H-261223-02]

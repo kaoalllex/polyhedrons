@@ -44,3 +44,4 @@ Before this commit, with other seeds: 4,387 types of planes to 15 faces without 
 * **Prediction**: a solid with 13 faces, 3 %. A step that adds 2n vertices, as in the rule, is impossible here by [parity](../../../../proofs/parity.md); another number of vertices is not excluded.
 * **Outcomes**: a solid stops the run, `candidate-check`. None: no exclusion, but this way to 13 is then closed for planning.
 * **Budget**: 62 min on 8 cores for all phases, 8.2 core-hours.
+* **Start**: by the owner, alone or as a queue with night 2 of E-261225-01 (`launch.sh 1226-01 1225-01 start 8`, about 8.7 h). The queue was started and killed after 14 s as a test, no unit ended.
