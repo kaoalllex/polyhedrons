@@ -2158,6 +2158,21 @@ window.GRAPH = {
    "conclusion": "Verdict: LOW-YIELD@4 core-h at 15 faces; as a method for 11 faces it works."
   },
   {
+   "id": "E-261226-04",
+   "kind": "experiment",
+   "title": "Joint annealing without filters - tuned on 12 faces, then 13 and 15",
+   "status": "running",
+   "date": "2026-12-26",
+   "concluded": "",
+   "path": "experiments/E-261226-04-annealing-without-filters/README.md",
+   "direction": [
+    "DR20"
+   ],
+   "verdict": "",
+   "preregistered": "true",
+   "conclusion": ""
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
@@ -5981,6 +5996,18 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261226-04",
+   "kind": "idea",
+   "title": "Search without filters - known solids are one family of many",
+   "status": "open",
+   "date": "2026-12-26",
+   "concluded": "",
+   "path": "ideas/I-261226-04-search-without-filters.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -8326,6 +8353,11 @@ window.GRAPH = {
   },
   {
    "from": "E-261222-02",
+   "to": "E-261226-04",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-02",
    "to": "H-261222-01",
    "kind": "tests"
   },
@@ -8337,6 +8369,11 @@ window.GRAPH = {
   {
    "from": "E-261222-02",
    "to": "I-261223-07",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-02",
+   "to": "I-261226-04",
    "kind": "origin"
   },
   {
@@ -8702,6 +8739,16 @@ window.GRAPH = {
   {
    "from": "E-261226-03",
    "to": "H-261222-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261226-04",
+   "to": "H-261222-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261226-04",
+   "to": "H-261223-02",
    "kind": "tests"
   },
   {
@@ -10552,6 +10599,21 @@ window.GRAPH = {
   {
    "from": "I-261226-02",
    "to": "E-261226-03",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261226-03",
+   "to": "E-261226-04",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261226-03",
+   "to": "I-261226-04",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261226-04",
+   "to": "E-261226-04",
    "kind": "origin"
   },
   {
