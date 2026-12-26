@@ -1,6 +1,6 @@
 # Why the beam fits: the solids with 11 faces over the even rule, 2026-12-26
 
-Item 3 of the [week plan](../../ROADMAP.md#week-plan-15-faces-by-gluing-2026-12-25), first session. NUMERICAL unless a label says otherwise. **No solid with a new number of faces.**
+Items 3 and 2 of the [week plan](../../ROADMAP.md#week-plan-15-faces-by-gluing-2026-12-25); one session. NUMERICAL unless a label says otherwise. **No solid with a new number of faces.**
 
 **In short.**
 
@@ -65,7 +65,13 @@ Not decided. [E-261223-05](../../experiments/E-261223-05-growth-from-plates/CONC
 
 Next: [E-261226-01](../../experiments/E-261226-01-thin-plates-with-four-sheets/PLAN.md), the rows to 13 and 15 with enough types.
 
-**For 13 faces** ([I-261225-02](../../ideas/I-261225-02-beam-on-ten-faces.md)): the beam has to be laid on one sheet of each bundle of (4, 2, 2, 2), not on two plates.
+## A beam without the half-turn (item 2, for 13 = 10 + 3)
+
+The beam has to be laid on one sheet of each bundle of (4, 2, 2, 2), not on two plates. The common tetrahedron is a frame, so any planes of the type of the rule and any planes of the Szilassi polyhedron can be laid over each other; only four scales are free and all sides are known. `join.cpp` does this with random planes of both types, walks to balance and searches each new type of planes completely. The control is 8 + 3 = 11 without the half-turn.
+
+* Test: on the planes of the 12 known types it finds a solid every time, 90 in all (30 of them have the half-turn). They are balanced without one plane, as with the half-turn.
+* **Too expensive.** At the right matching of the tetrahedron 41,133 balanced types and 27,027 others gave no solid. The balanced ones took 0.34 core-hours; a blind search has 24 matchings, two of them right, so this is worth about 4 core-hours without a hit. The limit of the plan was one core-hour for a hit (probability of this result at that rate: 2 %).
+* So no search for 13 faces was started this way. The cheaper way to a beam on (4, 2, 2, 2) is E-261226-01: the beam is known and the plate grows, 3 ms instead of 30 for a type of planes.
 
 ## How to repeat
 
@@ -77,6 +83,7 @@ Next: [E-261226-01](../../experiments/E-261226-01-thin-plates-with-four-sheets/P
     python3 beam_frame.py small $T $T && python3 beam_frame.py touch $T 9 && python3 beam_frame.py bases $T $T
     python3 beam_frame.py frame file | $T/thin 1 1 0 4
     $CC $T/free10 grow.cpp 10 -DFREE && $T/free10 $T/b8.txt 2 30 $T/ten.txt 2 6
+    $CC $T/join11 join.cpp 11 && SPREAD=0 PERWALK=1 IDLE=1 $T/join11 $T/b11.txt 1 5 $T/known.txt 1 && $T/join11 $T/b11.txt 1 60 $T/eleven.txt 1
     $T/grow12 $T/rule.txt 1 45 $T/twelve.txt 2 6 && $T/grow12 $T/b8.txt 2 45 $T/twelve.txt 2 6
 
-`beam_frame.py` needs numpy and sympy. Compute of all checks: under one core-hour, no run longer than a minute, at most six processes.
+`beam_frame.py` needs numpy and sympy. Compute of all checks: about two core-hours, no run longer than two minutes, at most seven processes.

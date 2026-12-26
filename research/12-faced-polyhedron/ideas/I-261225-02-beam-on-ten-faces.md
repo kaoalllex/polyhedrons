@@ -15,3 +15,5 @@ origin: [I-261225-01, H-261223-02]
 **What would kill it**: the control needs more than an hour per hit, or a few hundred solids with 10 faces without a hit at the rate of the control.
 
 **Correction, 2026-12-26** ([page](../reviews/2026-12-26-why-the-beam-fits/README.md)): in all known solids with 11 faces the beam and the Szilassi polyhedron use one sheet of each of the four plates, not two whole plates. So the beam belongs on one sheet of each bundle of (4, 2, 2, 2), and it looks for a tetrahedron that it makes into the Szilassi polyhedron. For the control 8 + 3 the nine numbers and 119 inequalities of that page say where the beam is; the half-turn has to be given up there.
+
+**2026-12-26, control**: 8 + 3 = 11 without the half-turn found no solid in 41,133 balanced types of planes at the right place, worth about 4 blind core-hours; the limit was one core-hour for a hit ([page](../reviews/2026-12-26-why-the-beam-fits/README.md#a-beam-without-the-half-turn-item-2-for-13--10--3)). This search is parked, not the idea: [E-261226-01](../experiments/E-261226-01-thin-plates-with-four-sheets/PLAN.md) reaches (4, 2, 2, 2) and a beam from the other side.
