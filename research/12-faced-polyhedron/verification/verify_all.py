@@ -218,6 +218,8 @@ CHECKS = [
      lambda: s1_own('s1_10_genus6_compact', (40, 60, 10), polished=False)),
     ('witness: S1 with 12 pairwise adjacent faces, genus 10 (rule 4, 2, 4, 2), --all-pairs and independent check from cells',
      lambda: s1_own('s1_12_genus10', (60, 90, 12))),
+    ('witness: S1 with 12 pairwise adjacent faces, genus 8, --all-pairs and independent check from cells',
+     lambda: s1_own('s1_12_genus8', (52, 78, 12), polished=False)),
     ('witness: S1 with 14 pairwise adjacent faces, genus 15 (rule 6, 2, 4, 2), --all-pairs and independent check from cells',
      lambda: s1_own('s1_14_genus15', (84, 126, 14))),
     ('rule: S1 for every even number of faces >= 8 (E-261222-04), sizes with 8 to 14, 20 and 24 faces',

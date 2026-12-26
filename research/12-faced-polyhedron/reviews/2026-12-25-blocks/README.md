@@ -14,6 +14,7 @@ Two other sessions that saw the solids but none of our ideas found the same stru
 * All searches below began every walk at the same planes and missed most solids for that reason. `glue.cpp` now has a random start (`BURN`).
 * The control with 12 faces was not blind: K3 and K4 were cut out of known solids with 12 faces.
 * `EXC=12` loses nearly all known types with 12 faces. Do not use it for a search that is meant to say something.
+* 2026-12-26: the "3,350 types" with 12 faces are 2,647, mirror images were counted twice; and they are one family of many. **Balance is no law**: every second one of them is 8 to 12 steps away, a new family with genus 8 is 36 to 60 away ([page](../2026-12-26-judgement/README.md)).
 
 ## The rule
 

@@ -13,6 +13,7 @@
 * **The outcome lies between the registered ones**: the plan asks for 1 to 3 for a night and gives it up if all walks stay at 5 or more; the best two reached 4. I read it as no night: with 11 planes 83 % of the walks reach 2 or fewer and still only 1.7 % reach 0.
 * **Weak point**: 57 % of the searches with 15 planes hit the limit of 300 nodes and counted as too warm, so the walks were led by a coarse temperature.
 * **What may NOT be claimed**: that 15 faces do not exist, or that no beam fits on a solid with 12 faces.
-* **Verdict**: LOW-YIELD@4 core-h at 15 faces; as a method for 11 faces it works.
+* **Verdict**: ~~LOW-YIELD~~ **underpowered** at 15 faces (corrected the same evening, [page](../../reviews/2026-12-26-judgement/README.md)); as a method for 11 faces it works.
+* **Why corrected**: around six states with 15 planes the limit of 300 nodes cut 1,042 of 1,716 neighbours and hid 99 of 104 better ones. The control ran with 5,000 nodes and shows nothing about this limit. So "4 missing orbits" is a property of the limit, not of 15 faces.
 * **Next step**: not a longer run of this kind. The [hub](../../ideas/I-261226-03-hub.md) found by a fresh session on the same day builds solids with 11 faces hundreds of times faster and should come first.
 * **Rows updated**: STATUS 3cm and 3cn, DR20, ROADMAP, H-261222-01, I-261226-02, experiment-log (2026-12-26).

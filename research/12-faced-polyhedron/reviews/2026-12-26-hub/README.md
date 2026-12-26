@@ -35,9 +35,9 @@ Types 1, 2 and 3 are limits themselves: all 330 signs agree (`fit.cpp`). The oth
 
 ## Is the list of 12 complete?
 
-* `closure.cpp` turns over every pair of signs at every type, keeps what is an arrangement, searches it completely with the half-turn and goes on from every type with a solid. It ends with **20 types: the 12 known ones and 8 that exist as signs only**. All eight have EBDd turned over. 168 other types carry no solid.
-* For the eight no planes were found: annealing and steps of linear programming (`realize.py`) always stop at two wrong signs, while seven of seven steps between known types succeed at once. A guess for a short proof failed: the identities of three planes and their images allow all 64 patterns of the six signs involved.
-* So the 12 are complete among the types that can be reached from them through types with a solid, if these eight have no planes. Not covered: types that are not connected in this way, and planes without a half-turn.
+* `closure.cpp` turns over every pair of signs at every type, keeps what is an arrangement, searches it completely with the half-turn and goes on from every type with a solid. It ends with **20 types: the 12 known ones and 8 that exist as signs only**. All eight have EBDd turned over. 160 other types carry no solid (corrected, first 168).
+* **The eight have no planes** ([proof of four lines](../2026-12-26-judgement/README.md#no-planes-for-the-eight-sign-patterns), EXACT, found the same evening). So the 12 are closed under single steps. What had been tried before: for the eight no planes were found: annealing and steps of linear programming (`realize.py`) always stop at two wrong signs, while seven of seven steps between known types succeed at once. A guess for a short proof failed: the identities of three planes and their images allow all 64 patterns of the six signs involved.
+* So the 12 are complete among the types that can be reached from them through types with a solid. Not covered: types that are not connected in this way, and planes without a half-turn.
 
 ## Descent inside the limit
 
@@ -51,13 +51,15 @@ Types 1, 2 and 3 are limits themselves: all 330 signs agree (`fit.cpp`). The oth
 | 15 | five points and two copies, random start | lowest 13 missing orbits in 50 s |
 | 15 | the same, begun at a limit with 11 faces | lowest 11 in 38 s for each of three forms |
 
-**Known fault**: with 15 planes two runs ended with the message `cells ...`, so a set of signs was no arrangement. Cause unknown; to be found before any longer run with 15 planes. No run with 7 or 11 planes did this.
+**Fault, repaired the same evening**: with 15 planes two runs ended with the message `cells ...`. The limit does not change under scales, so in long walks numbers drifted to 1e16 and signs were lost; numbers above 1,000 are refused now ([checks](../2026-12-26-judgement/README.md)).
 
 ## What next
 
 1. The same picture for the even rule and for 12 faces: which limits are they? A form that covers 7, 8, 11 and 12 would say what to add for 15.
 2. Why the solid with 11 faces needs exactly one copy: the outer part has nine planes, so its solids can be listed completely.
-3. The fault above, then 15 planes with starts at all 12 types.
+3. 15 planes with starts at all 12 types.
+
+Point 1 is answered: the four solids with 8 faces and the solid of the rule with 12 are exact limits with four and six points and no copy. But the frame explains little: every second random set of planes fits it as well as the 12 types do ([page](../2026-12-26-judgement/README.md)).
 
 ## How to repeat
 

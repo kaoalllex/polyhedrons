@@ -9,7 +9,7 @@ tests: [H-261222-01]
 produces: []
 preregistered: true
 concluded: 2026-12-26
-verdict: LOW-YIELD@4 core-h at 15 faces, best walks at 4 missing pair orbits; control passed with 17 solids with 11 faces
+verdict: underpowered at 15 faces (the node limit hid better steps, corrected 2026-12-26); control passed with 17 solids with 11 faces
 ---
 
 > Scores T D F G R: 2 2 2 1 2, J 2, exploit | [`PLAN.md`](PLAN.md), runner [`descend.py`](descend.py), program [`descend.cpp`](descend.cpp)

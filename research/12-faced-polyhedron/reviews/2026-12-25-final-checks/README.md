@@ -3,6 +3,8 @@
 For the [final version](../strategy-review-2026-12-25-final.md). NUMERICAL, planning only. **No solid with a new number of faces**; a search without a hit excludes nothing.
 Words as on the [blocks page](../2026-12-25-blocks/README.md). A *place* says which planes of the two solids coincide, a *walk* is one visit to a place, a *right* place is one where a known solid lies.
 
+**Correction, 2026-12-26**: the 494 types with 12 faces are 362 up to mirror images ([exact names](../2026-12-26-judgement/README.md)).
+
 **In short.** The search was nearly blind because every walk began at the same planes, not because the walks were short. A random start (`BURN`, new in `glue.cpp`) repairs it for 11 and for 12 faces. The limit of 12 exceptions has to go. For 15 faces the known solids with 11 faces single out one place in fifteen.
 
 ## The start

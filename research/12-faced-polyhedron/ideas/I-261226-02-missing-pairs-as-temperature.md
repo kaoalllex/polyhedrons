@@ -20,3 +20,5 @@ With 15 planes random starts have more than 14 missing orbits, so they would hav
 **2026-12-26, gate passed** ([E-261226-02](../experiments/E-261226-02-missing-pairs-as-temperature/CONCLUSION.md)): 17 solids with 11 faces in 300 core-minutes. Most walks stop at two missing orbits, so a finer temperature would help most.
 
 **2026-12-26, evening** ([E-261226-03](../experiments/E-261226-03-descent-from-glued-solids/CONCLUSION.md)): from glued starts 11 faces come five times faster. With 15 planes the best of 171 walks stop at 4 missing orbits, and more than half of the searches hit their limit. Still open: a finer temperature.
+
+**2026-12-26, night** ([page](../reviews/2026-12-26-judgement/README.md)): "stop at 4" was the limit of 300 nodes, not the landscape. Around six states with 15 planes it cut 1,042 of 1,716 neighbours and hid 99 of 104 better ones; with 30,000 nodes half of the cut ones are still undecided. So 15 planes need another way to compute this temperature, not more nodes.

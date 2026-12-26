@@ -2101,14 +2101,14 @@ window.GRAPH = {
    "id": "E-261225-01",
    "kind": "experiment",
    "title": "Fifteen pairwise adjacent faces as a solid with 12 faces and a beam of three planes",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-25",
-   "concluded": "",
+   "concluded": "2026-12-26",
    "path": "experiments/E-261225-01-beam-on-twelve-faces/README.md",
    "direction": [
     "DR20"
    ],
-   "verdict": "",
+   "verdict": "LOW-YIELD@105 core-h, valid controls, no solid with 15 faces; night 2 stopped by the owner after a quarter",
    "preregistered": "true",
    "conclusion": "Verdict: LOW-YIELD@78 core-h on the first places."
   },
@@ -2153,9 +2153,9 @@ window.GRAPH = {
    "direction": [
     "DR20"
    ],
-   "verdict": "LOW-YIELD@4 core-h at 15 faces, best walks at 4 missing pair orbits; control passed with 17 solids with 11 faces",
+   "verdict": "underpowered at 15 faces (the node limit hid better steps, corrected 2026-12-26); control passed with 17 solids with 11 faces",
    "preregistered": "true",
-   "conclusion": "Verdict: LOW-YIELD@4 core-h at 15 faces; as a method for 11 faces it works."
+   "conclusion": "Verdict: ~~LOW-YIELD~~ underpowered at 15 faces (corrected the same evening, [page](../../reviews/2026-12-26-judgement/README.md)); as a method for 11 faces it works."
   },
   {
    "id": "E-261226-04",
@@ -5891,7 +5891,7 @@ window.GRAPH = {
    "id": "I-261224-02",
    "kind": "idea",
    "title": "Balanced planes - at every corner of the arrangement half of the other planes have it on the inner side",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-24",
    "concluded": "",
    "path": "ideas/I-261224-02-balanced-planes.md",
@@ -6003,6 +6003,18 @@ window.GRAPH = {
    "date": "2026-12-26",
    "concluded": "",
    "path": "ideas/I-261226-04-search-without-filters.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261226-05",
+   "kind": "idea",
+   "title": "Two halves - the even rule is two sets of planes that do not know of each other, and one cell",
+   "status": "open",
+   "date": "2026-12-26",
+   "concluded": "",
+   "path": "ideas/I-261226-05-two-halves.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -6164,6 +6176,18 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "L:mizhaev2026c",
+   "kind": "source",
+   "title": "R. Mizhaev, Equivelar dodecahedron of genus 8 in 3-space, Research Square rs-8536858/v1 (2026-01-08), doi:10.21203/rs.3.",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "literature/README.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:mokijulio2026",
    "kind": "source",
    "title": "Moki & Julio, Szilassi polyhedra: two computer-assisted theorems, github.com/Hashirama1337s/szilassi-12, doi:10.5281/zen",
@@ -6303,6 +6327,18 @@ window.GRAPH = {
    "date": "",
    "concluded": "",
    "path": "witnesses/s1_12_genus10_polished.json",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "W:lab_s1_12_genus8",
+   "kind": "witness",
+   "title": "12 faces, every two share an edge, only 8 holes",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/s1_12_genus8.json",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -8493,6 +8529,11 @@ window.GRAPH = {
   },
   {
    "from": "E-261222-04",
+   "to": "I-261226-05",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-04",
    "to": "W:lab_s1_10_genus6",
    "kind": "produces"
   },
@@ -10522,6 +10563,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261223-16",
+   "to": "I-261226-05",
+   "kind": "origin"
+  },
+  {
    "from": "I-261223-17",
    "to": "I-261223-18",
    "kind": "origin"
@@ -10794,6 +10840,11 @@ window.GRAPH = {
   {
    "from": "L:mizhaev2026b",
    "to": "I-261202-01",
+   "kind": "origin"
+  },
+  {
+   "from": "L:mizhaev2026c",
+   "to": "I-261226-05",
    "kind": "origin"
   },
   {

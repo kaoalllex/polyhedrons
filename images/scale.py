@@ -24,6 +24,7 @@ SOLIDS = {
     'fransys_p2': 'Fransys P2, 2026',
     'lab_s1_10_genus6': US,
     'lab_s1_11_genus8': US,
+    'lab_s1_12_genus8': US,
     'lab_s1_12_genus10': US,
     'lab_s1_14_genus15': US,
     'lab_s1_16_genus21': US,

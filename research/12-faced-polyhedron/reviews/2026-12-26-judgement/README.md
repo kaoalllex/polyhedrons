@@ -4,8 +4,8 @@ One session with the highest effort, on the [briefing](../2026-12-26-for-the-nex
 
 **In short.**
 
-* **New: a solid with 12 pairwise adjacent faces and genus 8** (V 52, E 78; before it 10 was our lowest genus, P1 and P2 have 11). It came out of a control: the annealing of 2026-12-22 with 12 random planes and a half-turn, without any rule taken from known solids.
-* **Our list of solids with 12 faces was one family of many.** Nine hits in an hour of pilots, none on the 2,647 types of planes we knew.
+* **New: a solid with 12 pairwise adjacent faces and genus 8** (V 52, E 78; before it 10 was our lowest genus, P1 and P2 have 11). It came out of a control: the annealing of 2026-12-22 with 12 random planes and a half-turn, first near a hub, then also without this restriction.
+* **Our list of solids with 12 faces is far from complete.** Nine hits in an hour of pilots, none on the 2,647 types of planes we knew. (Control: of 24 older solids with three half-turns 18 are in the list, 6 are not.)
 * **Balance is no law.** The new solid is 36 to 60 steps away from it, and every second known type with 12 faces is 8 or 12 steps away. The gluing search for 15 keeps only planes in exact balance, so night 1 and night 2 look at a narrower class than we thought.
 * **The descent with 15 planes was nearly blind**: its limit of 300 nodes hid 99 of 104 better neighbours. "Stops at 4 missing orbits" says nothing about 15 faces.
 * **The list of the 12 types with 11 faces is closed**: the eight open sign patterns have no planes (EXACT, a proof of four lines).
@@ -33,8 +33,8 @@ One more: "the step by four is seen three times" (idea 4) counts the solids with
 [`s1_12_genus8.json`](../../witnesses/s1_12_genus8.json): planes with whole numbers up to 38, a half-turn, narrowest gap 2.1e-3 of the diameter. 54 pairs of faces share one edge, 12 share two. Origin, checks and scope: [witness list](../../witnesses/README.md#s1-with-12-faces-genus-8-provenance-and-scope).
 
 * **How it was found**: `an19.cpp` with 12 random planes and a half-turn ([runner](../../experiments/E-261226-04-annealing-without-filters/anneal.py)), first with all planes near a hub. The hub was the occasion, not the reason: without it the same family came up in ten minutes, too. On 2026-12-22 an older engine had made 6.2e9 steps with 12 planes and one half-turn without a hit; `an19.cpp` had not been tried.
-* **It is a family**: a walk of 45 s over neighbouring types met 77, each with a solid of genus 8 and V 52 ([`family.cpp`](family.cpp)). Most of those looked at (4 of 6) are again two solids with 8 faces over four common planes.
-* **Not found elsewhere**: the [table of fransys-code](https://totocaedres.fransys.io/en/totocaedres) (CLAIMED, page of November 2026) has 12 faces with 11 holes only, and one near-solution with 8. No wider search of the literature.
+* **It is a family**: a walk of 45 s over neighbouring types met 77, each with a solid of genus 8, V 52 and the same face sizes ([`family.cpp`](family.cpp)); all 77 pass both exact checks, 39 of them only after another choice of the plane at infinity. Most of those looked at (4 of 6) are again two solids with 8 faces over four common planes.
+* **The numbers are not new, the property may be** (pages named by the owner): R. Mizhaev published a [solid with 12 faces and 8 holes](https://www.researchsquare.com/article/rs-8536858/v1) in January 2026, V 52, E 78 as here. [One page](https://www.orchidpalms.com/polyhedra/toroids/toroids1.html) lists it as face-neighbourly. Its file says no: 60 of 66 pairs share an edge, six pairs do not meet ([`offcheck.py`](offcheck.py), exact arithmetic, and a second count from the vertices). [fransys-code](https://totocaedres.fransys.io/en/totocaedres) (CLAIMED) has a third solid with the same numbers and a threefold rotation, again with 60 of 66 pairs, and its solids with all pairs have 11 holes. So of three solids with these numbers only ours has all 66 pairs. A few web searches found nothing else; that is no proof of novelty.
 * **It is not the strict problem** (genus 6, one edge per pair), which has no solution with a half-turn (FD5).
 
 ## No planes for the eight sign patterns

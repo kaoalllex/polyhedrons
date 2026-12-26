@@ -1286,3 +1286,7 @@ Also: [50 planted errors](reviews/2026-12-25-planted-errors/README.md) in the tw
 2026-12-26 — The hub taken apart ([page](reviews/2026-12-26-hub/README.md)), well under one core-hour: exact limit, the 12 types with 11 faces are 3 x 2 x 2, closed under single mutations except for 8 sign patterns without known planes. Descent inside the limit: 7 faces at once, 11 blindly (2 solids in 100 s), 15 not reached.
 
 2026-12-26 — Evening, hand-over: [briefing](reviews/2026-12-26-for-the-next-session.md) with the finds of the day, ten points that may be wrong and the ideas in order; week plan items 6 to 10 added at the owner's word. Night 2 of E-261225-01 runs on 6 cores since 18:19.
+
+2026-12-26 — E-261225-01, night 2: stopped by the owner at 19:59 after 188 of 720 units (16.0 core-hours, valid control, no solid with 15 faces). The form 12 + beam is parked at 105 core-hours. [Conclusion](experiments/E-261225-01-beam-on-twelve-faces/CONCLUSION.md#night-2-2026-12-26-stopped-after-188-of-720-units-no-solid-with-15-faces).
+
+2026-12-26 — Week plan item 6 ([page](reviews/2026-12-26-judgement/README.md)): the ten doubts of the briefing checked. The eight open sign patterns have no planes (EXACT), two counts of types corrected, the fault of `hubwalk.cpp` repaired, E-261226-03 underpowered at 15 faces, the hub weak as an explanation. By the way a **solid with 12 faces and genus 8** ([witness](witnesses/README.md#s1-with-12-faces-genus-8-provenance-and-scope)). Item 8 (site of fransys-code) read: no solid with 11 faces there.

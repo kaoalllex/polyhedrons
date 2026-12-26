@@ -29,3 +29,5 @@ No limit of exceptions from "a cell in both parts is solid, a cell in none is em
 **2026-12-26, later**: why the beam fits ([I-261226-01](I-261226-01-one-sheet-of-every-plate.md)): it takes one sheet of each plate. "Laid along the line where two thin plates cross" is only how it looks.
 
 **2026-12-26, evening**: the other sum, 15 = 11 + 8 - 4, was never tested with the repaired search (one run of 45 min with the old start and `EXC=12`). It is the step by four that 11, 12 and 16 show; week plan item 9.
+
+**2026-12-26, night** ([page](../reviews/2026-12-26-judgement/README.md)): the 494 types are 362 up to mirror images. Night 2 was stopped after a quarter without a solid, and the form 12 + beam is parked at 105 core-hours. All these searches keep only balanced planes, which is a property of the known solids and not of all. The price of 15 = 11 + 8 - 4 is measured: 23,040 places, 1.7 s a walk, so one round over all places costs 11 core-hours; at the 176 places that look like the known ones, short walks found nothing.

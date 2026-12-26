@@ -2,15 +2,17 @@
 id: E-261225-01
 title: Fifteen pairwise adjacent faces as a solid with 12 faces and a beam of three planes
 date: 2026-12-25
-status: running
+status: done
 direction: [DR20]
 origin: [I-261225-01, H-261222-01]
 tests: [H-261222-01]
 produces: []
 preregistered: true
+concluded: 2026-12-26
+verdict: LOW-YIELD@105 core-h, valid controls, no solid with 15 faces; night 2 stopped by the owner after a quarter
 ---
 
-> Scores T D F G R: 2 2 2 2 2, J 2, exploit | items 1a and 1b of the [week plan](../../ROADMAP.md#week-plan-15-faces-by-gluing-2026-12-25) | [`PLAN.md`](PLAN.md), runner [`beam.py`](beam.py). **Item 1a done 2026-12-25**: control passed (24 walks with a solid with 11 faces), no solid with 15 faces over the solid of the even rule ([amendment 1](PLAN.md#1-day-part-item-1a-2026-12-25-control-passed-no-solid-with-15-faces)). **Night 1 done 2026-12-26**: valid control, no solid with 15 faces ([conclusion](CONCLUSION.md)). Night 2 is ready ([amendment 3](PLAN.md#3-night-2-2026-12-26-prepared)).
+> Scores T D F G R: 2 2 2 2 2, J 2, exploit | items 1a and 1b of the [week plan](../../ROADMAP.md#week-plan-15-faces-by-gluing-2026-12-25) | [`PLAN.md`](PLAN.md), runner [`beam.py`](beam.py). **Item 1a done 2026-12-25**: control passed (24 walks with a solid with 11 faces), no solid with 15 faces over the solid of the even rule ([amendment 1](PLAN.md#1-day-part-item-1a-2026-12-25-control-passed-no-solid-with-15-faces)). **Night 1 done 2026-12-26**: valid control, no solid with 15 faces ([conclusion](CONCLUSION.md)). Night 2 was stopped after 188 of 720 units, no solid.
 
 ## Goal
 

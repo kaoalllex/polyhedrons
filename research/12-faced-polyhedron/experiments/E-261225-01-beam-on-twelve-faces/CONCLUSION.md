@@ -1,6 +1,6 @@
 # E-261225-01: conclusion
 
-The day part is [amendment 1](PLAN.md#1-day-part-item-1a-2026-12-25-control-passed-no-solid-with-15-faces). Night 2 has not run yet.
+The day part is [amendment 1](PLAN.md#1-day-part-item-1a-2026-12-25-control-passed-no-solid-with-15-faces). Night 2 was stopped by the owner after a quarter ([below](#night-2-2026-12-26-stopped-after-188-of-720-units-no-solid-with-15-faces)).
 
 ## Night 1 (item 1b), 2026-12-26: valid control, no solid with 15 faces
 
@@ -13,3 +13,13 @@ The day part is [amendment 1](PLAN.md#1-day-part-item-1a-2026-12-25-control-pass
 * **What may NOT be claimed**: that no beam fits. Not covered: the other 55,328 places, solids without a half-turn, planes that fail the two filters, a much lower rate at 15 faces.
 * **Verdict**: LOW-YIELD@78 core-h on the first places.
 * **Next step**: night 2 as registered ([amendment 3](PLAN.md#3-night-2-2026-12-26-prepared)), by day items 3, 2, 4.
+
+## Night 2, 2026-12-26: stopped after 188 of 720 units, no solid with 15 faces
+
+* **Runs**: 15:08 to 15:53 with 8 shards, 18:19 to 19:59 with 6, then stopped by the owner to free the cores for [E-261226-04](../E-261226-04-annealing-without-filters/PLAN.md). 16.0 core-hours, 192 units, none lost, no search cut. The manifests name commit aa781132 of night 1; night 2 ran on later ones with the same `glue.cpp`. Shards 8 and 9 (`ended rc=1`) are left from the first start.
+* **Controls**: 7 walks with a solid with 11 faces in 4 units, so valid by the rule of amendment 2.
+* **15 faces**: 103,384 walks at 43,368 of the 55,328 places, 843,189 complete searches, no solid. NUMERICAL.
+* **Power** (same CONJECTURE): one right gluing among these places is found with probability 0.04 at a rate of 1 %. That is almost nothing.
+* **Two corrections** ([page](../../reviews/2026-12-26-judgement/README.md)): the 494 types are 362 up to mirror images, so 132 of them were visited twice as often. And the search keeps only planes in exact balance; every second known type with 12 faces and whole families found on 2026-12-26 are not balanced. So this experiment tested the shape of the known solids with 11 faces, not beams in general.
+* **Verdict** for the whole experiment: LOW-YIELD@105 core-h.
+* **Next step**: the form is parked. The other 532 units can be resumed with `launch.sh 1225-01 start 8`; not recommended before E-261226-04 has been read.
