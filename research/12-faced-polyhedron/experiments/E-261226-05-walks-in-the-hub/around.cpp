@@ -1,0 +1,21 @@
+// Solids with at most G holes on known sets of planes and on all their neighbours: complete searches with the half-turn i <-> i ^ 1 (an odd last plane is kept), all sides.
+// around FILE G DEPTH PART PARTS      FILE as for least.cpp;  DEPTH 0: the least genus up to G on every different type of planes;  1: also every type one step away (one orbit of four planes turned over), solids with at most G holes
+// Hits are printed as "HIT parent quadruple genus | signs | cells"; the neighbours are sets of signs, planes for them have to be found afterwards.      -DPLANES=N
+#include "search.hpp"
+#include <chrono>
+#include <cmath>
+#include <fstream>
+#include <sstream>
+#include <string>
+static const int N = PLANES; static Search<N> X; typedef array<double, 4> V;
+static int im(int i) { return (N & 1) && i == N - 1 ? i : i ^ 1; }
+static bool make(const vector<V> &P, OM &A) { A.n = N; memset(A.chi, 0, sizeof A.chi); for (int i = 0; i < N; i++) for (int j = i + 1; j < N; j++) for (int k = j + 1; k < N; k++) for (int l = k + 1; l < N; l++) { auto &x = P[i], &y = P[j], &z = P[k], &w = P[l]; auto d3 = [&](int i, int j, int k) { return y[i] * (z[j] * w[k] - z[k] * w[j]) - y[j] * (z[i] * w[k] - z[k] * w[i]) + y[k] * (z[i] * w[j] - z[j] * w[i]); }; double d = x[0] * d3(1, 2, 3) - x[1] * d3(0, 2, 3) + x[2] * d3(0, 1, 3) - x[3] * d3(0, 1, 2); if (fabs(d) < 1e-13) return false; A.set(i, j, k, l, d > 0 ? 1 : -1); } return true; }
+static string cells; static int genus;
+static bool carries(const OM &M, int G) { bool ok = false; X.halt = X.cut = false; X.limit = 0; X.gmin = 1 - G; X.setbudget(0); X.force0.clear(); X.force1.clear(); X.all(M, [&](const Search<N>::St &st) { auto r = X.test(M, st.I); if (r.discs && r.corners && r.bounded && r.pairs == N * (N - 1) / 2) { ok = X.halt = true; genus = r.genus2 / 2; cells.clear(); for (int c = 0; c < X.NC; c++) if (st.I.has(c)) cells += " " + to_string(X.mask[c]); } }); return ok; }
+int main(int, char **a) { ifstream f(a[1]); const int G = atoi(a[2]), depth = atoi(a[3]), part = atoi(a[4]), parts = atoi(a[5]); array<int, N> g; for (int i = 0; i < N; i++) g[i] = im(i); X.gens = {g}; string line; static Cells ce; vector<OM> L; vector<long> from; unordered_map<u64, int> seen; long no = 0, thin = 0; auto t0 = chrono::steady_clock::now();
+  while (getline(f, line)) { no++; stringstream s(line); int n; s >> n; if (n != N) continue; vector<V> P(N); for (auto &p : P) { string t, x; s >> t; stringstream u(t); double m = 0; for (double &v : p) { getline(u, x, ','); v = strtod(x.c_str(), nullptr); m = max(m, fabs(v)); } for (double &v : p) v /= m; } OM A; if (!make(P, A)) { thin++; continue; } ce.make(A); if (seen.insert({fingerprint(ce), int(L.size())}).second) L.push_back(A), from.push_back(no); }
+  const int full = (N - 1) * (N - 2) * (N - 3) / 6 + (N - 1) * (N - 2) / 2 + N; map<int, int> least; long looked = 0, hits = 0;
+  for (size_t t = part; t < L.size(); t += parts) { if (!depth) { int b = 0; for (int q = 1 - X.GOAL; q <= G && !b; q++) if (carries(L[t], q)) b = genus; least[b]++; continue; }
+    for (int i = 0; i < N; i++) for (int j = i + 1; j < N; j++) for (int k = j + 1; k < N; k++) for (int l = k + 1; l < N; l++) { array<int, 4> q = {i, j, k, l}, r0 = {im(i), im(j), im(k), im(l)}, r = r0; sort(r.begin(), r.end()); if (r < q) continue; OM M = L[t]; const int s = M.chi[i][j][k][l], u = M.chi[r0[0]][r0[1]][r0[2]][r0[3]]; M.set(i, j, k, l, -s); if (r != q) M.set(r0[0], r0[1], r0[2], r0[3], -u); ce.make(M); if (ce.count != full) continue; if (!seen.insert({fingerprint(ce), -1}).second) continue; looked++;
+          if (!carries(M, G)) continue; hits++; printf("HIT %ld %d-%d-%d-%d %d | ", from[t], i, j, k, l, genus); for (int x = 0; x < N; x++) for (int y = x + 1; y < N; y++) for (int z = y + 1; z < N; z++) for (int w = z + 1; w < N; w++) putchar(M.chi[x][y][z][w] > 0 ? '+' : '-'); printf(" |%s\n", cells.c_str()); fflush(stdout); } }
+  printf("%ld lines, %zu types, %ld too thin; part %d of %d: ", no, L.size(), thin, part, parts); if (depth) printf("%ld neighbours searched, %ld with a solid with at most %d holes", looked, hits, G); else for (auto [b, c] : least) printf("%s: %d  ", b ? ("genus " + to_string(b)).c_str() : "none", c); printf("; %.0f s\n", chrono::duration<double>(chrono::steady_clock::now() - t0).count()); }

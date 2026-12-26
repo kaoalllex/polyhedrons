@@ -24,7 +24,7 @@ FORMS = {12: ['', '0', '0 1', '0 0'], 13: ['', '0', '0 1', '0 0', '0 1 2', '0 0 
 # phase: faces, forms, depths, most holes (0: no limit), units, first seed
 PHASES = {'control-11': (11, ['0'], ['eleven'], 0, 8, 1001), 'holes-8': (12, FORMS[12], ['fast', 'slow'], 8, 16, 2001),
           'holes-7': (12, FORMS[12], ['fast', 'slow'], 7, 88, 3001), 'thirteen': (13, FORMS[13], ['fast', 'slow'], 0, 216, 4001)}
-LINE = re.compile(r': (\d+) s, (\d+) walks, (\d+) scores, (\d+) undecided, (\d+) deep; (\d+) solids, .*?lowest:(.*?); start:(.*)')
+LINE = re.compile(r': (\d+) s, (\d+) walks, (\d+) scores, (\d+) undecided, (\d+) deep, \d+ better solids on the same planes; (\d+) solids, .*?lowest:(.*?); start:(.*)')
 
 
 def binary(name, n, san=False):

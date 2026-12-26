@@ -32,3 +32,13 @@ Week plan items 8 and 9. The owner, 2026-12-26, late evening: do everything that
 * **Stop rule**: the units of the table.
 
 ## Amendments
+
+### 1. Second version of the program (2026-12-27, 00:15, written before its run)
+
+The first version ran for 17 minutes and was stopped before its first unit had ended, so no result is lost. Codex (gpt-6.3-astra) had read plan and code meanwhile. It found the limit of the genus sound and two things to change, both done:
+
+* **A search cut short was remembered as final.** A type with a solid with four missing orbits kept the value 4, even if its search for fewer had been cut; no deeper search looked again. Now the program keeps what is proved and what is open, and near a solid it searches the planes it has reached with 80,000 nodes for something better.
+* **The kept face contains the point of its plane on the axis** (it is a disc that the half-turn maps to itself; PROVED-1): of the two lifts of the wall there exactly one has a solid cell on the inner side. This decides one cell or two at the root for odd numbers of planes. At 11 planes the share of searches without an answer fell from 9 % to 2 %.
+* The walk now takes the solution of the type it stands on as the hint, not that of an older one.
+* **Control, exploratory**: 11 faces, 12 solids in 7.6 core-minutes (first version 5 in 6.7). 13 faces, 128 walks: fewest missing orbits 2, form with three copies.
+* Phases, units, seeds, gates and predictions stay as they are.
