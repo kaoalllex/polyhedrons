@@ -88,7 +88,7 @@ def join (h X Y : V4) : V4 :=
   let a := h.y * X.z - h.z * X.y; let b := h.z * X.x - h.x * X.z; let c := h.x * X.y - h.y * X.x
   let a' := h.y * Y.z - h.z * Y.y; let b' := h.z * Y.x - h.x * Y.z; let c' := h.x * Y.y - h.y * Y.x
   ⟨a * Y.w - a' * X.w, b * Y.w - b' * X.w, c * Y.w - c' * X.w,
-    -(X.x * a' + X.y * b' + X.z * c')⟩
+    X.x * a' + X.y * b' + X.z * c'⟩
 
 /-- The closed segment `X Y` misses the contour of face `i`. -/
 def SegFree (i : Fin n) (X Y : V4) : Prop :=

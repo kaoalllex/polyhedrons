@@ -1,7 +1,7 @@
 """Write the integer certificates that Lean checks (PairwiseAdjacentFaces/Checker.lean) for known solids.
 Nothing here has to be trusted: a wrong certificate is refused by Lean.
 usage: python3 generate.py            rewrites Data.lean and WrongData.lean in PairwiseAdjacentFaces (half a minute)"""
-import heapq, itertools, json, os, random
+import itertools, json, os, random
 from fractions import Fraction
 from math import gcd
 
@@ -27,7 +27,7 @@ def meet(a, b, c):
 
 def join(h, X, Y):
     c, e = cross(h, X), cross(h, Y)
-    return tuple(c[i] * Y[3] - e[i] * X[3] for i in range(3)) + (-dot(X[:3], e[:3]),)
+    return tuple(c[i] * Y[3] - e[i] * X[3] for i in range(3)) + (dot(X[:3], e[:3]),)
 
 
 def sep_closed(h, a, b, c, d):
@@ -46,11 +46,14 @@ class Solid:
     def __init__(self, planes, corners, more=()):
         self.H, self.C, self.n, self.K = planes, corners, len(planes), planes + list(more)
         self.E = [list(zip(c, c[1:] + c[:1])) for c in corners]
-        self.near = [None] * self.n
+        self.near = {}
+        self.by = [[[h for h in self.K if dot(h, u) == 0 == dot(h, v) and h != self.H[i]] for u, v in e] for i, e in enumerate(self.E)]
 
     def seg_free(self, i, X, Y):
-        hs = [join(self.H[i], X, Y)] + self.K
-        return all(any(sep_closed(h, X, Y, u, v) for h in hs) for u, v in self.E[i])
+        j = join(self.H[i], X, Y)      # this plane or the one through the edge will do, unless the two segments lie on one line
+        return all(sep_closed(j, X, Y, u, v) or any(sep_closed(h, X, Y, u, v) for h in hs)
+                   or (dot(j, u) == 0 == dot(j, v) and any(sep_closed(h, X, Y, u, v) for h in self.K))
+                   for (u, v), hs in zip(self.E[i], self.by[i]))
 
     def cell_free(self, i, X, Y):
         return all(any(sep_open(h, X, Y, u, v) for h in self.K) for u, v in self.E[i])
@@ -66,9 +69,10 @@ class Solid:
         out |= {neg(d) for d in out}
         return sorted(out, key=lambda d: (sum(map(abs, d)), d))
 
-    def free_points(self, i):
-        """Points of plane i that see infinity, with the direction, then further points by breadth."""
-        if self.near[i] is None:
+    def free_points(self, i, more):
+        """Points of plane i that see infinity, with the direction, then further points by breadth;
+        with `more` also the middle between any two corners, for narrow pockets."""
+        if (i, more) not in self.near:
             rnd, pts = random.Random(i), set()
             while len(pts) < 400:
                 w = [rnd.randint(-3, 6) for _ in range(3)]; q = rnd.sample(self.C[i], 3)
@@ -77,6 +81,9 @@ class Solid:
                 den = 1
                 for f in k: den = den * f.denominator // gcd(den, f.denominator)
                 pts.add(prim(tuple(sum(int(f * den) * v[c] for f, v in zip(k, q)) for c in range(4))))
+            if more:
+                pts |= {prim(tuple(a * q[3] + b * p[3] for a, b in zip(p[:3], q[:3])) + (2 * p[3] * q[3],))
+                        for p, q in itertools.combinations(self.C[i], 2)}
             pts = sorted(pts, key=lambda p: (max(map(abs, p)), p)); D = self.rays(i); path = {}
             for p in pts:
                 d = next((d for d in D if self.seg_free(i, p, d)), None)
@@ -89,16 +96,16 @@ class Solid:
                         q = next((q for q in layer if self.seg_free(i, p, q)), None)
                         if q: new[p] = [q] + path[q]
                 path.update(new); layer = list(new)
-            self.near[i] = sorted(path.items(), key=lambda t: len(t[1]))
-        return self.near[i]
+            self.near[i, more] = sorted(path.items(), key=lambda t: len(t[1]))
+        return self.near[i, more]
 
-    def escape(self, i, A, B):
+    def escape(self, i, A, B, more=False):
         if not self.cell_free(i, A, B): return None
         X = add(A, B)
         if X[3] <= 0: return None
         for d in self.rays(i):
             if self.seg_free(i, X, d): return [d]
-        for p, path in self.free_points(i):
+        for p, path in self.free_points(i, more):
             if self.seg_free(i, X, p): return [p] + path
         return None
 
@@ -107,6 +114,7 @@ class Solid:
             if ((u, v) in self.E[j] or (v, u) in self.E[j]) and A in (u, v) and B in (u, v): return '.common'
         a = self.escape(i, A, B)
         b = self.escape(j, A, B) if a is None or len(a) > 1 else None
+        if a is None and b is None: a = self.escape(i, A, B, True); b = None if a else self.escape(j, A, B, True)
         if a is None and b is None: raise SystemExit('no reason for faces %d %d between %s and %s' % (i, j, A, B))
         return '.first ' + show(a) if b is None or (a is not None and len(a) <= len(b)) else '.second ' + show(b)
 
@@ -163,6 +171,8 @@ SOLIDS = {
                  lambda: from_points(SZ_V, [[k - 1 for k in f] for f in SZ_F])),
     'ten': ('The solid with 10 faces and genus 6, `witnesses/s1_10_genus6_polished.json`.',
             lambda: from_witness('s1_10_genus6_polished.json')),
+    'eleven': ('The solid with 11 faces and genus 8, `witnesses/s1_11_genus8_polished.json`.',
+               lambda: from_witness('s1_11_genus8_polished.json')),
 }
 A = (0, 0), (4, 0), (0, 4), (1, 1)      # the corners and the centre of a triangle, all pairs joined by straight lines
 Q = Fraction(1, 4)

@@ -1276,3 +1276,5 @@ Also: [50 planted errors](reviews/2026-12-25-planted-errors/README.md) in the tw
 2026-12-26 — E-261226-02, at the owner's word: walks from random planes led by the number of missing pairs found 17 solids with 11 faces in 5.0 core-hours (gate 15), all on known types of planes. [Conclusion](experiments/E-261226-02-missing-pairs-as-temperature/CONCLUSION.md). The owner stopped night 2 of E-261225-01 for it at 15:53, after 70 of 720 units; it goes on with the same command.
 
 2026-12-26 — Item 5, second session: the definition in Lean read blind by a fresh session (Opus high). Verdict: it says S1. Two comments corrected, two tests added, the definition unchanged ([page](lean/README.md)).
+
+2026-12-26 — Lean: the solid with 11 faces proved too. A wrong sign in the helper plane `join` made the search for paths miss them; no proof was affected. The contours of the even rule (k, 2, 2, 2) written as explicit sequences, equal to the exact solids for n = 8 to 20; [plan for a proof in Lean](lean/EVEN_RULE.md).
