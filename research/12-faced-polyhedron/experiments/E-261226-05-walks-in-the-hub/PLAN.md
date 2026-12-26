@@ -42,3 +42,16 @@ The first version ran for 17 minutes and was stopped before its first unit had e
 * The walk now takes the solution of the type it stands on as the hint, not that of an older one.
 * **Control, exploratory**: 11 faces, 12 solids in 7.6 core-minutes (first version 5 in 6.7). 13 faces, 128 walks: fewest missing orbits 2, form with three copies.
 * Phases, units, seeds, gates and predictions stay as they are.
+
+### 2. The form decides; other phases for the rest of the night (2026-12-27, 01:55, written before their run)
+
+Read: the first 21 units, and pilots of this session (seeds 500 to 999, about 4 core-hours). Nothing with 13 faces, nothing with fewer than 10 holes.
+
+* **12 faces, any number of holes, 300 nodes, nine core-minutes for each form**: three points with a copy each (`0 1 2`) 5 solids, all of genus 10, and 16 walks with one missing orbit; the three forms of the plan no solid and 6 such walks. So the plan had left out the one form that works with 12 planes.
+* **The same form with a limit on the holes**: at most 9, 2,450 walks, no solid, 467 end at two missing orbits and none at one; at most 8, 1,741 walks, 261 end at two; at most 7, 2,083 walks, 4 end at two. Without the limit one walk in 100 finds a solid and three in 100 end at one missing orbit.
+* So the control for limited holes (holes-8) does not come, and **holes-7 stops**: no solid with 7 holes in 6 units and 0.5 core-hours of pilots, a statement without power. The question goes on in [E-261227-01](../E-261227-01-twelve-faces-three-half-turns/PLAN.md) for three half-turns.
+* **13 faces go on** as phase thirteen-b, 160 units, seeds 7001 to 7160: half of them `0 1 2`, a quarter each `0 0 1` and `0 0 1 1`, both depths. Beside them control-12: 8 units with 12 planes and `0 1 2`, at least 8 solids with 12 faces, else thirteen-b says nothing.
+* The program now keeps the best state of every walk with 13 planes that ends at one or two missing orbits (outside git). No other change of the search.
+* **15 planes**: pilots of up to four minutes a walk, eight forms and five kinds of starts, stop at 6 to 15 missing orbits. No units for 15.
+* **Predictions**: control-12 passes (97 %); a solid with 13 faces (2 %). By [parity](../../../../proofs/parity.md) an odd number of swapped pairs must share two or more edges, an even number of them. All solids with a half-turn known to us have n = 0 or 3 (mod 4), where the number of such pairs is even.
+* **Budget**: 168 units, 28 core-hours, on 4 cores beside E-261227-01, later on 8.

@@ -1,6 +1,6 @@
 // Descent led by the number of missing pair orbits, inside the exact limits at a hub: reviews/2026-12-26-hub/hubwalk.cpp for even and odd numbers of planes, with an upper limit for the genus and searches of two depths.
 // walk SEED SECONDS LIM BMAX T IDLE OUT "bases of the copies"      -DPLANES=N;  every hit goes to OUT as "- side | points | copies | cells", read by exact.py
-// env GMAX: at most so many holes;  LIM2, DEEPV, Q: a share Q of the searches gets LIM2 nodes while at most DEEPV pair orbits are missing.  A base may occur twice (three sheets).
+// env SAVE: the best state of every walk that ends with 1 to SAVE missing pair orbits goes to OUT.near, in the form of a hit with the number of missing orbits in place of the "-";  GMAX: at most so many holes;  LIM2, DEEPV, Q: a share Q of the searches gets LIM2 nodes while at most DEEPV pair orbits are missing.  A base may occur twice (three sheets).
 #include "search.hpp"
 #include <chrono>
 #include <random>
@@ -42,8 +42,10 @@ int main(int, char **a) { mt19937_64 R(atol(a[1])); const double sec = atof(a[2]
   auto om = [&](const St &s, OM &A) { auto P = build(s); A.n = N; memset(A.chi, 0, sizeof A.chi); u64 h = 5; for (auto &q : F) { bool plus = lead(P, q.q, q.lev) > 0; for (int c = 0; c < 4; c++) if (s.side >> (q.q[c] / 2) & 1) plus = !plus; A.set(q.q[0], q.q[1], q.q[2], q.q[3], plus ? 1 : -1); h = mix(h * 2 + plus + 0x9e3779b97f4a7c15ULL); } return h; };
   auto step = [&](St &s) { double u = U(R), z = exp(log(.003) + U(R) * log(1000.)); if (u < .08) { s.side ^= 1 << R() % (K + (N & 1)); return; } double &x = u < .65 || base.empty() ? s.p[R() % M][R() % 7 == 0 ? 2 : R() % 2] : s.w[R() % base.size()][R() % 4];
     if (R() % 12 == 0) x = -x; else { double w = x + z * G(R) * (fabs(x) + .1); if (fabs(w) < 1e3) x = w; } };      // the limit does not change under scales: without a bound the numbers drift until signs are lost
+  const int SAVE = env("SAVE", 0); FILE *save = SAVE ? fopen((string(a[7]) + ".near").c_str(), "a") : nullptr;
+  auto write = [&](FILE *f, const char *head, const St &s, const string &c) { fprintf(f, "%s %d |", head, s.side); for (int i = 0; i < M; i++) fprintf(f, " %.17g,%.17g,%.17g", s.p[i][0], s.p[i][1], s.p[i][2]); fprintf(f, " |"); for (size_t j = 0; j < base.size(); j++) fprintf(f, " %.17g,%.17g,%.17g,%.17g", s.w[j][0], s.w[j][1], s.w[j][2], s.w[j][3]); fprintf(f, " |%s\n", c.c_str()); fflush(f); };
   long walks = 0, evals = 0, open = 0, hits = 0, deep = 0, gain = 0; map<int, int> begin, low; unordered_map<u64, Known> known; double first = -1;
-  while (now() < sec) { if (known.size() > 4000000) known.clear(); St s = draw(); OM E; const u64 h0 = om(s, E); X.hint.clear(); int v = score(E, lim, bmax); evals++; if (v < 0 || v > bmax) continue; walks++; begin[v]++; vector<char> cur = sol; int best = v, idle = 0; unordered_map<u64, vector<char>> own = {{h0, cur}}; { Known &k = known[h0]; k.ub = v; if (proven) k.lb = v; }
+  while (now() < sec) { if (known.size() > 4000000) known.clear(); St s = draw(); OM E; const u64 h0 = om(s, E); X.hint.clear(); int v = score(E, lim, bmax); evals++; if (v < 0 || v > bmax) continue; walks++; begin[v]++; vector<char> cur = sol; int best = v, idle = 0; St top_ = s; vector<char> at = cur; unordered_map<u64, vector<char>> own = {{h0, cur}}; { Known &k = known[h0]; k.ub = v; if (proven) k.lb = v; }
     auto look = [&](Known &k, long nodes, int top) { X.hint = cur; const int e = score(E, nodes, top); evals++; if (e >= 0 && e <= top) k.ub = min<int>(k.ub, e); if (proven) k.lb = max<int>(k.lb, e); else { k.top = min(top, k.ub - 1); k.nodes = nodes; } return e; };      // E: the planes of k
     while (idle < IDLE && now() < sec && v > 0) { idle++; St r = s; step(r); if (R() % 3 == 0) step(r); const int top = min(bmax, int(v - T * log(1 - U(R)))); const u64 h = om(r, E); Known &k = known[h]; if (k.lb > top) continue; const bool d = v <= DEEPV && U(R) < Q; const long nodes = d ? LIM2 : lim;
       if (k.ub <= top) if (auto o = own.find(h); o != own.end()) { cur = o->second; s = r; v = k.ub; continue; }      // back on a type of this walk
@@ -51,7 +53,8 @@ int main(int, char **a) { mt19937_64 R(atol(a[1])); const double sec = atof(a[2]
       cur = sol; s = r; v = e;
       // is there a better solid on the planes that the walk has just reached?
       while (v > 0 && v <= DEEPV && k.lb < v && !(k.top == v - 1 && k.nodes >= LIM2)) { deep++; const int b = look(k, LIM2, v - 1); if (b < 0 || b >= v) break; gain++; cur = sol; v = b; }
-      own[h] = cur; if (v < best) best = v, idle = 0; }
+      own[h] = cur; if (v < best) best = v, idle = 0, top_ = s, at = cur; }
+    if (best && best <= SAVE) { string c; for (int m = 0; m < 1 << N; m++) if (at[m] == 2) c += " " + to_string(m); write(save, to_string(best).c_str(), top_, c); }
     low[best]++; if (v) continue; hits++; if (first < 0) first = now(); om(s, E); X.hint = cur; if (score(E, 0, 0)) { printf("a hit was lost\n"); return 1; }
-    fprintf(out, "- %d |", s.side); for (int i = 0; i < M; i++) fprintf(out, " %.17g,%.17g,%.17g", s.p[i][0], s.p[i][1], s.p[i][2]); fprintf(out, " |"); for (size_t j = 0; j < base.size(); j++) fprintf(out, " %.17g,%.17g,%.17g,%.17g", s.w[j][0], s.w[j][1], s.w[j][2], s.w[j][3]); fprintf(out, " |%s\n", cells.c_str()); fflush(out); }
+    write(out, "-", s, cells); }
   printf("N %d copies '%s' seed %s: %.0f s, %ld walks, %ld scores, %ld undecided, %ld deep, %ld better solids on the same planes; %ld solids, first %.1f s; lowest:", N, a[8], a[1], now(), walks, evals, open, deep, gain, hits, first); for (auto [b, c] : low) printf(" %d:%d", b, c); printf("; start:"); for (auto [b, c] : begin) printf(" %d:%d", b, c); puts(""); }

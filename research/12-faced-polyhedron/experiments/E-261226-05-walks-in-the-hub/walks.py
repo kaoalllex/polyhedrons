@@ -21,9 +21,10 @@ UNIT = 600                                    # seconds
 # nodes of a search, nodes of a deep search, deep searches from so many missing orbits on, their share
 DEPTH = {'fast': (300, 80000, 3, .2), 'slow': (1000, 80000, 3, .2), 'eleven': (1000, 20000, 2, .3)}
 FORMS = {12: ['', '0', '0 1', '0 0'], 13: ['', '0', '0 1', '0 0', '0 1 2', '0 0 1']}      # which points have a copy; the other planes are free points
-# phase: faces, forms, depths, most holes (0: no limit), units, first seed
-PHASES = {'control-11': (11, ['0'], ['eleven'], 0, 8, 1001), 'holes-8': (12, FORMS[12], ['fast', 'slow'], 8, 16, 2001),
-          'holes-7': (12, FORMS[12], ['fast', 'slow'], 7, 88, 3001), 'thirteen': (13, FORMS[13], ['fast', 'slow'], 0, 216, 4001)}
+# phase: faces, forms, depths, most holes (0: no limit), units, first seed; the first four as far as they had come before amendment 2
+PHASES = {'control-11': (11, ['0'], ['eleven'], 0, 1, 1001), 'holes-8': (12, FORMS[12], ['fast', 'slow'], 8, 1, 2001),
+          'holes-7': (12, FORMS[12], ['fast', 'slow'], 7, 6, 3001), 'thirteen': (13, FORMS[13], ['fast', 'slow'], 0, 13, 4001),
+          'control-12': (12, ['0 1 2'], ['fast'], 0, 8, 5001), 'thirteen-b': (13, ['0 1 2', '0 0 1', '0 1 2', '0 0 1 1'], ['fast', 'slow'], 0, 160, 7001)}
 LINE = re.compile(r': (\d+) s, (\d+) walks, (\d+) scores, (\d+) undecided, (\d+) deep, \d+ better solids on the same planes; (\d+) solids, .*?lowest:(.*?); start:(.*)')
 
 
@@ -39,7 +40,7 @@ def binary(name, n, san=False):
 
 def walk(exe, n, form, depth, holes, seed, sec, out):
     lim, lim2, deep, share = DEPTH[depth]
-    env = {**os.environ, 'GMAX': str(holes), 'LIM2': str(lim2), 'DEEPV': str(deep), 'Q': str(share)}
+    env = {**os.environ, 'GMAX': str(holes), 'LIM2': str(lim2), 'DEEPV': str(deep), 'Q': str(share), 'SAVE': '2' if n == 13 else '0'}
     return subprocess.run(['nice', '-n', '5', exe, str(seed), str(sec), str(lim), '16' if n == 13 else '14', '0.25', '3000', out, form], env=env, capture_output=True, text=True, timeout=sec + 300)
 
 
@@ -66,8 +67,9 @@ def run(shard, shards):
         if os.path.exists(STOP):
             break
         raw = os.path.join(WORK, unit + '.txt')
-        if os.path.exists(raw):               # an attempt that was killed
-            os.replace(raw, '%s.%d' % (raw, time.time()))
+        for f in (raw, raw + '.near'):
+            if os.path.exists(f):             # an attempt that was killed
+                os.replace(f, '%s.%d' % (f, time.time()))
         t = time.time()
         p = walk(binary('walk', n), n, form, depth, holes, seed, UNIT, raw)
         m, checks = LINE.search(p.stdout), []
@@ -91,7 +93,7 @@ def status():
     print('%-10s %-7s %-6s %5s %7s %9s  %s' % ('phase', 'copies', 'depth', 'units', 'walks', 'solids', 'V/genus of the solids; fewest missing pair orbits of the walks'))
     for name, (n, forms, depths, holes, many, _) in PHASES.items():
         for d in depths:
-            for f in forms:
+            for f in dict.fromkeys(forms):
                 r = [x for x in R if (x['phase'], x['form'], x['depth']) == (name, f, d)]
                 good = collections.Counter('%d/%d' % (c['V'], c['genus']) for x in r for c in x['exact'] if c['pass'])
                 low = collections.Counter()
