@@ -2098,6 +2098,81 @@ window.GRAPH = {
    "conclusion": "Verdict: nine faces: none in the complete list, two programs (UNSAT-SOLVER@45 core-h, after 58 core-h of the first)."
   },
   {
+   "id": "E-261225-01",
+   "kind": "experiment",
+   "title": "Fifteen pairwise adjacent faces as a solid with 12 faces and a beam of three planes",
+   "status": "done",
+   "date": "2026-12-25",
+   "concluded": "2026-12-26",
+   "path": "experiments/E-261225-01-beam-on-twelve-faces/README.md",
+   "direction": [
+    "DR20"
+   ],
+   "verdict": "LOW-YIELD@105 core-h, valid controls, no solid with 15 faces; night 2 stopped by the owner after a quarter",
+   "preregistered": "true",
+   "conclusion": "Verdict: LOW-YIELD@78 core-h on the first places."
+  },
+  {
+   "id": "E-261226-01",
+   "kind": "experiment",
+   "title": "Thirteen and fifteen pairwise adjacent faces from the solids with 11 faces, whose thin plates get four sheets each",
+   "status": "done",
+   "date": "2026-12-26",
+   "concluded": "2026-12-26",
+   "path": "experiments/E-261226-01-thin-plates-with-four-sheets/README.md",
+   "direction": [
+    "DR20"
+   ],
+   "verdict": "LOW-YIELD@8.2 core-h, no solid with 13 or 15 faces, both controls valid",
+   "preregistered": "true",
+   "conclusion": "Verdict: LOW-YIELD@8.2 core-h. One thin plate to 13 faces is closed for planning, as registered. Two thin plates to 15 stay open and weaker."
+  },
+  {
+   "id": "E-261226-02",
+   "kind": "experiment",
+   "title": "The number of missing pairs as temperature - do walks from random planes reach solids with 11 faces?",
+   "status": "done",
+   "date": "2026-12-26",
+   "concluded": "2026-12-26",
+   "path": "experiments/E-261226-02-missing-pairs-as-temperature/README.md",
+   "direction": [
+    "DR20"
+   ],
+   "verdict": "PROMISING as a method, 17 solids with 11 faces from random planes in 5 core-h, gate passed",
+   "preregistered": "true",
+   "conclusion": "Verdict: PROMISING, as a method."
+  },
+  {
+   "id": "E-261226-03",
+   "kind": "experiment",
+   "title": "Fifteen faces - a descent led by the number of missing pairs, from a solid with 12 faces and a beam",
+   "status": "done",
+   "date": "2026-12-26",
+   "concluded": "2026-12-26",
+   "path": "experiments/E-261226-03-descent-from-glued-solids/README.md",
+   "direction": [
+    "DR20"
+   ],
+   "verdict": "underpowered at 15 faces (the node limit hid better steps, corrected 2026-12-26); control passed with 17 solids with 11 faces",
+   "preregistered": "true",
+   "conclusion": "Verdict: ~~LOW-YIELD~~ underpowered at 15 faces (corrected the same evening, [page](../../reviews/2026-12-26-judgement/README.md)); as a method for 11 faces it works."
+  },
+  {
+   "id": "E-261226-04",
+   "kind": "experiment",
+   "title": "Joint annealing without filters - tuned on 12 faces, then 13 and 15",
+   "status": "running",
+   "date": "2026-12-26",
+   "concluded": "",
+   "path": "experiments/E-261226-04-annealing-without-filters/README.md",
+   "direction": [
+    "DR20"
+   ],
+   "verdict": "",
+   "preregistered": "true",
+   "conclusion": ""
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
@@ -2979,7 +3054,7 @@ window.GRAPH = {
    "id": "I-261029-06",
    "kind": "idea",
    "title": "LLM-guided search for plane-set generators (FunSearch style)",
-   "status": "parked",
+   "status": "open",
    "date": "2026-10-29",
    "concluded": "",
    "path": "ideas/I-261029-06-llm-guided-plane-generator-search.md",
@@ -5816,7 +5891,7 @@ window.GRAPH = {
    "id": "I-261224-02",
    "kind": "idea",
    "title": "Balanced planes - at every corner of the arrangement half of the other planes have it on the inner side",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-24",
    "concluded": "",
    "path": "ideas/I-261224-02-balanced-planes.md",
@@ -5880,6 +5955,66 @@ window.GRAPH = {
    "date": "2026-12-25",
    "concluded": "",
    "path": "ideas/I-261225-04-symmetry-as-a-filter.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261226-01",
+   "kind": "idea",
+   "title": "The beam makes the tetrahedron of the even rule into the Szilassi polyhedron, and all known solids with 11 faces are one shape",
+   "status": "open",
+   "date": "2026-12-26",
+   "concluded": "",
+   "path": "ideas/I-261226-01-one-sheet-of-every-plate.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261226-02",
+   "kind": "idea",
+   "title": "Warmer or colder - walk over arrangements of planes, led by the least number of missing pairs",
+   "status": "open",
+   "date": "2026-12-26",
+   "concluded": "",
+   "path": "ideas/I-261226-02-missing-pairs-as-temperature.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261226-03",
+   "kind": "idea",
+   "title": "The hub - solids with 11 faces grow from a point through which one plane of every pair almost passes",
+   "status": "open",
+   "date": "2026-12-26",
+   "concluded": "",
+   "path": "ideas/I-261226-03-hub.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261226-04",
+   "kind": "idea",
+   "title": "Search without filters - known solids are one family of many",
+   "status": "open",
+   "date": "2026-12-26",
+   "concluded": "",
+   "path": "ideas/I-261226-04-search-without-filters.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261226-05",
+   "kind": "idea",
+   "title": "Two halves - the even rule is two sets of planes that do not know of each other, and one cell",
+   "status": "open",
+   "date": "2026-12-26",
+   "concluded": "",
+   "path": "ideas/I-261226-05-two-halves.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -6041,6 +6176,18 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "L:mizhaev2026c",
+   "kind": "source",
+   "title": "R. Mizhaev, Equivelar dodecahedron of genus 8 in 3-space, Research Square rs-8536858/v1 (2026-01-08), doi:10.21203/rs.3.",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "literature/README.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:mokijulio2026",
    "kind": "source",
    "title": "Moki & Julio, Szilassi polyhedra: two computer-assisted theorems, github.com/Hashirama1337s/szilassi-12, doi:10.5281/zen",
@@ -6180,6 +6327,18 @@ window.GRAPH = {
    "date": "",
    "concluded": "",
    "path": "witnesses/s1_12_genus10_polished.json",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "W:lab_s1_12_genus8",
+   "kind": "witness",
+   "title": "12 faces, every two share an edge, only 8 holes",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/s1_12_genus8_polished.json",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -8230,6 +8389,11 @@ window.GRAPH = {
   },
   {
    "from": "E-261222-02",
+   "to": "E-261226-04",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-02",
    "to": "H-261222-01",
    "kind": "tests"
   },
@@ -8241,6 +8405,11 @@ window.GRAPH = {
   {
    "from": "E-261222-02",
    "to": "I-261223-07",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-02",
+   "to": "I-261226-04",
    "kind": "origin"
   },
   {
@@ -8356,6 +8525,11 @@ window.GRAPH = {
   {
    "from": "E-261222-04",
    "to": "I-261224-02",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261222-04",
+   "to": "I-261226-05",
    "kind": "origin"
   },
   {
@@ -8500,6 +8674,11 @@ window.GRAPH = {
   },
   {
    "from": "E-261223-05",
+   "to": "E-261226-01",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261223-05",
    "to": "H-261223-02",
    "kind": "tests"
   },
@@ -8571,6 +8750,46 @@ window.GRAPH = {
   {
    "from": "E-261223-11",
    "to": "H-261123-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261225-01",
+   "to": "H-261222-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261226-01",
+   "to": "H-261222-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261226-01",
+   "to": "H-261223-02",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261226-02",
+   "to": "E-261226-03",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261226-02",
+   "to": "H-261222-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261226-03",
+   "to": "H-261222-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261226-04",
+   "to": "H-261222-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261226-04",
+   "to": "H-261223-02",
    "kind": "tests"
   },
   {
@@ -8746,6 +8965,11 @@ window.GRAPH = {
   {
    "from": "H-261222-01",
    "to": "E-261222-02",
+   "kind": "origin"
+  },
+  {
+   "from": "H-261222-01",
+   "to": "E-261225-01",
    "kind": "origin"
   },
   {
@@ -10249,6 +10473,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261223-11",
+   "to": "I-261226-03",
+   "kind": "origin"
+  },
+  {
    "from": "I-261223-12",
    "to": "E-261223-08",
    "kind": "origin"
@@ -10309,6 +10538,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261223-15",
+   "to": "I-261226-02",
+   "kind": "origin"
+  },
+  {
    "from": "I-261223-16",
    "to": "I-261223-17",
    "kind": "origin"
@@ -10326,6 +10560,11 @@ window.GRAPH = {
   {
    "from": "I-261223-16",
    "to": "I-261225-03",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261223-16",
+   "to": "I-261226-05",
    "kind": "origin"
   },
   {
@@ -10365,7 +10604,62 @@ window.GRAPH = {
   },
   {
    "from": "I-261225-01",
+   "to": "E-261225-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261225-01",
+   "to": "E-261226-03",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261225-01",
    "to": "I-261225-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261225-01",
+   "to": "I-261226-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261225-01",
+   "to": "I-261226-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261226-01",
+   "to": "E-261226-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261226-01",
+   "to": "I-261226-03",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261226-02",
+   "to": "E-261226-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261226-02",
+   "to": "E-261226-03",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261226-03",
+   "to": "E-261226-04",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261226-03",
+   "to": "I-261226-04",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261226-04",
+   "to": "E-261226-04",
    "kind": "origin"
   },
   {
@@ -10546,6 +10840,11 @@ window.GRAPH = {
   {
    "from": "L:mizhaev2026b",
    "to": "I-261202-01",
+   "kind": "origin"
+  },
+  {
+   "from": "L:mizhaev2026c",
+   "to": "I-261226-05",
    "kind": "origin"
   },
   {
@@ -11247,6 +11546,16 @@ window.GRAPH = {
    "from": "owner",
    "to": "I-261222-04",
    "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "I-261226-02",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "I-261226-03",
+   "kind": "origin"
   }
  ],
  "directions": {
@@ -11262,6 +11571,7 @@ window.GRAPH = {
   "DR18": "Arrangement first, with free chamber choices",
   "DR19": "S5 exact pipeline: census of the candidate maps (E-261103-01), OM-SAT per map with multiple adjacencies and symmetry clauses (E-261103-02, -03), realization or final polynomial; the dress rehearsal of the S0 pipeline at 10 elements",
   "DR2": "Normals first + exact offsets; k-drift (`normals_first`, `kdrift`, `nf_control`)",
+  "DR20": "Growth by gluing: a known solid keeps its type, a smaller solid is laid over four of its planes",
   "DR3": "Gauss class as a necessary filter (gate, T1, test 2.2)",
   "DR4": "Closure-first (`pdefect`, `sdefect`, T^3 relaxation)",
   "DR5": "Near-miss repair (relocation, ILS, polar duals, dual-mesh planes)",

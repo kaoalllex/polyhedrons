@@ -24,4 +24,8 @@ A verified solid proves it. Misses and UNSAT results for single frames never ref
 
 2026-12-23, evening ([fresh look](../reviews/2026-12-23-fresh-look/README.md)): growth from 11 faces without symmetry ends at closed solids on 13 planes with all 78 pairs of planes adjacent, two planes with two faces each (EXACT, [I-261223-18](../ideas/I-261223-18-planes-instead-of-faces.md)). The same program finds 10, 12 and 14 faces. No weight against existence.
 
-2026-12-25, exploratory: a rotation of order four or more is impossible with 13 faces, except 13 itself ([lemma](../reviews/2026-12-25-blocks/README.md#rotation-groups), PROVED-1). The two known odd solids are a tetrahedron and a solid with 8 faces with three more planes, so 13 would be a solid with 10 faces and three more ([I-261225-02](../ideas/I-261225-02-beam-on-ten-faces.md)); not tried yet.
+2026-12-25, exploratory: a rotation of order four or more is impossible with 13 faces ([lemma](../../../proofs/rotations.md), STATUS FD15, PROVED-1). The solids with 11 faces are a solid with 8 faces and three more planes, so 13 could be a solid with 10 faces and three more ([I-261225-02](../ideas/I-261225-02-beam-on-ten-faces.md)); not tried yet.
+
+2026-12-26 ([E-261226-01](../experiments/E-261226-01-thin-plates-with-four-sheets/CONCLUSION.md)): two more sheets in one thin plate gave no solid with 13 faces for any of the 30 known solids with 11 faces, about 72,000 types of planes each. The control is valid for the program, but all its solids add 2n vertices, which parity forbids from 11 to 13. Almost no weight; this way is closed for planning.
+
+2026-12-26, night ([page](../reviews/2026-12-26-judgement/README.md)): the way to 13 through the 12 types with 11 faces stays closed, and that list is now closed under single steps. New starts are the many solids with 12 faces that annealing finds from random planes. No change of the credence.

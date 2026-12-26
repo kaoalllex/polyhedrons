@@ -1,0 +1,3 @@
+import PairwiseAdjacentFaces.Definition
+import PairwiseAdjacentFaces.Solids
+import PairwiseAdjacentFaces.Tests

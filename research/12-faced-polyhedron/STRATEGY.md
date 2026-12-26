@@ -7,20 +7,21 @@ orders the work under this strategy; `STATUS.md` owns the numbers; `SPEC.md` own
 
 * **Focus (owner, 2026-11-12): one constructive target at a time, each at least as significant as the 2026
   eight-face objects (owner's filter).**
-  * **Current (owner, 2026-12-22): the spectrum problem, S1 at any number of faces n, genus free.** For which n does a
-    closed polyhedron with n pairwise adjacent faces exist? Known: 4, 7, 8, 11, 12 and 16. Success is a first solid at a
-    new n (candidate-check, `verify_candidate.py FILE --all-pairs` PASS, `verify_s1_cells.py` OK, registered in
-    `verify_all.py`), a rule that gives infinitely many n, or a proof that excludes an n or a residue class.
-    Order: 15 faces and new 16-face families, then 9 and 10, by day the rule behind 8, 11, 12 and 16.
-    Basis: [draft review](reviews/strategy-review-2026-12-22.md). Random misses are never exclusions.
+  * **Current (owner, 2026-12-22, text of 2026-12-25): the spectrum problem, S1 at any number of faces n, genus free.** For
+    which n does a closed polyhedron with n pairwise adjacent faces exist? Known: 4, 7, 11 and every even n >= 8
+    (`/proofs`, PROVED-1). None for 5 and 6 (PROVED-1) and for 9 (complete search with two programs, UNSAT-SOLVER, no
+    theorem). Open: every odd n >= 13. Success is a first solid at a new n (candidate-check,
+    `verify_candidate.py FILE --all-pairs` PASS, `verify_s1_cells.py` OK, registered in `verify_all.py`), a rule for
+    infinitely many odd n, or a proof that excludes an odd n or a residue class.
+    Order: 15 (a solid with 12 faces and a beam of three planes), then 13 (10 and a beam), by day the reason why the beam
+    fits. Basis: [final review](reviews/strategy-review-2026-12-25-final.md). Random misses are never exclusions.
   * **S1 at twelve faces and genus at most ten: ended (owner, 2026-12-22).** One pass over all 236 inward orientation
     orbits of P1 and P2: 231 UNSAT-SOLVER, five UNKNOWN (STATUS 3bs–3bu), planning only. Reserve A, offset changes and
     the tested (8,4) slices stay parked.
 
-  * **Nine faces (S1, genus free): parked (owner, 2026-11-23, decision O5)** after both gates closed (E-261123-01,
-    STATUS 3bo; E-261123-02, 3bp); not refuted. The symmetric route ended at genus 4 and P6 at the equivelar slice;
-    P3-sym parked; mirror families only by plain formulas; no nine-plane sampling night without a rung-below rate; the
-    C2 (9, 5) remainder deferred. A return needs the owner and new evidence.
+  * **Nine faces (S1, genus free): closed at solver level since 2026-12-24.** No solid in the complete list of
+    arrangements (STATUS 3ci, UNSAT-SOLVER); with a symmetry excluded (FD14). The routes of November stay parked (owner,
+    2026-11-23, O5; STATUS 3bo, 3bp).
   * **S5 at (11, 5): closed for the laptop** (E-261118-03): all 20 Aut+ = 2 maps UNSAT-SOLVER under their half-turn
     (planning only); the improper slice has no uniform formula (lead review 2026-11-19, PROVED-1 sketch); the asymmetric
     sweep is priced out (>= 41 nights, E-261116-01). Success would be only `verify_candidate.py FILE --target S5` PASS.
@@ -43,8 +44,9 @@ orders the work under this strategy; `STATUS.md` owns the numbers; `SPEC.md` own
   cited as such.
   **A paper plan is kept** (owner, 2026-11-16): `paper/OUTLINE.md` lists the candidate contents, their evidence
   levels and what is missing; conclusions keep it current; writing the paper stays deferred.
-* **Compute: the owner's laptop only** (owner, 2026-11-10): at most 10 cores, 8-10 shards per splittable run, nights
-  under `caffeinate`; no rented compute, no GitHub Actions.
+* **Compute: the owner's laptop only** (owner, 2026-11-10): at most 8 cores by day, 6 or 8 at night, 7 while another
+  session computes (owner, 2026-12-22 and 2026-12-24); 8-10 shards per splittable run, nights under `caffeinate`; no
+  rented compute, no GitHub Actions.
 * **Defining problem: S0 (Szilassi-12, (12, 6)), parked 2026-11-03, not abandoned.** Every S0 result stays as it is
   (FD rows, certificates, witnesses, the engine-score table, the 59-type data, all experiment folders). Work on S0
   resumes when the owner says so or when a focus result transfers (a method that passes R4, a structural fact
@@ -52,7 +54,7 @@ orders the work under this strategy; `STATUS.md` owns the numbers; `SPEC.md` own
 
 ## 2. Stance: risky, jump-first
 
-* **Compute is scarce** (one laptop, at most 10 cores); ideas are cheap. Prefer methods that
+* **Compute is scarce** (one laptop, at most 8 cores); ideas are cheap. Prefer methods that
   can succeed in one night over methods that need a campaign.
 * **Jump, do not climb.** Evidence suggests a ravine between genus 3 and 4 for handle ladders at nearly fixed planes
   (H-261101-10; the Gauss gate on 21 of 21 type-0 arms; night 7: no engine passes R4). Methods that reach the target
@@ -186,3 +188,7 @@ orders the work under this strategy; `STATUS.md` owns the numbers; `SPEC.md` own
   spectrum problem, after solids with 11 and 16 pairwise adjacent faces were found. The sweep at twelve faces ends. Both
   solids go public in the repository and the viewer. Three nights: two on 15, 16, 19 and 20 faces, one on 9 to 11. The note
   is postponed. The Codex cross-review was not run. The credences proposed in the draft are not adopted yet.
+* 2026-12-25 (owner's approval of [the final review](reviews/strategy-review-2026-12-25-final.md), cycle step 3; draft,
+  cross-review and final version by Claude): target unchanged, known n brought up to date, 15 before 13 by gluing with a
+  repaired search, two nights, then a pilot in Lean. Success now asks for odd n, and the core limits are written down.
+  Stance and S0 parking unchanged.

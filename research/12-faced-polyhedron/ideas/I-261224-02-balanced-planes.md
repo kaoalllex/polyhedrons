@@ -2,7 +2,7 @@
 id: I-261224-02
 title: Balanced planes - at every corner of the arrangement half of the other planes have it on the inner side
 date: 2026-12-24
-status: open
+status: tried
 origin: [I-261224-01, I-261223-16, E-261222-04]
 ---
 
@@ -20,3 +20,5 @@ origin: [I-261224-01, I-261223-16, E-261222-04]
 **What would kill it**: a solid far from balance, or no solid with 12 or 14 faces from nothing in a time that found 11 many times over.
 
 2026-12-25: the law also holds for 7 faces (four planes can be left out). It is now the filter of the gluing search ([blocks](../reviews/2026-12-25-blocks/README.md)). Literature: balanced planes are the Gale dual of a neighbourly polytope (Padrol, arXiv:1202.2810; Sturmfels 1988), and there are no lists for 12, 14 or 16 planes.
+
+**2026-12-26, the first killing condition has come true** ([page](../reviews/2026-12-26-judgement/README.md)): a family with 12 faces and genus 8 is 36 to 60 steps away from balance, and about half of the 2,647 types with 12 faces known before are 8 to 12 steps away. So balance describes the known solids with 11 faces and the even rule, not solids in general. As a filter it may be used only for a search that is meant to stay near those.

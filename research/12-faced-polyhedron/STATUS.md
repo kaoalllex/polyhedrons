@@ -1,7 +1,7 @@
 # Status ledger (single source of truth for "where are we")
 
-As of **2026-12-25** ([owner's decisions of 2026-12-22](reviews/strategy-review-2026-12-22.md#owners-decisions-2026-12-22)).
-Latest completed experiment E-261223-11 (3ci). Latest results: no S1 solid with nine faces in the complete list of arrangements (UNSAT-SOLVER, two programs); S1 solids for every even number of faces from 8 on (FD13, PROVED-1).
+As of **2026-12-26** (owner's decisions of [2026-12-22](reviews/strategy-review-2026-12-22.md#owners-decisions-2026-12-22) and [2026-12-25](reviews/strategy-review-2026-12-25-final.md)).
+Latest completed experiments E-261225-01 and E-261226-03; E-261226-04 has done its two day parts, its night is open. Latest results: an S1 solid with 12 faces and genus 8 (3co, EXACT); the solids with 10 and 11 faces proved in Lean; no S1 solid with nine faces in the complete list of arrangements (UNSAT-SOLVER, two programs); S1 solids for every even number of faces from 8 on (FD13, PROVED-1).
 Next step: the week plan in `ROADMAP.md`. See `SPEC.md` for definitions,
 `STRATEGY.md` for targets, `ROADMAP.md` for next steps and `experiment-log.md` for chronology.
 
@@ -15,7 +15,7 @@ and orbit checks (`reviews/dialogue-2026-11-16-strategy-checks/`) are session ch
 ## 0. State in one paragraph
 
 **Focus since 2026-12-22. The spectrum problem: for which n does a closed polyhedron with n pairwise adjacent faces
-exist (S1 at any n, genus free)?** Known n: 4, 7, 11 and every even n >= 8 (FD13); all but 4, 7, 8 and 12 come from this project (3bv, 3bx, 3by). Excluded: 5 and 6 (FD12). Nine: none in a complete search with two programs (3ci, UNSAT-SOLVER, no theorem yet); with a symmetry excluded (FD14). Open: every odd n >= 13.
+exist (S1 at any n, genus free)?** Known n: 4, 7, 11 and every even n >= 8 (FD13); all but 4, 7, 8 and 12 come from this project (3bv, 3bx, 3by). Excluded: 5 and 6 (FD12). Nine: none in a complete search with two programs (3ci, UNSAT-SOLVER, no theorem yet); with a symmetry excluded (FD14). Open: every odd n >= 13; 15 comes first, then 13 (final review of 2026-12-25).
 
 **From 2026-12-09 to 2026-12-22 the focus was S1 at twelve faces and genus at most ten.** The external genus-11 controls
 are registered and the pure-patch search is parked (3br). The ordered search attempted all 236 inward
@@ -111,6 +111,7 @@ No direction is REFUTED today.
 | DR17 | Configuration-space planning / rigidity (stress matrices) / homotopy continuation between levels | proposed, not tested | 0 | OPEN: E-261101-19 (barrier continuation with a non-saturating measure) and E-261101-17 (geometry of the realization spaces) are its first cheap tests |
 | DR18 | Arrangement first, with free chamber choices | Pure patches parked (3br). Ordered discovery passed its registered controls (PROVED-1), 231 of 236 orientation orbits UNSAT-SOLVER, five UNKNOWN (3bs–3bu). The eleven-line cut library missed its cost gate (3bt) | see 3br–3bu | OPEN, next step with the lead. The S0 catalogue stays parked. |
 | DR19 | S5 exact pipeline: census of the candidate maps (E-261103-01), OM-SAT per map with multiple adjacencies and symmetry clauses (E-261103-02, -03), realization or final polynomial; the dress rehearsal of the S0 pipeline at 10 elements | E-261103-01 census complete (section 3c); E-261103-02 multi-adjacency encoder controls pass (EXACT), soundness PROVED-1; free C2/C3 calibrated, fixed-face C2/D3 uniformity obstruction documented, both plain (8,2) formulas now UNSAT-VERIFIED in E-261103-03 (section 3d), partial (9,3) decisions (sections 3e-3f) | ~0.4 core-h (sampler) + 0.02273 recorded (census) + 0.058735 recorded (encoder controls) + 0.009883 recorded (decision pilot; control recheck separately manifested) | PROMISING (the queue since 2026-11-03) |
+| DR20 | Growth by gluing: a known solid keeps its type, a smaller solid is laid over four of its planes | all 12 known types with 11 faces are 8 + 7 - 4, two thirds of the types with 12 faces known on 2026-12-25 are 8 + 8 - 4 (3cj); no solid with 15 faces yet | review checks, about 25 core-h (estimate), nearly blind; E-261225-01, day and night 1, 89 core-h, E-261226-01, 8 core-h, and E-261226-03, 5 core-h, valid controls | OPEN: no beam found on the solid of the even rule with 12 faces, nor at the first places of all 494 types (3cj); night 2 over their other places is ready; the beam uses one sheet of each plate, and the thin plates of the solids with 11 faces took no further sheets (3ck) |
 
 ## 3a. Competing hypotheses
 
@@ -821,6 +822,50 @@ arrangements, non-realizability or genus >= 5. `experiments/E-261202-01-8-4-symm
 * It covers and closes the partial searches at nine faces (3cb, 3cd, 3cf, 3ch) and makes the night of E-261223-07 needless ([killed](experiments/E-261223-07-nine-faces-equal-corners/CONCLUSION.md)).
 * The part that both programs share, the list and the cells, was checked by a program that shares nothing with them: every type is in the list exactly once, all cells are right ([check](experiments/E-261223-11-nine-planes-second-program/CONCLUSION.md)).
 * Not a theorem: no certificate, and no human has read the [argument](../../proofs/nine-faces.md); a second AI system refereed it ([REVIEW](experiments/E-261223-11-nine-planes-second-program/REVIEW.md)).
+
+## 3cj. The known solids are smaller solids glued over four planes, and a search made from it (2026-12-25, checks of the strategy review)
+
+* All 12 known types with 11 faces are a solid with 8 and one with 7 faces over four common planes; 2,255 of the 3,350 types with 12 faces (2,647 up to mirror images, corrected 2026-12-26) are two solids with 8 ([counts](reviews/2026-12-25-blocks/README.md), NUMERICAL; [a second program](reviews/strategy-review-2026-12-25-cross.md) with exact signs agrees for the registered solid with 11 faces, P1, P2 and the even rule with 12). The part with 8 faces inside 11 is the solid of Röst and Vígh.
+* It is a pattern and no law: "even + 3" rests on 11 alone, and the solid with 14 faces is not built so.
+* **No solid with 15 faces.** The first searches say nothing: every walk began at the same planes, and one filter lost nearly all known solids. Both are repaired; the blind control now finds 11 faces about once in two core-minutes ([final checks](reviews/2026-12-25-final-checks/README.md), NUMERICAL).
+* E-261225-01, day part (2026-12-25, NUMERICAL): the blind control passed (24 walks with a solid with 11 faces, 8 needed). The solid of the even rule with 12 faces and a beam of three planes gave no solid with 15 faces at its 8 first places (153 walks each) nor at its other 112 (25 each). No exclusion; numbers and power in [amendment 1](experiments/E-261225-01-beam-on-twelve-faces/PLAN.md#1-day-part-item-1a-2026-12-25-control-passed-no-solid-with-15-faces).
+* E-261225-01, night 1 (2026-12-26, NUMERICAL): valid control, no solid with 15 faces at the 3,952 first places of all 494 types, about 24 walks each. No exclusion; power and scope in the [conclusion](experiments/E-261225-01-beam-on-twelve-faces/CONCLUSION.md).
+* E-261225-01, night 2 (2026-12-26, NUMERICAL): stopped by the owner after 188 of 720 units, no solid, valid control. The form is parked at 105 core-hours. The search keeps only balanced planes, which is no property of all solids (3co).
+
+## 3ck. All known solids with 11 faces are one shape over the even rule (2026-12-26, item 3 of the week plan)
+
+* The eight inner planes of all 12 types are the arrangement of the rule (2, 2, 2, 2). Beam and Szilassi polyhedron share **one sheet of each of the four plates**, not two whole plates as the pages of 2026-12-25 say ([page](reviews/2026-12-26-why-the-beam-fits/README.md), NUMERICAL).
+* Nine positive numbers describe the planes, 119 inequalities are common to all types, four more expressions tell them apart. One example has coefficients up to 16 and passes both exact checks (EXACT; the face maps were known).
+* Two of the four plates can be as thin as one likes, the other two cannot, so a formula with four thin plates does not give these solids.
+* E-261226-01 (2026-12-26, NUMERICAL): two more sheets in one thin plate gave no solid with 13 faces, in both none with 15, for all 30 known solids with 11 faces and with valid controls. No exclusion; the power for 13 is weak ([conclusion](experiments/E-261226-01-thin-plates-with-four-sheets/CONCLUSION.md)).
+
+## 3cl. Solids with 10 and 11 pairwise adjacent faces, proved in Lean (2026-12-26, item 5 of the week plan)
+
+* Lean 4 with Mathlib accepts `ExistsWithFaces 10` and `ExistsWithFaces 11` (also 4 and 7) with the three standard axioms only: the solids of `witnesses/s1_10_genus6_polished.json` and `s1_11_genus8_polished.json` satisfy the [definition](lean/PairwiseAdjacentFaces/Definition.lean), which was committed before any proof.
+* It confirms the known EXACT result by a third program; no new number of faces. What is left to trust is the definition. It passed its [tests](lean/README.md#tests-of-the-definition); a second AI session read it blind and found that it says S1. No person has read it.
+* Not done: the even rule (FD13) in Lean. The checker decides one solid at a time. The contours of all faces for (k, 2, 2, 2) are explicit, checked for n = 8 to 20 ([plan](lean/EVEN_RULE.md)).
+
+## 3cm. Solids with 11 faces from random planes (2026-12-26, E-261226-02)
+
+* The exact search can say how many pairs are missing instead of yes or no. Walks led by this number found 17 solids with 11 faces from random planes with a half-turn in 5 core-hours; every solid passes both exact checks (EXACT), the rate is NUMERICAL ([conclusion](experiments/E-261226-02-missing-pairs-as-temperature/CONCLUSION.md)).
+* That is one solid in 18 core-minutes; the annealing of 2026-12-22, which also began at random planes, needed about 111. All 17 lie on 7 of the 12 known types of planes, a hint that the list is complete for solids with a half-turn.
+* From glued starts (E-261226-03) it finds 11 faces five times faster, 17 solids in one core-hour. With 15 planes 171 descents from a solid with 12 faces and a beam stopped at 4 or more missing pair orbits; no solid, no exclusion, and underpowered: the node limit hid better steps (3co) ([conclusion](experiments/E-261226-03-descent-from-glued-solids/CONCLUSION.md)).
+
+## 3cn. A recipe from 7 to 11 faces: the hub (2026-12-26)
+
+* Found by a fresh AI session that saw only solids with 7 and 11 faces: one plane of every pair and the fixed plane pass almost through one point. A short recipe follows, five planes with a few free numbers ([page](reviews/2026-12-26-fresh-look-15/README.md)).
+* Repeated with our own programs: 158 of 3,600 random plane sets carry a solid with 11 faces, all pass both exact checks (EXACT), rate NUMERICAL. Known types only. The ranges of the numbers come from known solids.
+* No solid with 15 faces from one more step of this kind (reported by the session, not repeated). Next: the limit as a finite list ([I-261226-03](ideas/I-261226-03-hub.md)).
+* First step the same evening ([page](reviews/2026-12-26-hub/README.md), NUMERICAL): the 12 known types are 3 x 2 x 2, three exact limits and two independent switches. Single mutations through types with a solid lead from them to 8 further sign patterns only, and these have no planes (EXACT, 3co).
+
+## 3co. A solid with 12 faces and genus 8, and four corrections (2026-12-26, week plan item 6)
+
+* **12 pairwise adjacent faces with genus 8**, (V, E, F) = (52, 78, 12), one half-turn, 54 pairs share one edge and 12 two. EXACT (`verify_all.py`; four programs agree, one of them by another author; [witness](witnesses/README.md#s1-with-12-faces-genus-8-provenance-and-scope)). S1 only, not S0. The lowest genus known to us with all pairs adjacent was 10. The same four counts were published before, by Mizhaev in January 2026 (`L:mizhaev2026c`) and on the site of fransys-code, but with 60 of 66 pairs both times. Novelty not established.
+* Found by joint annealing from random planes, with all planes near one point and its image; without this restriction the same family came up, too (pilots of [E-261226-04](experiments/E-261226-04-annealing-without-filters/PLAN.md)). All nine solids with 12 faces of the pilots stand on types of planes that our list did not have (nor 6 of 24 older solids with three half-turns), so the list (2,647 types, made by walks from known solids) is far from complete.
+* **Balance is no law** (3cj, night filter of E-261225-01): the new family is 36 to 60 steps away from it.
+* **The list of the 12 types with 11 faces is closed** under steps across one wall: the eight open sign patterns have no planes, with or without a half-turn (EXACT, [proof of four lines](reviews/2026-12-26-judgement/README.md#no-planes-for-the-eight-sign-patterns); that the other 96 neighbours carry no solid is UNSAT-SOLVER).
+* The descent with 15 planes of E-261226-03 was underpowered: its node limit hid better steps. The frame of the hub fits every second random set of planes, so it explains little; as exact limits it holds all four solids with 8 faces and two with 12. As a place to search it is good: 13 solids with 12 faces against one without it in the same time ([amendment 1](experiments/E-261226-04-annealing-without-filters/PLAN.md#1-result-of-tune-12-and-a-second-part-by-day-2026-12-26-written-before-its-run)).
+* [E-261226-04](experiments/E-261226-04-annealing-without-filters/PLAN.md) (NUMERICAL, 13.1 core-hours, each solid exact): 64 solids with 12 faces from random planes, 22 of genus 8 (one face map), 34 of genus 10 (26 maps), 8 of genus 11 (4 maps), none of genus 7 or 9. None with 11, 13 or 15 faces in 2.0, 1.0 and 1.0 core-hours: no control for odd numbers, no exclusion.
 
 ## 4. What may and may not be claimed
 

@@ -17,3 +17,5 @@ Cheapest test: compare the ten-face near-misses that miss only a swapped pair wi
 
 2026-12-23: the counts alone are no obstacle: the rule of E-261222-04 gives solids with 10, 14 and 18 faces (STATUS 3by). They have no half-turn; the solids of the rule with a half-turn all have a multiple of 4 faces.
 So the question is now only about symmetric solids, and a search at 9 or 13 faces should not insist on a half-turn before it is answered.
+
+2026-12-26, tested: the parity of the number of reflex edges is no such invariant. Two solids with 12 faces and no symmetry have 36 and 37 (counted from the cells, NUMERICAL); with a half-turn it only repeats the parity of the axis crossings.

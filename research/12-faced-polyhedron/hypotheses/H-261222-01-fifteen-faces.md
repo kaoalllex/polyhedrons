@@ -23,3 +23,15 @@ Since then solids are known for every even number of faces from 8 on (STATUS FD1
 2026-12-23, evening ([fresh look](../reviews/2026-12-23-fresh-look/README.md)): growth from 11 faces by two pairs of planes with the half-turn, about 300 s, lowest 2.6; the night above had come closer (1.6). Among odd numbers the remainder 3 after division by 4 still fits everything: 7 and 11 exist, 5 does not, 9 and 13 were not found. A guess, no weight.
 
 2026-12-25, exploratory: stronger as a guess, no solid. The known solids with 11, 12 and 16 faces are glued from smaller ones ([I-261225-01](../ideas/I-261225-01-growth-by-four.md)), and 15 = 12 + 7 - 4 = 11 + 8 - 4 would be the next; the first searches of this kind for 15 faces found nothing and are far from complete ([blocks](../reviews/2026-12-25-blocks/README.md)).
+
+2026-12-25, evening ([final review](../reviews/strategy-review-2026-12-25-final.md)): those first searches carry no weight, because every walk began at the same planes and a filter lost the known solids. The pattern "even + 3" rests on 11 alone. The first run with a working control is [E-261225-01](../experiments/E-261225-01-beam-on-twelve-faces/README.md).
+
+2026-12-25, night ([E-261225-01](../experiments/E-261225-01-beam-on-twelve-faces/PLAN.md#1-day-part-item-1a-2026-12-25-control-passed-no-solid-with-15-faces), day part): with a valid blind control no beam was found on the solid of the even rule with 12 faces. That makes this one gluing less likely, it says nothing against 15 faces over other types.
+
+2026-12-26 ([E-261225-01, night 1](../experiments/E-261225-01-beam-on-twelve-faces/CONCLUSION.md)): no beam at the first places of all 494 types either, with a valid control. If 15 faces are as easy to hit as 11, few right gluings are left there; nothing is excluded.
+
+2026-12-26 ([E-261226-01](../experiments/E-261226-01-thin-plates-with-four-sheets/CONCLUSION.md)): two more sheets in both thin plates gave no solid with 15 faces for any of the 30 known solids with 11 faces, about 11,000 types of planes each, valid control. One start that works would have been found with probability about 0.7 if it is as easy as from 8 to 12 faces. Little weight, no exclusion.
+
+2026-12-26, evening ([E-261226-03](../experiments/E-261226-03-descent-from-glued-solids/CONCLUSION.md)): descents led by the number of missing pairs, from a solid with 12 faces and a beam, stop at 4 or more missing orbits; no weight. More promising: a recipe that builds 11 faces from 7 ([I-261226-03](../ideas/I-261226-03-hub.md)), whose next size would be 15.
+
+2026-12-26, night ([page](../reviews/2026-12-26-judgement/README.md)): the last point loses its weight, the walks were stopped by a limit of the search. New: annealing from random planes finds solids with 12 faces that the lists did not have, one whole family of genus 8 among them, so all searches for 15 since 2026-12-24 covered one part of the possible shapes only. No change of the credence.

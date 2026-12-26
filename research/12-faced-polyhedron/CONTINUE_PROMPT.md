@@ -9,15 +9,16 @@ Continue the 12-face research in `research/12-faced-polyhedron/`.
 
 Use the handover below and follow `PROTOCOL.md` §8 to choose and carry out the current stage.
 
-## Hand-over (2026-12-25, evening: the cross-review of the strategy draft is written; the final version is next)
+## Hand-over (2026-12-26, night: week plan item 6 is done, the order of items 7 to 16 is new)
 
-* Open `lab/2026-12-25`, made from `main` after PR #30 (owner: the final version of the strategy and the work after it go here). Nothing is running. Everything before is in `main`; new commits are local until the owner says push. `verify` runs on GitHub for a PR and for `main`, not for a push to a lab branch. The [release `state-2026-12-24`](https://github.com/kaoalllex/polyhedrons/releases/tag/state-2026-12-24) is older than PR #30 (leave the release of 2026-11-01 as it is).
-* **Next: step 3 of the strategy cycle (item 16), the final version** by the rules of the skill `strategy-review`: judge the [cross-review](reviews/strategy-review-2026-12-25-cross.md) of the [draft](reviews/strategy-review-2026-12-25.md) point by point, agree it with the owner, then change `STRATEGY.md` (O1), `ROADMAP.md` (week plan) and `STATUS.md`. The owner said yes to O1 to O4. The reviewer was the model of the draft (Claude Opus 5.6) in a new session, so its weight lies on its runs.
-* **What the cross-review changes**: the search for 15 faces must be repaired before a night (deep walks beside short ones, `EXC=12` loses nearly all known types with 12 faces, a control with exactly the settings of the night); first candidate is the even rule with 12 faces and a beam. The night for 15 (O2) needs its PLAN after that. Lean (O3) after the nights. Push, PR and merge wait for the owner's yes.
-* **Into the week plan, by the owner's word**: Codex (gpt-6-astra high) reads the one page [rotations](../../proofs/rotations.md) and nothing else, when its weekly limit has been renewed.
-* **Not any more**: the search for 15 "beside it" with the old command of the blocks page; it belongs into the PLAN.
-* **Low priority**: the scan with a threefold rotation and half-turns for 15 planes is about half done (state in `reviews/2026-12-25-blocks/state/` on the laptop, outside git).
-* **Laptop**: at most half of the cores (seven) while another session computes; agree on the load with it by message.
-* **README and viewer** (the owner's rules): only the essence; "this project" or "I" (the owner is the author), never "we"; the rating is measured by [`scale.py`](../../images/scale.py); a new solid follows the [rules of the witness list](witnesses/README.md#rules).
-* **Owner decides**: the letter to fransys-code, checked proofs for the list with seven and eight faces.
-* **Not checked**: no human has read the texts in `/proofs`; Codex has read all of them except [rotations](../../proofs/rotations.md). The whole test suite runs on GitHub with every PR.
+* Open `lab/2026-12-25`, nothing pushed since PR #31. **Push, PR, merge and release wait for the owner's word** (item 7); then `verify_all.py --quick` once before the push.
+* Nothing runs. **Next**: item 8, 12 faces with 7 holes, agreed by the owner, the night too ([E-261226-04](experiments/E-261226-04-annealing-without-filters/PLAN.md), both parts are read, results in amendment 1): write amendment 2 with the price on corners (`MU`), commit it, 50 min by the session, the night by the owner. Then item 9: a control at 11 faces that works, before any night for 13 and 15.
+* Any solid with 13 or 15 faces, or with 12 faces and 6 or 7 holes: `candidate-check` first, everything else stops.
+* **The find of the day**: 12 faces, 8 holes, all 66 pairs ([witness](witnesses/README.md#s1-with-12-faces-genus-8-provenance-and-scope), [page](reviews/2026-12-26-judgement/README.md)). The shape on the site was chosen by the owner; the numbers (12, 8, 52, 78) are not new, all 66 pairs may be. Never call it the strict problem.
+* **The hub** is a good place to search (13 solids against 1 without it), not an explanation.
+* The owner lets the session use 8 cores by day. Longer runs than 50 min start with the owner: `launch.sh CODE start 8`. It refuses a tree with changed or new files. New wishes of the owner: items 14 (report of Codex), 15 (paper, least genus) and 16 (two verified Lean kernels).
+* **Outside git**: raw solids in `overnight/work/E-261226-04`; `~/src/my/fresh-look-15`; the 3,350 types with 12 faces in `reviews/2026-12-25-blocks/state/s12.txt`. Two folders `E-261119-02-.../attempt_*` are untracked and not mine.
+* **Gluing search** (item 12): only the settings of the [final checks](reviews/2026-12-25-final-checks/README.md), never without `BURN`, never `EXC=12`.
+* **Owner decides**: publication; a paper; the letter to fransys-code; whether to tell the author of the page orchidpalms.com that the solid there has 60 of 66 pairs; the core limits in `PROTOCOL.md` §6 and §8b (they still say 10).
+* **README and viewer**: only the essence, "this project" or "I", never "we"; show the owner variants of a shape before a commit ([`look.cpp`](reviews/2026-12-26-judgement/look.cpp) makes them).
+* **Not checked**: no human has read `/proofs` or the Lean definition. `verify_all.py --quick` has not run since the changes of 2026-12-26, only the checks they touch.

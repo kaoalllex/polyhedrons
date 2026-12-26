@@ -27,7 +27,7 @@ The solid must not pass through itself, three faces meet at every vertex, and ev
 | 9 | **probably not** | | **this project**: a complete computer search [found none](proofs/nine-faces.md). It is not a proof yet, because nobody can check it without trusting the programs |
 | 10 | **yes** | 6 | **this project**: [see it](https://kaoalllex.github.io/polyhedrons/#lab_s1_10_genus6) |
 | 11 | **yes** | 8 | **this project**: [see it](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8) |
-| 12 | **yes** | 10 | **this project**: [see it](https://kaoalllex.github.io/polyhedrons/#lab_s1_12_genus10) |
+| 12 | **yes** | 8 | **this project**: [see it](https://kaoalllex.github.io/polyhedrons/#lab_s1_12_genus8) |
 | 12 | yes | 11 | [fransys-code](https://github.com/fransys-code/math-computations), 2026 |
 | 14, 16, 18, … | **yes, every even number** | 15, 21, 28, … | **this project**: [one formula for all of them](proofs/even-number-of-faces.md). See the solids with [14](https://kaoalllex.github.io/polyhedrons/#lab_s1_14_genus15) and [16 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_16_genus21) |
 | 13, 15, 17, … | open | | |
@@ -43,9 +43,11 @@ This is a subjective rating: which facts count, and for how much, is a matter of
 * **no symmetry**: 10 points when all faces have different shapes. In all the other solids here a symmetry exchanges the faces that are equal.
 * **thin walls**: the thinnest wall or gap when the solid is 20 cm across, rounded to 0.1 mm. Below 1 mm: 5 points. Below 0.1 mm, thinner than a hair: 10 points.
 
+The column **shapes** takes nothing off. It says how many different shapes the faces have: "6 of 11" means 6 shapes for 11 faces. The Pieces button of the viewer shows them as stacks.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/scale-dark.svg">
-  <img alt="Subjective rating: 100 points minus what is not perfect. Tetrahedron, Császár and Szilassi 100, Mizhaev 78, Röst and Vígh 78, Fransys P2 64, Fransys P1 59. From this project: 11 and 12 faces 68, 16 faces 61, 10 faces 60, 14 faces 52. Five partial solids 33 to 46" src="images/scale-light.svg">
+  <img alt="Subjective rating: 100 points minus what is not perfect. Tetrahedron, Császár and Szilassi 100, Mizhaev 78, Röst and Vígh 78, Fransys P2 64, Fransys P1 59. From this project: 12 faces with 8 holes 80, 11 faces 68, 12 faces with 10 holes 68, 16 faces 61, 10 faces 60, 14 faces 52. Five partial solids 33 to 46" src="images/scale-light.svg">
 </picture>
 
 The same solids in the same order, to open in 3D. The Császár polyhedron is the mirror case: every two of its *vertices* share an edge.
@@ -55,6 +57,7 @@ The same solids in the same order, to open in 3D. The Császár polyhedron is th
 | [4 faces, no holes](https://kaoalllex.github.io/polyhedrons/#tetrahedron), tetrahedron | [Wikipedia](https://en.wikipedia.org/wiki/Tetrahedron) · [MathWorld](https://mathworld.wolfram.com/Tetrahedron.html) |
 | [7 vertices, 1 hole](https://kaoalllex.github.io/polyhedrons/#csaszar), Császár | [Ákos Császár: A polyhedron without diagonals, 1949 (PDF)](https://web.archive.org/web/20170918064243/http://www.diale.org/pdf/csaszar.pdf) · [Wikipedia](https://en.wikipedia.org/wiki/Cs%C3%A1sz%C3%A1r_polyhedron) · [MathWorld](https://mathworld.wolfram.com/CsaszarPolyhedron.html) |
 | [7 faces, 1 hole](https://kaoalllex.github.io/polyhedrons/#szilassi), Szilassi | [Lajos Szilassi: Regular toroids, 1986 (PDF)](http://www-iri.upc.es/people/ros/StructuralTopology/ST13/st13-06-a3-ocr.pdf) · [Wikipedia](https://en.wikipedia.org/wiki/Szilassi_polyhedron) · [MathWorld](https://mathworld.wolfram.com/SzilassiPolyhedron.html) |
+| [12 faces, 8 holes](https://kaoalllex.github.io/polyhedrons/#lab_s1_12_genus8), this project | [Planes and map](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/s1_12_genus8_polished.json) · [How it was checked](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/README.md#s1-with-12-faces-genus-8-provenance-and-scope) · [How it was found](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/reviews/2026-12-26-judgement/README.md#the-new-solid) |
 | [8 faces, 3 holes](https://kaoalllex.github.io/polyhedrons/#mizhaev), Mizhaev | [Ruslan Mizhaev, 2026 (arXiv)](https://arxiv.org/abs/2609.17700) · [Face-neighbourly polyhedra with eight or nine faces (arXiv)](https://arxiv.org/abs/2611.28066) · [Another 3D view](https://ex.rs/a-genus-3-polyhedron-relaxed/) · [Planes](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/literature/mizhaev2026-planes.json) |
 | [8 faces, 3 holes](https://kaoalllex.github.io/polyhedrons/#rost_vigh), Röst and Vígh | [Gergely Röst and Viktor Vígh, 2026 (arXiv)](https://arxiv.org/abs/2609.32998) · [Exact check](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/code/control_rost_vigh.py) · [The formula that begins with this solid](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/experiments/E-261222-04-the-rule/README.md) |
 | [11 faces, 8 holes](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8), this project | [Planes and map](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/s1_11_genus8_polished.json) · [How it was checked](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/witnesses/README.md#s1-with-11-faces-genus-8-provenance-and-scope) · [How it was found](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/reviews/2026-12-22-joint-annealing/README.md) |

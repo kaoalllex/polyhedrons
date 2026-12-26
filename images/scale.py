@@ -24,6 +24,7 @@ SOLIDS = {
     'fransys_p2': 'Fransys P2, 2026',
     'lab_s1_10_genus6': US,
     'lab_s1_11_genus8': US,
+    'lab_s1_12_genus8': US,
     'lab_s1_12_genus10': US,
     'lab_s1_14_genus15': US,
     'lab_s1_16_genus21': US,
@@ -124,7 +125,7 @@ def solids():
 
 # ---- the picture
 THEMES = {'light': ('#257de0', '#f47230', '#e6eaef', '#191919', '#666666'), 'dark': ('#338ced', '#e76624', '#262c36', '#efefef', '#9c9c9c')}      # ours, others, track, ink, second ink
-WIDTH, AUTHOR, LEFT, HUNDRED, ROW, BAR, FONT = 840, 128, 270, 190, 26, 14, 'system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif'
+WIDTH, AUTHOR, SHAPES, LEFT, HUNDRED, ROW, BAR, FONT = 840, 128, 326, 342, 130, 26, 14, 'system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif'
 
 RIGHT = ' text-anchor="end"'
 COLUMNS = {'no touch': 570, 'edges': 632, 'no symmetry': 736, 'thin walls': 828}      # the words of taken_off and where their columns end
@@ -133,7 +134,7 @@ COLUMNS = {'no touch': 570, 'edges': 632, 'no symmetry': 736, 'thin walls': 828}
 def picture(theme, full, partial):
     ours, others, track, ink, soft = THEMES[theme]
     text = lambda x, y, s, fill=ink, more='': '<text x="%d" y="%d" fill="%s"%s>%s</text>' % (x, y, fill, more, s)
-    out = [text(0, 16, '100 points = perfect', soft), '<rect x="%d" y="7" width="10" height="10" rx="2" fill="%s"/>' % (LEFT, ours), text(LEFT + 15, 16, US, soft),
+    out = [text(0, 16, '100 points = perfect', soft), text(SHAPES, 16, 'shapes', soft, RIGHT), '<rect x="%d" y="7" width="10" height="10" rx="2" fill="%s"/>' % (LEFT, ours), text(LEFT + 15, 16, US, soft),
            '<rect x="%d" y="7" width="10" height="10" rx="2" fill="%s"/>' % (LEFT + 96, others), text(LEFT + 111, 16, 'others', soft),
            *(text(x, 16, word, soft, RIGHT) for word, x in COLUMNS.items())]
     y = 26
@@ -143,7 +144,7 @@ def picture(theme, full, partial):
             y += 34
         for solid in rows:
             end, top = HUNDRED * solid['points'] / 100, y + (ROW - BAR) / 2
-            out += [text(0, y + 18, solid['name']), text(AUTHOR, y + 18, solid['author'], soft),
+            out += [text(0, y + 18, solid['name']), text(AUTHOR, y + 18, solid['author'], soft), text(SHAPES, y + 18, '%d of %d' % (solid['shapes'], solid['polygons']), soft, RIGHT),
                     '<rect x="%d" y="%g" width="%d" height="%d" rx="4" fill="%s"/>' % (LEFT, top, HUNDRED, BAR, track),
                     '<path d="M%d %gh%gq4 0 4 4v%dq0 4 -4 4h%gz" fill="%s"/>' % (LEFT, top, end - 4, BAR - 8, 4 - end, ours if solid['author'].startswith(US) else others),
                     text(LEFT + HUNDRED + 10, y + 18, solid['points'], more=' font-weight="600"'),

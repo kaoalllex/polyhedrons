@@ -10,3 +10,4 @@ sympy==1.14.0
 cma==4.5.0
 # Optional, only for rendering / engine comparisons (not pinned, not needed by verify_all.py):
 # matplotlib, plotly, nevergrad
+# Before a long run (overnight/preflight.sh): ruff==0.17.8, and shellcheck from the package manager

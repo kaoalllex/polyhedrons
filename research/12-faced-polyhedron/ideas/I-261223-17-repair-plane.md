@@ -20,3 +20,5 @@ The 29 repairable near-solids with 10 faces have one reflex core edge, as the so
 **Next**: near-solids with 14 faces and one reflex core edge, grown from the repairable ones with 10 faces (lowest energy so far 3.2, about 2 is needed); then a plan with 11 faces as live control. **What would kill it**: no near-solid with 14 faces in a night, or thousands of them without a repair.
 
 2026-12-25: its gate is passed and it is a step of the present search. For 15 faces one missing pair orbit is a guess, no law: without x the solid with 11 faces misses one orbit of pairs, the solid with 7 faces two ([blocks](../reviews/2026-12-25-blocks/README.md)).
+
+2026-12-26: [`addx.cpp`](../reviews/2026-12-26-judgement/addx.cpp) repairs all 16 near-solids made from known solids with 11 faces, but blind it found nothing: 6 units with 11 faces in E-261226-04 (one core-hour), 155 near-solids with 10 planes before. The near-solids that annealing meets are the wrong ones.

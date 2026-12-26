@@ -1260,3 +1260,35 @@ Also: [50 planted errors](reviews/2026-12-25-planted-errors/README.md) in the tw
 2026-12-25 — The owner said yes to the four questions of the draft: text of the strategy, two nights for 15 faces, a pilot in Lean after them, the lemma on rotations in `/proofs`. [The page](../../proofs/rotations.md) is written, with a small addition: n >= 2k (PROVED-1, read by no second AI system).
 
 2026-12-25 — The lemma on rotations is in the ledger (FD15) and on the map ([I-261225-04](ideas/I-261225-04-symmetry-as-a-filter.md)); its page now also says which symmetries are left for odd n. The reports of the two fresh sessions ([a](reviews/2026-12-25-blocks/reviewer/fresh-a.md), [b](reviews/2026-12-25-blocks/reviewer/fresh-b.md)) and of the planted errors are kept. No runs.
+
+2026-12-25 — Evening, item 16 closed: [final version](reviews/strategy-review-2026-12-25-final.md) of the strategy, approved by the owner and applied (`STRATEGY.md`, week plan in `ROADMAP.md`, STATUS 3cj and DR20, E-261225-01 planned). [Checks](reviews/2026-12-25-final-checks/README.md), 1.3 core-hours, NUMERICAL: the search for 15 faces was nearly blind because every walk began at the same planes (`BURN` in `glue.cpp` repairs it), the control with 12 faces was not blind, the limit of 12 exceptions loses the known solids. No solid with a new number of faces.
+
+2026-12-25 — E-261225-01, item 1a: PLAN and runner (d440b0f2), then the day part, 10.84 core-hours on 8 cores. Control passed (24 walks with a solid with 11 faces), no solid with 15 faces over the solid of the even rule. [Amendment 1](experiments/E-261225-01-beam-on-twelve-faces/PLAN.md#1-day-part-item-1a-2026-12-25-control-passed-no-solid-with-15-faces). Night 1 is ready for the owner's start.
+
+2026-12-26 — E-261225-01, night 1: 78.2 core-hours, valid control (34 walks with a solid with 11 faces), no solid with 15 faces at the first places of all 494 types. One control solid was refused by a fault in our own check, now repaired. [Conclusion](experiments/E-261225-01-beam-on-twelve-faces/CONCLUSION.md). Night 2 is ready.
+
+2026-12-26 — Item 3 of the week plan, first session: all 12 known types with 11 faces are one shape over the rule (2, 2, 2, 2), with nine numbers and 119 common inequalities; the beam uses one sheet of each plate; an example with coefficients up to 16 ([page](reviews/2026-12-26-why-the-beam-fits/README.md), about two core-hours). E-261226-01 planned (13 and 15 faces). Item 2: its control costs more than one core-hour for a hit, stopped by its kill rule. Item 4: both nine-face programs pass all six controls. New for every long run: `overnight/preflight.sh` (ruff, shellcheck, exact checks on hard known solids, short units with array and overflow checks).
+
+2026-12-26 — E-261226-01: 8.2 core-hours, both controls valid (64 types with a solid with 10 faces, 20 with 12), no solid with 13 or 15 faces from the 30 known solids with 11 faces. The way to 13 is closed for planning. [Conclusion](experiments/E-261226-01-thin-plates-with-four-sheets/CONCLUSION.md). Night 2 of E-261225-01 has been running since 15:07.
+
+2026-12-26 — Item 5 of the week plan, first session: the definition in Lean 4 with Mathlib, committed before any proof; then checked proofs that solids with 4, 7 and 10 pairwise adjacent faces exist, and tests with objects that must be refused ([page](lean/README.md)). Next: a second session reads the definition back.
+
+2026-12-26 — E-261226-02, at the owner's word: walks from random planes led by the number of missing pairs found 17 solids with 11 faces in 5.0 core-hours (gate 15), all on known types of planes. [Conclusion](experiments/E-261226-02-missing-pairs-as-temperature/CONCLUSION.md). The owner stopped night 2 of E-261225-01 for it at 15:53, after 70 of 720 units; it goes on with the same command.
+
+2026-12-26 — Item 5, second session: the definition in Lean read blind by a fresh session (Opus high). Verdict: it says S1. Two comments corrected, two tests added, the definition unchanged ([page](lean/README.md)).
+
+2026-12-26 — Lean: the solid with 11 faces proved too. A wrong sign in the helper plane `join` made the search for paths miss them; no proof was affected. The contours of the even rule (k, 2, 2, 2) written as explicit sequences, equal to the exact solids for n = 8 to 20; [plan for a proof in Lean](lean/EVEN_RULE.md).
+
+2026-12-26 — E-261226-03: descents from glued solids, 5.0 core-hours. Control passed (17 solids with 11 faces in one core-hour), no solid with 15 faces, best walks at 4 missing pair orbits. [Conclusion](experiments/E-261226-03-descent-from-glued-solids/CONCLUSION.md).
+
+2026-12-26 — Two fresh AI sessions without our ideas ([page](reviews/2026-12-26-fresh-look-15/README.md)). One found the hub: a recipe that builds solids with 11 faces from the planes of solids with 7. Repeated with our own programs, 158 solids from 3,600 plane sets, all exact. No solid with 15 faces.
+
+2026-12-26 — The hub taken apart ([page](reviews/2026-12-26-hub/README.md)), well under one core-hour: exact limit, the 12 types with 11 faces are 3 x 2 x 2, closed under single mutations except for 8 sign patterns without known planes. Descent inside the limit: 7 faces at once, 11 blindly (2 solids in 100 s), 15 not reached.
+
+2026-12-26 — Evening, hand-over: [briefing](reviews/2026-12-26-for-the-next-session.md) with the finds of the day, ten points that may be wrong and the ideas in order; week plan items 6 to 10 added at the owner's word. Night 2 of E-261225-01 runs on 6 cores since 18:19.
+
+2026-12-26 — E-261225-01, night 2: stopped by the owner at 19:59 after 188 of 720 units (16.0 core-hours, valid control, no solid with 15 faces). The form 12 + beam is parked at 105 core-hours. [Conclusion](experiments/E-261225-01-beam-on-twelve-faces/CONCLUSION.md#night-2-2026-12-26-stopped-after-188-of-720-units-no-solid-with-15-faces).
+
+2026-12-26 — Week plan item 6 ([page](reviews/2026-12-26-judgement/README.md)): the ten doubts of the briefing checked. The eight open sign patterns have no planes (EXACT), two counts of types corrected, the fault of `hubwalk.cpp` repaired, E-261226-03 underpowered at 15 faces, the hub weak as an explanation. By the way a **solid with 12 faces and genus 8** ([witness](witnesses/README.md#s1-with-12-faces-genus-8-provenance-and-scope)). Item 8 (site of fransys-code) read: no solid with 11 faces there.
+
+2026-12-26 — E-261226-04, two parts by day: 80 units, 13.1 core-hours, 64 solids with 12 faces (genus 8, 10 and 11), none with 11, 13 or 15 faces. Tight hubs are not better than .02. No night for 13 and 15 with this annealing; 12 faces with 7 holes stay open. [Plan with results](experiments/E-261226-04-annealing-without-filters/PLAN.md). The solid of genus 8 got the shape chosen by the owner for the site.

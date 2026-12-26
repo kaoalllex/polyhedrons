@@ -1,0 +1,15 @@
+// Necessary condition for a hub: H is one plane of every pair (and x); if H can be squeezed onto one point, all corners of three planes of H lie in one cell of the other planes.
+// Printed: the least number of corners outside the common cell over all H; EX=1: corners with two chosen planes of H do not count (one nearly equal pair).
+// corners FILE [SHOW]      sets of planes in core coordinates, every type once; types with at most SHOW corners outside are listed        corners random N COUNT SEED      random planes with a half-turn
+#include "../2026-12-25-blocks/blocks.hpp"
+#include "canon.hpp"
+static const bool EX = getenv("EX");
+struct Best { int out; vector<int> H; };
+static Best best(const OM &A, const vector<int> &turn) { const int N = A.n; vector<int> first; for (int i = 0; i < N; i++) if (turn[i] > i) first.push_back(i); const int P = first.size(); Best b = {1 << 20, {}};
+  for (int c = 0; c < 1 << (P - 1); c++) { vector<int> H, X; for (int i = 0; i < P; i++) { int p = first[i], q = turn[p]; if (c >> i & 1) swap(p, q); H.push_back(p); X.push_back(q); } if (N & 1) H.push_back(N - 1);
+    vector<array<int, 3>> T; vector<int> cell; map<int, int> many; for (size_t i = 0; i < H.size(); i++) for (size_t j = i + 1; j < H.size(); j++) for (size_t k = j + 1; k < H.size(); k++) { int s = 0; for (size_t x = 0; x < X.size(); x++) s |= (A.chi[H[i]][H[j]][H[k]][X[x]] > 0) << x; if (s >> (X.size() - 1) & 1) s = (1 << X.size()) - 1 - s; T.push_back({H[i], H[j], H[k]}); cell.push_back(s); many[s]++; }
+    for (auto [s, m] : many) { int out = T.size() - m; if (EX) { map<array<int, 2>, int> with; int top = 0; for (size_t t = 0; t < T.size(); t++) if (cell[t] != s) for (auto p : {array<int, 2>{T[t][0], T[t][1]}, array<int, 2>{T[t][0], T[t][2]}, array<int, 2>{T[t][1], T[t][2]}}) top = max(top, ++with[p]); out -= top; } if (out < b.out) b = {out, H}; } } return b; }
+int main(int c, char **a) { map<int, int> hist; int n = 0;
+  if (string(a[1]) == "random") { const int N = atoi(a[2]); n = atoi(a[3]); mt19937_64 R(atol(a[4])); normal_distribution<double> G; vector<int> turn; for (int i = 0; i < N; i++) turn.push_back((N & 1) && i == N - 1 ? i : i ^ 1); for (int k = 0; k < n; k++) { vector<V> K; for (int i = 0; i < N / 2; i++) { V v; for (double &x : v) x = G(R); K.push_back(v); K.push_back({-v[0], -v[1], v[2], v[3]}); } if (N & 1) K.push_back({0, 0, 0, 1}); OM A; if (make(K, N, A)) hist[best(A, turn).out]++; } }
+  else { ifstream f(a[1]); const int show = c > 2 ? atoi(a[2]) : -1; string line; ::set<string> seen; while (getline(f, line)) { Line l; OM A; if (!readline(line, l) || !make(l.P, l.P.size(), A)) continue; vector<int> turn = {2, 3, 0, 1}; for (int i = 4; i < A.n; i++) turn.push_back((A.n & 1) && i == A.n - 1 ? i : i ^ 1); if (!seen.insert(canon(A, turn)).second) continue; n++; Best b = best(A, turn); hist[b.out]++; if (b.out <= show) { printf("type %d: %d outside, H", n, b.out); for (int i : b.H) printf(" %d", i); puts(""); } } }
+  printf("%s: %d types; corners outside the common cell:", a[1], n); for (auto [o, m] : hist) printf(" %d:%d", o, m); puts(""); }
