@@ -61,7 +61,7 @@ So of the 102 types next to the 12 none has a solid and planes: 96 carry no soli
 
 ## Corrected order
 
-First [E-261226-04](../../experiments/E-261226-04-annealing-without-filters/PLAN.md), the annealing without filters, for 13 and 15 faces. The rest of the order follows from its first part and is in [`ROADMAP.md`](../../ROADMAP.md#week-plan-15-faces-by-gluing-2026-12-25).
+Written into [`ROADMAP.md`](../../ROADMAP.md#week-plan-15-faces-by-gluing-2026-12-25), items 7 to 13: publish at the owner's word; 12 faces with 7 holes; the night for 15 and 13 faces in the hub; the new solid in Lean; a near-solid and one plane; 15 = 11 + 8 - 4; programs that evolve a rule. Parked: complete lists for the hub.
 
 ## How to repeat
 

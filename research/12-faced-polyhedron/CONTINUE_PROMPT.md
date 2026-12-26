@@ -9,15 +9,16 @@ Continue the 12-face research in `research/12-faced-polyhedron/`.
 
 Use the handover below and follow `PROTOCOL.md` §8 to choose and carry out the current stage.
 
-## Hand-over (2026-12-26, evening: a session with the highest effort takes over)
+## Hand-over (2026-12-26, night: week plan item 6 is done, the order of items 7 to 13 is new)
 
-* **Read first: the [briefing](reviews/2026-12-26-for-the-next-session.md)**: finds of the day, ten points that may be wrong, ideas in order, two questions of the owner. Then week plan item 6: judge, look for errors, correct the order, show the owner; after that item 7 (the hub). Item 8 is the site of fransys-code.
-* Open `lab/2026-12-25`. `main` holds everything up to PR #31; newer commits are local until the owner says push. The release `state-2026-12-24` is older than PR #30; leave that of 2026-11-01 as it is.
-* **Night 2 of [E-261225-01](experiments/E-261225-01-beam-on-twelve-faces/PLAN.md#3-night-2-2026-12-26-prepared) runs on 6 cores** (owner, 18:19), end about 03:30 on 2026-12-27: `bash research/12-faced-polyhedron/overnight/launch.sh 1225-01 status`. Beside it at most two processes, and no change to `beam.py`, `glue.cpp`, `blocks.hpp`, `grp.hpp`. Valid with at least 12 walks with a solid in `night2-control`.
-* **After its end** skill `experiment-conclude`: the walks per place in the row `night2`; the manifests name the commit of night 1 (aa781132), night 2 ran on later ones; shards 8 and 9 (`ended rc=1`) are left from the first start. `SOLID WITH ...`: `candidate-check` first. Empty: the beam on 12 faces is parked, and a strategy review is due.
-* **Outside git**: the folders of the two fresh sessions in `~/src/my/fresh-look-15` (scripts in `a/work`); the 3,350 types with 12 faces in `reviews/2026-12-25-blocks/state/s12.txt`; patched headers for `hubwalk.cpp` in `overnight/work/E-261226-03`.
-* **Gluing search**: only the settings of the [final checks](reviews/2026-12-25-final-checks/README.md), never without `BURN`, never `EXC=12`. Before a long run `overnight/preflight.sh`.
-* **Lean** ([page](lean/README.md)): 10 and 11 faces proved; next would be the [even rule](lean/EVEN_RULE.md), for the strategy review.
-* **Owner decides**: a paper; the letter to fransys-code; a night with more units for E-261226-01; checked proofs for the list with seven and eight faces; the core limits in `PROTOCOL.md` §6 and §8b (they still say 10); the old row "nine faces 0.28" of the credence table; when Codex reads [rotations](../../proofs/rotations.md).
-* **README and viewer** (the owner's rules): only the essence; "this project" or "I", never "we"; a new solid follows the [rules of the witness list](witnesses/README.md#rules).
-* **Not checked**: no human has read the texts in `/proofs`. The whole test suite runs on GitHub with every PR, not on the lab branch.
+* Open `lab/2026-12-25`, nothing pushed since PR #31. **Push, PR, merge and release wait for the owner's word** (item 7); then `verify_all.py --quick` once before the push.
+* **Next**: item 8 (12 faces with 7 holes) and item 9 (night for 15 and 13 faces), both [E-261226-04](experiments/E-261226-04-annealing-without-filters/PLAN.md). First read its second part (`bash research/12-faced-polyhedron/overnight/launch.sh 1226-04 status`; outcome in the PLAN, amendment 1, if already written there), then write amendment 2, commit it, 50 min by the session, the night by the owner.
+* Any solid with 13 or 15 faces, or with 12 faces and 6 or 7 holes: `candidate-check` first, everything else stops.
+* **The find of the day**: 12 faces, 8 holes, all 66 pairs ([witness](witnesses/README.md#s1-with-12-faces-genus-8-provenance-and-scope), [page](reviews/2026-12-26-judgement/README.md)). The shape on the site was chosen by the owner; the numbers (12, 8, 52, 78) are not new, all 66 pairs may be. Never call it the strict problem.
+* **The hub** is a good place to search (13 solids against 1 without it), not an explanation.
+* The owner lets the session use 8 cores by day. Longer runs than 50 min start with the owner: `launch.sh CODE start 8`. It refuses a tree with changed or new files.
+* **Outside git**: raw solids in `overnight/work/E-261226-04`; `~/src/my/fresh-look-15`; the 3,350 types with 12 faces in `reviews/2026-12-25-blocks/state/s12.txt`. Two folders `E-261119-02-.../attempt_*` are untracked and not mine.
+* **Gluing search** (item 12): only the settings of the [final checks](reviews/2026-12-25-final-checks/README.md), never without `BURN`, never `EXC=12`.
+* **Owner decides**: publication; a paper; the letter to fransys-code; whether to tell the author of the page orchidpalms.com that the solid there has 60 of 66 pairs; the core limits in `PROTOCOL.md` §6 and §8b (they still say 10).
+* **README and viewer**: only the essence, "this project" or "I", never "we"; show the owner variants of a shape before a commit ([`look.cpp`](reviews/2026-12-26-judgement/look.cpp) makes them).
+* **Not checked**: no human has read `/proofs` or the Lean definition. `verify_all.py --quick` has not run since the changes of 2026-12-26, only the checks they touch.

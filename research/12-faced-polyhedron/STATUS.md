@@ -1,7 +1,7 @@
 # Status ledger (single source of truth for "where are we")
 
 As of **2026-12-26** (owner's decisions of [2026-12-22](reviews/strategy-review-2026-12-22.md#owners-decisions-2026-12-22) and [2026-12-25](reviews/strategy-review-2026-12-25-final.md)).
-Latest completed experiment E-261223-11 (3ci). Latest results: no S1 solid with nine faces in the complete list of arrangements (UNSAT-SOLVER, two programs); S1 solids for every even number of faces from 8 on (FD13, PROVED-1).
+Latest completed experiments E-261225-01 and E-261226-03; E-261226-04 runs. Latest results: an S1 solid with 12 faces and genus 8 (3co, EXACT); the solids with 10 and 11 faces proved in Lean; no S1 solid with nine faces in the complete list of arrangements (UNSAT-SOLVER, two programs); S1 solids for every even number of faces from 8 on (FD13, PROVED-1).
 Next step: the week plan in `ROADMAP.md`. See `SPEC.md` for definitions,
 `STRATEGY.md` for targets, `ROADMAP.md` for next steps and `experiment-log.md` for chronology.
 
