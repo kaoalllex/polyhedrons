@@ -2219,14 +2219,14 @@ window.GRAPH = {
    "id": "E-261227-03",
    "kind": "experiment",
    "title": "A threefold axis with 12 pairwise adjacent faces - all types of planes",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-27",
-   "concluded": "",
+   "concluded": "2026-12-27",
    "path": "experiments/E-261227-03-threefold-axis-all-types/README.md",
    "direction": [],
-   "verdict": "",
+   "verdict": "FOUNDATION for 12 faces with a threefold axis (NUMERICAL, list nearly complete, no solid); 13 faces underpowered@2.25 core-h",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: FOUNDATION for the symmetry classes of 12 faces (NUMERICAL, list nearly complete); 13 faces underpowered@2.25 core-hours."
   },
   {
    "id": "FD11",

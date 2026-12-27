@@ -1,6 +1,6 @@
 # Side results of the night to 2026-12-27
 
-Beside the experiments [E-261226-05](../../experiments/E-261226-05-walks-in-the-hub/PLAN.md), [E-261227-01](../../experiments/E-261227-01-twelve-faces-three-half-turns/PLAN.md) and [E-261227-02](../../experiments/E-261227-02-new-sheets-led-by-missing-pairs/PLAN.md). One AI session.
+Beside the experiments [E-261226-05](../../experiments/E-261226-05-walks-in-the-hub/PLAN.md), [E-261227-01](../../experiments/E-261227-01-twelve-faces-three-half-turns/PLAN.md), [E-261227-02](../../experiments/E-261227-02-new-sheets-led-by-missing-pairs/PLAN.md) and [E-261227-03](../../experiments/E-261227-03-threefold-axis-all-types/PLAN.md). One AI session.
 
 ## Can 12 faces with 7 holes be excluded by a list of maps? No (week plan item 15)
 
@@ -53,7 +53,7 @@ The reason is a [count](../../../../proofs/rotations.md#order-3-what-the-numbers
 | 9 | 12 | 9, 13, 15 | e = 13, 3 holes, or more | 3, complete |
 | 10 | 15 | 12, 14, 18, 20 | e = 18, 5 holes, or more | 2, on 40,000 random sets of planes |
 | 12 | 22 | every even number | 6 holes or more | 3, walks only |
-| 13 | 26 | 23, 27, 29, 33, 35 | 8, 9, 11, 12, ... holes, never 10 or 13 | 2 in one of 60 walks, else 3 or more |
+| 13 | 26 | 23, 27, 29, 33, 35 | 8, 9, 11, 12, ... holes, never 10 or 13 | 1 in 8 of 1,523 walks, always with 11 holes; mostly 3 |
 
 So with 7, 9 and 10 faces all pairs can be adjacent only with at least 4, 1 or 3 more orbits of edges than orbits of pairs, and the complete searches find no such set of planes. For 12 and 13 faces the count forbids nothing but some numbers of holes.
 
