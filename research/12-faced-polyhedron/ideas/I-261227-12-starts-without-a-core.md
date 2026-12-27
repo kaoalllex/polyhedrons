@@ -1,0 +1,19 @@
+---
+id: I-261227-12
+title: Starts without a core - look for 15 faces next to the solids that are not built around a tetrahedron
+date: 2026-12-27
+status: open
+origin: [owner, I-261223-16, I-261226-04]
+---
+
+**One line**: all present near-solids with 15 faces belong to one family, the one with a [core tetrahedron](I-261223-16-core-tetrahedron.md); three solids with 12 faces do not, and nothing has been grown from them.
+
+**Seen** (NUMERICAL): 59 near-solids with 15 faces and one to three missing orbits were looked at, nine that miss one orbit and samples of 25 that miss two and three; every one has exactly one core. The growth, the walk through sign tables and the guesses of outlines start from them. None of these programs demands a core, only their starts have one. With 11 faces 4 of 63 near-solids have none.
+
+**Pilot** (one core for 50 s each, [`grow.cpp`](../reviews/2026-12-27-day/grow.cpp), 12 + 3 planes, planes of the starts turned so that bit 1 is the inner side): from the three solids without a core and from three with one the walks come equally far, to 9 missing orbits. Too short to compare.
+
+**Test**: the same growth from both kinds of starts with the same time, at most 50 min on two cores. Count the least number of missing orbits, and how many of the good states still have no core: a beam may bring one back.
+**If states without a core come to one to three missing orbits**: they are new sources for the guesses of outlines and for the walk.
+**What would kill it**: the growth stops clearly earlier than from the usual starts, or all good states have a core again.
+
+**Why a core is so common is not known.** One reason may be that a plane between the two blades crosses the plates of both and so meets many others at once. Another is the choice of starts: 52 of the 64 solids came from planes near a [hub](I-261226-03-hub.md), the three without a core as well.

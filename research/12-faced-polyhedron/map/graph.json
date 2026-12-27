@@ -6208,6 +6208,18 @@
    "preregistered": ""
   },
   {
+   "id": "I-261227-12",
+   "kind": "idea",
+   "title": "Starts without a core - look for 15 faces next to the solids that are not built around a tetrahedron",
+   "status": "open",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-12-starts-without-a-core.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -10880,6 +10892,11 @@
    "kind": "origin"
   },
   {
+   "from": "I-261223-16",
+   "to": "I-261227-12",
+   "kind": "origin"
+  },
+  {
    "from": "I-261223-17",
    "to": "I-261223-18",
    "kind": "origin"
@@ -10992,6 +11009,11 @@
   {
    "from": "I-261226-04",
    "to": "E-261226-04",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261226-04",
+   "to": "I-261227-12",
    "kind": "origin"
   },
   {
@@ -11952,6 +11974,11 @@
   {
    "from": "owner",
    "to": "I-261227-06",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "I-261227-12",
    "kind": "origin"
   }
  ],
