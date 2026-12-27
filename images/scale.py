@@ -32,6 +32,7 @@ SOLIDS = {
     'fransys_8_torus': 'Fransys, 2026',
     'fransys_8_genus2': 'Fransys, 2026',
     'lab_s6_10_genus2': US,
+    'lab_12_genus6_62pairs': US,
     'lab_type0_genus3': US,
     'lab_solid_genus3': US + ', dead end',
 }

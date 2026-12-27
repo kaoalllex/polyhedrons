@@ -5,7 +5,7 @@ One AI session, after a word of the owner: look at every moment when a new solid
 **In short.**
 
 * **15 faces, 17 holes, 103 of 105 pairs share an edge** ([planes and map](fifteen-103-of-105.json), EXACT; before today 101). A closed polyhedron without self-intersection, not a solution.
-* **12 faces, 6 holes, 62 of 66 pairs share an edge** ([planes and map](twelve-62-of-66.json), EXACT). All twelve faces are 11-gons, so every number is that of the strict 12-face problem; 58 pairs share one edge, 4 pairs two, 4 pairs none. Not a solution either. The best partial solid before had 3 holes and 48 pairs.
+* **12 faces, 6 holes, 62 of 66 pairs share an edge** ([planes and map](twelve-62-of-66.json), EXACT; [in 3D](https://kaoalllex.github.io/polyhedrons/#lab_12_genus6_62pairs), [two shapes for the eye](../../witnesses/README.md#near-miss-with-12-faces-and-6-holes-provenance-and-scope)). All twelve faces are 11-gons, so every number is that of the strict 12-face problem; 58 pairs share one edge, 4 pairs two, 4 pairs none. Not a solution either. The best partial solid before had 3 holes and 48 pairs.
 * **What the three long faces of the beam look like** is the same in all known solids with 11 faces. As a guide for the search it led to the first line within minutes.
 * **How many different maps does a search meet at each number of missing pairs?** This count says after minutes whether a start is promising and when a region is exhausted.
 * **[One formula](#one-formula-for-all-face-maps) for all face maps with a half-turn** finds the solids with 7 and 8 faces from nothing. It says that no full solid shares four chosen face outlines with two of the three best maps with 15 faces, and none of the strict problem six outlines with the near-solids above.

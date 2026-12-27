@@ -36,8 +36,8 @@ def files(expect, *paths, min_genus=None, genus=None):
 def near_misses():
     """Embedded solids in which a few pairs of faces share no edge: genus and the number of adjacent pairs."""
     out, ok = [], True
-    for name, genus, pairs in (('fifteen-103-of-105', 17, 103), ('twelve-62-of-66', 6, 62)):
-        path = 'reviews/2026-12-27-day/%s.json' % name
+    for path, genus, pairs in (('reviews/2026-12-27-day/fifteen-103-of-105.json', 17, 103), ('reviews/2026-12-27-day/twelve-62-of-66.json', 6, 62),
+                               ('witnesses/near_12_genus6_62pairs.json', 6, 62), ('witnesses/near_12_genus6_62pairs_open.json', 6, 62)):
         good, text = files(True, path, genus=genus)
         with open(os.path.join(ROOT, path), encoding='utf-8') as f:
             links = json.load(f)['links']
