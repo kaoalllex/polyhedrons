@@ -6148,6 +6148,66 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261227-07",
+   "kind": "idea",
+   "title": "Electric current - measure how far two planes are from touching, not only whether they touch",
+   "status": "open",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-07-electric-current.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261227-08",
+   "kind": "idea",
+   "title": "Balance of forces - when a sign table gets no planes, ask which planes press on each other",
+   "status": "open",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-08-balance-of-forces.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261227-09",
+   "kind": "idea",
+   "title": "Hot and cold copies - walks at different temperatures that trade their states",
+   "status": "open",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-09-hot-and-cold-copies.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261227-10",
+   "kind": "idea",
+   "title": "Soap foam - close an edge that a pair can spare, so that a missing pair may open one",
+   "status": "open",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-10-soap-foam.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261227-11",
+   "kind": "idea",
+   "title": "Rising water level - build the solid slice by slice from the bottom",
+   "status": "open",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-11-rising-water-level.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -9280,6 +9340,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261029-09",
+   "to": "I-261227-09",
+   "kind": "origin"
+  },
+  {
    "from": "I-261029-10",
    "to": "E-261117-03",
    "kind": "origin"
@@ -9997,6 +10062,11 @@ window.GRAPH = {
   {
    "from": "I-261101-19",
    "to": "H-261101-16",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261101-19",
+   "to": "I-261227-08",
    "kind": "origin"
   },
   {
@@ -10900,6 +10970,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261226-02",
+   "to": "I-261227-07",
+   "kind": "origin"
+  },
+  {
    "from": "I-261226-03",
    "to": "E-261226-04",
    "kind": "origin"
@@ -10937,6 +11012,46 @@ window.GRAPH = {
   {
    "from": "I-261227-04",
    "to": "I-261227-06",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-04",
+   "to": "I-261227-08",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-04",
+   "to": "I-261227-09",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-04",
+   "to": "I-261227-10",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-06",
+   "to": "I-261227-07",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-06",
+   "to": "I-261227-08",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-06",
+   "to": "I-261227-09",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-06",
+   "to": "I-261227-10",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-06",
+   "to": "I-261227-11",
    "kind": "origin"
   },
   {
