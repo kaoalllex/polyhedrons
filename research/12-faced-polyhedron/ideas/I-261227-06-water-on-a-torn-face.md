@@ -23,4 +23,4 @@ origin: [owner, I-261227-04]
 
 **Expectation**: low. The symmetric searches around three torn tables with 11 faces found no full solid. Not worth a run: all solids on these 15 planes without symmetry; it will hardly end, and a "no" holds for these planes only.
 
-**A by-product**: the price of the cheapest bridge is a number finer than the count of missing pairs. [Warmer or colder](I-261226-02-missing-pairs-as-temperature.md) asks for such a number.
+**A by-product**: the price of the cheapest bridge is a number finer than the count of missing pairs. [Warmer or colder](I-261226-02-missing-pairs-as-temperature.md) asks for such a number. Two cheap stand-ins, the resistance and the number of cells on the way, foresee nothing ([test](I-261227-07-electric-current.md)).
