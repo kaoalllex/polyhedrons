@@ -6136,6 +6136,18 @@
    "preregistered": ""
   },
   {
+   "id": "I-261227-06",
+   "kind": "idea",
+   "title": "Water on a torn face - look for the cheapest bridge between its pieces, and drop the half-turn for the repair",
+   "status": "open",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-06-water-on-a-torn-face.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -10923,6 +10935,11 @@
    "kind": "origin"
   },
   {
+   "from": "I-261227-04",
+   "to": "I-261227-06",
+   "kind": "origin"
+  },
+  {
    "from": "L:abs1996",
    "to": "E-261029-01",
    "kind": "origin"
@@ -11815,6 +11832,11 @@
   {
    "from": "owner",
    "to": "I-261226-03",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "I-261227-06",
    "kind": "origin"
   }
  ],
