@@ -18,7 +18,7 @@ SOLIDS = {
     'tetrahedron': 'tetrahedron',
     'csaszar': 'Császár, 1949',
     'szilassi': 'Szilassi, 1977',
-    'mizhaev': 'Mizhaev, 2026',
+    'mizhaev': 'Mizhaev, 2020',
     'rost_vigh': 'Röst and Vígh, 2026',
     'fransys_p1': 'Fransys P1, 2026',
     'fransys_p2': 'Fransys P2, 2026',
