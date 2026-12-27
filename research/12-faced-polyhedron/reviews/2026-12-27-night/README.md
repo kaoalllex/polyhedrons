@@ -45,6 +45,24 @@ So the law, if it is one, needs flat faces. More in [I-261222-03](../../ideas/I-
 ## Smaller finds (NUMERICAL)
 
 * **No solid contains one with one face fewer.** Without any one plane the 30 known solids with 11 faces carry no solid with 10 faces, and three solids with 12 (genus 8, 10 and 11) none with 11 (complete searches without symmetry; a planted solid is found). The page on [balanced planes](../2026-12-24-balanced-planes/README.md) had this for a few cases. So 13 = 12 + 1 is no good way.
-* **14 faces with 13 holes**: the solid with 12 faces and 8 holes takes two new sheets up to 90 of 91 pairs, about 230 times, but never to a solid. Our solid with 14 faces has 15 holes.
+* **14 faces with 13 holes: not by two new sheets.** Two sheets are laid on one face of a solid with 12 faces and 8 holes, no half-turn. In more than 2,000 walks 90 of 91 pairs were reached about 200 times, all pairs never. The control works: from solids with 10 holes the same program finds a solid with 14 faces and 15 holes, as ours, in one of 363 walks (EXACT, both checks), with only nine near-solids. Our own solid with 14 faces holds such solids with 12 faces, too: leave out two neighbouring sheets.
+* **Not a lemma.** Three parallel sheets in place of any face (solid, thin gap, thin plate) seem to give n + 2 faces with only three pairs missing. But every neighbour then has a second, thin piece of face between the sheets, and a plane may carry one face only.
 * **15 = 14 + 1** (a near-solid with 14 planes, then the plane across the axis at all places): the control works, all 30 solids with 11 faces come back from their ten planes. But with 14 planes no near-solid came below three missing pair orbits, where one is needed.
 * **Spiral order** along the axis: [I-261227-01](../../ideas/I-261227-01-spiral-order.md).
+* **How many convex pieces?** Each piece is cut out by some of the planes of the solid, the pieces may overlap, the least number is computed: 7 faces 3, 8 faces 4, 11 faces 11, 12 faces 10 or 12 (8 holes), 6 to 8 (10 holes), 12 or 13 (11 holes); 16 solids looked at. For 8 faces A. Henriksson states that 4 is least (`L:henriksson2026`).
+
+## Trials without success (NUMERICAL, a few core-minutes each, no exclusion)
+
+They are here so that nobody repeats them without a change. Only runs with a half-turn unless said otherwise.
+
+| Trial | Control | 13 to 21 faces |
+|---|---|---|
+| A beam of three planes anywhere on a solid | 8 to 11: 4 solids in 113 walks from solids cut out of known ones, none in 134 from others | 12 to 15: 117 walks, lowest 4 missing orbits |
+| The same without symmetry | 8 to 11: none in 289 walks, 17 core-minutes, lowest 2 missing pairs | not tried |
+| A solid and a Szilassi polyhedron laid over each other, then a walk, without symmetry | 8 and 7 to 11: none in 299 walks, lowest 4 missing pairs | not tried |
+| Two new pairs of planes anywhere | 7 to 11: 1 solid in 489 walks | 11 to 15: 19 walks, lowest 8 |
+| New sheets with a finite distance | 8 to 12: 3 solids in 187 walks, infinitely close ones 3 in 200 | 11 to 15: 167 walks, lowest 2 |
+| A pool of good states instead of single walks | 12 planes: 1 solid in 75 s; 11 planes: none | 15 planes: lowest 10 |
+| Random planes without symmetry | 7 and 8 faces in seconds, 10 faces none in 300 s | not tried |
+| All types of planes of a larger group | | 14 (C7, D7), 20 (C10, D10): one or two types each; 21 (D7 `gv`): 1,022 types, nearly all; 16 (D4 `gg`): 311,071 types, far from all; no solid |
+| Threefold axis, 13 planes | | 6,278 random sets, all of different types: no list is in reach |
