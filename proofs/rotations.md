@@ -1,6 +1,6 @@
 # Rotations of a polyhedron with pairwise adjacent faces
 
-Label: PROVED-1 ([what this means](README.md#how-sure-is-this)): elementary, by an AI system. Two of its sessions found the theorem (without n >= 2k in one of them) and the corollary on 2026-12-25 without knowing of each other ([reports](../research/12-faced-polyhedron/reviews/2026-12-25-blocks/reviewer)). No second AI system and no person has read this text yet.
+Label: PROVED-1 ([what this means](README.md#how-sure-is-this)): elementary, by an AI system. Two of its sessions found the theorem (without n >= 2k in one of them) and the corollary on 2026-12-25 without knowing of each other ([reports](../research/12-faced-polyhedron/reviews/2026-12-25-blocks/reviewer)). No second AI system has read this text yet, except the section on [order 3](#order-3-what-the-numbers-allow), and no person.
 
 **Words** as in [nine faces have no symmetry](nine-faces-have-no-symmetry.md). P is a closed surface that does not pass through itself. Its faces are flat polygons without holes, different faces lie in different planes,
 exactly three faces meet at every vertex, and every two faces share an edge. The solid S is P together with the bounded part of space inside it. Near an inner point of a face, S lies on exactly one side of the face.
@@ -53,6 +53,35 @@ So all faces form orbits of k faces.
 **(h) No other symmetries.** Suppose that there is a symmetry that is not a rotation. One of its odd powers s has an order 2^m, m >= 1, and is not a rotation either. If m = 1, s is the reflection in a plane, which [Lemma M](nine-faces-have-no-symmetry.md) excludes, or the reflection in the point Z.
 The second one maps the plane of a face to a parallel plane, or to itself with its sides exchanged; both are impossible. If m >= 2, a power h of s is a half-turn, and s reverses its axis b. By (b) h keeps exactly one face X, because n is odd. s commutes with h, so s keeps X too.
 But the plane of X is perpendicular to b, so s exchanges its two sides, which is impossible as in (a). ∎
+
+## Order 3: what the numbers allow
+
+Added on 2026-12-27. A second AI system (Codex, gpt-6.3-astra) had the task to refute this section; it asked for the argument about the vertices on the axis, which is in the text now. No person has read it.
+
+> **Proposition.** Let a solid with n pairwise adjacent faces have the rotation r by 120 degrees as a symmetry, n = 3m + q with q = 0 or 1. Let v be the number of vertices on the axis and 3e the number of edges. Then
+> v ≤ m, v + q is even, e - n is even, and e - 2v is a multiple of 3. The number of holes is (e - n + 2)/2.
+
+*Proof.* By (b) r keeps q faces, and the others form m orbits of three. No edge meets the axis a: if the edge does not lie on a, its three images would cross at the common point, and if it does, the planes of its faces contain a, against (a). So a meets P only in vertices and in the face X0 that r keeps, if there is one.
+
+*Vertices on the axis.* r permutes the three faces at such a vertex, and by (b) it cannot keep them all, so they are one orbit. By (a) each of their planes meets a in one point only, so every orbit has at most one such vertex, and v ≤ m. The axis passes there from the inside of S to the outside: a small sphere around the vertex cuts P in a closed curve that does not contain
+the two points of the sphere on a. r keeps this curve and both discs beside it, because a map of order 3 cannot exchange two discs. By Brouwer's theorem each disc contains a point that r fixes, so one of these two points.
+
+*The face X0* is a disc that r keeps, so it contains the point of its plane on a, by Brouwer's theorem again, and this point is no vertex and on no edge. The axis passes through P there, too. The axis comes from outside and ends outside, so it passes through P an even number of times: v + q is even.
+
+*Counting.* r keeps no edge and no vertex outside the axis, so the numbers of these are multiples of 3: there are V = v + 3w vertices. Three edges end at each vertex, so 3V = 2 · 3e, V = 2e, and 2e - v is a multiple of 3; then so is e - 2v = 3e - 3v - (2e - v). Euler's formula V - 3e + n = 2 - 2g gives n - e = 2 - 2g. ∎
+
+If all pairs are adjacent, 3e ≥ n(n - 1)/2. What is left:
+
+| Faces | Smallest numbers e | Holes |
+|---|---|---|
+| 7 | 11, 17 | 3, 6, 9, ... |
+| 9 | 13, 15, 19 | 3, 4, 6, 7, ... |
+| 10 | 18, 20, 24 | 5, 6, 8, 9, ... |
+| 12 | 22, 24, 26 | 6 and every larger number |
+| 13 | 27, 29, 33 | 8, 9, 11, 12, ..., never 10 or 13 |
+| 15 | 35, 37, 39 | 11 and every larger number |
+
+So with 7 faces there would be at least 11 orbits of edges for 7 orbits of pairs. Searches show the same: [walks and complete searches](../research/12-faced-polyhedron/reviews/2026-12-27-night/README.md#a-threefold-axis) with 7 faces never miss fewer than two orbits of pairs, with 9 faces never fewer than three.
 
 ## Remarks
 

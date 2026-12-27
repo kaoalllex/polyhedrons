@@ -42,19 +42,12 @@ So the law, if it is one, needs flat faces. More in [I-261222-03](../../ideas/I-
 
     python3 research/12-faced-polyhedron/reviews/2026-12-27-night/six_faces.py
 
-## A threefold axis: what the numbers allow (PROVED-1, one AI author)
+## A threefold axis
 
-Read by a second AI system (Codex, gpt-6.3-astra) with the task to refute it: correct after a repair, the crossing at a corner, which is in the text now. No person has read it.
+Walks with a threefold axis stop again and again at the same number of missing pairs: two orbits of pairs with 7 faces, three with 9. The complete search says the same: never fewer than two on 200 random sets of 7 planes, always three on 400 sets of 9, all sides.
+The reason is a [count](../../../../proofs/rotations.md#order-3-what-the-numbers-allow) (PROVED-1): only some numbers e of orbits of edges are possible.
 
-Walks with a threefold axis stop again and again at the same number of missing pairs: two orbits of pairs with 7 faces, three with 9. The complete search says the same: never fewer than two on 200 random sets of 7 planes, always three on 400 sets of 9, all sides. The reason is a count.
-
-**Lemma.** Let a closed polyhedron (one connected surface, simple polygons as faces, three faces at every corner) have n = 3a + k faces and a threefold axis, k = 0 or 1 of them kept. Let v be the number of corners on the axis and e the number of orbits of edges. Then v <= a, v = k (mod 2), e = n (mod 2) and e = 2v (mod 3).
-
-*Proof.* At a corner on the axis the rotation r permutes the three faces in a cycle. Their planes do not contain the axis, or the three edges would lie on one line; so each meets it in one point only, an orbit of faces gives at most one such corner, and v <= a. The axis meets the surface only in these corners and in the kept face: an edge that crosses the axis would cross its images there, and the two faces at an edge on the axis would both be kept, which a plane through the axis is not.
-At each of these points the axis passes from inside to outside. For a corner: a small sphere around it cuts the surface in a closed curve that r keeps; r keeps both discs beside the curve, as a map of order three cannot exchange them, so by Brouwer each holds a fixed point, one of the two poles. The kept face is a disc in a plane perpendicular to the axis, r keeps it, so it holds the point on the axis, and not on its boundary. The line starts and ends outside, so v + k is even.
-All edges and all other corners come in threes: E = 3e and V = v + 3w. From 3V = 2E follows v + 3w = 2e, so e = 2v (mod 3). As V = 2e, Euler's formula says 2 - 2g = n - e. QED
-
-| Faces | Orbits of pairs | Numbers e near it that the lemma allows | All pairs adjacent needs | Seen: fewest missing orbits |
+| Faces | Orbits of pairs | Numbers e near it that the count allows | All pairs adjacent needs | Seen: fewest missing orbits |
 |---|---|---|---|---|
 | 7 | 7 | 5, 11 | e = 11, 3 holes | 2, complete |
 | 9 | 12 | 9, 13, 15 | e = 13, 3 holes, or more | 3, complete |
@@ -62,7 +55,7 @@ All edges and all other corners come in threes: E = 3e and V = v + 3w. From 3V =
 | 12 | 22 | every even number | 6 holes or more | 3, walks only |
 | 13 | 26 | 23, 27, 29, 33, 35 | 8, 9, 11, 12, ... holes, never 10 or 13 | 2 in one of 60 walks, else 3 or more |
 
-So with 7, 9 and 10 faces all pairs can be adjacent only if at least 4, 1 or 3 orbits of pairs share more than one edge, and the complete searches find no such set of planes. For 12 and 13 faces the lemma forbids nothing.
+So with 7, 9 and 10 faces all pairs can be adjacent only with at least 4, 1 or 3 more orbits of edges than orbits of pairs, and the complete searches find no such set of planes. For 12 and 13 faces the count forbids nothing but some numbers of holes.
 
 [`rot.cpp`](rot.cpp) makes the walks for any order of rotation; with `LOW=0` and many nodes every score in it is complete for its planes.
 

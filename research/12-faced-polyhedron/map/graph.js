@@ -2267,7 +2267,7 @@ window.GRAPH = {
   {
    "id": "FD15",
    "kind": "foundation",
-   "title": "If an S1 solid with n faces has a rotation of order k >= 4 as a symmetry, n is a multiple of k and n >= 2k. For odd n >= 5 every symmetry is a rotation, and the group is trivial, C2, or C_k or D_k with odd k",
+   "title": "If an S1 solid with n faces has a rotation of order k >= 4 as a symmetry, n is a multiple of k and n >= 2k. For odd n >= 5 every symmetry is a rotation, and the group is trivial, C2, or C_k or D_k with odd k. With order 3 the numbers of edges, vertices on the axis and faces are tied by a [count](../../proofs/rotations.md#order-3-what-the-numbers-allow): 13 faces never with 10 or 13 holes, 7 faces only with 3 or more",
    "status": "",
    "date": "",
    "concluded": "",
