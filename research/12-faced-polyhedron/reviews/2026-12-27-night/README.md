@@ -42,10 +42,34 @@ So the law, if it is one, needs flat faces. More in [I-261222-03](../../ideas/I-
 
     python3 research/12-faced-polyhedron/reviews/2026-12-27-night/six_faces.py
 
+## A threefold axis: what the numbers allow (PROVED-1, one AI author)
+
+Walks with a threefold axis stop again and again at the same number of missing pairs: two orbits of pairs with 7 faces, three with 9. The complete search says the same: never fewer than two on 200 random sets of 7 planes, always three on 400 sets of 9, all sides. The reason is a count.
+
+**Lemma.** Let a closed polyhedron (one connected surface, simple polygons as faces, three faces at every corner) have n = 3a + k faces and a threefold axis, k = 0 or 1 of them kept. Let v be the number of corners on the axis and e the number of orbits of edges. Then v <= a, v = k (mod 2), e = n (mod 2) and e = 2v (mod 3).
+
+*Proof.* The three planes of an orbit meet the axis in one point, so v <= a. The axis meets the surface only in these corners and in the kept face: an edge that crosses the axis would cross its images there, and the two faces at an edge on the axis would both be kept, which a plane through the axis is not. At each of these points it passes from inside to outside, and this happens an even number of times, so v + k is even.
+All edges and all other corners come in threes: E = 3e and V = v + 3w. From 3V = 2E follows v + 3w = 2e, so e = 2v (mod 3). As V = 2e, Euler's formula says 2 - 2g = n - e. QED
+
+| Faces | Orbits of pairs | Numbers e near it that the lemma allows | All pairs adjacent needs | Seen: fewest missing orbits |
+|---|---|---|---|---|
+| 7 | 7 | 5, 11 | e = 11, 3 holes | 2, complete |
+| 9 | 12 | 9, 13, 15 | e = 13, 3 holes, or more | 3, complete |
+| 10 | 15 | 12, 14, 18, 20 | e = 18, 5 holes, or more | 2, on 40,000 random sets of planes |
+| 12 | 22 | every even number | 6 holes or more | 3, walks only |
+| 13 | 26 | 23, 27, 29, 33, 35 | 8, 9, 11, 12, ... holes, never 10 or 13 | 3, walks only |
+
+So with 7, 9 and 10 faces all pairs can be adjacent only if at least 4, 1 or 3 orbits of pairs share more than one edge, and the complete searches find no such set of planes. For 12 and 13 faces the lemma forbids nothing.
+
+[`rot.cpp`](rot.cpp) makes the walks for any order of rotation; with `LOW=0` and many nodes every score in it is complete for its planes.
+
+    cd research/12-faced-polyhedron/reviews/2026-12-27-night && export T=$(mktemp -d) E=../../experiments/E-261226-05-walks-in-the-hub
+    for n in 7 9 10; do ../2026-12-24-balanced-planes/cc.sh $T/rot$n rot.cpp $n -DORDER=3 -I ../2026-12-24-balanced-planes -I $E; LOW=0 $T/rot$n 5 10 3000000 12 .25 300 $T/out; done
+
 ## Smaller finds (NUMERICAL)
 
 * **No solid contains one with one face fewer.** Without any one plane the 30 known solids with 11 faces carry no solid with 10 faces, and three solids with 12 (genus 8, 10 and 11) none with 11 (complete searches without symmetry; a planted solid is found). The page on [balanced planes](../2026-12-24-balanced-planes/README.md) had this for a few cases. So 13 = 12 + 1 is no good way.
-* **14 faces with 13 holes: not by two new sheets.** Two sheets are laid on one face of a solid with 12 faces and 8 holes, no half-turn. In more than 2,000 walks 90 of 91 pairs were reached about 200 times, all pairs never. The control works: from solids with 10 holes the same program finds a solid with 14 faces and 15 holes, as ours, in one of 363 walks (EXACT, both checks), with only nine near-solids. Our own solid with 14 faces holds such solids with 12 faces, too: leave out two neighbouring sheets.
+* **14 faces with 13 holes: not by two new sheets.** Two sheets are laid on one face of a solid with 12 faces and 8 holes, no half-turn. In more than 2,000 walks 90 of 91 pairs were reached about 200 times, all pairs never. The control works: from solids with 10 holes the same program finds a solid with 14 faces and 15 holes, as ours, in one of 363 walks (EXACT, both checks), with only seven near-solids. Our own solid with 14 faces holds such solids with 12 faces, too: leave out two neighbouring sheets.
 * **Not a lemma.** Three parallel sheets in place of any face (solid, thin gap, thin plate) seem to give n + 2 faces with only three pairs missing. But every neighbour then has a second, thin piece of face between the sheets, and a plane may carry one face only.
 * **15 = 14 + 1** (a near-solid with 14 planes, then the plane across the axis at all places): the control works, all 30 solids with 11 faces come back from their ten planes. But with 14 planes no near-solid came below three missing pair orbits, where one is needed.
 * **Spiral order** along the axis: [I-261227-01](../../ideas/I-261227-01-spiral-order.md).
@@ -61,7 +85,8 @@ They are here so that nobody repeats them without a change. Only runs with a hal
 | The same without symmetry | 8 to 11: none in 289 walks, 17 core-minutes, lowest 2 missing pairs | not tried |
 | A solid and a Szilassi polyhedron laid over each other, then a walk, without symmetry | 8 and 7 to 11: none in 299 walks, lowest 4 missing pairs | not tried |
 | Two new pairs of planes anywhere | 7 to 11: 1 solid in 489 walks | 11 to 15: 19 walks, lowest 8 |
-| New sheets with a finite distance | 8 to 12: 3 solids in 187 walks, infinitely close ones 3 in 200 | 11 to 15: 167 walks, lowest 2 |
+| New sheets infinitely close to old planes, and up to 8 other cells may change | 8 to 12: 3 solids in 187 walks, without changes 3 in 200 | 11 to 15: 167 walks, lowest 2 |
+| New sheets inside a plate at a finite distance (the thin plates of 11 faces have corners of other planes between their sheets, so this is not the same) | 8 to 12: none in 294 walks at all pairs of planes, three times one missing orbit | 11 to 15 in the thin plates: 23 walks, lowest 4, 72 % of the searches cut |
 | A pool of good states instead of single walks | 12 planes: 1 solid in 75 s; 11 planes: none | 15 planes: lowest 10 |
 | Random planes without symmetry | 7 and 8 faces in seconds, 10 faces none in 300 s | not tried |
 | All types of planes of a larger group | | 14 (C7, D7), 20 (C10, D10): one or two types each; 21 (D7 `gv`): 1,022 types, nearly all; 16 (D4 `gg`): 311,071 types, far from all; no solid |
