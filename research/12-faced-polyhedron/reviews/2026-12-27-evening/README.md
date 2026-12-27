@@ -62,7 +62,7 @@ Asked by the other session, answered with 11 faces, where the 12 full types are 
 * **Order on the axis**: in all twelve types the two pairs of planes added to a solid with 7 faces are never neighbours on the axis. This is **no general rule**: with 12 and 16 faces they often are. For 15 it is an analogy.
 * **Which pair is missing does not matter**, more solids with 8 faces inside go with a smaller distance (middle 40, 37, 31, 23 for none, one, two, three).
 
-**For 15 faces** (CONJECTURE): the number of edges E of a full solid is unknown, but its neighbours should have E - 12. If E is 153, the maps with one missing orbit and 141 edges are the last rung, and about one in five should have been completed; so far none was, **but 623 of their full maps with 153 edges are undecided** ([below](#three-new-full-maps-with-16-faces)), so this argument has to wait. If E is 141, those maps are dead ends and maps with 129 edges matter.
+**For 15 faces** (CONJECTURE): the number of edges E of a full solid is unknown, but its neighbours should have E - 12. If E is 153, the maps with one missing orbit and 141 edges are the last rung, and about one in five should have been completed; none was ([below](#three-new-full-maps-with-16-faces)). This is weak evidence against 153: the states with one missing orbit seen until midnight all have one axis pattern, so they count as about one try, not as many. If E is 141, those maps are dead ends and maps with 129 edges matter.
 
 ## The axis pattern
 
@@ -91,7 +91,9 @@ The last step ([`repair.cpp`](../2026-12-27-day/repair.cpp)), run on the 104 nea
 
 The ladder of 12 edges holds here too.
 
-**The last step for 15 faces until 00:20** (corrected: an earlier version said that no map was left): 32 near-solids with one or two missing orbits, 25 of them different. The list of refuted full maps has 13,867 entries (UNSAT-SOLVER), 7,563 of them from the other session. No full map with signs was found. **889 full maps are undecided**: the solver stopped at 3,000 conflicts, 623 with 153 edges and 266 with 141. They run again since 00:22 with 20,000 and then 200,000 conflicts (`overnight/work/evening-2026-12-27/hand/deep/deep.log`). Until that is read, these 25 near-solids are not dead ends.
+**The last step for 15 faces, near-solids with one or two missing orbits, until 02:19**: 25 different near-solids (one missing orbit and 141 edges, two and 129, two and 141). All their full maps are refuted (UNSAT-SOLVER, no proof checked); the list has 14,756 maps, 7,563 of them from the other session. At first 889 were open at 3,000 conflicts; 742 fell with 20,000 and the last 147 with 200,000. Scope: one orbit of handles added to these 25 near-solids, with the signs that the near-solid forces taken as constants. It says nothing about other near-solids or longer ways.
+
+**Three missing orbits**: the three full maps with 16 faces came from near-solids with three, not with one or two. So since 02:25 the same step runs for the near-solids with 15 faces and three missing orbits, 194 at the start (`overnight/work/evening-2026-12-27/hand/three/three.log`; a hit would be in `full15.map` there).
 
 **Convex edges on the axis** (a hint for the order of the search, no rule): 2 of 3 with 7 faces, 0 or 2 of 4 with 8, 2 of 5 with 11, 2 to 4 of 6 with 12. So for 15 faces patterns with 4 or 5 convex edges of 7 look less likely than those with 2 or 3; with 7 and 11 faces the only ring has three pairs.
 
