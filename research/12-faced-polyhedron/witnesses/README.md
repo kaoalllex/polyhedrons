@@ -82,7 +82,7 @@ Found on 2026-12-26 in [E-261226-04](../experiments/E-261226-04-annealing-withou
 * Counts: V=60, E=90, F=12, chi=-18, genus 10. Face sizes: 14 (four faces), 15 (six), 17 (two). A half-turn maps the solid to itself. Its face map is another one than that of `s1_12_genus10.json`.
 * **No core**: for any four face planes and any choice of their sides some cell of the solid is outside two of them ([`shape.py`](../reviews/2026-12-27-outer-shape/shape.py), read from the cells; [what a core is](../ideas/I-261223-16-core-tetrahedron.md)). Lines 11 and 39 of the list have none either; the three face maps are different.
 * Exact checks: `verify_candidate.py --all-pairs` (from the links) and `verify_s1_cells.py` (from the cells) share no code; both and the test for a core are in `verify_all.py`, so the label is EXACT. No human has reviewed it.
-* The planes were moved for the eye with the map unchanged, stretched and rounded to integers of size at most 180. Narrowest distance of two corners 2.9e-4 of the diameter.
+* The planes were moved with the map unchanged, first for the eye, then so that the narrowest places grow, and rounded to integers of size at most 5200. Narrowest gap 1.0e-3 of the diameter; for `s1_12_genus10_polished.json` it is 6.9e-4, so this solid is not a thin one.
 * Scope: S1, genus 10. No solution of the 12-face problem. Twelve faces with ten holes are not new, the shape is new to us; the literature was not searched for it.
 
 ## S1 with 12 faces, genus 8: provenance and scope
