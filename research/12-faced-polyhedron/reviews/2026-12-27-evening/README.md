@@ -1,0 +1,44 @@
+# The evening and night of 2026-12-27: water, foam, shape, starts
+
+Work of a second session beside the lab session of the week plan, started by questions of the owner. Everything here is exploratory and NUMERICAL unless a label says more. Nothing excludes a solid with 15 faces. The night growth is the other session's: [E-261227-04](../../experiments/E-261227-04-fifteen-from-eleven/PLAN.md).
+
+## For the strategy review, in short
+
+1. **A complete solid need not be built around a tetrahedron** (STATUS FD16, EXACT). Three of the 64 solids with 12 faces of E-261226-04 have no [core](../../ideas/I-261223-16-core-tetrahedron.md); one is a [witness](../../witnesses/README.md#s1-with-12-faces-genus-10-without-a-core-provenance-and-scope) and in the viewer.
+2. **What they are instead**: [two solids with 8 faces, each with its own core](#three-wedges). A guess for a rule, with a test that runs tonight.
+3. **All 59 near-solids with 15 faces looked at have a core**, and 18 maps with 12 faces were never used as starts ([I-261227-12](../../ideas/I-261227-12-starts-without-a-core.md)). The other session grows from them since 20:25.
+4. **Next to the near-solids with 15 faces the last pair opens only by cutting a face in two**; with 11 faces also by a swap of edges or by two more holes at once ([I-261227-10](../../ideas/I-261227-10-soap-foam.md)).
+5. **The torn solid with all 105 pairs**: within 12 cells no solid has plane 5 whole and three or fewer missing pairs, with or without symmetry (UNSAT-SOLVER, [I-261227-06](../../ideas/I-261227-06-water-on-a-torn-face.md)).
+6. **Electric resistance foresees nothing** ([I-261227-07](../../ideas/I-261227-07-electric-current.md)); balance of forces (08), hot and cold copies (09), rising water level (11) are untried.
+
+## Three wedges
+
+[`halves.py`](halves.py) looks for solids with 8 faces and the half-turn on every four of the six pairs of planes (complete search on these planes, [`onplanes8.cpp`](onplanes8.cpp)).
+
+| Solid with 12 faces | Solids with 8 faces inside | Their cores | Number of solids |
+|---|---|---|---|
+| **no core** | 2 | 2 different | 3 |
+| one core | 2 | 2 different | 17 |
+| one core | 2 | the same | 2 |
+| one core | 3 | 3 different | 25 |
+| one core | 6 | 3 different | 10 |
+| one core | 1 | 1 | 4 |
+| one core | none | | 3 |
+
+In each of the three solids without a core the two inner solids share four planes, 8 + 8 - 4 = 12, and their two tetrahedra share one pair of planes. So there are three wedges: one common to both, and one more on each side. This is what one sees in the viewer. With a core the tetrahedron of one inner solid is the core of the whole in the two cases looked at (lines 1 and 5), and without a core neither is.
+
+**Guess** (CONJECTURE): the next member has 16 faces, three inner solids in a chain or around one common wedge, 12 + 8 - 4. **Test**: growth of 12 + 4 planes from these three solids, against three solids with a core; then `cores` on what comes out.
+
+## Runs
+
+| Run | Cores, time | Result |
+|---|---|---|
+| 12 + 3 planes from the three solids without a core, old `grow.cpp` | 1 core, 20:12 to 21:01 | running |
+| the same from three with a core | 1 core, 20:12 to 21:01 | running |
+| two more holes for the near-solids with 15 faces ([`repair.cpp`](../2026-12-27-day/repair.cpp)), after a control with 11 faces | 2 cores, 41 min from 21:01 | waiting |
+| 12 + 4 planes, 16 faces, without and with a core | 2 cores, 40 min after that | waiting |
+
+## Commands
+
+    B=../2026-12-24-balanced-planes E=../../experiments/E-261226-05-walks-in-the-hub D=../2026-12-27-day
+    bash $B/cc.sh /tmp/on8 onplanes8.cpp 8 -I $D -I $B -I $E && python3 halves.py /tmp/on8
