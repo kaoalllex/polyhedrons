@@ -16,6 +16,18 @@ preregistered: true
 
 Our solids with 12 faces have 8, 10 and 11 holes, and the open question is 7 (week plan items 8 and 15). With three half-turns the planes have only six free numbers, so nearly all types of planes can be searched one by one.
 
+## Files
+
+* [`results/types-with-a-solid.txt`](results/types-with-a-solid.txt): for each of the 759 types twelve numbers, one plane (a, b, c, d) of each of the three orbits; the other planes are (-a, -b, c, d), (a, -b, -c, d) and (-a, b, -c, d). After the bar: how many solids it carries.
+* The logs of the scans. The full lists (about 1 GB for 12 planes) stay on the laptop in `overnight/work/E-261227-01`, outside git.
+
+## Commands
+
+    cd research/12-faced-polyhedron/reviews/2026-12-24-balanced-planes && export T=$(mktemp -d)
+    ./cc.sh $T/scan12 scan.cpp 12 && THREADS=4 RAYS=6 $T/scan12 D2 ggg 21 10800 $T/12.txt
+    ./cc.sh $T/scan10 scan.cpp 10 -DORBITS=5 && THREADS=4 RAYS=6 $T/scan10 C2 ggggg 31 2400 $T/10.txt
+    c++ -O2 -std=c++17 -DPLANES=12 -o $T/names ../2026-12-27-night/names.cpp && $T/names < ../../experiments/E-261227-01-twelve-faces-three-half-turns/results/types-with-a-solid.txt
+
 ## Next
 
 The run, then [`CONCLUSION.md`](CONCLUSION.md).

@@ -1,6 +1,6 @@
 # E-261227-01: conclusion
 
-* **Result (NUMERICAL)**: with 12 pairwise adjacent faces and three half-turns there are, in a nearly complete list of all types of planes, only the two known solids P1 and P2 (Röst and Vígh), both with 11 holes. With 10 faces no type of planes with a half-turn carries a solid.
+* **Result (NUMERICAL)**: with 12 pairwise adjacent faces and three half-turns there are, in a nearly complete list of all types of planes, only the two known solids P1 and P2 (by fransys-code, 2026), both with 11 holes. With 10 faces no type of planes with a half-turn carries a solid.
 * **Runs**: `scan.cpp` on the laptop, four threads, in the night to 2026-12-27. Logs, and the planes of all types with a solid: [`results/`](results/).
 
 | Planes, symmetry | Types of planes | New types at the end | Types with a solid |
@@ -12,6 +12,8 @@
 | 15, a threefold axis and three half-turns (`D3 vgg`), amendment 1 | running | | |
 
 * **The solids**: 1,254 on the 759 types, V 64, E 96, all of genus 11. Every one of these types carries P2 exactly once, and 495 of them also P1. Two face maps by a canonical code of the map, equal to those of the published coordinates.
+* **Types and arrangements**: a type of the list is an arrangement together with an order of its three axes, so nearly every arrangement counts six times. The 759 types are **127 different arrangements** up to mirror images and projective maps ([`names.cpp`](../../reviews/2026-12-27-night/names.cpp)), 83 with both solids and 44 with P2 only.
+* **Known before**: the author of P1 and P2 [reports](https://github.com/fransys-code/math-computations/tree/main/face-neighborly-polyhedra) that the planes of P1 also carry P2 and that 175 types near them carry nothing of lower genus (CLAIMED; that count includes the place of the plane at infinity). New here is the nearly complete list.
 * **Controls**: 8 planes with three half-turns, 96 types, 6 with a solid, three seeds. All 16 types of the older search were in the list (`CHECK`). All 1,254 solids pass both exact checks, 126 copies without one cell fail (EXACT for each solid).
 * **Prediction vs outcome**: only genus 11 (75 %), yes. Fewer than 20 million types (60 %), yes. 10 faces: no solid (85 %), yes; complete within two hours (60 %), yes.
 * **What may be claimed**: the table with its label. So a solid with 12 faces and fewer than 11 holes has at most one half-turn, up to the few types that the scan can have missed.
