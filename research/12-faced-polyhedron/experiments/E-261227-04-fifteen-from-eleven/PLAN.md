@@ -64,3 +64,5 @@ Follow-up of the [growth of 2026-12-27](../../reviews/2026-12-27-day/README.md#g
 
 * *Predictions*: axis-16 finds a solid with 16 faces (70 %); axis-11 and axis-12 meet maps with one missing orbit (75 %); more maps with at most two missing orbits in the first 60 units than the 30 units before (80 %); a solid with 15 faces (15 %).
 * *What the numbers will mean*: if axis-16 finds its solid and the phases with 15 faces meet hundreds of maps with one or two missing orbits, none completed by the last pair of handles either, the analogy with 11 faces ends here, and that is worth knowing. NUMERICAL in any case.
+
+**3 (2026-12-27, 21:58).** Program only: tables made anew by a second AI session (Opus), about twice as fast again, 3,600 scores a second. All 2,308 recorded searches and 1,200 on random planes give the same values; walks with 11 and with 15 planes go the same way step by step (219 and 114 saved states); no reports from the sanitizers. Units that start later use it (`program` in the records).
