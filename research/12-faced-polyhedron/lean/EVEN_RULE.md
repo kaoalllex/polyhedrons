@@ -8,7 +8,7 @@ It is the statement of [the written theorem](../../../proofs/even-number-of-face
 
 **What a person has to read:** [`Definition.lean`](PairwiseAdjacentFaces/Definition.lean) (what `ExistsWithFaces` means; the same file as for the single solids, frozen before any proof) and the statement above. Lean checks the rest, about 5,500 lines.
 
-**Who made and checked it:** an Opus session wrote the proof in two sittings of the night of 2026-12-27; the lead session read the statement and the chain, searched the text for ways around the kernel, built it again from nothing in a separate folder and proved the statement once more from it, written out with the words of the definition. No person has read it.
+**Who made and checked it:** an Opus session wrote the proof in two sittings of the night of 2026-12-27; the lead session read the statement and the chain, searched the text for ways around the kernel, built it again from nothing in a separate folder and proved the statement once more from it, written out with the words of the definition. Two further kernels, both proved sound, accept it ([con-leche and con-ron](README.md#two-verified-kernels)). No person has read it.
 
 ## The proof
 

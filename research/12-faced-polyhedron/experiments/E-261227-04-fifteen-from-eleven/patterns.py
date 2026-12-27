@@ -1,7 +1,7 @@
 """E-261227-04, amendment 4 (PLAN.md): a tournament of axis patterns.
 usage: patterns.py harvest N | run SHARD SHARDS | status
 The axis pattern of a state (RING, TYPES in grow.cpp) says where the edges through the axis of the half-turn end and whether they are convex.  harvest collects the patterns of all saved states;
-a job is one process of grow.cpp that stays inside one pattern.  A genetic search: selection by asynchronous halving (the best quarter of a round gets the next, longer one), mutation of single pairs of the best patterns.
+a job is one process of grow.cpp that stays inside one pattern.  A genetic search: selection (only patterns with few missing orbits get the next, longer round), mutation of single pairs of the best patterns.
 The value of a pattern: what the tournament itself found per second, a family with v missing orbits counts 8^-v."""
 import collections
 import fcntl
@@ -20,7 +20,7 @@ from multiprocessing import Pool
 import night
 
 SEC = [12, 40, 120, 360, 600, 600, 600, 600]                    # seconds of a job by round
-KEEP = 4
+GOAL = [4, 3, 2, 1, 1, 1, 1]                                 # a pattern goes on only with so few missing orbits after round 0, 1, ...
 WALL = {1: 150, 2: 60}                                          # so many families (25 from three missing orbits on) at the lowest level and none below: the pattern gets no more time
 BASES = {(15, 11): 'bases11.txt', (15, 12): 'bases12c.txt', (16, 12): 'bases12.txt'}
 OUT = os.path.join(night.WORK, 'patterns')
@@ -28,7 +28,7 @@ FIXED = dict(night.ENV, OLD='.1', LAYERS='2', AXIS='1')
 
 
 def numbers(N, H):
-    """the pairs in their order on the axis: from X on, first the side where the solid is; without X from infinity on; None if the axis rule fails"""
+    """the pairs in their order on the axis: from X on, first the side where the solid is, and how many are on that side; without X from infinity on; None if the axis rule fails"""
     K, pts = N // 2, []
     for i in range(K + (N & 1)):
         h = H[2 * i] if i < K else H[N - 1]
@@ -42,9 +42,7 @@ def numbers(N, H):
     num = [pts[(breaks[0] + 1 + j) % M][1] for j in range(M)]
     if N & 1:
         x = num.index(K)
-        if abs(2 * x - K) != 1:
-            return None
-        num = [num[(x - j) % M] if x % 2 else num[(x + j) % M] for j in range(1, M)]
+        num = [num[(x - j) % M] if x % 2 else num[(x + j) % M] for j in range(1, M)] + [x if x % 2 else K - x]
     return num
 
 
@@ -53,6 +51,7 @@ def pattern(N, H, C):
     K, full, num = N // 2, (1 << N) - 1, numbers(N, H)
     if not num:
         return None
+    side = num.pop() if N & 1 else 0
     no, ring, types = {i: j + 1 for j, i in enumerate(num)}, '', ''
     solid = lambda q: q in C or full ^ q in C
     for i in num:
@@ -78,7 +77,7 @@ def pattern(N, H, C):
                 r ^= 1 << cross[s][2]
         else:
             return None
-    return ring, types
+    return ring, types + (str(side) if side not in (0, K // 2 | 1) else '')
 
 
 def read(f, N):
@@ -162,7 +161,7 @@ def key(r):
 class Table:
     """all jobs done so far; the value of a pattern in a round: weight of what the tournament itself found (without the harvested states) per second"""
     def __init__(self, N, first):
-        self.N, self.first, self.value, self.round = N, first, {}, collections.defaultdict(list)
+        self.N, self.first, self.value, self.low, self.round = N, first, {}, {}, collections.defaultdict(list)
         for r in records():
             if r['faces'] == N:
                 k, low = key(r), {}
@@ -170,6 +169,7 @@ class Table:
                     w = x.split(' ', 2)
                     low[w[1]] = min(low.get(w[1], 99), int(w[0]))
                 self.value[k, r['round']] = max(0, r['weight'] - sum(8. ** -v for v in low.values())) / sum(SEC[:r['round'] + 1])
+                self.low[k, r['round']] = min(map(int, r['levels']), default=99)
                 self.round[r['round']].append(k)
         self.wall = {key(r) for r in records() if r['faces'] == N and r['levels'] and min((int(v), n) for v, n in r['levels'].items())[1] >= WALL.get(min(map(int, r['levels'])), 25)}
         self.last = {}
@@ -179,9 +179,8 @@ class Table:
 
     def promotions(self):
         for r in range(len(SEC) - 2, -1, -1):
-            L = sorted(self.round[r], key=lambda k: -self.value[k, r])
-            for k in L[:len(L) // KEEP]:
-                if (k, r + 1) not in self.value and self.value[k, r] > 0 and k not in self.wall:
+            for k in sorted(self.round[r], key=lambda k: -self.value[k, r]):
+                if (k, r + 1) not in self.value and self.low[k, r] <= GOAL[r] and self.value[k, r] > 0 and k not in self.wall:
                     yield r + 1, k
 
     def harvested(self):
@@ -238,8 +237,11 @@ def run(shard, shards):
     N = 16 if shard == shards - 1 and shards > 2 else 15             # one shard for the control with 16 faces
     while N == 16 and not os.path.exists(night.STOP):             # the control: how long do the right patterns need?
         done = [x for x in night.records() if x['phase'] == 'known']
-        k, parent = CONTROL[len(done) % 2]
-        if not os.path.exists(os.path.join(folder(k), 'place.txt')):
+        if len(done) >= 13:
+            N = 15
+            break
+        k, parent = CONTROL[len(done) % 3]
+        if parent and not os.path.exists(os.path.join(folder(k), 'place.txt')):
             os.makedirs(folder(k), exist_ok=True)
             start(k, parent)
         job(shard, k, 'known-%d-%s' % (len(done), k[2]), 0, 'known', [300])
@@ -300,7 +302,7 @@ def job(shard, k, unit, r, how, seconds):
     return rec
 
 
-CONTROL = [((16, 12, '41236785', 'rrcrrcrr'), (16, 12, '43236765', 'rccrrccr')), ((16, 12, '53436564', 'ccrrrrcc'), (16, 12, '53236764', 'cccrrccc'))]             # a known pattern and the best one near it
+CONTROL = [((16, 12, '41236785', 'rrcrrcrr'), (16, 12, '43236765', 'rccrrccr')), ((16, 12, '53436564', 'ccrrrrcc'), (16, 12, '53236764', 'cccrrccc')), ((16, 12, '53236564', 'cccrrrcc'), None)]             # a known pattern and the best one near it; the third one gave a solid in this run
 KNOWN = [(16, 12, '41236785', 'rrcrrcrr'), (16, 12, '53436564', 'ccrrrrcc'), (16, 12, '23281767', 'cccrrccc')]
 
 

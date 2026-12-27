@@ -99,3 +99,17 @@ What changes:
 * *The control changes its question.* It runs the two known patterns with 16 faces, 300 s in turn, and measures how long a right pattern needs for a complete solid. Without this number nobody can say how long a pattern with 15 faces has to run before its failure means something.
 
 Checked: without parents the program walks as before (103 of 103 states equal), no report from the sanitizers. *Predictions*: a solid with 16 faces from a known pattern before 07:30 (50 %); 15 faces as in amendment 5. *Budget*: 8 cores, one of them the control.
+
+**7 (2026-12-28, 02:55).** Two things happened in amendments 5 and 6 that change the search.
+
+* **The control found a solid with 16 faces** (EXACT, both checks: V 112, E 168, genus 21; [file](results/solids/16-53236564-cccrrrcc.json)). Its axis pattern 5 3 2 3 6 5 6 4 cccrrrcc is none of the three known ones and is not symmetric to its own mirror image; its face map is not among the four saved ones nor in the list of 127 maps of the known family (E-261222-02).
+  It came in the 360 s round of the second-best pattern, after 938 walks, with 17 families at one missing orbit, 18 at two and 56 at three. So the method reaches this size, with 1 of about 18 families at one missing orbit going on to a solid, and a pattern that works shows families at every low level, not a wall.
+* **The search for 15 faces had left out most positions of the kept face X.** The side of X where the solid is has an odd number of pairs. `grow.cpp` allowed only the middle one, 3 of 7, by analogy with 1 of 3 (7 faces) and 3 of 5 (11 faces). That analogy rests on one face map with 7 and one with 11 faces. In a first test 5 of 7 comes as low as 3 of 7 in the same time (from 12 faces, 25 s: two families at three missing orbits against one), 1 of 7 nearly as low, 7 of 7 much worse.
+* **The position joins the search**: it is part of the pattern (`SIDE`, or a digit after `TYPES`; nothing is changed where it is not given). Eight processes collect starts for 5 of 7 (from 11 and from 12 faces) and 1 of 7 (from 12) for 8 minutes; their patterns join the tournament and are mutated like the others, always inside one position.
+  After these 8 minutes (1.1 core-hours): 5 of 7 has patterns with one (from 12) and two missing orbits (two from 11), 1 of 7 two with two missing orbits. 3 of 7 needed more than ten core-hours for one pattern with two.
+
+* **Less time for patterns that stay behind.** The pattern that gave the solid had one missing orbit in its first 12 s. A pattern now goes on only with at most 4, 3, 2 and 1 missing orbits after 12, 52, 172 and 532 s; the time goes to new patterns. The last core repeats the three patterns known to be right for 65 minutes, then joins the search for 15 faces.
+
+*Dropped after one test*: 11 faces from solids with 12 faces less one pair plus X. 633 families in 90 s, 54 of them at one missing orbit, no solid (7 to 11 with the same rules: about 2 a minute). So 15 from 16 less one pair is not tried.
+
+*Predictions*: a pattern of the new positions is among the first ten (60 %); one missing orbit with 15 faces in any position (75 %); a solid with 15 faces (12 %). *Budget*: as before.

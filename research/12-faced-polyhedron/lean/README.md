@@ -28,7 +28,7 @@ This needs [elan](https://github.com/leanprover/elan) and about 8 GB of disk spa
 ## Two verified kernels
 
 Lean's own kernel is a large program that nobody has proved right. Two smaller ones are proved never to accept a proof of a contradiction: [con-leche](https://github.com/leanprover/con-leche), written in Lean, and [con-ron](https://github.com/leanprover/con-ron), its port to Rust. Both come with Lean 4.37.1 and accept the three theorems with holes
-and everything they rest on, 26,649 declarations (2026-12-27; 25 and 45 seconds). They must report this number: a file without declarations is accepted too. All ten theorems of `Solids.lean` are accepted as well, 26,722 declarations.
+and everything they rest on, 26,649 declarations (2026-12-27; 25 and 45 seconds). They must report this number: a file without declarations is accepted too. All ten theorems of `Solids.lean` are accepted as well, 26,722 declarations. Both accept the even rule, 26,820 declarations (2026-12-28; the export of `EvenRuleTheorem` with the theorem `even_rule` has 192 MB).
 
     export PATH="$HOME/.elan/toolchains/leanprover--lean4---v4.37.1/bin:$PATH"
     export P=PairwiseAdjacentFaces
