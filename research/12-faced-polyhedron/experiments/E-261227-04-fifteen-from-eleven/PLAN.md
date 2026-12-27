@@ -77,3 +77,17 @@ Follow-up of the [growth of 2026-12-27](../../reviews/2026-12-27-day/README.md#g
 * *Predictions*: the control finds a solid with 16 faces (45 %); some pattern reaches one missing orbit with 15 faces (75 %); a solid with 15 faces (12 %).
 * *What the numbers will mean*: patterns that no state has shown yet are not tried, and a right pattern can lose in round 0. So "none" says only that none of these patterns is as easy as the one with 11 faces.
 * *Budget*: 8 cores until about 07:30.
+
+**5 (2026-12-28, 01:50, after 2,900 of the 4,228 patterns of amendment 4 had their first 12 s).** The tournament becomes a genetic search over patterns. Reasons, both seen in its own numbers:
+
+* *The harvest does not hold the right patterns.* None of the patterns of the three known solids with 16 faces (4 1 2 3 6 7 8 5 rrcrrcrr, 5 3 4 3 6 5 6 4 ccrrrrcc, 2 3 2 8 1 7 6 7 cccrrccc) is among the 2,585 collected with 16 faces. The first two differ from the two best ones in one pair and its mirror image: another end and another type at once.
+* *Good patterns lie near good patterns*: over 6,837 pairs of patterns that differ in one sign the correlation of the results is 0.32 (random pairs 0.00).
+* *The rank was led by old states*: the first six places were harvested, not found by the tournament.
+
+What changes:
+
+* The value of a pattern counts only what the tournament found itself, per second.
+* Asynchronous halving: as soon as a pattern is in the best quarter of its round it may get the next, longer one.
+* Four of ten jobs try new patterns, seven of ten of these are children of a good one: one pair, sometimes two, gets another end and type. With 16 faces the children are symmetric to the reversed axis, like the three known ones.
+* *Predictions*: the control meets at least one of the three known patterns (80 %) and finds a solid with 16 faces (45 %); a child is in the first ten places with 15 faces (80 %); one missing orbit with 15 faces (75 %); a solid with 15 faces (10 %).
+* *Budget*: 7 cores until about 07:30, the last of them for the control.
