@@ -6124,6 +6124,18 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261227-05",
+   "kind": "idea",
+   "title": "Guess the outlines of a third of the faces, the formula finds the rest in a minute",
+   "status": "open",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-05-guess-a-third-of-the-outlines.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -8974,6 +8986,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "E-261227-02",
+   "to": "I-261227-05",
+   "kind": "origin"
+  },
+  {
    "from": "E-261227-03",
    "to": "H-261223-02",
    "kind": "tests"
@@ -10886,6 +10903,11 @@ window.GRAPH = {
   {
    "from": "I-261227-02",
    "to": "I-261227-04",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-03",
+   "to": "I-261227-05",
    "kind": "origin"
   },
   {

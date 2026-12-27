@@ -95,7 +95,7 @@ Found on 2026-12-27 while solids with at most 7 holes were searched, by growth f
 * Counts: V=44, E=66, F=12, chi=-10, genus 6, every face an 11-gon. 58 pairs of faces share one edge, 4 pairs two, 4 pairs none. A half-turn maps the solid to itself.
 * Exact check: `verify_candidate.py` (embedding) here and on the unpolished solid, which the cell checker `exact.py` accepts too. Both polished files are in `verify_all.py` with the number of adjacent pairs, so the label is EXACT. No human has reviewed it.
 * Two shapes of the same map, planes moved for the eye: `near_12_genus6_62pairs.json` has calm faces without long thin cuts (integers up to 9706, narrowest gap 6.3e-4 of the diameter), the site shows it; `near_12_genus6_62pairs_open.json` shows two of its holes at once (integers up to 4393, narrowest gap 6.0e-4).
-* Scope: not S0, S1, S3, S5 or S6. A solution of S0 has no half-turn (FD5), and none has the same outline on six of the twelve faces (UNSAT-SOLVER, all 924 choices).
+* Scope: not S0, S1, S3, S5 or S6. A solution of S0 has no half-turn (FD5).
 
 ## S1 with 10 and 12 faces from the rule: provenance and scope
 
