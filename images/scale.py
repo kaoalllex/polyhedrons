@@ -6,6 +6,7 @@ how much, is a matter of taste.  The rules are the same for the solids of this p
 usage: python3 images/scale.py      draws scale-light.svg and scale-dark.svg next to this file and prints the table of links for the README"""
 import ast
 import itertools
+import json
 import math
 import os
 import re
@@ -34,6 +35,7 @@ SOLIDS = {
     'lab_type0_genus3': US,
     'lab_solid_genus3': US + ', dead end',
 }
+SHAPED = os.path.join(HERE, 'shaped.json')          # thicker shapes of solids that their authors published in a thin one: planes moved, faces and edges the same.  The solids of this project were shaped in the same way
 MIRROR = 'csaszar'              # the mirror case: every two of its vertices share an edge, so its vertices count as faces
 
 
@@ -42,7 +44,7 @@ def taken_off(solid):
     off = {'no touch': 30 + round(100 * solid['missing'] / solid['pairs']) if solid['missing'] else 0,          # 30 points at once, because the main condition fails, and 1 point for every percent of the pairs of faces that do not touch
            'edges': round(100 * solid['extra'] / solid['edges']),          # 1 point for every percent of the edges that are extra: two faces need only one common edge
            'no symmetry': 10 if solid['shapes'] == solid['polygons'] else 0,          # all faces are different; in every other solid here equal faces are exchanged by a symmetry
-           'thin walls': 0 if solid['thinnest'] >= 1 else 5 if solid['thinnest'] >= .1 else 10}          # the thinnest wall or gap of a model 20 cm across, in mm, rounded to 0.1; a hair has about 0.1 mm
+           'thin walls': 0 if solid['thinnest'] >= 1 else 5 if solid['thinnest'] >= .1 else 10}          # the thinnest wall or gap of a model 20 cm across, in mm; a hair has about 0.1 mm
     return {word: lost for word, lost in off.items() if lost}
 
 
@@ -102,12 +104,26 @@ def measure(vertices, faces, mirror):
             shapes.append(polygon)
     across = max(math.dist(a, b) for a, b in itertools.combinations(vertices, 2))
     return {'name': '%d %s, %s' % (count, 'vertices' if mirror else 'faces', '%d hole%s' % (holes, 's' * (holes > 1)) if holes else 'no holes'),
-            'shapes': len(shapes), 'polygons': len(faces), 'edges': len(sides), 'extra': sum(common.values()) - len(common), 'pairs': math.comb(count, 2), 'missing': math.comb(count, 2) - len(common), 'thinnest': round(200 * min(near) / across, 1)}
+            'shapes': len(shapes), 'polygons': len(faces), 'edges': len(sides), 'extra': sum(common.values()) - len(common), 'pairs': math.comb(count, 2), 'missing': math.comb(count, 2) - len(common), 'thinnest': 200 * min(near) / across}
+
+
+def corners(planes, links):
+    """Vertices and faces of a solid from its planes a x + b y + c z + d = 0 and the neighbours of every face in order."""
+    names, faces = {}, []
+    for f, around in enumerate(links):
+        faces.append([names.setdefault(frozenset((f, a, b)), len(names) + 1) for a, b in zip(around, around[1:] + around[:1])])
+    vertices = []
+    for p, q, r in names:
+        (a, b, c), (u, v, w) = (planes[p][:3], planes[q][:3], planes[r][:3]), (planes[p][3], planes[q][3], planes[r][3])
+        det = dot(a, cross(b, c))
+        vertices.append([-(u * x + v * y + w * z) / det for x, y, z in zip(cross(b, c), cross(c, a), cross(a, b))])
+    return vertices, faces
 
 
 def solids():
     """All solids, the best first; the partial ones separately."""
     page = open(os.path.join(HERE, '..', 'index.html'), encoding='utf-8').read()
+    shaped = json.load(open(SHAPED, encoding='utf-8'))
     out = []
     for id, author in SOLIDS.items():
         entry = page[page.index('\n  %s: {' % id):]
@@ -117,6 +133,8 @@ def solids():
             depth = itertools.accumulate((c == '[') - (c == ']') for c in entry[start:])
             return ast.literal_eval(re.sub(r'-?\d+/\d+(?=[,\]])', lambda m: repr(float(Fraction(m[0]))), entry[start:start + next(i for i, d in enumerate(depth) if not d) + 1]))
         solid = {'id': id, 'author': author, 'links': read('links'), **measure(read('vertices'), read('faces'), id == MIRROR)}
+        if id in shaped:
+            solid['thinnest'] = measure(*corners(**shaped[id]), False)['thinnest']
         solid['off'] = taken_off(solid)
         out.append({**solid, 'points': 100 - sum(solid['off'].values())})
     out.sort(key=lambda solid: (-solid['points'], -solid['thinnest']))
