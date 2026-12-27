@@ -74,9 +74,9 @@ Now it finds 96 types and always 6 with a solid (nine seeds). With an odd number
 | 13 | C4 fggg | 86,833 of about 88,500 | none; excluded by the lemma |
 | 15 | D5 vg | 132, all (three runs of different kinds agree) | none |
 | 15 | C5 ggg | 18,339, nearly all (2026-12-24) | none |
-| 15 | D3 vgg | 3,663,484 in 5.3 core-hours; of the last random sets 12 % were new | none so far |
+| 15 | D3 vgg | 3,663,484 in 5.3 core-hours; of the last random sets 12 % were new. Continued 2026-12-27: 7,715,353 after 6.7 more core-hours, 1.2 % new ([E-261227-01](../../experiments/E-261227-01-twelve-faces-three-half-turns/CONCLUSION.md)) | none |
 
-To finish the last row takes about as long again; its state file (0.5 GB) is kept on the laptop in `state/`, outside git. It has a low priority: except for the tetrahedron no known solid has a rotation of odd order.
+To finish the last row took about as long again; its state file (1 GB) is kept on the laptop in `overnight/work/E-261227-01`, outside git. It has a low priority: except for the tetrahedron no known solid has a rotation of odd order.
 
 ## Files
 

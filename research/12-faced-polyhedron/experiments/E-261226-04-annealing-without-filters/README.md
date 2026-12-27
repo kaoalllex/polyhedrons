@@ -2,12 +2,14 @@
 id: E-261226-04
 title: Joint annealing without filters - tuned on 12 faces, then 13 and 15
 date: 2026-12-26
-status: running
+status: done
 direction: [DR20]
 origin: [I-261226-04, I-261226-03, E-261222-02]
 tests: [H-261222-01, H-261223-02]
 produces: []
 preregistered: true
+concluded: 2026-12-27
+verdict: PROMISING for 12 faces (64 solids, genus 8, 10 and 11), no use for 11, 13 and 15 faces
 ---
 
 > Scores T D F G R: 2 2 2 2 2, J 2, explore | [`PLAN.md`](PLAN.md), runner [`anneal.py`](anneal.py), engine [`an19.cpp`](../../reviews/2026-12-22-joint-annealing/an19.cpp)

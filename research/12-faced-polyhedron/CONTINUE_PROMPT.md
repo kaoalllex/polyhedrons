@@ -9,16 +9,13 @@ Continue the 12-face research in `research/12-faced-polyhedron/`.
 
 Use the handover below and follow `PROTOCOL.md` §8 to choose and carry out the current stage.
 
-## Hand-over (2026-12-26, night: week plan item 6 is done, the order of items 7 to 16 is new)
+## Hand-over (2026-12-27, afternoon: the week plan is finished)
 
-* Open `lab/2026-12-25`, nothing pushed since PR #31. **Push, PR, merge and release wait for the owner's word** (item 7); then `verify_all.py --quick` once before the push.
-* Nothing runs. **Next**: item 8, 12 faces with 7 holes, agreed by the owner, the night too ([E-261226-04](experiments/E-261226-04-annealing-without-filters/PLAN.md), both parts are read, results in amendment 1): write amendment 2 with the price on corners (`MU`), commit it, 50 min by the session, the night by the owner. Then item 9: a control at 11 faces that works, before any night for 13 and 15.
-* Any solid with 13 or 15 faces, or with 12 faces and 6 or 7 holes: `candidate-check` first, everything else stops.
-* **The find of the day**: 12 faces, 8 holes, all 66 pairs ([witness](witnesses/README.md#s1-with-12-faces-genus-8-provenance-and-scope), [page](reviews/2026-12-26-judgement/README.md)). The shape on the site was chosen by the owner; the numbers (12, 8, 52, 78) are not new, all 66 pairs may be. Never call it the strict problem.
-* **The hub** is a good place to search (13 solids against 1 without it), not an explanation.
-* The owner lets the session use 8 cores by day. Longer runs than 50 min start with the owner: `launch.sh CODE start 8`. It refuses a tree with changed or new files. New wishes of the owner: items 14 (report of Codex), 15 (paper, least genus) and 16 (two verified Lean kernels).
-* **Outside git**: raw solids in `overnight/work/E-261226-04`; `~/src/my/fresh-look-15`; the 3,350 types with 12 faces in `reviews/2026-12-25-blocks/state/s12.txt`. Two folders `E-261119-02-.../attempt_*` are untracked and not mine.
-* **Gluing search** (item 12): only the settings of the [final checks](reviews/2026-12-25-final-checks/README.md), never without `BURN`, never `EXC=12`.
-* **Owner decides**: publication; a paper; the letter to fransys-code; whether to tell the author of the page orchidpalms.com that the solid there has 60 of 66 pairs; the core limits in `PROTOCOL.md` §6 and §8b (they still say 10).
-* **README and viewer**: only the essence, "this project" or "I", never "we"; show the owner variants of a shape before a commit ([`look.cpp`](reviews/2026-12-26-judgement/look.cpp) makes them).
-* **Not checked**: no human has read `/proofs` or the Lean definition. `verify_all.py --quick` has not run since the changes of 2026-12-26, only the checks they touch.
+* **State**: every item of the week plan is done, stopped or handed on ([ROADMAP](ROADMAP.md), items 12, 13, 20, 21; STATUS 3cq; [page of the day](reviews/2026-12-27-day/README.md)). No new odd number of faces. Near misses, both EXACT: 15 faces with 103 of 105 pairs, 12 faces with 6 holes and 62 of 66 pairs.
+* **On the site**: the 12-face near miss in the calm shape (owner, 2026-12-27); the shape with two open holes is kept as `witnesses/near_12_genus6_62pairs_open.json`.
+* **Published** with PR and release `state-2026-12-27`: see the log. The next session starts a new branch `lab/YYYY-MM-DD` from `main`.
+* **Next, 1**: the strategy review (owner starts it: separate session, strongest model). Its first question: a night with [one formula for all face maps](ideas/I-261227-03-one-formula-for-all-maps.md). It keeps a few outlines of a near-solid and invents the rest; prices and controls are on the page of the day. A second candidate for a night: the [walk through sign tables](ideas/I-261227-04-walk-through-sign-tables.md) from all near-solids with 15 faces, with its control of 11 faces. Other questions: 13 faces with a half-turn by the same formula, one outline of the kept face after the other; items 13 and 15.
+* **Next, 2**: item 21, the even rule in Lean, first test. Approved by the owner on 2026-12-27; Opus high / Codex gpt-6-astra high.
+* **For the owner**: the old branch `lab/2026-12-25` may be deleted.
+* **Owner's rule of today**: no new Codex runs unless really needed; a separate Opus at max effort is welcome for blind sessions.
+* Programs, states and logs of the day: `overnight/work/day-2026-12-27`, outside git.

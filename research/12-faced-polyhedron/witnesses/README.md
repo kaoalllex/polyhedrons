@@ -12,6 +12,7 @@ The [solid with 24 faces](#s1-with-24-faces-genus-55-provenance-and-scope) is de
 | `lab_s1_12_genus8` | 12 faces, genus 8, all 66 pairs adjacent (54 pairs share one edge, 12 two) | S1 | `s1_12_genus8_polished.json` (shown), `s1_12_genus8.json` | the lowest genus known to us for 12 pairwise adjacent faces; far from the shape of the solids known before |
 | `lab_s1_12_genus10` | 12 faces, genus 10, all 66 pairs adjacent (53 pairs share one edge, 6 two, 5 three, 2 five) | S1 | `s1_12_genus10_polished.json` (shown), `s1_12_genus10.json` | a member of the series for every even number of faces |
 | `lab_s1_10_genus6` | 10 faces, genus 6, all 45 pairs adjacent (34 pairs share one edge, 8 two, 2 three, 1 four) | S1 | `s1_10_genus6_compact.json` (shown); the member of the series: `s1_10_genus6_polished.json`, `s1_10_genus6.json` | we know of no earlier solid with 10 pairwise adjacent faces (search of 2026-12-23) |
+| `lab_12_genus6_62pairs` | 12 faces, genus 6, 62 of 66 pairs adjacent (58 pairs share one edge, 4 two) | none, a near miss | `near_12_genus6_62pairs.json` (shown), `near_12_genus6_62pairs_open.json` | the counts of the strict problem S0, but four pairs of faces share no edge; not close to a solution |
 | `lab_type0_genus3` | 12 faces, genus 3, 48 of 66 pairs adjacent, all adjacencies single | S3 | `experiments/E-261030-03-genus-ladder-type0-genus3/results/type0_genus3_extendable_polished.json` | the best exact object: its map can be completed combinatorially to target type 0 by 3 handles (`verification/certificates/type0_handle_completion/`); the subject of ROADMAP E-261101-03 |
 | `lab_solid_genus3` | 12 faces, genus 3, 48 of 66 pairs, another map | S3 | `experiments/E-261030-02-solid-first-exact-inner-n12/results/genus3_12faces_48pairs_polished.json` | found from random planes without a given map (solid-first); a dead-end map |
 | `lab_s6_10_genus2` | 10 faces, genus 2, 36 of 45 pairs, single adjacencies | S6 (10,2) | `s6_10_2_polished.json` (polished copy of `s6_10_2.json`) | face-minimal in SPEC's cubic single-adjacency class; a positive control on 10 planes; literature novelty not established |
@@ -86,6 +87,15 @@ Found on 2026-12-26 in a pilot of [E-261226-04](../experiments/E-261226-04-annea
 * It has 12 edges more than 66 pairs need; genus 10 has 24 more, P1 and P2 have 30 more. It lies in a family: 77 types of planes met in 45 s of a walk carry a solid with the same counts and face sizes (all 77 pass both exact checks).
 * Scope: an S1 object, not S0, S5 or S6. The strict problem needs genus 6 and one edge per pair, and has no solution with a half-turn (FD5).
 * **Earlier work**: the four numbers (52, 78, 12, genus 8) are not new. Two solids by other authors have them, too, and in both only 60 of the 66 pairs of faces touch: R. Mizhaev's [equivelar dodecahedron](https://www.researchsquare.com/article/rs-8536858/v1) of January 2026 (exact check here, `L:mizhaev2026c`) and the near-neighbourly dodecahedron of [fransys-code](https://totocaedres.fransys.io/en/totocaedres) with a threefold rotation (the site says so, not checked here). In ours all 66 touch. No earlier solid of this kind with genus below 11 turned up by another author (these pages and a few web searches on 2026-12-26); that is no proof of novelty.
+
+## Near miss with 12 faces and 6 holes: provenance and scope
+
+Found on 2026-12-27 while solids with at most 7 holes were searched, by growth from solids with 8 faces ([story](../reviews/2026-12-27-day/README.md#12-faces-with-7-holes)); one of 38 solids of this kind.
+
+* Counts: V=44, E=66, F=12, chi=-10, genus 6, every face an 11-gon. 58 pairs of faces share one edge, 4 pairs two, 4 pairs none. A half-turn maps the solid to itself.
+* Exact check: `verify_candidate.py` (embedding) here and on the unpolished solid, which the cell checker `exact.py` accepts too. Both polished files are in `verify_all.py` with the number of adjacent pairs, so the label is EXACT. No human has reviewed it.
+* Two shapes of the same map, planes moved for the eye: `near_12_genus6_62pairs.json` has calm faces without long thin cuts (integers up to 9706, narrowest gap 6.3e-4 of the diameter), the site shows it; `near_12_genus6_62pairs_open.json` shows two of its holes at once (integers up to 4393, narrowest gap 6.0e-4).
+* Scope: not S0, S1, S3, S5 or S6. A solution of S0 has no half-turn (FD5), and none has the same outline on six of the twelve faces (UNSAT-SOLVER, all 924 choices).
 
 ## S1 with 10 and 12 faces from the rule: provenance and scope
 

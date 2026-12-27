@@ -2161,16 +2161,72 @@
    "id": "E-261226-04",
    "kind": "experiment",
    "title": "Joint annealing without filters - tuned on 12 faces, then 13 and 15",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-26",
-   "concluded": "",
+   "concluded": "2026-12-27",
    "path": "experiments/E-261226-04-annealing-without-filters/README.md",
    "direction": [
     "DR20"
    ],
-   "verdict": "",
+   "verdict": "PROMISING for 12 faces (64 solids, genus 8, 10 and 11), no use for 11, 13 and 15 faces",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: PROMISING for 12 faces, no use for odd numbers of faces."
+  },
+  {
+   "id": "E-261226-05",
+   "kind": "experiment",
+   "title": "Walks in the exact limits at a hub - 12 faces with 7 holes, 13 faces",
+   "status": "done",
+   "date": "2026-12-26",
+   "concluded": "2026-12-27",
+   "path": "experiments/E-261226-05-walks-in-the-hub/README.md",
+   "direction": [
+    "DR20"
+   ],
+   "verdict": "LOW-YIELD@4.9 core-h, no solid with 13 faces and none with 12 faces and fewer than 10 holes; ended early because a nearly complete list has no solid with 10 faces and a half-turn",
+   "preregistered": "true",
+   "conclusion": "Verdict: LOW-YIELD@4.9 core-h. 13 faces with a half-turn are closed for planning unless the pattern of I-261222-03 breaks. The program stays useful for 11, 12 and 15 planes."
+  },
+  {
+   "id": "E-261227-01",
+   "kind": "experiment",
+   "title": "All solids with 12 pairwise adjacent faces and three half-turns - which numbers of holes occur",
+   "status": "done",
+   "date": "2026-12-27",
+   "concluded": "2026-12-27",
+   "path": "experiments/E-261227-01-twelve-faces-three-half-turns/README.md",
+   "direction": [],
+   "verdict": "FOUNDATION for the symmetry classes of 12 and 10 faces (NUMERICAL); 15 faces with D3 none on a list with about 99 % of random sets",
+   "preregistered": "true",
+   "conclusion": "Verdict: FOUNDATION for the symmetry classes of 12 and 10 faces; genus 7 with three half-turns closed for planning."
+  },
+  {
+   "id": "E-261227-02",
+   "kind": "experiment",
+   "title": "New sheets on the solids with 11 faces, led by the number of missing pairs - towards 13 and 15 faces",
+   "status": "done",
+   "date": "2026-12-27",
+   "concluded": "2026-12-27",
+   "path": "experiments/E-261227-02-new-sheets-led-by-missing-pairs/README.md",
+   "direction": [
+    "DR20"
+   ],
+   "verdict": "LOW-YIELD@10.6 core-h, no solid with 13 or 15 faces, both controls valid (220 solids with 10 and 12 faces); growth of the solids with 11 faces by thin sheets is closed for planning",
+   "preregistered": "true",
+   "conclusion": "Verdict: LOW-YIELD@10.6 core-h. Growth of the solids with 11 faces by thin sheets is closed for planning, as registered."
+  },
+  {
+   "id": "E-261227-03",
+   "kind": "experiment",
+   "title": "A threefold axis with 12 pairwise adjacent faces - all types of planes",
+   "status": "done",
+   "date": "2026-12-27",
+   "concluded": "2026-12-27",
+   "path": "experiments/E-261227-03-threefold-axis-all-types/README.md",
+   "direction": [],
+   "verdict": "FOUNDATION for 12 faces with a threefold axis (NUMERICAL, list nearly complete, no solid); 13 faces underpowered@2.25 core-h",
+   "preregistered": "true",
+   "conclusion": "Verdict: FOUNDATION for the symmetry classes of 12 faces (NUMERICAL, list nearly complete); 13 faces underpowered@2.25 core-hours."
   },
   {
    "id": "FD11",
@@ -2211,7 +2267,7 @@
   {
    "id": "FD15",
    "kind": "foundation",
-   "title": "If an S1 solid with n faces has a rotation of order k >= 4 as a symmetry, n is a multiple of k and n >= 2k. For odd n >= 5 every symmetry is a rotation, and the group is trivial, C2, or C_k or D_k with odd k",
+   "title": "If an S1 solid with n faces has a rotation of order k >= 4 as a symmetry, n is a multiple of k and n >= 2k. For odd n >= 5 every symmetry is a rotation, and the group is trivial, C2, or C_k or D_k with odd k. With order 3 the numbers of edges, vertices on the axis and faces are tied by a [count](../../proofs/rotations.md#order-3-what-the-numbers-allow): 13 faces never with 10 or 13 holes, 7 faces only with 3 or more",
    "status": "",
    "date": "",
    "concluded": "",
@@ -6020,6 +6076,54 @@
    "preregistered": ""
   },
   {
+   "id": "I-261227-01",
+   "kind": "idea",
+   "title": "Spiral order - the known solids with a half-turn are wound around their axis",
+   "status": "tried",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-01-spiral-order.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261227-02",
+   "kind": "idea",
+   "title": "The three long faces of the beam have one outline in all solids with 11 faces - as a guide for 15",
+   "status": "tried",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-02-outline-of-the-beam.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261227-03",
+   "kind": "idea",
+   "title": "One formula with the face map itself unknown, and a search that keeps a few outlines and invents the rest",
+   "status": "tried",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-03-one-formula-for-all-maps.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261227-04",
+   "kind": "idea",
+   "title": "Walk through sign tables with a solid in hand, and let a face fall into pieces for a while",
+   "status": "tried",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-04-walk-through-sign-tables.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -6291,6 +6395,18 @@
    "date": "",
    "concluded": "",
    "path": "literature/README.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "W:lab_12_genus6_62pairs",
+   "kind": "witness",
+   "title": "12 faces, 6 holes, 62 of 66 pairs adjacent",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/near_12_genus6_62pairs.json",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -8603,6 +8719,11 @@
    "kind": "origin"
   },
   {
+   "from": "E-261223-01",
+   "to": "I-261227-03",
+   "kind": "origin"
+  },
+  {
    "from": "E-261223-02",
    "to": "H-261123-01",
    "kind": "tests"
@@ -8758,6 +8879,16 @@
    "kind": "tests"
   },
   {
+   "from": "E-261225-01",
+   "to": "I-261227-02",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261226-01",
+   "to": "E-261227-02",
+   "kind": "origin"
+  },
+  {
    "from": "E-261226-01",
    "to": "H-261222-01",
    "kind": "tests"
@@ -8784,11 +8915,66 @@
   },
   {
    "from": "E-261226-04",
+   "to": "E-261226-05",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261226-04",
    "to": "H-261222-01",
    "kind": "tests"
   },
   {
    "from": "E-261226-04",
+   "to": "H-261223-02",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261226-05",
+   "to": "H-261223-02",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261226-05",
+   "to": "I-261227-01",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261227-01",
+   "to": "E-261227-03",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261227-01",
+   "to": "I-261227-01",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261227-02",
+   "to": "H-261222-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261227-02",
+   "to": "H-261223-02",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261227-02",
+   "to": "I-261227-02",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261227-02",
+   "to": "I-261227-03",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261227-02",
+   "to": "I-261227-04",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261227-03",
    "to": "H-261223-02",
    "kind": "tests"
   },
@@ -8973,6 +9159,16 @@
    "kind": "origin"
   },
   {
+   "from": "H-261222-01",
+   "to": "E-261227-01",
+   "kind": "origin"
+  },
+  {
+   "from": "H-261222-01",
+   "to": "E-261227-02",
+   "kind": "origin"
+  },
+  {
    "from": "H-261222-02",
    "to": "E-261222-02",
    "kind": "origin"
@@ -8995,6 +9191,11 @@
   {
    "from": "H-261223-02",
    "to": "E-261223-03",
+   "kind": "origin"
+  },
+  {
+   "from": "H-261223-02",
+   "to": "E-261227-03",
    "kind": "origin"
   },
   {
@@ -10628,6 +10829,11 @@
    "kind": "origin"
   },
   {
+   "from": "I-261225-01",
+   "to": "I-261227-02",
+   "kind": "origin"
+  },
+  {
    "from": "I-261226-01",
    "to": "E-261226-01",
    "kind": "origin"
@@ -10648,8 +10854,18 @@
    "kind": "origin"
   },
   {
+   "from": "I-261226-02",
+   "to": "E-261226-05",
+   "kind": "origin"
+  },
+  {
    "from": "I-261226-03",
    "to": "E-261226-04",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261226-03",
+   "to": "E-261226-05",
    "kind": "origin"
   },
   {
@@ -10660,6 +10876,16 @@
   {
    "from": "I-261226-04",
    "to": "E-261226-04",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-02",
+   "to": "I-261227-03",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-02",
+   "to": "I-261227-04",
    "kind": "origin"
   },
   {
