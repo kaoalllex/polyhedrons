@@ -2229,6 +2229,21 @@ window.GRAPH = {
    "conclusion": "Verdict: FOUNDATION for the symmetry classes of 12 faces (NUMERICAL, list nearly complete); 13 faces underpowered@2.25 core-hours."
   },
   {
+   "id": "E-261227-04",
+   "kind": "experiment",
+   "title": "15 faces grown from 11 and from 12, with a search only where the planes changed",
+   "status": "planned",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "experiments/E-261227-04-fifteen-from-eleven/README.md",
+   "direction": [
+    "DR20"
+   ],
+   "verdict": "",
+   "preregistered": "true",
+   "conclusion": ""
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
@@ -6232,6 +6247,42 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261227-13",
+   "kind": "idea",
+   "title": "From 7 to 11 faces by one local rule, and how much of a small face map stays in the next one",
+   "status": "tried",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-13-surgery-from-seven-to-eleven.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261227-14",
+   "kind": "idea",
+   "title": "The one formula for other axes - 13 and 15 faces with an axis of order 3 to 7",
+   "status": "open",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-14-other-axes-in-one-formula.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261227-15",
+   "kind": "idea",
+   "title": "The missing solid with 11 faces - near-solids with 15 faces hold 7, 8 and 12 faces, never 11",
+   "status": "open",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-15-the-missing-eleven.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -9092,6 +9143,11 @@ window.GRAPH = {
   },
   {
    "from": "E-261227-02",
+   "to": "E-261227-04",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261227-02",
    "to": "H-261222-01",
    "kind": "tests"
   },
@@ -9121,8 +9177,23 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "E-261227-02",
+   "to": "I-261227-15",
+   "kind": "origin"
+  },
+  {
    "from": "E-261227-03",
    "to": "H-261223-02",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261227-03",
+   "to": "I-261227-14",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261227-04",
+   "to": "H-261222-01",
    "kind": "tests"
   },
   {
@@ -11001,6 +11072,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261225-01",
+   "to": "I-261227-15",
+   "kind": "origin"
+  },
+  {
    "from": "I-261226-01",
    "to": "E-261226-01",
    "kind": "origin"
@@ -11057,6 +11133,11 @@ window.GRAPH = {
   },
   {
    "from": "I-261227-02",
+   "to": "E-261227-04",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-02",
    "to": "I-261227-03",
    "kind": "origin"
   },
@@ -11066,8 +11147,23 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261227-02",
+   "to": "I-261227-15",
+   "kind": "origin"
+  },
+  {
    "from": "I-261227-03",
    "to": "I-261227-05",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-03",
+   "to": "I-261227-13",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-03",
+   "to": "I-261227-14",
    "kind": "origin"
   },
   {
@@ -11088,6 +11184,11 @@ window.GRAPH = {
   {
    "from": "I-261227-04",
    "to": "I-261227-10",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-05",
+   "to": "I-261227-13",
    "kind": "origin"
   },
   {
@@ -11113,6 +11214,16 @@ window.GRAPH = {
   {
    "from": "I-261227-06",
    "to": "I-261227-11",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-12",
+   "to": "E-261227-04",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-15",
+   "to": "E-261227-04",
    "kind": "origin"
   },
   {

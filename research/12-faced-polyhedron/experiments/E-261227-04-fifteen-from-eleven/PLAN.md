@@ -1,0 +1,41 @@
+# E-261227-04: 15 faces grown from 11 and from 12
+
+Follow-up of the [growth of 2026-12-27](../../reviews/2026-12-27-day/README.md#growth-a-known-solid-and-new-planes-in-general-position) and of [E-261227-02](../E-261227-02-new-sheets-led-by-missing-pairs/CONCLUSION.md), whose plan left out new planes at a finite distance.
+
+* **Scores**: T 2 D 2 F 2 G 2 R 2 (T + D = 4), J 2, exploit.
+* **Question**: does a known solid with 11 faces become one with 15 pairwise adjacent faces when two pairs of planes are added at any distance, or a known solid with 12 faces when a beam of three planes is added? Half-turn throughout.
+* **Hypothesis moved**: H-261222-01 (15 faces). Only a verified solid moves it.
+* **What is new**
+  * *The step.* A step moves a plane; the complete search then runs only over the cells around the places where the planes changed and around the line of one missing pair, all other cells stay. One step in ten searches everywhere. Before, two thirds of the searches with 15 faces ended without an answer.
+  * *The old solid stays possible.* The old planes move only inside their type.
+  * *The starts.* 111 shapes of all 12 types with 11 faces, about ten of each. 300 types with 12 faces: the 64 solids of E-261226-04, 18 of them named by an audit as never used ([I-261227-12](../../ideas/I-261227-12-starts-without-a-core.md)), and 236 from the classes of the day.
+* **Pilots before this commit** (NUMERICAL, seeds below 100, trial versions, about 6 core-hours):
+
+| Pilot | Core-minutes | Fewest missing pair orbits |
+|---|---|---|
+| 7 to 11, new planes near old ones, old type kept, several settings | 21 | 0 in 4 of 16 runs |
+| 11 to 15, step of the day | 40 | 5 |
+| 11 to 15, new step | 6, then 17 | 4 |
+| 12 to 15 from the 18 unused starts, new step | 42 | 3; 28 families at 5 or fewer, the day had 41 after 232 |
+| 12 to 16, new step (the solid with 16 faces is known) | 46 | 2 |
+
+  In all 37 near-solids with 15 faces and at most three missing orbits from the day no 5 pairs with the kept plane carry a solid with 11 faces. The 17 face maps with four missing orbits that the pilots from 11 faces met are all new. The unused starts with 12 faces mostly fall back into the older region: of 10 maps with three missing orbits 4 are new. The older region is nearly used up: 64 core-minutes from its states met 37 maps with at most three missing orbits, 4 of them new, 112 in all.
+
+| Phase | Step | Starts | Units | Seconds | Seeds |
+|---|---|---|---|---|---|
+| control-11 | 7 to 11 | 38 shapes | 8, each with its own states | 240 | 1001 to 1008 |
+| control-16 | 12 to 16 | 4 solids, 5 shapes each | 48 | 600 | 2001 to 2048 |
+| from-11 | 11 to 15 | 111 shapes | 230 | 600 | 3001 to 3230 |
+| from-12 | 12 to 15 | 300 types | 90 | 600 | 4001 to 4090 |
+
+* **Grid**: temperature .25 or .5, 0 or 2 layers of free cells, share .1 or .3 of moves of the old planes; eight settings, the seed chooses. The units of a phase share their states.
+* **Positive controls**: control-11, at least 2 of 8 units find a solid (the pilots: 4 solids in 16 runs of 80 s, so 4 of 8 are expected), else the night says nothing. control-16, a solid with 16 faces: if it comes, the method is shown to work at the size of the target; if not, "none with 15 faces" stays underpowered.
+* **Negative controls** (`run.sh test`): stored solids pass both exact checks, damaged copies fail, the code of a face map does not depend on names, sanitized walks.
+* **Counters**: a *solid* is a raw hit in whole numbers that passes both exact checks ([`exact.py`](../E-261226-05-walks-in-the-hub/exact.py)). A *map* is a face map up to names and mirror image; maps with at most four missing orbits are kept.
+* **Predictions**: control-11 passes (95 %); control-16 finds a solid (50 %); from-11 reaches two missing orbits (70 %) and one (35 %); from-12 meets more than 30 maps with at most three missing orbits that the day did not know (50 %); a solid with 15 faces (4 %).
+* **What the numbers will mean**: with 11 faces the same growth meets 118 maps with at most two missing orbits for 2 complete ones. If from-11 meets hundreds of maps with at most two missing orbits, most of them more than once, and none is complete, this way of growing is closed for planning. If it stays at three or more, it is underpowered, not negative.
+* **Budget**: 376 units, 62 core-hours, about 8 hours on 8 cores. **Proofs**: none. **Stop rule**: the units of the table; any raw hit with 15 faces stops everything.
+* **Outcomes**: a hit: `candidate-check`. New maps with at most two missing orbits: next day the last pair of handles ([`repair.cpp`](../../reviews/2026-12-27-day/repair.cpp)) for each.
+* **Not covered**: solids without a half-turn, other types with 11 faces than the 12 known, 13 faces.
+
+## Amendments

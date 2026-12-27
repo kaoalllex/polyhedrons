@@ -20,3 +20,5 @@ origin: [owner, FD16, I-261223-16, I-261226-04]
 **What would kill it**: the growth stops clearly earlier than from the usual starts, or all good states have a core again.
 
 **Why a core is so common is not known.** One reason may be that a plane between the two blades crosses the plates of both and so meets many others at once. Another is the choice of starts: 52 of the 64 solids came from planes near a [hub](I-261226-03-hub.md), the three without a core as well.
+
+**The 18 unused starts, first result** (NUMERICAL, pilot of [E-261227-04](../experiments/E-261227-04-fifteen-from-eleven/PLAN.md), 42 core-minutes with the new step of `grow.cpp`): ten face maps with three missing orbits, none lower; four of the ten were not known. They are among the starts of that night. The planes of all 64 solids also carry complete solids with only six face maps in all (three programs agree), so for a growth the type of the planes counts more than the map.
