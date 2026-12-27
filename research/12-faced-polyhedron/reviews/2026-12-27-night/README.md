@@ -61,6 +61,8 @@ So with 7, 9 and 10 faces all pairs can be adjacent only with at least 4, 1 or 3
 
     cd research/12-faced-polyhedron/reviews/2026-12-27-night && export T=$(mktemp -d) E=../../experiments/E-261226-05-walks-in-the-hub
     for n in 7 9 10; do ../2026-12-24-balanced-planes/cc.sh $T/rot$n rot.cpp $n -DORDER=3 -I ../2026-12-24-balanced-planes -I $E; LOW=0 $T/rot$n 5 10 3000000 12 .25 300 $T/out; done
+    ../2026-12-24-balanced-planes/cc.sh $T/half10 rot.cpp 10 -DORDER=2 -I ../2026-12-24-balanced-planes -I $E
+    LOW=0 SAVE=1 LIM2=20000 DEEPV=3 Q=.3 $T/half10 21 100 1000 16 .25 1500 $T/ten && python3 missing.py $T/ten.near 2
 
 ## Smaller finds (NUMERICAL)
 
@@ -68,6 +70,7 @@ So with 7, 9 and 10 faces all pairs can be adjacent only with at least 4, 1 or 3
 * **14 faces with 13 holes: not by two new sheets.** Two sheets are laid on one face of a solid with 12 faces and 8 holes, no half-turn. In more than 2,000 walks 90 of 91 pairs were reached about 200 times, all pairs never. The control works: from solids with 10 holes the same program finds a solid with 14 faces and 15 holes, as ours, in one of 363 walks (EXACT, both checks), with only seven near-solids. Our own solid with 14 faces holds such solids with 12 faces, too: leave out two neighbouring sheets.
 * **Not a lemma.** Three parallel sheets in place of any face (solid, thin gap, thin plate) seem to give n + 2 faces with only three pairs missing. But every neighbour then has a second, thin piece of face between the sheets, and a plane may carry one face only.
 * **15 = 14 + 1** (a near-solid with 14 planes, then the plane across the axis at all places): the control works, all 30 solids with 11 faces come back from their ten planes. But with 14 planes no near-solid came below three missing pair orbits, where one is needed.
+* **10 faces with a half-turn: the gap always sits at an even swapped pair.** In all 71 best states (one missing orbit of pairs) a swapped pair has no common edge (41), or a face of a swapped pair with two common edges misses another face (30). In worse states this is not so ([I-261222-03](../../ideas/I-261222-03-second-parity-invariant.md)).
 * **Spiral order** along the axis: [I-261227-01](../../ideas/I-261227-01-spiral-order.md).
 * **How many convex pieces?** Each piece is cut out by some of the planes of the solid, the pieces may overlap, the least number is computed: 7 faces 3, 8 faces 4, 11 faces 11, 12 faces 10 or 12 (8 holes), 6 to 8 (10 holes), 12 or 13 (11 holes); 16 solids looked at. For 8 faces A. Henriksson states that 4 is least (`L:henriksson2026`).
 
