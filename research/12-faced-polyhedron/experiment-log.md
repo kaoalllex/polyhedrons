@@ -1298,3 +1298,5 @@ Also: [50 planted errors](reviews/2026-12-25-planted-errors/README.md) in the tw
 2026-12-27 — E-261226-05 ended after 29 of 189 units (4.9 core-hours): no 13 faces, no 12 faces with fewer than 10 holes; the half-turn is the wrong class for 13. [Conclusion](experiments/E-261226-05-walks-in-the-hub/CONCLUSION.md). E-261226-04 closed ([conclusion](experiments/E-261226-04-annealing-without-filters/CONCLUSION.md)).
 
 2026-12-27 — E-261227-02: 158 units, 10.6 core-hours, controls 220 solids, none with 13 or 15 faces; nearest 101 of 105 pairs. [Conclusion](experiments/E-261227-02-new-sheets-led-by-missing-pairs/CONCLUSION.md). Side results of the night (price of excluding 7 holes, two surfaces with six curved faces by Codex, spiral order): [page](reviews/2026-12-27-night/README.md).
+
+2026-12-27 — Week plan item 14, sources: the report of Codex checked at the sources; five entries added to the [literature](literature/README.md). The first solid with 8 pairwise adjacent faces was published by R. Mizhaev on 2020-04-29 (OSF, version 5), EXACT with our checker; the public README said 2026 and is corrected.
