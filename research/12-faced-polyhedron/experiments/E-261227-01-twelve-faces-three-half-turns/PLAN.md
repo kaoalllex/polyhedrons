@@ -21,3 +21,10 @@ Week plan items 8 and 15 (the least number of holes with 12 faces). Written in t
 * **Not covered**: solids with one half-turn or none, planes in special position (three through a line, four through a point), other symmetries of order three and more.
 
 ## Amendments
+
+### 1. The other half-finished list: 15 faces with a threefold axis and three half-turns (2026-12-27, 03:30, written before its run)
+
+* The scan of 2026-12-25 with the same program ([blocks](../../reviews/2026-12-25-blocks/README.md#rotation-groups), row `D3 vgg`) had 3,663,484 types and no solid when it stopped; 12 % of its last random sets were new. Its state is kept on the laptop. It goes on from there on the four threads that the first scan leaves free, at most 100 minutes, 7 core-hours.
+* **Why now**: by [FD15](../../../../proofs/rotations.md) a solid with 15 faces has one half-turn, or an axis of order 3 or 5 with or without half-turns across it. Order 5 is done (all types). With D3 done, what is left is one half-turn and the threefold axis alone.
+* **Prediction**: no solid (99 %); less than 1 % of the last random sets new (60 %). **Outcomes and counting** as in the plan; a solid with 15 faces stops everything.
+* Beside it, one or two core-minutes each, the other groups with four or more rotations that 12 faces allow (C4, C6, D3, D6): read already, no solid on 1,106, 1, 10,147 and 2 types. The rotations of the tetrahedron were done on 2026-12-23 by one formula.
