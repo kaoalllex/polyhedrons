@@ -85,6 +85,16 @@ So 1-2-3 is a ring, and 4 hangs on 5 and 5 on 1. **It recognises the right valle
 
 **15 faces**: all 30 states with one missing orbit have one pattern, 3542435, so they are one valley. No state with up to three missing orbits has a pattern that begins with 23151. CONJECTURE: the right one continues 231, 23151, for instance 2315171. Starts and families can be chosen by it; how it goes on is a guess.
 
+## Three new full maps with 16 faces
+
+The last step ([`repair.cpp`](../2026-12-27-day/repair.cpp)), run on the 104 near-solids with 16 faces that grew from the three solids without a core, gave three full maps: 168 edges, 21 holes, all 120 pairs, from maps with 156 edges and three missing orbits ([maps](full-maps-16.map)). None of them is among the maps of the 112 known forms with 16 faces. They have signs that satisfy the formula (SAT), **but no planes yet, so they are not solids**, and whether they have a core is unknown. Next: signs with `decide.cpp`, planes with `signs-to-planes.py`, then the exact checks. If one has planes and no core, the guess of three wedges gets its next member.
+
+The ladder of 12 edges holds here too.
+
+**The last step for 15 faces until 00:20**: 32 near-solids with one or two missing orbits tried, 13,867 full maps refuted in all (UNSAT-SOLVER, 7,563 of them by the other session), none left.
+
+**Convex edges on the axis** (a hint for the order of the search, no rule): 2 of 3 with 7 faces, 0 or 2 of 4 with 8, 2 of 5 with 11, 2 to 4 of 6 with 12. So for 15 faces patterns with 4 or 5 convex edges of 7 look less likely than those with 2 or 3; with 7 and 11 faces the only ring has three pairs.
+
 ## Code review for the night program
 
 The faster search of the other session was read here at the request of the owner (snapshot of 21:00, not run). The falling bound inside the recursion is sound: it only gets tighter, and every child checks it again. Two findings, both repaired by the other session before 21:23 (commit 490bc49a): a state in which a full search had found a good solid was closed for later walks, and counting bits of 192-bit words shifted by the full width, harmless so far.
