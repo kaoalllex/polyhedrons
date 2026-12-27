@@ -21,14 +21,15 @@ import night
 
 SEC = [12, 40, 120, 360, 600, 600, 600, 600]                    # seconds of a job by round
 KEEP = 4
+WALL = {1: 150, 2: 60}                                          # so many families (25 from three missing orbits on) at the lowest level and none below: the pattern gets no more time
 BASES = {(15, 11): 'bases11.txt', (15, 12): 'bases12c.txt', (16, 12): 'bases12.txt'}
 OUT = os.path.join(night.WORK, 'patterns')
 FIXED = dict(night.ENV, OLD='.1', LAYERS='2', AXIS='1')
 
 
-def pattern(N, H, C):
-    """RING and TYPES of a solid (cells C on the planes H, solid on the positive side), None if the axis rule fails"""
-    K, full, pts = N // 2, (1 << N) - 1, []
+def numbers(N, H):
+    """the pairs in their order on the axis: from X on, first the side where the solid is; without X from infinity on; None if the axis rule fails"""
+    K, pts = N // 2, []
     for i in range(K + (N & 1)):
         h = H[2 * i] if i < K else H[N - 1]
         a = math.atan2(-h[2], h[3])
@@ -44,6 +45,14 @@ def pattern(N, H, C):
         if abs(2 * x - K) != 1:
             return None
         num = [num[(x - j) % M] if x % 2 else num[(x + j) % M] for j in range(1, M)]
+    return num
+
+
+def pattern(N, H, C):
+    """RING and TYPES of a solid (cells C on the planes H, solid on the positive side), None if the axis rule fails"""
+    K, full, num = N // 2, (1 << N) - 1, numbers(N, H)
+    if not num:
+        return None
     no, ring, types = {i: j + 1 for j, i in enumerate(num)}, '', ''
     solid = lambda q: q in C or full ^ q in C
     for i in num:
@@ -108,6 +117,25 @@ def harvest(N):
     print(N, 'faces:', len(T), 'patterns')
 
 
+def parents(N, k, places, out):
+    """the 30 lowest families of the pattern k, the pairs at these places moved to the end: starts for a child whose pattern differs there"""
+    low, K = {}, N // 2
+    for f in glob.glob(os.path.join(folder(k), 's-*.txt')):
+        for v, fam, na, H, C, x in read(f, N):
+            if fam not in low or v < low[fam][0]:
+                low[fam] = (v, H, x)
+    with open(out, 'w') as f:
+        for v, H, x in sorted(low.values(), key=lambda y: y[0])[:30]:
+            num = numbers(N, H)
+            last = [num[p - 1] for p in places]
+            old = [i for i in range(K) if i not in last] + last
+            planes = [q for i in old for q in (2 * i, 2 * i + 1)] + [N - 1] * (N & 1)
+            w = x.split()
+            side, hs, n = int(w[2]), w[4:4 + 4 * N], int(w[4 + 4 * N])
+            bits = lambda m, L: sum((m >> i & 1) << j for j, i in enumerate(L))
+            f.write(' '.join([w[0], w[1], str(bits(side, old + [K])), str(N - 2 * len(places))] + [y for q in planes for y in hs[4 * q:4 * q + 4]] + [str(n)] + [str(bits(int(c), planes)) for c in w[5 + 4 * N:5 + 4 * N + n]] + ['.']) + '\n')
+
+
 def folder(k):
     return os.path.join(OUT, '%d-%d-%s-%s' % k)
 
@@ -143,6 +171,7 @@ class Table:
                     low[w[1]] = min(low.get(w[1], 99), int(w[0]))
                 self.value[k, r['round']] = max(0, r['weight'] - sum(8. ** -v for v in low.values())) / sum(SEC[:r['round'] + 1])
                 self.round[r['round']].append(k)
+        self.wall = {key(r) for r in records() if r['faces'] == N and r['levels'] and min((int(v), n) for v, n in r['levels'].items())[1] >= WALL.get(min(map(int, r['levels'])), 25)}
         self.last = {}
         for (k, r), v in sorted(self.value.items(), key=lambda y: y[0][1]):
             self.last[k] = v
@@ -152,7 +181,7 @@ class Table:
         for r in range(len(SEC) - 2, -1, -1):
             L = sorted(self.round[r], key=lambda k: -self.value[k, r])
             for k in L[:len(L) // KEEP]:
-                if (k, r + 1) not in self.value and self.value[k, r] > 0:
+                if (k, r + 1) not in self.value and self.value[k, r] > 0 and k not in self.wall:
                     yield r + 1, k
 
     def harvested(self):
@@ -163,7 +192,8 @@ class Table:
     def children(self):
         """one pair of a good pattern gets another end and type, sometimes two pairs do; with 16 faces the pattern is made symmetric first, as in the three solids known"""
         for _ in range(1000):
-            N, na, ring, types = self.best[int(min(300, len(self.best)) ** random.random()) - 1]
+            parent = self.best[int(min(300, len(self.best)) ** random.random()) - 1]
+            N, na, ring, types = parent
             K, ring, types = N // 2, list(ring), list(types)
             for _ in range(1 + (random.random() < .3)):
                 p = random.randrange(K)
@@ -173,6 +203,7 @@ class Table:
                     ring[7 - p], types[7 - p] = str(9 - int(ring[p])), types[p]
             k = (N, na, ''.join(ring), ''.join(types))
             if (k, 0) not in self.value and k not in self.first:
+                self.parent = parent
                 yield 0, k
 
 
@@ -205,45 +236,71 @@ def choose(T):
 def run(shard, shards):
     first = {N: pickle.load(open(os.path.join(OUT, 'harvest%d.pkl' % N), 'rb')) for N in (15, 16)}
     N = 16 if shard == shards - 1 and shards > 2 else 15             # one shard for the control with 16 faces
+    while N == 16 and not os.path.exists(night.STOP):             # the control: how long do the right patterns need?
+        done = [x for x in night.records() if x['phase'] == 'known']
+        k, parent = CONTROL[len(done) % 2]
+        if not os.path.exists(os.path.join(folder(k), 'place.txt')):
+            os.makedirs(folder(k), exist_ok=True)
+            start(k, parent)
+        job(shard, k, 'known-%d-%s' % (len(done), k[2]), 0, 'known', [300])
     while not os.path.exists(night.STOP):
-        r, k, how = choose(Table(N, first[N]))
-        _, na, ring, types = k
+        T = Table(N, first[N])
+        r, k, how = choose(T)
         unit, d = name(r, k), folder(k)
         if not os.path.isdir(d):
             os.makedirs(d)
             open(os.path.join(d, 's-0.txt'), 'w').writelines(first[N].get(k, []))
-        seed = int(hashlib.sha256(unit.encode()).hexdigest()[:7], 16)
-        raw = os.path.join(d, 'hits-%d.txt' % r)
-        env = {**os.environ, **FIXED, 'RING': ring, 'TYPES': types, 'MAPS': os.path.join(night.WORK, 'pattern-%d-%d.txt.maps' % (N, shard)), 'ALL': '2'}
-        t, walks, scores, lost = time.time(), 0, 0, ''
-        for part, sec in enumerate([4, SEC[0] - 4] if how == 'children' else [SEC[r]]):             # no start with this pattern in 4 s: give up
-            if part and not weight(k)[0]:
-                break
-            p = subprocess.run(['nice', '-n', '5', night.binary(N), str(seed + part), str(sec), '60', '40', '.4', '2500', raw, os.path.join(night.HERE, BASES[N, na]), d], env=env, capture_output=True, text=True, timeout=sec + 600)
-            m = night.LINE.search(p.stdout)
-            if m:
-                walks, scores = walks + int(m[2]), scores + int(m[3])
-            else:
-                lost = (p.stderr + p.stdout)[-200:] or 'no output'
-        checks = []
-        for i, x in enumerate(open(raw).read().splitlines()[:20] if os.path.exists(raw) else []):
-            try:
-                checks.append(night.exact_check(x, os.path.join(night.WORK, '%s-%d.json' % (unit, i))))
-            except Exception as err:
-                checks.append({'pass': False, 'error': repr(err)[:200]})
-        w, low = weight(k)
-        rec = {'unit': unit, 'phase': 'pattern', 'faces': N, 'round': r, 'how': how, 'program': night.binary(N)[-8:], 'seconds': round(time.time() - t), 'weight': w, 'levels': {str(a): b for a, b in sorted(low.items())[:4]}, 'scores': scores,
-               'hits': len(checks), 'exact': checks, 'lost': bool(lost), 'walks': walks, 'lowest': {}}
-        if lost:
-            rec['error'] = lost
-        with open(os.path.join(night.HERE, 'results', str(shard), 'results.jsonl'), 'a') as f:
-            f.write(json.dumps(rec) + '\n')
-        if checks:
-            print('***' if N == 15 else 'control:', 'RAW HIT WITH %d FACES' % N, unit, checks[:3], flush=True)
-            if N == 15:
-                open(night.STOP, 'w').close()
+            if how == 'children':
+                start(k, T.parent)
+        rec = job(shard, k, unit, r, how, [4, SEC[0] - 4] if how == 'children' else [SEC[r]])             # no start with this pattern in 4 s: give up
+        if rec['hits'] and N == 15:
+            open(night.STOP, 'w').close()
 
 
+def start(k, parent):
+    """a child starts from the states of its parent, only the pairs with another end or type are drawn anew"""
+    places = [p + 1 for p in range(k[0] // 2) if (k[2][p], k[3][p]) != (parent[2][p], parent[3][p])]
+    parents(k[0], parent, places, os.path.join(folder(k), 'parents.txt'))
+    open(os.path.join(folder(k), 'place.txt'), 'w').write(''.join(map(str, places)))
+
+
+def job(shard, k, unit, r, how, seconds):
+    N, na, ring, types = k
+    d = folder(k)
+    seed = int(hashlib.sha256(unit.encode()).hexdigest()[:7], 16)
+    raw = os.path.join(d, 'hits-%s.txt' % unit)
+    env = {**os.environ, **FIXED, 'RING': ring, 'TYPES': types, 'MAPS': os.path.join(night.WORK, 'pattern-%d-%d.txt.maps' % (N, shard)), 'ALL': '2'}
+    if os.path.exists(os.path.join(d, 'place.txt')):
+        env.update(PARENTS=os.path.join(d, 'parents.txt'), PLACE=open(os.path.join(d, 'place.txt')).read(), TYPE='0')
+    t, walks, scores, lost = time.time(), 0, 0, ''
+    for part, sec in enumerate(seconds):
+        if part and not weight(k)[0]:
+            break
+        p = subprocess.run(['nice', '-n', '5', night.binary(N), str(seed + part), str(sec), '60', '40', '.4', '2500', raw, os.path.join(night.HERE, BASES[N, na]), d], env=env, capture_output=True, text=True, timeout=sec + 600)
+        m = night.LINE.search(p.stdout)
+        if m:
+            walks, scores = walks + int(m[2]), scores + int(m[3])
+        else:
+            lost = (p.stderr + p.stdout)[-200:] or 'no output'
+    checks = []
+    for i, x in enumerate(open(raw).read().splitlines()[:20] if os.path.exists(raw) else []):
+        try:
+            checks.append(night.exact_check(x, os.path.join(night.WORK, '%s-%d.json' % (unit, i))))
+        except Exception as err:
+            checks.append({'pass': False, 'error': repr(err)[:200]})
+    w, low = weight(k)
+    rec = {'unit': unit, 'phase': 'known' if how == 'known' else 'pattern', 'faces': N, 'round': r, 'how': how, 'program': night.binary(N)[-8:], 'seconds': round(time.time() - t), 'weight': w, 'levels': {str(a): b for a, b in sorted(low.items())[:4]}, 'scores': scores,
+           'hits': len(checks), 'exact': checks, 'lost': bool(lost), 'walks': walks, 'lowest': {}}
+    if lost:
+        rec['error'] = lost
+    with open(os.path.join(night.HERE, 'results', str(shard), 'results.jsonl'), 'a') as f:
+        f.write(json.dumps(rec) + '\n')
+    if checks:
+        print('***' if N == 15 else 'control:', 'RAW HIT WITH %d FACES' % N, unit, checks[:3], flush=True)
+    return rec
+
+
+CONTROL = [((16, 12, '41236785', 'rrcrrcrr'), (16, 12, '43236765', 'rccrrccr')), ((16, 12, '53436564', 'ccrrrrcc'), (16, 12, '53236764', 'cccrrccc'))]             # a known pattern and the best one near it
 KNOWN = [(16, 12, '41236785', 'rrcrrcrr'), (16, 12, '53436564', 'ccrrrrcc'), (16, 12, '23281767', 'cccrrccc')]
 
 
@@ -252,11 +309,14 @@ def status():
         T = Table(N, pickle.load(open(os.path.join(OUT, 'harvest%d.pkl' % N), 'rb')))
         mine = [x for x in records() if x['faces'] == N]
         print('%d faces: %d jobs, patterns by round %s of %d harvested and %d children; hits %d, that pass %d, lost %d' % (N, len(mine), [len(T.round[r]) for r in range(len(SEC)) if T.round[r]], len(T.first), sum(x.get('how') == 'children' and x['round'] == 0 for x in mine),
-              sum(x['hits'] for x in mine), sum(c['pass'] for x in mine for c in x['exact']), sum(x['lost'] for x in mine)))
+              sum(x['hits'] for x in mine), sum(c['pass'] for x in mine for c in x['exact']), sum(x['lost'] for x in mine)), '; walls %d' % len(T.wall))
         print('   lowest level: patterns', sorted(collections.Counter(min(map(int, x['levels']), default=99) for x in mine).items())[:4])
         levels = {key(x): x['levels'] for x in mine}
         for k in T.best[:6] + [k for k in KNOWN if k[0] == N]:
             print('   place %d' % (T.best.index(k) + 1) if k in T.best else '   not met', *k[1:], 'known' if k in KNOWN else '' if k in T.first else 'child', levels.get(k, ''))
+        for x in night.records() if N == 16 else []:
+            if x['phase'] == 'known':
+                print('   ', x['unit'], x['seconds'], 's, walks', x['walks'], 'levels', x['levels'], 'hits', x['hits'], 'that pass', sum(c['pass'] for c in x['exact']))
         for x in mine:
             if N == 15 and x['hits']:
                 print('*** HIT in', x['unit'], x['exact'])

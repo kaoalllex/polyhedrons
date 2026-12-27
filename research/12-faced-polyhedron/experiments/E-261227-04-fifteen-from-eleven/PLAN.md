@@ -91,3 +91,11 @@ What changes:
 * Four of ten jobs try new patterns, seven of ten of these are children of a good one: one pair, sometimes two, gets another end and type. With 16 faces the children are symmetric to the reversed axis, like the three known ones.
 * *Predictions*: the control meets at least one of the three known patterns (80 %) and finds a solid with 16 faces (45 %); a child is in the first ten places with 15 faces (80 %); one missing orbit with 15 faces (75 %); a solid with 15 faces (10 %).
 * *Budget*: 7 cores until about 07:30, the last of them for the control.
+
+**6 (2026-12-28, 02:40, after 113 children of amendment 5).** Three repairs of the genetic search, from its first 50 minutes:
+
+* *Children found no start.* 72 of 107 children gave no solid of any level in 4 s from fresh planes; the known pattern 4 1 2 3 6 7 8 5 with 16 faces was among them. A child now starts from the 30 best states of its parent; only the pairs with another end or type are drawn anew, at the same place on the axis (`PARENTS`, `PLACE` in [`grow.cpp`](../../reviews/2026-12-27-day/grow.cpp); no plane keeps its type). Tried on the two known patterns with 16 faces: 8 and 6 families in 20 s, down to five missing orbits and to one.
+* *Walls took the time.* One pattern had 297 families at three missing orbits and none below. A pattern with 25 families at its lowest level (60 at two missing orbits, 150 at one) gets no more time.
+* *The control changes its question.* It runs the two known patterns with 16 faces, 300 s in turn, and measures how long a right pattern needs for a complete solid. Without this number nobody can say how long a pattern with 15 faces has to run before its failure means something.
+
+Checked: without parents the program walks as before (103 of 103 states equal), no report from the sanitizers. *Predictions*: a solid with 16 faces from a known pattern before 07:30 (50 %); 15 faces as in amendment 5. *Budget*: 8 cores, one of them the control.
