@@ -2,7 +2,9 @@
 id: E-261227-01
 title: All solids with 12 pairwise adjacent faces and three half-turns - which numbers of holes occur
 date: 2026-12-27
-status: running
+status: done
+concluded: 2026-12-27
+verdict: FOUNDATION for the symmetry classes of 12 and 10 faces (NUMERICAL); 15 faces with D3 none on a list with about 99 % of random sets
 direction: []
 origin: [H-261222-01]
 tests: []
@@ -28,6 +30,6 @@ Our solids with 12 faces have 8, 10 and 11 holes, and the open question is 7 (we
     ./cc.sh $T/scan10 scan.cpp 10 -DORBITS=5 && THREADS=4 RAYS=6 $T/scan10 C2 ggggg 31 2400 $T/10.txt
     c++ -O2 -std=c++17 -DPLANES=12 -o $T/names ../2026-12-27-night/names.cpp && $T/names < ../../experiments/E-261227-01-twelve-faces-three-half-turns/results/types-with-a-solid.txt
 
-## Next
+## Result
 
-The run, then [`CONCLUSION.md`](CONCLUSION.md).
+12 faces with three half-turns: only P1 and P2, 11 holes. 10 faces: no half-turn. 15 faces with a threefold axis and three half-turns: none found. See [`CONCLUSION.md`](CONCLUSION.md).

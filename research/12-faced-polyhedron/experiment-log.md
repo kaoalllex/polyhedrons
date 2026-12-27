@@ -1300,3 +1300,5 @@ Also: [50 planted errors](reviews/2026-12-25-planted-errors/README.md) in the tw
 2026-12-27 — E-261227-02: 158 units, 10.6 core-hours, controls 220 solids, none with 13 or 15 faces; nearest 101 of 105 pairs. [Conclusion](experiments/E-261227-02-new-sheets-led-by-missing-pairs/CONCLUSION.md). Side results of the night (price of excluding 7 holes, two surfaces with six curved faces by Codex, spiral order): [page](reviews/2026-12-27-night/README.md).
 
 2026-12-27 — Week plan item 14, sources: the report of Codex checked at the sources; five entries added to the [literature](literature/README.md). The first solid with 8 pairwise adjacent faces was published by R. Mizhaev on 2020-04-29 (OSF, version 5), EXACT with our checker; the public README said 2026 and is corrected.
+
+2026-12-27 — E-261227-01, amendment 1: 15 faces with a threefold axis and three half-turns, 7,715,353 types of planes (1.2 % of the last random sets new), no solid; experiment concluded. Night page: a count of edges and corners for a threefold axis (PROVED-1), small trials with their controls, 14 faces not from the solid with 8 holes ([page](reviews/2026-12-27-night/README.md)).
