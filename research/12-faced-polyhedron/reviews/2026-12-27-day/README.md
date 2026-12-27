@@ -179,8 +179,22 @@ The second blind session, an hour long, saw only the near-solids and the checker
 * **Control with 11 faces** (repeated here): from the eight near-solids with one missing orbit, two walks of 12 s each, 3 of 16 walks end in a full solid, two of them at once. From near-solids with two or three missing orbits none of four walks of 30 s does. From a convex start it finds 8 faces in 3 s and never 11.
 * **15 faces**: three new maps with one missing orbit after six minutes ([near-one-new.map](blind/near-one-new.map)), so there are six. Eight walks from all six, about 65 core-minutes so far: one more map, the same seven maps again and again, no full solid.
 * **Why the best solid cannot be mended at its gap** (exact, repeated here). Along the common line of planes 4 and 14 the other planes follow in the order 11, 7, 1, 8, **12, 2**, 6, 0, 10, 13, 3, 9. Face 4 lies on it from 1 to 12, face 14 from 2 to 13, and only the empty piece from 12 to 2 parts them. To touch there the two faces need a corner of the planes 2, 12, 14. These planes have one common point, and it is already a corner of the solid.
-* **All 105 pairs, but two faces in two pieces.** The walk passes through sign tables in which every two of the 15 planes share an edge, with 147 edges, 98 corners and 17 holes, but one plane and its image carry two polygons each. The same happens with 11 faces close to the full solids. No planes were computed for them.
+* **All 105 pairs, but two faces in two pieces.** The walk passes through sign tables in which every two of the 15 planes share an edge, with 147 edges, 98 corners and 17 holes, but one plane and its image carry two polygons each. The same happens with 11 faces close to the full solids. For one of the tables there are [real planes](#sign-tables-with-all-105-pairs).
 * **Parity.** The half-turn has an even number of fixed points on the surface: the centre of the kept face, and one for each plane that meets its image in an edge across the axis. If all seven pairs do so, the number of holes is odd; 14, 16 or 18 holes need five such pairs or one. In all 16 maps with one or two missing orbits it is seven (15 or 17 holes). With three or four missing orbits 119 of 295 maps have five, so the other kind is there, it has only never come close.
+
+## Sign tables with all 105 pairs
+
+**One of them has real planes** ([planes and polygons](../../witnesses/near_15_planes_105pairs.json), EXACT; [in 3D](https://kaoalllex.github.io/polyhedrons/#lab_15_planes_105pairs)): a closed solid without self-intersection, 17 holes, 98 corners, 147 edges, and every two of its 15 planes share an edge. Planes 5 and 6, images of each other, carry an 11-gon and a 6-gon each, so there are 17 faces and not 15. It is not a solution.
+
+* **From signs to planes** ([`blind/signs-to-planes.py`](blind/signs-to-planes.py)): every determinant is linear in one plane, so one plane after the other moves by a linear programme, its image with it. The start is the nearest table of real planes; here 38 of 1,820 signs differ. The program finds planes for this table with some of its seeds. The other tables had only short tries, without success. [`blind/calm.cpp`](blind/calm.cpp) then made the shape calmer.
+* **Why the two pieces cannot just be joined.** Two steps away from this table (a plane passes over a corner, twice) there is a solid in which faces 5 and 6 are whole. The bridge runs through the gap where the pieces nearly touch, and it takes the only edge that faces 5 and 15 share, and the same for 6 and 15. So it has 103 of 105 pairs, like the near miss above. One defect is traded for the other.
+* **A way round?** Not on these planes: a complete search over all solids with this half-turn on the 15 planes of the file ([`onplanes.cpp`](onplanes.cpp), all 64 choices of the solid side, one program) finds none with whole faces and 103 or more of the 105 pairs.
+* **Close by?** The control speaks against it: around three torn tables with 11 faces, where full solids exist, complete searches on 93,359 tables up to seven steps away ([`around.cpp`](around.cpp)) found no full solid.
+
+    python3 signs-to-planes.py all-105-pairs.json planes.txt
+    python3 ../../../verification/check_pieces.py ../../../witnesses/near_15_planes_105pairs.json
+
+(in the folder [`blind`](blind)).
 
 ## 12 faces with 7 holes
 

@@ -76,6 +76,21 @@
     "note": "34 of the 45 pairs of faces share one edge, 8 share two, 2 share three and 1 shares four. A solid of this kind exists for every even number of faces from 8 on; the proof was written by an AI system and no mathematician has read it yet. The solid shown here is a more compact one on planes in the same position. Its ten planes have integer coefficients of at most 300. Solids with this property and exactly 10 faces were not found in the searched literature (2026-12-23). It is not a solution of the strict 12-face problem."
   },
   {
+    "id": "lab_15_planes_105pairs",
+    "label": "15 planes, 17 holes (near miss)",
+    "title": "15 planes, all 105 pairs adjacent, but two faces are in two pieces",
+    "source": "witnesses/near_15_planes_105pairs.json",
+    "target": "near miss",
+    "genus": 17,
+    "checked": "witnesses/README.md#15-planes-with-two-faces-in-two-pieces-provenance-and-scope",
+    "links": [
+      ["How it was found", "reviews/2026-12-27-day/README.md#sign-tables-with-all-105-pairs"]
+    ],
+    "colors": [0, 1, 2, 3, 4, 4, 5, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+    "summary": "A near miss, found on 27 December 2026. Every two of its 15 planes share an edge of the surface. But a face must be one polygon, and here two planes carry two separate polygons each: 5 and 6 have one colour, and so have 7 and 8. So this is not a solid with 15 faces.",
+    "note": "The solid is closed, does not cross itself and has a half-turn symmetry. Bridges between the pieces do not help: on these 15 planes a complete search found no solid with whole faces and this symmetry."
+  },
+  {
     "id": "lab_12_genus6_62pairs",
     "label": "12 faces, 6 holes (near miss)",
     "title": "12 faces, 6 holes, 62 of 66 pairs adjacent",
