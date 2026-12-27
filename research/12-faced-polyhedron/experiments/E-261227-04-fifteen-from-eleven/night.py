@@ -1,4 +1,4 @@
-"""E-261227-04 (PLAN.md): growth to 15 faces, from 11 faces with two new pairs of planes and from 12 faces with a beam; controls from 7 to 11 and from 12 to 16.
+"""E-261227-04 (PLAN.md): growth to 15 faces, from 11 faces with two new pairs of planes and from 12 faces with a beam; controls from 7 to 11 and from 12 to 16.  From amendment 2 on with the rule about the axis.
 usage: night.py run SHARD SHARDS | status | test
 A unit is one process of grow.cpp and adds one record to results/<SHARD>/results.jsonl; units with a record never run again.  The processes of one phase share their states in overnight/work/E-261227-04, a restart goes on from there."""
 import collections
@@ -20,10 +20,12 @@ PLANES = os.path.join(ROOT, 'reviews', '2026-12-24-balanced-planes')
 DAY = os.path.join(ROOT, 'reviews', '2026-12-27-day')                         # grow.cpp
 WORK = os.path.join(ROOT, 'overnight', 'work', 'E-261227-04')
 STOP = os.path.join(HERE, 'results', 'stop.requested')
-# phase: faces, list of known solids, units, seconds of a unit, first seed, most missing pair orbits of a start, one pool for all units
-PHASES = {'control-11': (11, 'bases7.txt', 8, 240, 1001, 22, False), 'control-16': (16, 'bases12.txt', 48, 600, 2001, 28, True),
-          'from-11': (15, 'bases11.txt', 300, 600, 3001, 26, True), 'from-12': (15, 'bases12b.txt', 90, 600, 4001, 26, True)}
-ENV = dict(TYPE='1', NEARP='.95', WXY='0', WYY='0', OLDLOW='.2', LOWLV='6', ALL='4', MAXCH='160', MAXMID='48', MAXLOW='32', LIM2='20000', DEEPV='2', Q='.005', WIDE='.05', FRESH='.25', LOWER='.45', SPAN='7', PARTS='7')
+# phase: faces, list of known solids, units, seconds of a unit, first seed, most missing pair orbits of a start, one pool for all units, AXIS (grow.cpp; None: a phase before amendment 2, closed)
+PHASES = {'control-11': (11, 'bases7.txt', 8, 240, 1001, 22, False, None), 'control-16': (16, 'bases12.txt', 48, 600, 2001, 28, True, None),
+          'from-11': (15, 'bases11.txt', 300, 600, 3001, 26, True, None), 'from-12': (15, 'bases12b.txt', 90, 600, 4001, 26, True, None),
+          'axis-11': (15, 'bases11.txt', 130, 600, 5001, 32, True, 7), 'axis-11-any': (15, 'bases11.txt', 50, 600, 5501, 32, True, 1),
+          'axis-12': (15, 'bases12c.txt', 130, 600, 6001, 32, True, 7), 'axis-12-any': (15, 'bases12c.txt', 50, 600, 6501, 32, True, 1), 'axis-16': (16, 'bases12.txt', 40, 600, 7001, 34, True, 1)}
+ENV = dict(TYPE='1', NEARP='.95', WXY='0', WYY='0', OLDLOW='.2', LOWLV='6', ALL='4', MAXCH='160', MAXMID='48', MAXLOW='32', LIM2='20000', DEEPV='2', Q='.005', WIDE='.05', FRESH='.5', LOWER='.45', SPAN='9', VMAX='4')
 GRID = [(t, k, o) for t in ('.25', '.5') for k in ('0', '2') for o in ('.1', '.3')]      # temperature, layers, share of moves of the old planes
 LINE = re.compile(r': (\d+) s, (\d+) walks, (\d+) scores, (\d+) undecided, \d+ deep; (\d+) solids, first \S+ s; lowest:(.*?); start:')
 
@@ -38,11 +40,11 @@ def binary(n, san=False):
     return exe
 
 
-def walk(exe, bases, pool, seed, sec, top, raw):
+def walk(exe, bases, pool, seed, sec, top, raw, axis):
     t, k, o = GRID[seed % len(GRID)]
-    env = {**os.environ, **ENV, 'LAYERS': k, 'OLD': o, 'MAPS': raw + '.maps'}
+    env = {**os.environ, **ENV, 'LAYERS': k, 'OLD': o, 'MAPS': raw + '.maps', 'AXIS': str(axis)}
     os.makedirs(pool, exist_ok=True)
-    return subprocess.run(['nice', '-n', '5', exe, str(seed), str(sec), '60', str(top), t, '1200', raw, os.path.join(HERE, bases), pool], env=env, capture_output=True, text=True, timeout=sec + 600)
+    return subprocess.run(['nice', '-n', '5', exe, str(seed), str(sec), '60', str(top), t, '2500', raw, os.path.join(HERE, bases), pool], env=env, capture_output=True, text=True, timeout=sec + 600)
 
 
 def exact_check(line, path, drop=0):
@@ -58,8 +60,8 @@ def records():
 
 
 def units():
-    """the first control at once, the rest mixed evenly"""
-    out = [((k + .5) / many - (name == 'control-11'), name, k) for name, (_, _, many, *_) in PHASES.items() for k in range(many)]
+    """mixed evenly"""
+    out = [((k + .5) / v[2], name, k) for name, v in PHASES.items() if v[7] is not None for k in range(v[2])]
     return [(name, k) for _, name, k in sorted(out)]
 
 
@@ -120,14 +122,14 @@ def run(shard, shards):
     for name, k in [u for u in units() if '%s-%d' % u not in done][shard::shards]:
         if os.path.exists(STOP):
             break
-        n, bases, _, sec, first, top, shared = PHASES[name]
+        n, bases, _, sec, first, top, shared, axis = PHASES[name]
         unit, seed = '%s-%d' % (name, k), first + k
         raw = os.path.join(WORK, unit + '.txt')
         for f in (raw, raw + '.maps'):
             if os.path.exists(f):             # an attempt that was killed
                 os.replace(f, '%s.%d' % (f, time.time()))
         t = time.time()
-        p = walk(binary(n), bases, os.path.join(WORK, 'pool-' + (name if shared else unit)), seed, sec, top, raw)
+        p = walk(binary(n), bases, os.path.join(WORK, 'pool-' + (name if shared else unit)), seed, sec, top, raw, axis)
         m, checks = LINE.search(p.stdout), []
         for i, x in enumerate(open(raw).read().splitlines()[:5 if n < 15 else 50] if os.path.exists(raw) else []):
             try:
@@ -156,7 +158,8 @@ def status():
         print('%-11s %5d %7d %7d  %s; %s; maps %s' % (name, len(r), sum(x['walks'] for x in r), sum(x['hits'] for x in r), dict(good), ' '.join('%d:%d' % t for t in sorted(low.items())[:7]),
                                                   maps(glob.glob(os.path.join(WORK, name + '-*.txt.maps')))))
     bad = [(x['unit'], c) for x in R for c in x['exact'] if not c['pass']]
-    print('%d of %d units, lost %d; raw hits that fail an exact check %d %s' % (len(records()), len(units()), len(records()) - len(R), len(bad), bad[:3]))
+    old = sum(PHASES[r['phase']][7] is None for r in records())
+    print('%d of %d units, lost %d; raw hits that fail an exact check %d %s' % (len(records()) - old, len(units()), len(records()) - len(R), len(bad), bad[:3]))
     for r in R:
         if r['faces'] == 15 and r['exact']:
             print('*** HIT in', r['unit'], r['exact'])
@@ -171,13 +174,13 @@ def test():
         ok &= bool(good)
         print(what + ':', 'ok' if good else 'FAILED', more, flush=True)
     with tempfile.TemporaryDirectory(dir=WORK) as t:
-        for f in ('bases7.txt', 'bases11.txt', 'bases12.txt', 'bases12b.txt'):
+        for f in ('bases7.txt', 'bases11.txt', 'bases12.txt', 'bases12c.txt'):
             L = open(os.path.join(HERE, f)).read().splitlines()
             r = [exact_check(L[i], os.path.join(t, 'b.json'), d) for i, d in ((0, 0), (len(L) // 2, 0), (len(L) - 1, 0), (0, 1))]
             say('three solids of %s pass the exact checks, a damaged copy fails' % f, all(x['pass'] for x in r[:3]) and not r[3]['pass'], [(x['V'], x['genus']) for x in r[:3]])
         raw = os.path.join(t, 'h')
         for seed in range(1, 7):
-            walk(binary(11), 'bases7.txt', os.path.join(t, 'p%d' % seed), seed, 30, 22, raw)
+            walk(binary(11), 'bases7.txt', os.path.join(t, 'p%d' % seed), seed, 30, 22, raw, 7)
             if os.path.exists(raw) and os.path.getsize(raw):
                 break
         x = open(raw).readline() if os.path.exists(raw) else ''
@@ -190,8 +193,8 @@ def test():
         for i, y in enumerate(R):
             Q[s[i]] = [s[z] for z in (y[4:] + y[:4])[::-1]]
         say('the code of a map does not depend on names, starts and senses', R and code(R) == code(Q))
-        for n, b, top in ((11, 'bases7.txt', 22), (15, 'bases11.txt', 26), (15, 'bases12b.txt', 26)):
-            p = walk(binary(n, san=True), b, os.path.join(t, 's' + b), 5, 12, top, os.path.join(t, 's'))
+        for n, b, top in ((11, 'bases7.txt', 22), (15, 'bases11.txt', 32), (15, 'bases12c.txt', 32), (16, 'bases12.txt', 34)):
+            p = walk(binary(n, san=True), b, os.path.join(t, 's' + b), 5, 12, top, os.path.join(t, 's'), 1 if n == 16 else 7)
             say('sanitized walk, %d planes, %s' % (n, b), p.returncode == 0 and LINE.search(p.stdout), p.stderr[-300:] if p.returncode else '')
     return ok
 

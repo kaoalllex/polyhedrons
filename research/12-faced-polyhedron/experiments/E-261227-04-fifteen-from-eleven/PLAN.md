@@ -46,3 +46,21 @@ Follow-up of the [growth of 2026-12-27](../../reviews/2026-12-27-day/README.md#g
 * *Settings, each measured on states of this run.* Limit 60 nodes in place of 300 (keeps 754 of 771 finds; 95 % of them come within 55 nodes). At most 32 changed signs up to five missing orbits, 48 up to eight, 160 above (before 100 and 300): steps with 32 and more took half of the time there and gave 3 % of the improvements. Searches everywhere in 5 % of the steps, deep ones in 0.5 %, only at two or fewer missing orbits (before 10 % and 15 %; together 38 % of the time).
 * *Effect.* 356 scores a second before, about 1,500 after. In 7.5 core-minutes from the same states 46 different maps with at most four missing orbits in place of 40, 167 with at most five in place of 131, measured before the limit on changed signs.
 * *Units.* from-11 gets 300 (seeds 3001 to 3300), 446 in all; 7 cores. Records carry the name of the program.
+
+**2 (2026-12-27, 21:55, after 38 units).** The question, the exact checks and the stop rule stay. The phases control-16, from-11 and from-12 are closed at 3, 21 and 6 units; new phases with two changes that were measured with 11 faces (two sessions together; details in the [page of the evening](../../reviews/2026-12-27-evening/README.md)).
+
+* *Few walks for a family.* 3,809 families of growths from 7 to 11 faces gave 11 solids, three in the first walk of the family, all by the fourth. A family that ends in a solid is near it from the start: 18 changes of sign orbits at the median, the others 39. Going down from four missing orbits to one brings nothing nearer. So at most four walks for a family (`VMAX`), half of all walks are new starts.
+* *The rule of the axis* (NUMERICAL). The axis of the half-turn meets each pair of planes and the kept plane X in one point. In all solids known with 7, 8, 11 and 16 faces (38, 70, 111 and 3 shapes) and in 56 of 64 types with 12 it goes in or out at every one of these points; between infinity and X there are 1 and 2 pairs with 7 faces, 2 and 3 with 11. All 12 solids that grew from 7 to 11 have the new pairs in one order on the axis, of a dozen that this leaves, and so have the 7 that grew from 8 (X and the new pair in the middle). For 15 faces the same rule means 3 and 4 pairs, and one order for each kind of start. In the units before this amendment 1 of 48 low families from 11 faces had it. 187 of the 300 starts with 12 faces break the rule themselves.
+* *Effect with 11 faces*: about 2 complete solids a core-minute, before 0.2.
+* *Phases*, units of 600 s, own pools, 7 cores, 400 units:
+
+| Phase | Starts | Order on the axis | Units | Seeds |
+|---|---|---|---|---|
+| axis-11 | 111 shapes with 11 faces | the one of the solids with 11 (`AXIS=7`) | 130 | 5001 to 5130 |
+| axis-11-any | the same | any that the rule allows (`AXIS=1`) | 50 | 5501 to 5550 |
+| axis-12 | 173 shapes with 12 faces that obey the rule | the one of the solids with 11 | 130 | 6001 to 6130 |
+| axis-12-any | the same | any | 50 | 6501 to 6550 |
+| axis-16 | 4 solids with 12 faces, 5 shapes each | any | 40 | 7001 to 7040 |
+
+* *Predictions*: axis-16 finds a solid with 16 faces (70 %); axis-11 and axis-12 meet maps with one missing orbit (75 %); more maps with at most two missing orbits in the first 60 units than the 30 units before (80 %); a solid with 15 faces (15 %).
+* *What the numbers will mean*: if axis-16 finds its solid and the phases with 15 faces meet hundreds of maps with one or two missing orbits, none completed by the last pair of handles either, the analogy with 11 faces ends here, and that is worth knowing. NUMERICAL in any case.
