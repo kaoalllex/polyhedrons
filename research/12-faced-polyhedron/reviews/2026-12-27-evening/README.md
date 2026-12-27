@@ -44,7 +44,7 @@ In each of the three solids without a core the two inner solids share four plane
 
 ## How far is a near-solid from a full one?
 
-Asked by the other session, answered with 11 faces, where the 12 full types are known. Data: the control of the night, growth from 7 faces, 1,622 families, 11,252 states (NUMERICAL). Distance: the number of sign orbits (of 170) in which a state differs from the nearest full type, over all names of the planes and the mirror image, the solid on the same sides ([`distance.cpp`](distance.cpp)). It is a lower bound for the number of planes that must pass over corners. Control: the program finds 12 types in the list, and full states are at distance 0.
+Asked by the other session, answered with 11 faces, where the 12 full types are known. Data: the control of the night, growth from 7 faces, 1,622 families, 11,254 states (NUMERICAL). Distance: the number of sign orbits (of 170) in which a state differs from the nearest full type, over all names of the planes and the mirror image, the solid on the same sides ([`distance.cpp`](distance.cpp)). It is a lower bound for the number of planes that must pass over corners. Control: the program finds 12 types in the list, and full states are at distance 0.
 
 | Missing orbits | States | 10 % | Middle | 90 % |
 |---|---|---|---|---|
@@ -55,7 +55,8 @@ Asked by the other session, answered with 11 faces, where the 12 full types are 
 
 * **Going down in missing pairs does not bring a state closer.** The five families that reached a full solid were close early: 19 at four missing orbits, against 41 for the others.
 * **The number of edges is a ladder of 12.** The full solids have 75 edges. All 62 states with one or two missing orbits that are close (12 or less) have 63; of 738 with another number none is close. At three and four missing orbits the close ones have 51 or 63, three have 57. One step is one orbit of two more holes.
-* **The last step agrees** ([`repair.cpp`](../2026-12-27-day/repair.cpp)): maps with 63 edges give a full solid from 20 with one missing orbit 4 times, from 60 with two 2 times, from 60 with three never; the few maps with 75 edges give none.
+* **The last step agrees** ([`repair.cpp`](../2026-12-27-day/repair.cpp), maps different up to names and mirror image): maps with 63 edges give a full solid from 20 with one missing orbit 4 times, from 60 with two 2 times, from 60 with three never. **These six hits are all four known maps with 11 faces.** Every other class gives none: 75 edges (13 maps), 69 (41), 57 (7), 51 (28).
+* **One rung lower** the same step, with one missing orbit allowed, gave nothing: 1,669 maps from 11 near-solids with 51 edges. Too few to judge, under one in a hundred of such states is close.
 * **Seen at the start**: easy starts are worse. Families that begin with nine or more missing orbits come close in 7.6 % of cases, with six or fewer in 1.7 %.
 * **Order on the axis**: in all twelve types the two pairs of planes added to a solid with 7 faces are never neighbours on the axis. This is **no general rule**: with 12 and 16 faces they often are. For 15 it is an analogy.
 * **Which pair is missing does not matter**, more solids with 8 faces inside go with a smaller distance (middle 40, 37, 31, 23 for none, one, two, three).
