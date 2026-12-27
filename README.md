@@ -80,7 +80,7 @@ This project began with a harder question: 12 faces, and every two share **exact
 * It would have no symmetry. The computer proofs of this project confirm this result of [Moki and Julio](https://github.com/Hashirama1337s/szilassi-12) (2026).
 * A preprint of December 2026, [arXiv:2612.22739](https://arxiv.org/abs/2612.22739), claims a computer proof that there is none. I have not checked it.
 
-In the best partial solid of this project 48 of the 66 pairs of faces touch ([see it](https://kaoalllex.github.io/polyhedrons/#lab_type0_genus3)).
+In the best partial solid of this project, with 12 faces and 6 holes, 62 of the 66 pairs of faces touch ([planes and map](https://github.com/kaoalllex/polyhedrons/blob/main/research/12-faced-polyhedron/reviews/2026-12-27-day/twelve-62-of-66.json)). In 3D the viewer has one with [48 pairs and 3 holes](https://kaoalllex.github.io/polyhedrons/#lab_type0_genus3).
 
 ## How sure is this?
 
