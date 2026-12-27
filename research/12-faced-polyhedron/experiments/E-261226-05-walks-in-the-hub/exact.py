@@ -107,6 +107,11 @@ def infinity(H, cells):
 def checks(line, n, base, path, drop=0):
     P, cells = parse(line, n, base)
     H, k = planes(P)
+    return {**verify(H, cells, path, drop), 'e': k}
+
+
+def verify(H, cells, path, drop=0):
+    """both exact checks for planes with whole numbers and the solid cells as sets of planes with the cell on their positive side"""
     g = infinity(H, cells)
     if g is None:
         return {'pass': False, 'error': 'no plane at infinity'}
@@ -126,7 +131,7 @@ def checks(line, n, base, path, drop=0):
     a = subprocess.run([sys.executable, os.path.join(ROOT, 'verification', 'verify_candidate.py'), path, '--all-pairs'], capture_output=True, text=True)
     b = subprocess.run([sys.executable, os.path.join(ROOT, 'witnesses', 'verify_s1_cells.py'), path], capture_output=True, text=True)
     V, E, F, chi = v['V_E_F_chi']
-    return {'pass': ' 1 PASS, 0 fail' in a.stdout and b.stdout.startswith('OK '), 'V': V, 'E': E, 'faces': F, 'genus': 1 - chi // 2, 'e': k, 'file': os.path.basename(path)}
+    return {'pass': ' 1 PASS, 0 fail' in a.stdout and b.stdout.startswith('OK '), 'V': V, 'E': E, 'faces': F, 'genus': 1 - chi // 2, 'file': os.path.basename(path)}
 
 
 if __name__ == '__main__':
