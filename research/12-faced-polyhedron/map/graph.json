@@ -2161,31 +2161,31 @@
    "id": "E-261226-04",
    "kind": "experiment",
    "title": "Joint annealing without filters - tuned on 12 faces, then 13 and 15",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-26",
-   "concluded": "",
+   "concluded": "2026-12-27",
    "path": "experiments/E-261226-04-annealing-without-filters/README.md",
    "direction": [
     "DR20"
    ],
-   "verdict": "",
+   "verdict": "PROMISING for 12 faces (64 solids, genus 8, 10 and 11), no use for 11, 13 and 15 faces",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: PROMISING for 12 faces, no use for odd numbers of faces."
   },
   {
    "id": "E-261226-05",
    "kind": "experiment",
    "title": "Walks in the exact limits at a hub - 12 faces with 7 holes, 13 faces",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-26",
-   "concluded": "",
+   "concluded": "2026-12-27",
    "path": "experiments/E-261226-05-walks-in-the-hub/README.md",
    "direction": [
     "DR20"
    ],
-   "verdict": "",
+   "verdict": "LOW-YIELD@4.9 core-h, no solid with 13 faces and none with 12 faces and fewer than 10 holes; ended early because a nearly complete list has no solid with 10 faces and a half-turn",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: LOW-YIELD@4.9 core-h. 13 faces with a half-turn are closed for planning unless the pattern of I-261222-03 breaks. The program stays useful for 11, 12 and 15 planes."
   },
   {
    "id": "E-261227-01",
@@ -2198,22 +2198,22 @@
    "direction": [],
    "verdict": "",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: FOUNDATION for the symmetry classes of 12 and 10 faces; genus 7 with three half-turns closed for planning."
   },
   {
    "id": "E-261227-02",
    "kind": "experiment",
    "title": "New sheets on the solids with 11 faces, led by the number of missing pairs - towards 13 and 15 faces",
-   "status": "running",
+   "status": "done",
    "date": "2026-12-27",
-   "concluded": "",
+   "concluded": "2026-12-27",
    "path": "experiments/E-261227-02-new-sheets-led-by-missing-pairs/README.md",
    "direction": [
     "DR20"
    ],
-   "verdict": "",
+   "verdict": "LOW-YIELD@10.6 core-h, no solid with 13 or 15 faces, both controls valid (220 solids with 10 and 12 faces); growth of the solids with 11 faces by thin sheets is closed for planning",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: LOW-YIELD@10.6 core-h. Growth of the solids with 11 faces by thin sheets is closed for planning, as registered."
   },
   {
    "id": "E-261227-03",
@@ -6076,6 +6076,18 @@
    "preregistered": ""
   },
   {
+   "id": "I-261227-01",
+   "kind": "idea",
+   "title": "Spiral order - the known solids with a half-turn are wound around their axis",
+   "status": "tried",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-01-spiral-order.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -8864,8 +8876,18 @@
    "kind": "tests"
   },
   {
+   "from": "E-261226-05",
+   "to": "I-261227-01",
+   "kind": "origin"
+  },
+  {
    "from": "E-261227-01",
    "to": "E-261227-03",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261227-01",
+   "to": "I-261227-01",
    "kind": "origin"
   },
   {

@@ -2,12 +2,14 @@
 id: E-261227-02
 title: New sheets on the solids with 11 faces, led by the number of missing pairs - towards 13 and 15 faces
 date: 2026-12-27
-status: running
+status: done
 direction: [DR20]
 origin: [H-261222-01, E-261226-01]
 tests: [H-261222-01, H-261223-02]
 produces: []
 preregistered: true
+concluded: 2026-12-27
+verdict: LOW-YIELD@10.6 core-h, no solid with 13 or 15 faces, both controls valid (220 solids with 10 and 12 faces); growth of the solids with 11 faces by thin sheets is closed for planning
 ---
 
 > Scores T D F G R: 2 2 2 1 2, J 2, exploit | [`PLAN.md`](PLAN.md), program [`grow.cpp`](grow.cpp), runner [`grow.py`](grow.py)

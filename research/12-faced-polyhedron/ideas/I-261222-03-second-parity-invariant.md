@@ -19,3 +19,12 @@ Cheapest test: compare the ten-face near-misses that miss only a swapped pair wi
 So the question is now only about symmetric solids, and a search at 9 or 13 faces should not insist on a half-turn before it is answered.
 
 2026-12-26, tested: the parity of the number of reflex edges is no such invariant. Two solids with 12 faces and no symmetry have 36 and 37 (counted from the cells, NUMERICAL); with a half-turn it only repeats the parity of the axis crossings.
+
+2026-12-27, two answers.
+
+* **The pattern is stronger.** Nearly complete lists of all types of planes with a half-turn ([E-261227-01](../experiments/E-261227-01-twelve-faces-three-half-turns/CONCLUSION.md), NUMERICAL): 7 faces 1 of 7 types carries a solid, 8 faces 4 of 285; 5, 6, 9 and 10 faces none, the last among 3.29 million types. CONJECTURE: a solid with a half-turn has n = 0 or 3 (mod 4) faces.
+* **Topology alone cannot prove it.** Codex (gpt-6.3-astra) was asked for a proof and found two closed surfaces in space with six pairwise adjacent faces, a half-turn and different corners everywhere, one with one even swapped pair (genus 2), one with three (genus 1). In the second even all edges are straight; only the faces are curved.
+  Checked by [`six_faces.py`](../reviews/2026-12-27-night/six_faces.py) (both maps exactly, the embedding of the second one; that of the first one is Codex's argument with a branched covering, PROVED-1). So a proof must use that the faces are flat.
+* For six flat faces with a half-turn Codex gave a short argument by the order of points on two half-lines; it breaks down for more faces, where a common line has room for corners that are not used. For n = 6 the result is known anyway.
+* **Against the conjecture**: solids with 12 faces and genus 11, P1 and P2 among them, have an axis with two even swapped pairs. So one such pair costs edges, but it is not forbidden as such, and 10 faces may just be too few.
+* What is left to try: the plane of one face of an even swapped pair, with its two symmetric edges on one line and nothing at the axis between them.
