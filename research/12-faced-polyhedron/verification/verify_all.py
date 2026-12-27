@@ -47,6 +47,14 @@ def near_misses():
     return ok, '; '.join(out)
 
 
+def near_15_planes():
+    """15 planes, every two share an edge of an embedded surface; two planes carry two faces each."""
+    from check_pieces import check
+    got = check(os.path.join(ROOT, 'witnesses', 'near_15_planes_105pairs.json'))
+    want = {'EMBEDDED': True, 'planes': 15, 'V_E_F': (98, 147, 17), 'genus': 17, 'adjacent_pairs': 105, 'pairs': 105, 'planes_with_several_faces': [4, 5]}
+    return got == want, 'V, E, F %s, genus %d, %d of %d pairs of planes adjacent' % (got['V_E_F'], got['genus'], got['adjacent_pairs'], got['pairs'])
+
+
 def english_only():
     """Repository files are in English: no Cyrillic in any tracked text file."""
     top = subprocess.run(['git', 'rev-parse', '--show-toplevel'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
@@ -208,6 +216,7 @@ CHECKS = [
      lambda: files(True, SF + 'genus2_12faces_42pairs.json', genus=2)),
     ('near misses, not S1: 15 faces with 103 of 105 pairs, 12 faces and 6 holes with 62 of 66',
      near_misses),
+    ('near miss, not S1: 15 planes, all 105 pairs adjacent, two planes with two faces each', near_15_planes),
     ('witness: S6 (10,2), embedded and independent rational geometry/topology check',
      lambda: (lambda embedded, independent: (embedded[0] and independent[0], independent[1]))(
          files(True, 'witnesses/s6_10_2.json', genus=2),
