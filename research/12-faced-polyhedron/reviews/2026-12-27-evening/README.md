@@ -41,7 +41,7 @@ In each of the three solids without a core the two inner solids share four plane
 | two more holes for near-solids with 15 faces ([`repair.cpp`](../2026-12-27-day/repair.cpp)); control with 11 faces passed (2 full maps, 5 s) | 3 cores, 2 min | 3,032 more full maps refuted (UNSAT-SOLVER), no full map with signs. Its log was not kept, so the number left open is not known; the same near-solids went first into the loop below |
 | 12 + 4 planes, 16 faces, new program, from the three without a core | 51 core-minutes, 20:49 to 21:29 | no solid; 2 maps with 2 missing orbits, 102 with 3. The comparison run from solids with a core was stopped when the night began, so this says nothing about the guess yet |
 | the same in pieces of 4 minutes, from both kinds of solids, whenever the loop below is idle | the same core, `overnight/work/evening-2026-12-27/fill.sh` | stopped at 00:21 for the 889 undecided maps with 15 faces; no solid, three full maps (below); `grow/fill.log` there |
-| the last step for every new near-solid of the night, `overnight/work/evening-2026-12-27/hand/loop.sh` | 1 core, 21:29 to 07:30 | running; `loop.log` there, a hit would be in `full15.map` |
+| the last step for every new near-solid of the night, `overnight/work/evening-2026-12-27/hand/loop.sh` | 1 core, 21:29 to 02:57 | no full map; joined into `hand/all/all.sh` (below) |
 
 ## How far is a near-solid from a full one?
 
@@ -93,7 +93,9 @@ The ladder of 12 edges holds here too.
 
 **The last step for 15 faces, near-solids with one or two missing orbits, until 02:19**: 25 different near-solids (one missing orbit and 141 edges, two and 129, two and 141). All their full maps are refuted (UNSAT-SOLVER, no proof checked); the list has 14,756 maps, 7,563 of them from the other session. At first 889 were open at 3,000 conflicts; 742 fell with 20,000 and the last 147 with 200,000. Scope: one orbit of handles added to these 25 near-solids, with the signs that the near-solid forces taken as constants. It says nothing about other near-solids or longer ways.
 
-**Three missing orbits**: the three full maps with 16 faces came from near-solids with three, not with one or two. So since 02:25 the same step runs for the near-solids with 15 faces and three missing orbits, 194 at the start (`overnight/work/evening-2026-12-27/hand/three/three.log`; a hit would be in `full15.map` there).
+**Three missing orbits**: the three full maps with 16 faces came from near-solids with three, not with one or two. So from 02:21 to 02:47 the same step ran for 97 near-solids with 15 faces and three missing orbits: no full map with signs, 103 full maps open at 20,000 conflicts.
+
+**From 03:00** one loop on two cores takes every new near-solid with 15 faces, one missing orbit first, and in idle time the open maps with 200,000 conflicts. New ones come from a place that the search had left out until 02:55: 5 of the 7 pairs on the solid's side of X instead of 3 (found by the other session). `overnight/work/evening-2026-12-27/hand/all/all.log`; a hit would be in `full15.map` there.
 
 **Convex edges on the axis** (a hint for the order of the search, no rule): 2 of 3 with 7 faces, 0 or 2 of 4 with 8, 2 of 5 with 11, 2 to 4 of 6 with 12. So for 15 faces patterns with 4 or 5 convex edges of 7 look less likely than those with 2 or 3; with 7 and 11 faces the only ring has three pairs.
 
