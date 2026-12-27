@@ -38,4 +38,4 @@ finish() {
 trap finish EXIT
 
 # ---- the experiment ----
-python3 -u "$HERE/night.py" run "$SHARD" "$SHARDS"
+python3 -u "$HERE/patterns.py" run "$SHARD" "$SHARDS"
