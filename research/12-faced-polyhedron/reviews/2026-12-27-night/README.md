@@ -57,7 +57,7 @@ All edges and all other corners come in threes: E = 3e and V = v + 3w. From 3V =
 | 9 | 12 | 9, 13, 15 | e = 13, 3 holes, or more | 3, complete |
 | 10 | 15 | 12, 14, 18, 20 | e = 18, 5 holes, or more | 2, on 40,000 random sets of planes |
 | 12 | 22 | every even number | 6 holes or more | 3, walks only |
-| 13 | 26 | 23, 27, 29, 33, 35 | 8, 9, 11, 12, ... holes, never 10 or 13 | 3, walks only |
+| 13 | 26 | 23, 27, 29, 33, 35 | 8, 9, 11, 12, ... holes, never 10 or 13 | 2 in one of 60 walks, else 3 or more |
 
 So with 7, 9 and 10 faces all pairs can be adjacent only if at least 4, 1 or 3 orbits of pairs share more than one edge, and the complete searches find no such set of planes. For 12 and 13 faces the lemma forbids nothing.
 
