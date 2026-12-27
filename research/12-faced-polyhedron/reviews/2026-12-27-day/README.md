@@ -234,6 +234,31 @@ Known since [2026-12-25](../2026-12-25-blocks/README.md) and [2026-12-26](../202
 
 **The next quad does not follow.** With a third quad where the picture puts it the best start misses 12 orbits of pairs, hardly better than a random place.
 
+## Evening: why the best near-solids lead nowhere, and a faster step
+
+All numbers NUMERICAL, "refused" UNSAT-SOLVER.
+
+* **The region of the day is nearly used up.** 64 core-minutes of growth from all its states met 37 face maps with at most three missing orbits, 33 of them known; 112 are known in all, 18 with one or two. The last pair of handles was tried in 9 of these 18: 7,563 full maps, all refused.
+* **What is missing in all of them is a solid with 11 faces** ([I-261227-15](../../ideas/I-261227-15-the-missing-eleven.md)). 37 near-solids hold complete solids with 7, 8 and 12 faces, none with 11, and the solids with 11 faces have only 12 types of planes.
+* **A faster step.** With 15 faces two thirds of the searches of [`grow.cpp`](grow.cpp) ended without an answer, because the solid was put together from nothing each time. Now all cells stay except those around the places where the planes changed and around the line of one missing pair (`LAYERS`, `FOCUS`), the old planes keep their type (`TYPE`), new ones start near old ones (`NEARP`). From 11 faces four missing orbits came after 6 core-minutes, before after 25 and more. Without these options the program does exactly what it did before (same states for the same seed).
+* **The night** with it: [E-261227-04](../../experiments/E-261227-04-fifteen-from-eleven/PLAN.md).
+
+| Tried | Result |
+|---|---|
+| Guessed outlines, 15 faces, 3 orbits of a near-solid | 437 refused, 233 open after 20 s and more, none found |
+| Guessed outlines, 15 faces, 2 orbits | 9 refused, 44 open after 60 to 150 s, none found |
+| 5 or 6 of 8 orbits of edges as a guess, 15 faces | 40 refused, 246 open |
+| Control, 11 faces, 2 orbits of a near-solid | 1 right of 223 and 1 right of 639 guesses |
+| The formula in the mode for solutions (`kissat --sat`, `cadical --sat`), 16 faces, 45 % of the edges known | about 45 s in 4 of 6 runs for one task, before 5 to 7 min; two harder tasks open after 80 s |
+| The same formula, variables numbered anew, signs last | 14 to 56 s, with the first numbering open after 90 s |
+| New planes thrown next to old ones, no walk, 7 to 11 | 850,000 throws, no solid; a walk needs about 5 core-minutes |
+| Two sheets as a thin wedge around a line through many faces | no solid; 10 faces from 8 not even in the control |
+| More weight for the pairs of the beam | helps with 11 faces, not with 15 |
+| Walk through sign tables from 48 random near-solids with 11 faces, 12 s each | none complete |
+| Local shape at the old corners kept as a condition | true for 12 to 16 faces (56 of 60 corners), false for 7 to 11 |
+
+**A line through all faces.** In each of our solids with 8, 10, 12, 14 and 16 faces some straight line crosses every face; with 7 and 11 faces the most is 6 and 10, since a line meets a closed surface an even number of times. The second solid of fransys-code with 12 faces is the exception: 10.
+
 ## Without success
 
 * **Moving planes and whole handles without a solver** (outside git): six million steps a second, yet the second pair of bars for 8 faces was never found in 150 core-seconds, the solver finds it in 252 tests.
