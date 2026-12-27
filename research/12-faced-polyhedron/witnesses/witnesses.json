@@ -95,7 +95,7 @@
       0.0005
     ],
     "summary": "A near miss, found on 27 December 2026. It has all the numbers that a solution of the strict 12-face problem must have: 12 faces with 11 edges each, 66 edges, 44 corners, 6 holes. But 4 of the 66 pairs of faces do not touch.",
-    "note": "58 pairs of faces share one edge, 4 pairs share two, 4 pairs none. The solid is closed, does not cross itself and has a half-turn symmetry. It looks closer to a solution than it is: by a computer search no solution has the same outline on six of the twelve faces. That answer comes from a solver, without a checked proof."
+    "note": "58 pairs of faces share one edge, 4 pairs share two, 4 pairs none. The solid is closed, does not cross itself and has a half-turn symmetry. A solution cannot have this symmetry, so it would have to look different."
   },
   {
     "id": "lab_type0_genus3",

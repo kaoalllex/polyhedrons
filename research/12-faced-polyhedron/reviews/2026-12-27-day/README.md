@@ -8,7 +8,7 @@ One AI session, after a word of the owner: look at every moment when a new solid
 * **12 faces, 6 holes, 62 of 66 pairs share an edge** ([planes and map](twelve-62-of-66.json), EXACT; [in 3D](https://kaoalllex.github.io/polyhedrons/#lab_12_genus6_62pairs), [two shapes for the eye](../../witnesses/README.md#near-miss-with-12-faces-and-6-holes-provenance-and-scope)). All twelve faces are 11-gons, so every number is that of the strict 12-face problem; 58 pairs share one edge, 4 pairs two, 4 pairs none. Not a solution either. The best partial solid before had 3 holes and 48 pairs.
 * **What the three long faces of the beam look like** is the same in all known solids with 11 faces. As a guide for the search it led to the first line within minutes.
 * **How many different maps does a search meet at each number of missing pairs?** This count says after minutes whether a start is promising and when a region is exhausted.
-* **[One formula](#one-formula-for-all-face-maps) for all face maps with a half-turn** finds the solids with 7 and 8 faces from nothing. It says that no full solid shares four chosen face outlines with two of the three best maps with 15 faces, and none of the strict problem six outlines with the near-solids above.
+* **[One formula](#one-formula-for-all-face-maps) for all face maps with a half-turn** finds the solids with 7 and 8 faces from nothing. It says that no full solid shares four chosen face outlines with two of the three best maps with 15 faces, and it finds the solid with 16 faces from the outlines of six of them.
 * **[A walk through sign tables](#a-walk-through-sign-tables-with-faces-that-may-fall-into-pieces)** in which a face may fall into pieces for a while: new maps with 15 faces and one missing orbit, seven in all now.
 * 13 faces with 8 holes and a threefold axis: none of the 2,629 maps has planes (UNSAT-SOLVER).
 
@@ -146,17 +146,31 @@ Two uses. A start that leads to a solid shows maps with one missing orbit early.
 
 **Dead ends.** The last line says: no solid with 15 pairwise adjacent faces and a half-turn, with any number of holes, has these four outlines. The same holds for the second of the three best maps; for the third the formula was still open after 80 s, and the program of Codex excludes it with the outlines of the faces 4, 5, 6, 7. So the last pair is not what is wrong with these maps.
 
-**Keep a little, invent the rest** ([`invent.cpp`](invent.cpp)). Take a near-solid, keep the outlines of a few orbits of faces and let the solver choose all others. Control with 11 faces: 255 near-solids, two of six orbits kept, a full solid after 15 s on one core; a refusal costs 0.02 s.
+**How much must be known?** ([`guesses.py`](guesses.py), [`invent.cpp`](invent.cpp)) Take a known solid, write the outlines of a few faces into the formula and let the solver choose all others. Every try starts afresh.
 
-With 15 faces, from 308 near-solids with at most four missing orbits, about 45 core-minutes:
+| Solid | Outlines given | Kissat | CaDiCaL |
+|---|---|---|---|
+| 16 faces, half-turn | 3 of 8 orbits | **3 to 7 s**, 8 of 8 | 2 to 45 s, 7 of 8 |
+| | 2 of 8 orbits | 62 to 91 s, 3 of 8 in 95 s | |
+| 11 faces, half-turn, 4 maps | 2 of 6 orbits | | 0.2 to 17 s, 60 of 60 |
+| | 1 of 6 orbits | 6 to 13 s, 3 of 12 in 50 s | 15 to 34 s, 4 of 16 in 45 s |
+| 14 faces, no symmetry | 7 of 14 faces | | 4 s |
+| | 5 of 14 faces | | 102 s |
+| 10 faces, no symmetry | 3 of 10 faces | | 18 s |
 
-| Orbits kept, of 8 | Refused | Open | Found | Conflicts allowed |
-|---|---|---|---|---|
-| 3 or 4 | 470 | 7 | 0 | 200,000 |
-| 2 | 1,128 | 202 | 0 | 60,000 |
-| 1 | 58 | 33 | 0 | 200,000 |
+So a quarter to a third of the outlines is enough, with a half-turn or without. A right guess is confirmed within seconds or a few minutes; what stays open for longer is probably wrong. This turns the search for 13 and 15 faces into guessing a few outlines, many guesses of less than a minute each. The guess has to be written into the formula as facts; handed over as assumptions it costs the solver five to twenty times as long.
 
-Nearly every refusal is immediate, the open cases need more time. So there is work for a night: the 13 maps with one or two missing orbits first, two orbits kept, a few million conflicts each.
+**Near-solids as guesses.** Only a face that touches all others can keep its outline, so a near-solid gives few guesses; the same guess is tried once.
+
+| From | Kept | Guesses | Refused | Open | Found |
+|---|---|---|---|---|---|
+| 255 near-solids with 11 faces, at most 3 missing orbits (control) | 3 or 4 of 6 orbits | 100 | 100 | 0 | 0 |
+| | 2 of 6 | 336 | 264 | 71 | **1** |
+| 14 maps with 12 faces, two swapped faces made one (control) | 2, 3 or 4 of 6 | 121 | 121 | 0 | 0 |
+| 318 near-solids with 15 faces, at most 4 missing orbits | 5 or 6 of 8 | 58 | 58 | 0 | 0 |
+| | 4 of 8 | 213 | 210 | 3 | 0 |
+| the 7 best of them, half-turn given up | 11 or 12 of 15 faces | 67 | 65 | 2 | 0 |
+| 5 near-solids with 13 faces, at most 4 missing pairs, no symmetry | 6 or 7 of 13 faces | 40 | 3 | 37 | 0 |
 
 ## A walk through sign tables, with faces that may fall into pieces
 
@@ -174,18 +188,21 @@ Not found, not excluded. Growth from 8 faces with an upper limit of 7 holes stop
 
 **What it brought instead**: 24 maps with 6 holes and 66 edges that miss only two orbits, so 62 of 66 pairs touch. 38 solids of this kind passed both exact checks, two of them with twelve 11-gons. None of the 24 misses only one orbit. For the strict problem 59 maps are possible, and a preprint claims that none of them has planes ([pirozhkov2026](../../literature/README.md), CLAIMED).
 
-**From there on.** The owner asked whether these near-solids are starting points. A strict solution has no symmetry (FD5), so the formula was written without the half-turn and with a limit on the holes; [`invent.cpp`](invent.cpp) kept some faces of a near-solid and chose the rest (UNSAT-SOLVER):
+**From there on.** The owner asked whether these near-solids are starting points. A strict solution has no symmetry (FD5), so the formula was written without the half-turn and with a limit on the holes; `invent.cpp` kept some of the faces that touch all others (four or six of the twelve) and chose the rest (UNSAT-SOLVER):
 
-| Kept | Holes, at most | Tries refused | Open | Found |
-|---|---|---|---|---|
-| 6 of 12 faces, every choice for the 24 maps | 6 | **22,176, all** | 0 | 0 |
-| 6 of 12 faces | 7 | 22,171 | 5 | 0 |
-| 4 of 12 faces | 7 | 13,270 | 95 | 0 |
-| 3 of 12 faces | 6 | 5,815 | 125 | 0 |
-| 3 of 12 faces | 7 | 5,721 | 219 | 0 |
-| 2 of 12 faces, half-turn kept | 7 | 545 | 114 | 0 |
+| Kept | Choices | At most 6 holes: refused | open | At most 7 holes: refused | open |
+|---|---|---|---|---|---|
+| 6 of 12 faces | 5 | **5** | 0 | 0 | 5 |
+| 5 of 12 faces | 30 | **30** | 0 | 0 | 30 |
+| 4 of 12 faces | 94 | **93** | 1 | 0 | 94 |
 
-The first line says: no solution of the strict problem shares the outlines of six faces with one of these maps. So the near-solids are not close to a solution, though they touch in 62 pairs. Controls: the known solids with 11 faces are accepted without symmetry in 264 tries with 6 kept faces and never refused; with a limit below their number of holes they are refused, at their number they are accepted (11 faces without symmetry, 12 faces with the half-turn).
+So for the strict problem these near-solids are no good start: a solution shares not even four complete outlines with them, one choice left open. For 7 holes nothing is refused, there they are real starting points. After nine minutes on four cores, up to 1.6 million conflicts for a guess, the 35 guesses with five or six faces were still open and nothing was found.
+
+**Can one pull the tips together?** The owner saw in the viewer that faces 4 and 10, which do not touch, both end in a tip at the same side. They do: both tips lie on face 11, two short edges apart, 11-3 and 11-6. Shrinking an edge to a point and opening it the other way swaps the pair that meets there. The first swap is free, faces 3 and 11 touch twice; the second gives 4-10 and takes 6-11. So this chain trades one missing pair for another. Longer chains without symmetry, eight walks of 55 s and more than two billion tries, never had fewer than four missing pairs. Rebuilding three to eight faces at once with the formula, 321 random choices with at most 6 holes, never gave fewer either. 62 of 66 is a firm local best.
+
+Controls: the known solids with 11 faces are accepted without symmetry in 264 tries with 6 kept faces and never refused; with a limit below their number of holes they are refused, at their number they are accepted (11 faces without symmetry, 12 faces with the half-turn).
+
+*Corrected the same day.* The first version of this page counted 22,176 refused choices for 6 of 12 faces. All but five were empty: a face that misses another one can never keep its outline.
 
 ## What sits inside a solid with 11 faces, seen again
 
