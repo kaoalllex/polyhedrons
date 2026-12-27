@@ -38,9 +38,9 @@ In each of the three solids without a core the two inner solids share four plane
 | 12 + 3 planes from the three solids without a core, old `grow.cpp` | 1 core, 20:12 to 20:48, cut short when the night began | 3 maps with 3 missing orbits, 1 with 4 |
 | the same from three with a core | the same | 3 maps with 3, 6 with 4: no difference that counts |
 | 8 + 4 planes, new `grow.cpp`, from the six solids with 8 faces inside the three without a core | 1 core, 25 s | **2 full solids with 12 faces, both without a core** (read from the cells; no exact check yet) |
-| two more holes for near-solids with 15 faces ([`repair.cpp`](../2026-12-27-day/repair.cpp)); control with 11 faces passed (2 full maps, 5 s) | 3 cores, 2 min | 3,032 more full maps refuted (UNSAT-SOLVER), none left |
+| two more holes for near-solids with 15 faces ([`repair.cpp`](../2026-12-27-day/repair.cpp)); control with 11 faces passed (2 full maps, 5 s) | 3 cores, 2 min | 3,032 more full maps refuted (UNSAT-SOLVER), no full map with signs. Its log was not kept, so the number left open is not known; the same near-solids went first into the loop below |
 | 12 + 4 planes, 16 faces, new program, from the three without a core | 51 core-minutes, 20:49 to 21:29 | no solid; 2 maps with 2 missing orbits, 102 with 3. The comparison run from solids with a core was stopped when the night began, so this says nothing about the guess yet |
-| the same in pieces of 4 minutes, from both kinds of solids, whenever the loop below is idle | the same core, `overnight/work/evening-2026-12-27/fill.sh` | running; `grow/fill.log` there |
+| the same in pieces of 4 minutes, from both kinds of solids, whenever the loop below is idle | the same core, `overnight/work/evening-2026-12-27/fill.sh` | stopped at 00:30 for the 889 undecided maps with 15 faces; no solid, three full maps (below); `grow/fill.log` there |
 | the last step for every new near-solid of the night, `overnight/work/evening-2026-12-27/hand/loop.sh` | 1 core, 21:29 to 07:30 | running; `loop.log` there, a hit would be in `full15.map` |
 
 ## How far is a near-solid from a full one?
@@ -62,7 +62,7 @@ Asked by the other session, answered with 11 faces, where the 12 full types are 
 * **Order on the axis**: in all twelve types the two pairs of planes added to a solid with 7 faces are never neighbours on the axis. This is **no general rule**: with 12 and 16 faces they often are. For 15 it is an analogy.
 * **Which pair is missing does not matter**, more solids with 8 faces inside go with a smaller distance (middle 40, 37, 31, 23 for none, one, two, three).
 
-**For 15 faces** (CONJECTURE): the number of edges E of a full solid is unknown, but its neighbours should have E - 12. If E is 153, the maps with one missing orbit and 141 edges are the last rung, and about one in five should have been completed; so far none was. If E is 141, those maps are dead ends and maps with 129 edges matter.
+**For 15 faces** (CONJECTURE): the number of edges E of a full solid is unknown, but its neighbours should have E - 12. If E is 153, the maps with one missing orbit and 141 edges are the last rung, and about one in five should have been completed; so far none was, **but 623 of their full maps with 153 edges are undecided** ([below](#three-new-full-maps-with-16-faces)), so this argument has to wait. If E is 141, those maps are dead ends and maps with 129 edges matter.
 
 ## The axis pattern
 
@@ -91,7 +91,7 @@ The last step ([`repair.cpp`](../2026-12-27-day/repair.cpp)), run on the 104 nea
 
 The ladder of 12 edges holds here too.
 
-**The last step for 15 faces until 00:20**: 32 near-solids with one or two missing orbits tried, 13,867 full maps refuted in all (UNSAT-SOLVER, 7,563 of them by the other session), none left.
+**The last step for 15 faces until 00:20** (corrected: an earlier version said that no map was left): 32 near-solids with one or two missing orbits, 25 of them different. The list of refuted full maps has 13,867 entries (UNSAT-SOLVER), 7,563 of them from the other session. No full map with signs was found. **889 full maps are undecided**: the solver stopped at 3,000 conflicts, 623 with 153 edges and 266 with 141. They run again since 00:30 with 20,000 and then 200,000 conflicts (`overnight/work/evening-2026-12-27/hand/deep/deep.log`). Until that is read, these 25 near-solids are not dead ends.
 
 **Convex edges on the axis** (a hint for the order of the search, no rule): 2 of 3 with 7 faces, 0 or 2 of 4 with 8, 2 of 5 with 11, 2 to 4 of 6 with 12. So for 15 faces patterns with 4 or 5 convex edges of 7 look less likely than those with 2 or 3; with 7 and 11 faces the only ring has three pairs.
 
