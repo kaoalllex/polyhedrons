@@ -131,6 +131,15 @@ def s1_own(name, VEF, polished=True):
     return ok and all(c for c, _ in cells), 'all-pairs PASS %s; cells: %s; polished copy: %s' % ([r['PASS'] for r in reps], cells[0][1], 'same map' if polished else 'none')
 
 
+def s1_no_core():
+    """A solid with 12 faces that is not built around a tetrahedron of its planes (reviews/2026-12-27-outer-shape)."""
+    sys.path.insert(0, os.path.join(ROOT, 'reviews', '2026-12-27-outer-shape'))
+    from shape import cores
+    ok, msg = s1_own('s1_12_genus10_no_core', (60, 90, 12), polished=False)
+    found = [len(cores(12, set(json.load(open(os.path.join(ROOT, 'witnesses', f)))['cells']))) for f in ('s1_12_genus10_no_core.json', 's1_12_genus10.json')]
+    return ok and found == [0, 1], '%s; cores %s (control: 1)' % (msg, found)
+
+
 def s1_rule():
     """E-261222-04: the rule for every even number of faces. All sizes with 8 to 14 faces from the cells, the lists of PROOF.md, and two sizes with 20 and 24 faces."""
     E = os.path.join(ROOT, 'experiments', 'E-261222-04-the-rule')
@@ -245,6 +254,8 @@ CHECKS = [
      lambda: s1_own('s1_12_genus10', (60, 90, 12))),
     ('witness: S1 with 12 pairwise adjacent faces, genus 8, --all-pairs and independent check from cells',
      lambda: s1_own('s1_12_genus8', (52, 78, 12))),
+    ('witness: S1 with 12 pairwise adjacent faces, genus 10, without a core tetrahedron, both checks and no core',
+     s1_no_core),
     ('witness: S1 with 14 pairwise adjacent faces, genus 15 (rule 6, 2, 4, 2), --all-pairs and independent check from cells',
      lambda: s1_own('s1_14_genus15', (84, 126, 14))),
     ('rule: S1 for every even number of faces >= 8 (E-261222-04), sizes with 8 to 14, 20 and 24 faces',

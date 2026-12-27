@@ -50,6 +50,23 @@
     "note": "53 of the 66 pairs of faces share one edge, 6 share two, 5 share three and 2 share five. It is a member of a series with one solid of this kind for every even number of faces from 8 on; the proof was written by an AI system and no mathematician has read it yet. The solid has a half-turn symmetry, and its twelve planes have integer coefficients of at most 59. The strict 12-face problem asks for 6 holes and exactly one edge per pair, so this solid does not solve it."
   },
   {
+    "id": "lab_s1_12_genus10_no_core",
+    "label": "12 faces, 10 holes, another shape",
+    "title": "12 faces, every two share an edge, not built around a tetrahedron",
+    "source": "witnesses/s1_12_genus10_no_core.json",
+    "target": "S1",
+    "genus": 10,
+    "checked": "witnesses/README.md#s1-with-12-faces-genus-10-without-a-core-provenance-and-scope",
+    "summary": "Almost every solid of this kind that I know looks like two axe heads with crossed blades, that is, like a tetrahedron. Here a third wedge goes through both. Found in this project on 26 December 2026; its shape was noticed a day later. Independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.",
+    "note": "In the usual solids four of the face planes form a tetrahedron, and no part of the solid is outside two of them. Here no four planes do that. 53 of the 66 pairs of faces share one edge, 2 share two and 11 share three. The solid has a half-turn symmetry, and its twelve planes have integer coefficients of at most 180. The strict 12-face problem asks for 6 holes and exactly one edge per pair, so this solid does not solve it.",
+    "links": [
+      [
+        "How the shape was noticed",
+        "ideas/I-261223-16-core-tetrahedron.md"
+      ]
+    ]
+  },
+  {
     "id": "lab_s1_11_genus8",
     "label": "11 faces, 8 holes",
     "title": "11 faces, every two share an edge",

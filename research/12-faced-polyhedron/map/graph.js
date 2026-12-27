@@ -2277,6 +2277,18 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "FD16",
+   "kind": "foundation",
+   "title": "Not every S1 solid is built around a core tetrahedron. There are S1 solids with 12 faces and genus 10 such that, for any four face planes and any choice of their sides, some part of the solid is outside two of them",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "STATUS.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "FD2",
    "kind": "foundation",
    "title": "Lemma 5.1: embedding = 176 forbidden-triple conditions on the chirotope of 12 planes + plane at infinity; `IN` predicate",
@@ -6556,6 +6568,18 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "W:lab_s1_12_genus10_no_core",
+   "kind": "witness",
+   "title": "12 faces, every two share an edge, not built around a tetrahedron",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/s1_12_genus10_no_core.json",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "W:lab_s1_12_genus8",
    "kind": "witness",
    "title": "12 faces, every two share an edge, only 8 holes",
@@ -9028,6 +9052,11 @@ window.GRAPH = {
   },
   {
    "from": "E-261226-04",
+   "to": "FD16",
+   "kind": "produces"
+  },
+  {
+   "from": "E-261226-04",
    "to": "H-261222-01",
    "kind": "tests"
   },
@@ -9035,6 +9064,11 @@ window.GRAPH = {
    "from": "E-261226-04",
    "to": "H-261223-02",
    "kind": "tests"
+  },
+  {
+   "from": "E-261226-04",
+   "to": "W:lab_s1_12_genus10_no_core",
+   "kind": "produces"
   },
   {
    "from": "E-261226-05",
@@ -9094,6 +9128,11 @@ window.GRAPH = {
   {
    "from": "FD15",
    "to": "I-261225-04",
+   "kind": "origin"
+  },
+  {
+   "from": "FD16",
+   "to": "I-261227-12",
    "kind": "origin"
   },
   {

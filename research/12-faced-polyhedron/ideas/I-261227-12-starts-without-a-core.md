@@ -3,7 +3,7 @@ id: I-261227-12
 title: Starts without a core - look for 15 faces next to the solids that are not built around a tetrahedron
 date: 2026-12-27
 status: open
-origin: [owner, I-261223-16, I-261226-04]
+origin: [owner, FD16, I-261223-16, I-261226-04]
 ---
 
 **One line**: all present near-solids with 15 faces belong to one family, the one with a [core tetrahedron](I-261223-16-core-tetrahedron.md); three solids with 12 faces do not, and nothing has been grown from them.

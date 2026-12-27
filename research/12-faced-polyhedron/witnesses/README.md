@@ -11,6 +11,7 @@ The [solid with 24 faces](#s1-with-24-faces-genus-55-provenance-and-scope) is de
 | `lab_s1_14_genus15` | 14 faces, genus 15, all 91 pairs adjacent (76 pairs share one edge, 6 two, 3 three, 3 four, 1 five, 2 six) | S1 | `s1_14_genus15_polished.json` (shown), `s1_14_genus15.json` | we know of no earlier solid with 14 pairwise adjacent faces; a member of the series for every even number of faces |
 | `lab_s1_12_genus8` | 12 faces, genus 8, all 66 pairs adjacent (54 pairs share one edge, 12 two) | S1 | `s1_12_genus8_polished.json` (shown), `s1_12_genus8.json` | the lowest genus known to us for 12 pairwise adjacent faces; far from the shape of the solids known before |
 | `lab_s1_12_genus10` | 12 faces, genus 10, all 66 pairs adjacent (53 pairs share one edge, 6 two, 5 three, 2 five) | S1 | `s1_12_genus10_polished.json` (shown), `s1_12_genus10.json` | a member of the series for every even number of faces |
+| `lab_s1_12_genus10_no_core` | 12 faces, genus 10, all 66 pairs adjacent (53 pairs share one edge, 2 two, 11 three) | S1 | `s1_12_genus10_no_core.json` | not built around a core tetrahedron, as almost all other solids known to us are; a source of new starts for 15 faces |
 | `lab_s1_10_genus6` | 10 faces, genus 6, all 45 pairs adjacent (34 pairs share one edge, 8 two, 2 three, 1 four) | S1 | `s1_10_genus6_compact.json` (shown); the member of the series: `s1_10_genus6_polished.json`, `s1_10_genus6.json` | we know of no earlier solid with 10 pairwise adjacent faces (search of 2026-12-23) |
 | `lab_15_planes_105pairs` | 15 planes, genus 17, all 105 pairs of planes adjacent, but two planes carry two faces each | none, a near miss | `near_15_planes_105pairs.json` | every two of 15 planes share an edge of an embedded surface; not a solid with 15 faces |
 | `lab_12_genus6_62pairs` | 12 faces, genus 6, 62 of 66 pairs adjacent (58 pairs share one edge, 4 two) | none, a near miss | `near_12_genus6_62pairs.json` (shown), `near_12_genus6_62pairs_open.json` | the counts of the strict problem S0, but four pairs of faces share no edge; not close to a solution |
@@ -73,6 +74,16 @@ half-turns), cells by annealing, integers of size at most 6,570,816 with the sam
 * Degeneracies: no four planes through a point, no three planes with parallel intersection lines, no parallel planes.
 * It is extremely thin: the six planes of a bundle differ by 1e-7 to 0.2 of their coefficients. No polished copy yet, so it is not in `witnesses.json` and not on the site.
 * Scope: an S1 object, not S0, S5 or S6. Whether 24 faces are new was not searched again; the search of 2026-12-22 for this problem found at most 12.
+
+## S1 with 12 faces, genus 10, without a core: provenance and scope
+
+Found on 2026-12-26 in [E-261226-04](../experiments/E-261226-04-annealing-without-filters/CONCLUSION.md) (unit scale-12-2005, planes near a hub, line 42 of its [list](../experiments/E-261226-04-annealing-without-filters/results/solids-12.txt)) and counted there as one of 64. Its shape was noticed on 2026-12-27, when the owner asked why all solids look alike.
+
+* Counts: V=60, E=90, F=12, chi=-18, genus 10. Face sizes: 14 (four faces), 15 (six), 17 (two). A half-turn maps the solid to itself. Its face map is another one than that of `s1_12_genus10.json`.
+* **No core**: for any four face planes and any choice of their sides some cell of the solid is outside two of them ([`shape.py`](../reviews/2026-12-27-outer-shape/shape.py), read from the cells; [what a core is](../ideas/I-261223-16-core-tetrahedron.md)). Lines 11 and 39 of the list have none either; the three face maps are different.
+* Exact checks: `verify_candidate.py --all-pairs` (from the links) and `verify_s1_cells.py` (from the cells) share no code; both and the test for a core are in `verify_all.py`, so the label is EXACT. No human has reviewed it.
+* The planes were moved for the eye with the map unchanged, stretched and rounded to integers of size at most 180. Narrowest distance of two corners 2.9e-4 of the diameter.
+* Scope: S1, genus 10. No solution of the 12-face problem. Twelve faces with ten holes are not new, the shape is new to us; the literature was not searched for it.
 
 ## S1 with 12 faces, genus 8: provenance and scope
 
