@@ -15,3 +15,5 @@ origin: [E-261222-02, I-261226-03]
 **Cheapest test**: [E-261226-04](../experiments/E-261226-04-annealing-without-filters/PLAN.md): 12 faces for the rate and the best setting, then 13 and 15.
 
 **What would kill it** for odd numbers: a night on 13 and 15 at the setting that finds 12 every few minutes, without a solid and with energies that stay as high as in the earlier runs. That parks it and excludes nothing.
+
+**2026-12-27, what became of its solids**: 17 of the 26 maps with 10 holes were never put into the main list of starts for 15 faces ([audit](I-261227-12-starts-without-a-core.md)), and nobody had looked at their shape; three have no core (STATUS FD16). For 12 faces the method is good (with the hub about four core-minutes for a solid) and gives other maps than walks from known solids. That is its use now: a source of different starts.

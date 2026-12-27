@@ -6,13 +6,16 @@ status: open
 origin: [owner, FD16, I-261223-16, I-261226-04]
 ---
 
-**One line**: all present near-solids with 15 faces belong to one family, the one with a [core tetrahedron](I-261223-16-core-tetrahedron.md); three solids with 12 faces do not, and nothing has been grown from them.
+**One line**: all present near-solids with 15 faces belong to one family, the one with a [core tetrahedron](I-261223-16-core-tetrahedron.md); three solids with 12 faces do not, and next to nothing has been grown from them.
 
 **Seen** (NUMERICAL): 59 near-solids with 15 faces and one to three missing orbits were looked at, nine that miss one orbit and samples of 25 that miss two and three; every one has exactly one core. The growth, the walk through sign tables and the guesses of outlines start from them. None of these programs demands a core, only their starts have one. With 11 faces 4 of 63 near-solids have none.
+
+**Audit of the starts** (NUMERICAL, the same evening; face maps compared up to names and mirror image, control: the 22 solids with 8 holes give one map). The list from which 15 faces were mostly grown has 4,480 lines with 12 faces. One of the three solids without a core is in it, line 11 of `solids-12.txt`, with 8 lines; the two others are not. More than that: of the 26 maps with 10 holes that the [annealing without filters](I-261226-04-search-without-filters.md) found **17 are not in the list**, and the map with 8 holes is not either. A wider list, used once, has that one and at least four of the 26. First lines of the 18 unused maps: 5, 6, 7, 9, 14, 24, 25, 27, 32, 35, 39, 42, 43, 44, 48, 57, 58, 60.
 
 **Pilot** (one core for 50 s each, [`grow.cpp`](../reviews/2026-12-27-day/grow.cpp), 12 + 3 planes, planes of the starts turned so that bit 1 is the inner side): from the three solids without a core and from three with one the walks come equally far, to 9 missing orbits. Too short to compare.
 
 **Test**: the same growth from both kinds of starts with the same time, at most 50 min on two cores. Count the least number of missing orbits, and how many of the good states still have no core: a beam may bring one back.
+**Next to it**: the unused maps of the audit as starts, with or without a core; they are ready and cost nothing.
 **If states without a core come to one to three missing orbits**: they are new sources for the guesses of outlines and for the walk.
 **What would kill it**: the growth stops clearly earlier than from the usual starts, or all good states have a core again.
 
