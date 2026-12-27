@@ -4,6 +4,7 @@ Work of a second session beside the lab session of the week plan, started by que
 
 ## For the strategy review, in short
 
+00. **A pattern on the axis recognises the right valley** ([231 with 7 faces, 23151 with 11, always](#the-axis-pattern)); no near-solid with 15 faces has a pattern that continues it.
 0. **The number of missing pairs is a poor guide** ([measured with 11 faces](#how-far-is-a-near-solid-from-a-full-one)): a near-solid with one missing orbit is usually as far from every full solid as one with eight. The number of edges tells more: the near ones have 12 or 24 edges fewer than the full solid. The night was changed because of this.
 1. **A complete solid need not be built around a tetrahedron** (STATUS FD16, EXACT). Three of the 64 solids with 12 faces of E-261226-04 have no [core](../../ideas/I-261223-16-core-tetrahedron.md); one is a [witness](../../witnesses/README.md#s1-with-12-faces-genus-10-without-a-core-provenance-and-scope) and in the viewer.
 2. **What they are instead**: [two solids with 8 faces, each with its own core](#three-wedges). A guess for a rule, with a test that runs tonight.
@@ -62,6 +63,27 @@ Asked by the other session, answered with 11 faces, where the 12 full types are 
 * **Which pair is missing does not matter**, more solids with 8 faces inside go with a smaller distance (middle 40, 37, 31, 23 for none, one, two, three).
 
 **For 15 faces** (CONJECTURE): the number of edges E of a full solid is unknown, but its neighbours should have E - 12. If E is 153, the maps with one missing orbit and 141 edges are the last rung, and about one in five should have been completed; so far none was. If E is 141, those maps are dead ends and maps with 129 edges matter.
+
+## The axis pattern
+
+The other session joined the ladder of edges with the theorem on parity: in all known solids with 7, 8, 11 and 16 faces the edge of every pair p, p' crosses the axis (with 12 faces in 56 of 64). What follows from this is proved here, the assumption itself is not.
+
+**Lemma** (PROVED-1). Let a bounded solid of genus g have a half-turn about a line l, and let l meet its surface only inside edges of pairs p, p' and in the centre of the kept face X, in f points. (a) Along l the inner sides of these planes point alternately up and down, beginning with up. (b) f = 2g + 2 (mod 4). (c) If n is odd and every pair crosses, then n = 3 (mod 4), and one step of the genus is 2, that is 12 edges.
+*Proof.* (a) l is inside the solid between the 1st and 2nd point, the 3rd and 4th and so on. The turn exchanges p and p' and keeps l, so both planes have the same sign on every point of l; near the point, on l, the solid is where both are on the inner side, for a convex and for a reflex edge. (b) The turn acts on the surface with f fixed points, so 2 - 2g = 2(2 - 2h) - f with h the genus of the quotient. (c) f = (n + 1)/2 is even; f is fixed by n, so g is fixed mod 2; E = 3(n - 2 + 2g).
+
+**For growth by two pairs with the old sides kept**, both solids crossing everywhere, (a) leaves few orders on the axis, and each fixes the sides of the new planes. With X in the middle (3 and 4 pairs on its sides) from 11 to 15 there are five, up to the direction, n a new pair: `nooXoono`, `nnooXooo`, `onnoXooo`, `oonnXooo`, `nooXooon` (enumeration). From 7 to 11 there are four, and only the first kind, `noXono`, occurs in real solids.
+
+**The pattern** ([`axis.py`](axis.py), NUMERICAL): on the common line of p, p' the turn is a reflection, so the edge through the axis ends at planes q and q' of one pair. Number the pairs from X along the axis and write down for every pair the number of q:
+
+| Solids | Pattern |
+|---|---|
+| 7 faces, 38 forms | 231, always |
+| 11 faces, 111 forms, all 12 types | **23151**, always |
+| 12 and 16 faces | several |
+
+So 1-2-3 is a ring, and 4 hangs on 5 and 5 on 1. **It recognises the right valley without knowing the answer**, on the states with 11 faces of the night: with one or two missing orbits 38 of 62 close states have it and none of 444 distant ones; with three or four 9 of 33 close and 1 of 1,098 distant.
+
+**15 faces**: all 30 states with one missing orbit have one pattern, 3542435, so they are one valley. No state with up to three missing orbits has a pattern that begins with 23151. CONJECTURE: the right one continues 231, 23151, for instance 2315171. Starts and families can be chosen by it; how it goes on is a guess.
 
 ## Code review for the night program
 
