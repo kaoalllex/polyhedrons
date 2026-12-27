@@ -15,21 +15,21 @@ from fractions import Fraction
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
-HUB = os.path.join(ROOT, 'experiments', 'E-261226-05-walks-in-the-hub')      # search.hpp and exact.py
+HUB = os.path.join(ROOT, 'experiments', 'E-261226-05-walks-in-the-hub')      # exact.py
 PLANES = os.path.join(ROOT, 'reviews', '2026-12-24-balanced-planes')
 DAY = os.path.join(ROOT, 'reviews', '2026-12-27-day')                         # grow.cpp
 WORK = os.path.join(ROOT, 'overnight', 'work', 'E-261227-04')
 STOP = os.path.join(HERE, 'results', 'stop.requested')
 # phase: faces, list of known solids, units, seconds of a unit, first seed, most missing pair orbits of a start, one pool for all units
 PHASES = {'control-11': (11, 'bases7.txt', 8, 240, 1001, 22, False), 'control-16': (16, 'bases12.txt', 48, 600, 2001, 28, True),
-          'from-11': (15, 'bases11.txt', 230, 600, 3001, 26, True), 'from-12': (15, 'bases12b.txt', 90, 600, 4001, 26, True)}
-ENV = dict(TYPE='1', NEARP='.95', WXY='0', WYY='0', OLDLOW='.2', LOWLV='6', ALL='4', MAXCH='300', LIM2='60000', DEEPV='3', Q='.15', FRESH='.25', LOWER='.45', SPAN='7')
+          'from-11': (15, 'bases11.txt', 300, 600, 3001, 26, True), 'from-12': (15, 'bases12b.txt', 90, 600, 4001, 26, True)}
+ENV = dict(TYPE='1', NEARP='.95', WXY='0', WYY='0', OLDLOW='.2', LOWLV='6', ALL='4', MAXCH='160', MAXMID='48', MAXLOW='32', LIM2='20000', DEEPV='2', Q='.005', WIDE='.05', FRESH='.25', LOWER='.45', SPAN='7', PARTS='7')
 GRID = [(t, k, o) for t in ('.25', '.5') for k in ('0', '2') for o in ('.1', '.3')]      # temperature, layers, share of moves of the old planes
 LINE = re.compile(r': (\d+) s, (\d+) walks, (\d+) scores, (\d+) undecided, \d+ deep; (\d+) solids, first \S+ s; lowest:(.*?); start:')
 
 
 def binary(n, san=False):
-    src = [os.path.join(DAY, f) for f in ('grow.cpp', 'grow.hpp', 'maps.hpp', 'code.hpp')] + [os.path.join(HUB, 'search.hpp'), os.path.join(PLANES, 'arr21.hpp')]
+    src = [os.path.join(DAY, f) for f in ('grow.cpp', 'grow.hpp', 'fast.hpp', 'maps.hpp', 'code.hpp')] + [os.path.join(PLANES, 'arr21.hpp')]
     exe = os.path.join(WORK, 'grow%d%s-%s' % (n, '-san' if san else '', hashlib.sha256(b''.join(open(f, 'rb').read() for f in src)).hexdigest()[:8]))
     if not os.path.exists(exe):
         tmp = '%s.%d' % (exe, os.getpid())
@@ -42,7 +42,7 @@ def walk(exe, bases, pool, seed, sec, top, raw):
     t, k, o = GRID[seed % len(GRID)]
     env = {**os.environ, **ENV, 'LAYERS': k, 'OLD': o, 'MAPS': raw + '.maps'}
     os.makedirs(pool, exist_ok=True)
-    return subprocess.run(['nice', '-n', '5', exe, str(seed), str(sec), '300', str(top), t, '1200', raw, os.path.join(HERE, bases), pool], env=env, capture_output=True, text=True, timeout=sec + 600)
+    return subprocess.run(['nice', '-n', '5', exe, str(seed), str(sec), '60', str(top), t, '1200', raw, os.path.join(HERE, bases), pool], env=env, capture_output=True, text=True, timeout=sec + 600)
 
 
 def exact_check(line, path, drop=0):
@@ -134,7 +134,7 @@ def run(shard, shards):
                 checks.append(exact_check(x, os.path.join(WORK, '%s-%d.json' % (unit, i))))
             except Exception as err:          # one odd line must not end the run; it stays in the raw file
                 checks.append({'pass': False, 'error': repr(err)[:200]})
-        rec = {'unit': unit, 'phase': name, 'faces': n, 'seed': seed, 'grid': GRID[seed % len(GRID)], 'lost': not m, 'seconds': round(time.time() - t), 'exact': checks, 'maps': maps([raw + '.maps']) if os.path.exists(raw + '.maps') else {}}
+        rec = {'unit': unit, 'phase': name, 'faces': n, 'seed': seed, 'program': binary(n)[-8:], 'grid': GRID[seed % len(GRID)], 'lost': not m, 'seconds': round(time.time() - t), 'exact': checks, 'maps': maps([raw + '.maps']) if os.path.exists(raw + '.maps') else {}}
         rec.update({'walks': int(m[2]), 'scores': int(m[3]), 'undecided': int(m[4]), 'hits': int(m[5]), 'lowest': dict(x.split(':') for x in m[6].split())} if m else {'error': (p.stderr + p.stdout)[-300:]})
         with open(os.path.join(HERE, 'results', str(shard), 'results.jsonl'), 'a') as f:
             f.write(json.dumps(rec) + '\n')

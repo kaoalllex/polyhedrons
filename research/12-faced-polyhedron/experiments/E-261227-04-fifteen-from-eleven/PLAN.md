@@ -39,3 +39,10 @@ Follow-up of the [growth of 2026-12-27](../../reviews/2026-12-27-day/README.md#g
 * **Not covered**: solids without a half-turn, other types with 11 faces than the 12 known, 13 faces.
 
 ## Amendments
+
+**1 (2026-12-27, 21:25, after 24 of 376 units; the owner stopped the run for it).** Same question, starts, controls and stop rule; a faster program and other settings. State at the stop: control-11 passed (4 of 8 units, 7 solids); lowest so far 2 missing orbits from 11, 3 from 12, 2 in control-16.
+
+* *Program.* [`fast.hpp`](../../reviews/2026-12-27-day/fast.hpp) in place of `search.hpp`: the same rules, tables built without scans over all cells, one search with a falling budget in place of one search per value. On 2,308 recorded searches all values and all tables agree with the old version. A second AI session read it and found no wrong answer; three of its remarks are in: a place where a solid was found is no longer closed to later walks, a start from the pool costs 300 nodes and not 20,000, half of the walks take only the maps of their own part (`PARTS`).
+* *Settings, each measured on states of this run.* Limit 60 nodes in place of 300 (keeps 754 of 771 finds; 95 % of them come within 55 nodes). At most 32 changed signs up to five missing orbits, 48 up to eight, 160 above (before 100 and 300): steps with 32 and more took half of the time there and gave 3 % of the improvements. Searches everywhere in 5 % of the steps, deep ones in 0.5 %, only at two or fewer missing orbits (before 10 % and 15 %; together 38 % of the time).
+* *Effect.* 356 scores a second before, about 1,500 after. In 7.5 core-minutes from the same states 46 different maps with at most four missing orbits in place of 40, 167 with at most five in place of 131, measured before the limit on changed signs.
+* *Units.* from-11 gets 300 (seeds 3001 to 3300), 446 in all; 7 cores. Records carry the name of the program.

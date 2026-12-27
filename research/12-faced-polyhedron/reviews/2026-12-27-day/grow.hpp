@@ -1,7 +1,7 @@
-// Real planes, the complete search on them (search.hpp of E-261226-05) and the face map of the best solid.  score: least number of missing pair orbits; env LOW: a cell inside at most so many planes is empty (as in all known solids)
+// Real planes, the complete search on them (fast.hpp) and the face map of the best solid.  score: least number of missing pair orbits; env LOW: a cell inside at most so many planes is empty (as in all known solids)
 #pragma once
 #include "maps.hpp"
-#include "search.hpp"
+#include "fast.hpp"
 #include <chrono>
 #include <fstream>
 #include <random>
@@ -31,10 +31,11 @@ static int score(const OM &E, long lim, int top) { proven = true; static array<i
   // The kept face is a disc that the half-turn maps to itself, so it contains the point of its plane on the axis: of the two lifts of this wall exactly one has a solid cell on the inner side of the plane.
   // The cells on the axis are the sets of planes that the half-turn keeps.
   vector<array<int, 2>> centre; if (N & 1) { const int f = 1 << (N - 1); for (int k = 0; k < 1 << K; k++) { int q = 0; for (int i = 0; i < K; i++) if (k >> i & 1) q |= 3 << (2 * i); if (X.idx[q] >= 0 && X.idx[q | f] >= 0 && __builtin_popcount(q | f) > LOW) centre.push_back({X.idx[q | f], X.idx[q]}); } if (centre.empty()) return top + 1; } else centre.push_back({-1, -1});
-  const auto root = X.force0, stay = X.force1; for (int b = top; b >= 0; b = best - 1) { X.setbudget(b); bool ok = false, cut = false;
-    for (auto [in, out] : centre) { if (layers >= 0 && in >= 0 && ((!open[in] && X.hint[X.mask[in]] != 2) || (!open[out] && X.hint[X.mask[out]] == 2))) continue; X.force0 = root; X.force1 = stay; if (in >= 0) X.force1.push_back(in), X.force0.push_back(out); X.limit = lim; X.nodes = 0; X.cut = X.halt = false;
-      X.one(0, [&](const Search<N>::St &st) { auto r = X.test(E, st.I); if (!r.discs || !r.corners || !r.bounded) return; ok = true; best = min<int>(best, st.miss); gone.clear(); for (int l = 0; l < X.L; l++) if (st.gone >> l & 1) gone.push_back(l); sol.assign(1 << N, 0); for (int c = 0; c < X.NC; c++) sol[X.mask[c]] = st.I.has(c) ? 2 : 1; X.hint = sol;
-        if (!best) { cells.clear(); for (int c = 0; c < X.NC; c++) if (st.I.has(c)) cells += " " + to_string(X.mask[c]); } X.halt = true; });
-      if (ok) break; cut |= X.cut; }
-    if (ok) continue; if (cut) { proven = false; return best > top ? -1 : best; } break; }
+  // one search for each choice, and the budget falls with every better solid; the first search and every one after a better solid may take lim nodes
+  const auto root = X.force0, stay = X.force1; X.setbudget(top); bool cut = false;
+  for (auto [in, out] : centre) { if (layers >= 0 && in >= 0 && ((!open[in] && X.hint[X.mask[in]] != 2) || (!open[out] && X.hint[X.mask[out]] == 2))) continue; X.force0 = root; X.force1 = stay; if (in >= 0) X.force1.push_back(in), X.force0.push_back(out); X.limit = lim; X.nodes = 0; X.cut = X.halt = false;
+    X.one(0, [&](const Search<N>::St &st) { if (st.miss >= best || !X.quick(st.I) || (N <= 11 && !X.test(E, st.I).bounded)) return; best = st.miss; gone.clear(); for (int l = 0; l < X.L; l++) if (st.gone >> l & 1) gone.push_back(l); sol.assign(1 << N, 0); for (int c = 0; c < X.NC; c++) sol[X.mask[c]] = st.I.has(c) ? 2 : 1; X.hint = sol;
+      if (!best) { cells.clear(); for (int c = 0; c < X.NC; c++) if (st.I.has(c)) cells += " " + to_string(X.mask[c]); X.halt = true; } else X.setbudget(best - 1), X.limit = X.nodes + lim; });
+    cut |= X.cut; if (!best) break; }
+  if (cut && best) { proven = false; return best > top ? -1 : best; }
   return best; }
