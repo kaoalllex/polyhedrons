@@ -28,3 +28,11 @@ Week plan items 8 and 15 (the least number of holes with 12 faces). Written in t
 * **Why now**: by [FD15](../../../../proofs/rotations.md) a solid with 15 faces has one half-turn, or an axis of order 3 or 5 with or without half-turns across it. Order 5 is done (all types). With D3 done, what is left is one half-turn and the threefold axis alone.
 * **Prediction**: no solid (99 %); less than 1 % of the last random sets new (60 %). **Outcomes and counting** as in the plan; a solid with 15 faces stops everything.
 * Beside it, one or two core-minutes each, the other groups with four or more rotations that 12 faces allow (C4, C6, D3, D6): read already, no solid on 1,106, 1, 10,147 and 2 types. The rotations of the tetrahedron were done on 2026-12-23 by one formula.
+
+### 2. Ten faces with one half-turn, all types of planes (2026-12-27, 04:35, written before its run)
+
+* **Why**: with a half-turn and n = 1 or 2 (mod 4) faces an odd number of swapped pairs shares an even number of edges ([parity](../../../../proofs/parity.md)). We know no solid of this kind. All 160 units for 13 faces in E-261226-05 are of this kind; n = 10 is the smallest case with solids at all.
+* **Pilots, read already** (NUMERICAL): the walk of E-261226-05 with 10 planes, 2,727 walks in 6.4 core-minutes, 0.2 % of the searches undecided: 423 walks end at one missing pair orbit, none at a solid. With 11 and 12 planes the same walk finds a solid in 1 to 3 of 100 walks.
+* **Run**: `scan.cpp`, `C2 ggggg`, 10 planes, compiled with `-DORBITS=5` (new, no other change), 4 threads after the first scan, at most two hours. Complete as in the plan: a whole pass with fewer than one new type in 1,000 steps. **Control**, passed: 8 planes, 285 types, all, four of them with a solid.
+* **Outcomes**: complete and no solid: 13 faces with a half-turn go to the end of the queue, the units of thirteen-b are not run, the next plan for 13 has no half-turn. A solid: the walk is blind for this kind and is repaired before more units for 13. Not complete: numbers only.
+* **Prediction**: no solid (85 %), complete within two hours (60 %). The scan of amendment 1 comes after this one.
