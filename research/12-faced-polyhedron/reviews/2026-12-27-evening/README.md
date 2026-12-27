@@ -33,10 +33,12 @@ In each of the three solids without a core the two inner solids share four plane
 
 | Run | Cores, time | Result |
 |---|---|---|
-| 12 + 3 planes from the three solids without a core, old `grow.cpp` | 1 core, 20:12 to 21:01 | running |
-| the same from three with a core | 1 core, 20:12 to 21:01 | running |
-| two more holes for the near-solids with 15 faces ([`repair.cpp`](../2026-12-27-day/repair.cpp)), after a control with 11 faces | 2 cores, 41 min from 21:01 | waiting |
-| 12 + 4 planes, 16 faces, without and with a core | 2 cores, 40 min after that | waiting |
+| 12 + 3 planes from the three solids without a core, old `grow.cpp` | 1 core, 20:12 to 20:48, cut short when the night began | 3 maps with 3 missing orbits, 1 with 4 |
+| the same from three with a core | the same | 3 maps with 3, 6 with 4: no difference that counts |
+| 8 + 4 planes, new `grow.cpp`, from the six solids with 8 faces inside the three without a core | 1 core, 25 s | **2 full solids with 12 faces, both without a core** (read from the cells; no exact check yet) |
+| two more holes for near-solids with 15 faces ([`repair.cpp`](../2026-12-27-day/repair.cpp)); control with 11 faces passed (2 full maps, 5 s) | 3 cores, 2 min | 3,032 more full maps refuted (UNSAT-SOLVER), none left |
+| 12 + 4 planes, 16 faces, new program, from the three without a core | 2 cores, 20:49 to 21:29 | running |
+| the last step for every new near-solid of the night, `overnight/work/evening-2026-12-27/hand/loop.sh` | 1 core, 21:29 to 07:30 | running; `loop.log` there, a hit would be in `full15.map` |
 
 ## Commands
 
