@@ -1,0 +1,34 @@
+// Real planes, the complete search on them (search.hpp of E-261226-05) and the face map of the best solid.  score: least number of missing pair orbits; env LOW: a cell inside at most so many planes is empty (as in all known solids)
+#pragma once
+#include "maps.hpp"
+#include "search.hpp"
+#include <chrono>
+#include <fstream>
+#include <random>
+#include <set>
+#include <tuple>
+#include <sstream>
+#include <string>
+static const int N = PLANES, K = N / 2; static Search<N> X; typedef array<double, 4> V; typedef array<V, 3> Pl;      // Pl: entries of order 1, e and t; 1 >> e >> t >> e * e
+static V turn(const V &p) { return {-p[0], -p[1], p[2], p[3]}; }
+static double det4(const V &a, const V &b, const V &c, const V &d) { auto d3 = [&](int i, int j, int k) { return b[i] * (c[j] * d[k] - c[k] * d[j]) - b[j] * (c[i] * d[k] - c[k] * d[i]) + b[k] * (c[i] * d[j] - c[j] * d[i]); }; return a[0] * d3(1, 2, 3) - a[1] * d3(0, 2, 3) + a[2] * d3(0, 1, 3) - a[3] * d3(0, 1, 2); }
+// the map of a solid on the planes that X holds at the moment (cells on one lift): an edge is a run of segments with an odd number of solid quarters
+static bool mapof(const vector<char> &in, omw::M &A) { A.L.assign(N, {}); memset(A.m, 0, sizeof A.m); static int nxt[N][N][N]; memset(nxt, -1, sizeof nxt); const int H2 = 2 * (N - 2); auto third = [&](int c, int p, int q) { for (int j = 0; j < 3; j++) if (X.cplane[c][j] != p && X.cplane[c][j] != q) return X.cplane[c][j]; return -1; };
+  for (int l = 0; l < X.L; l++) { const int p = X.pa[l], q = X.qa[l]; bool odd[2 * N]; int some = -1; for (int s = 0; s < H2; s++) { int k = 0; for (int j = 0; j < 4; j++) k += in[X.mask[X.quarter[l][s][j]]] == 2; odd[s] = k & 1; if (!odd[s]) some = s; } if (some < 0) return false; int start = -1; for (int i = 1; i <= H2; i++) { const int s = (some + i) % H2, b = (s + H2 - 1) % H2; if (odd[s] && start < 0) start = X.circle[l][b]; if (!odd[s] && start >= 0) { const int c = third(start, p, q), d = third(X.circle[l][b], p, q); if (c < 0 || d < 0 || c == d) return false; nxt[p][q][c] = nxt[q][p][c] = d; nxt[p][q][d] = nxt[q][p][d] = c; A.m[p][q]++; A.m[q][p]++; start = -1; } } }
+  for (int p = 0; p < N; p++) { int q0 = -1, c0 = -1, tot = 0; for (int q = 0; q < N; q++) if (q != p) { tot += A.m[p][q]; if (q0 < 0) for (int c = 0; c < N; c++) if (c != p && c != q && nxt[p][q][c] >= 0) { q0 = q; c0 = c; break; } } if (q0 < 0) return false; int q = q0, c = c0; do { A.L[p].push_back(q); const int d = nxt[p][q][c]; if (d < 0) return false; c = q; q = d; if ((int)A.L[p].size() > tot) return false; } while (q != q0 || c != c0); if ((int)A.L[p].size() != tot) return false; }
+  vector<char> done(N, 0); vector<int> st = {0}; done[0] = 1; while (!st.empty()) { const int p = st.back(); st.pop_back(); const auto &l = A.L[p]; const int k = l.size(); for (int i = 0; i < k; i++) { const int q = l[i], c = l[(i + k - 1) % k], d = l[(i + 1) % k]; if (omw::findedge(A, q, p, d, c) >= 0) { if (!done[q]) done[q] = 1, st.push_back(q); } else { if (done[q] || omw::findedge(A, q, p, c, d) < 0) return false; reverse(A.L[q].begin(), A.L[q].end()); done[q] = 1; st.push_back(q); } } } return true; }
+static vector<char> sol; static string cells; static bool proven;      // the last result of score, as a hint for the next search; its solid cells if no pair is missing; was the search complete
+// least number of missing pair orbits if it is <= top; top + 1: more than top; -1: undecided
+static int score(const OM &E, long lim, int top) { proven = true; static array<int, N> g; for (int i = 0; i < N; i++) g[i] = (N & 1) && i == N - 1 ? i : i ^ 1;
+  X.gens = {g}; X.geometry(E); if (X.idx[0] >= 0) return top + 1; X.mem.clear(); X.classes(); X.lineorbits(); X.force0.clear(); X.force1.clear(); int best = top + 1;
+  static const int LOW = getenv("LOW") ? atoi(getenv("LOW")) : N & 1 ? (N - 3) / 2 : N / 2 - 1; for (int c = 0; c < X.NC; c++) if (__builtin_popcount(X.mask[c]) <= LOW) X.force0.push_back(c);      // a cell inside so few planes is empty in every known solid
+  // The kept face is a disc that the half-turn maps to itself, so it contains the point of its plane on the axis: of the two lifts of this wall exactly one has a solid cell on the inner side of the plane.
+  // The cells on the axis are the sets of planes that the half-turn keeps.
+  vector<array<int, 2>> centre; if (N & 1) { const int f = 1 << (N - 1); for (int k = 0; k < 1 << K; k++) { int q = 0; for (int i = 0; i < K; i++) if (k >> i & 1) q |= 3 << (2 * i); if (X.idx[q] >= 0 && X.idx[q | f] >= 0 && __builtin_popcount(q | f) > LOW) centre.push_back({X.idx[q | f], X.idx[q]}); } if (centre.empty()) return top + 1; } else centre.push_back({-1, -1});
+  const auto root = X.force0; for (int b = top; b >= 0; b = best - 1) { X.setbudget(b); bool ok = false, cut = false;
+    for (auto [in, out] : centre) { X.force0 = root; X.force1.clear(); if (in >= 0) X.force1.push_back(in), X.force0.push_back(out); X.limit = lim; X.nodes = 0; X.cut = X.halt = false;
+      X.one(0, [&](const Search<N>::St &st) { auto r = X.test(E, st.I); if (!r.discs || !r.corners || !r.bounded) return; ok = true; best = min<int>(best, st.miss); sol.assign(1 << N, 0); for (int c = 0; c < X.NC; c++) sol[X.mask[c]] = st.I.has(c) ? 2 : 1; X.hint = sol;
+        if (!best) { cells.clear(); for (int c = 0; c < X.NC; c++) if (st.I.has(c)) cells += " " + to_string(X.mask[c]); } X.halt = true; });
+      if (ok) break; cut |= X.cut; }
+    if (ok) continue; if (cut) { proven = false; return best > top ? -1 : best; } break; }
+  return best; }

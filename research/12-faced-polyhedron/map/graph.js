@@ -6088,6 +6088,42 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "I-261227-02",
+   "kind": "idea",
+   "title": "The three long faces of the beam have one outline in all solids with 11 faces - as a guide for 15",
+   "status": "tried",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-02-outline-of-the-beam.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261227-03",
+   "kind": "idea",
+   "title": "One formula with the face map itself unknown, and a search that keeps a few outlines and invents the rest",
+   "status": "tried",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-03-one-formula-for-all-maps.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261227-04",
+   "kind": "idea",
+   "title": "Walk through sign tables with a solid in hand, and let a face fall into pieces for a while",
+   "status": "tried",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-04-walk-through-sign-tables.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -8671,6 +8707,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "E-261223-01",
+   "to": "I-261227-03",
+   "kind": "origin"
+  },
+  {
    "from": "E-261223-02",
    "to": "H-261123-01",
    "kind": "tests"
@@ -8826,6 +8867,11 @@ window.GRAPH = {
    "kind": "tests"
   },
   {
+   "from": "E-261225-01",
+   "to": "I-261227-02",
+   "kind": "origin"
+  },
+  {
    "from": "E-261226-01",
    "to": "E-261227-02",
    "kind": "origin"
@@ -8899,6 +8945,21 @@ window.GRAPH = {
    "from": "E-261227-02",
    "to": "H-261223-02",
    "kind": "tests"
+  },
+  {
+   "from": "E-261227-02",
+   "to": "I-261227-02",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261227-02",
+   "to": "I-261227-03",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261227-02",
+   "to": "I-261227-04",
+   "kind": "origin"
   },
   {
    "from": "E-261227-03",
@@ -10756,6 +10817,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261225-01",
+   "to": "I-261227-02",
+   "kind": "origin"
+  },
+  {
    "from": "I-261226-01",
    "to": "E-261226-01",
    "kind": "origin"
@@ -10798,6 +10864,16 @@ window.GRAPH = {
   {
    "from": "I-261226-04",
    "to": "E-261226-04",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-02",
+   "to": "I-261227-03",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-02",
+   "to": "I-261227-04",
    "kind": "origin"
   },
   {

@@ -33,6 +33,20 @@ def files(expect, *paths, min_genus=None, genus=None):
     return ok, '%d record(s), EMBEDDED %s, genus %s' % (len(got), sorted(set(got)), gs)
 
 
+def near_misses():
+    """Embedded solids in which a few pairs of faces share no edge: genus and the number of adjacent pairs."""
+    out, ok = [], True
+    for name, genus, pairs in (('fifteen-103-of-105', 17, 103), ('twelve-62-of-66', 6, 62)):
+        path = 'reviews/2026-12-27-day/%s.json' % name
+        good, text = files(True, path, genus=genus)
+        with open(os.path.join(ROOT, path), encoding='utf-8') as f:
+            links = json.load(f)['links']
+        got = len({frozenset((int(x), y)) for x, ring in links.items() for y in ring})
+        ok = ok and good and got == pairs
+        out.append('%s, %d pairs adjacent' % (text, got))
+    return ok, '; '.join(out)
+
+
 def english_only():
     """Repository files are in English: no Cyrillic in any tracked text file."""
     top = subprocess.run(['git', 'rev-parse', '--show-toplevel'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
@@ -192,6 +206,8 @@ CHECKS = [
                    SF + 'genus3_12faces_48pairs_polished.json', genus=3)),
     ('witness: solid-first genus-2',
      lambda: files(True, SF + 'genus2_12faces_42pairs.json', genus=2)),
+    ('near misses, not S1: 15 faces with 103 of 105 pairs, 12 faces and 6 holes with 62 of 66',
+     near_misses),
     ('witness: S6 (10,2), embedded and independent rational geometry/topology check',
      lambda: (lambda embedded, independent: (embedded[0] and independent[0], independent[1]))(
          files(True, 'witnesses/s6_10_2.json', genus=2),

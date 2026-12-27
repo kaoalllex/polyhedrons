@@ -9,11 +9,12 @@ Continue the 12-face research in `research/12-faced-polyhedron/`.
 
 Use the handover below and follow `PROTOCOL.md` §8 to choose and carry out the current stage.
 
-## Hand-over (2026-12-27, 08:00, morning after the night)
+## Hand-over (2026-12-27, afternoon: the week plan is finished)
 
-* Branch `lab/2026-12-26`, local commits only, **nothing pushed since PR #32**. Push, PR and merge only at the owner's word. The public README and the site then change in one point: the first solid with 8 faces is of April 2020 (Mizhaev), not 2026.
-* **No new odd number of faces.** Done in the night: week items 8, 9, 10, 14 (sources), 15 (price), 16 to 19; results in STATUS 3cp, small trials in the [page of the night](reviews/2026-12-27-night/README.md). Nothing is running.
-* **Next**: the strategy review, which is due (separate session, strongest model). Its main question: 13 faces look impossible with a half-turn (CONJECTURE) and no solid with 7, 9, 10 or 12 faces has a threefold axis; 15 faces have resisted five kinds of search. What is the next idea for odd n? Items 12 and 13 wait for it.
-* **For the owner**: publish or not; the rating and the shaping advice of `research.md`; the old branch `lab/2026-12-25` may be deleted.
-* **For the lead**: (1) prove that a half-turn needs n = 0 or 3 (mod 4) faces ([I-261222-03](ideas/I-261222-03-second-parity-invariant.md), with what fails at 10 faces); topology alone cannot. (2) The walks with 13 planes and a threefold axis failed their control with 11 faces (none in 45 core-minutes): is `rot.cpp` weaker than the walk of E-261226-02, or was it chance?
-* Trial programs and logs of the night: `overnight/work/night-2026-12-27`, outside git. The states of the scans (3 GB) are in `overnight/work/E-261227-01` and `-03`.
+* **State**: every item of the week plan is done, stopped or handed on ([ROADMAP](ROADMAP.md), items 12, 13, 20, 21; STATUS 3cq; [page of the day](reviews/2026-12-27-day/README.md)). No new odd number of faces. Near misses, both EXACT: 15 faces with 103 of 105 pairs, 12 faces with 6 holes and 62 of 66 pairs.
+* **Published** with PR and release `state-2026-12-27`: see the log. The next session starts a new branch `lab/YYYY-MM-DD` from `main`.
+* **Next, 1**: the strategy review (owner starts it: separate session, strongest model). Its first question: a night with [one formula for all face maps](ideas/I-261227-03-one-formula-for-all-maps.md). It keeps a few outlines of a near-solid and invents the rest; prices and controls are on the page of the day. A second candidate for a night: the [walk through sign tables](ideas/I-261227-04-walk-through-sign-tables.md) from all near-solids with 15 faces, with its control of 11 faces. Other questions: 13 faces with a half-turn by the same formula, one outline of the kept face after the other; items 13 and 15.
+* **Next, 2**: item 21, the even rule in Lean, first test. Approved by the owner on 2026-12-27; Opus high / Codex gpt-6-astra high.
+* **For the owner**: the shape of the 12-face near miss for the viewer (two variants were shown); the old branch `lab/2026-12-25` may be deleted.
+* **Owner's rule of today**: no new Codex runs unless really needed; a separate Opus at max effort is welcome for blind sessions.
+* Programs, states and logs of the day: `overnight/work/day-2026-12-27`, outside git.
