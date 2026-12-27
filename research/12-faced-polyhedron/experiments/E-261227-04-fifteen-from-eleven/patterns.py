@@ -7,6 +7,7 @@ import collections
 import fcntl
 import glob
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -135,6 +136,40 @@ def parents(N, k, places, out):
             f.write(' '.join([w[0], w[1], str(bits(side, old + [K])), str(N - 2 * len(places))] + [y for q in planes for y in hs[4 * q:4 * q + 4]] + [str(n)] + [str(bits(int(c), planes)) for c in w[5 + 4 * N:5 + 4 * N + n]] + ['.']) + '\n')
 
 
+def corners(N, H, C):
+    """triples of planes that meet in a corner of the solid"""
+    full = (1 << N) - 1
+    det = lambda a, b, c: a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0])
+    for t in itertools.combinations(range(N), 3):
+        p = [(-1) ** j * det(*([H[i][k] for k in range(4) if k != j] for i in t)) for j in range(4)]
+        r = sum(1 << j for j in range(N) if j not in t and sum(x * y for x, y in zip(H[j], p)) > 0)
+        s = []
+        for e in range(8):
+            c = r | sum(1 << i for b, i in enumerate(t) if e >> b & 1)
+            s.append(c in C or full ^ c in C)
+        if all(any(s[e] != s[e ^ a] for e in range(8)) for a in (1, 2, 4)):
+            yield t
+
+
+MISSING = {}
+
+
+def missing(k):
+    """how often each pair (by its place on the axis) belongs to a missing pair of faces in the lowest states of the pattern"""
+    if k not in MISSING:
+        N, low, cnt = k[0], {}, collections.Counter()
+        for f in glob.glob(os.path.join(folder(k), 's-*.txt')):
+            for v, fam, na, H, C, x in read(f, N):
+                if v and (fam not in low or v < low[fam][0]):
+                    low[fam] = (v, H, C)
+        for v, H, C in sorted(low.values(), key=lambda y: y[0])[:12]:
+            place = {i: j + 1 for j, i in enumerate(numbers(N, H)[:N // 2])}
+            met = {p for t in corners(N, H, C) for p in itertools.combinations(t, 2)}
+            cnt.update(place[a // 2] for p in itertools.combinations(range(N), 2) if p not in met for a in p if a // 2 in place)
+        MISSING[k] = cnt
+    return MISSING[k]
+
+
 def folder(k):
     return os.path.join(OUT, '%d-%d-%s-%s' % k)
 
@@ -189,17 +224,14 @@ class Table:
                 yield 0, k
 
     def children(self):
-        """one pair of a good pattern gets another end and type, sometimes two pairs do; with 16 faces the pattern is made symmetric first, as in the three solids known"""
+        """one pair of a good pattern gets another end and type, sometimes two pairs do: mostly pairs that belong to a missing pair of faces"""
         for _ in range(1000):
             parent = self.best[int(min(300, len(self.best)) ** random.random()) - 1]
             N, na, ring, types = parent
-            K, ring, types = N // 2, list(ring), list(types)
-            for _ in range(1 + (random.random() < .3)):
-                p = random.randrange(K)
+            K, ring, types, lack = N // 2, list(ring), list(types), missing(parent)
+            for _ in range(1 + (random.random() < .2)):
+                p = random.choices(list(lack), list(lack.values()))[0] - 1 if lack and random.random() < .85 else random.randrange(K)
                 ring[p], types[p] = str(random.choice([e for e in range(1, K + 1) if e != p + 1])), random.choice('cr')
-            if N == 16:
-                for p in range(4):
-                    ring[7 - p], types[7 - p] = str(9 - int(ring[p])), types[p]
             k = (N, na, ''.join(ring), ''.join(types))
             if (k, 0) not in self.value and k not in self.first:
                 self.parent = parent

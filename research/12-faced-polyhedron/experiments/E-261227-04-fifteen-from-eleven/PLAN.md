@@ -113,3 +113,9 @@ Checked: without parents the program walks as before (103 of 103 states equal), 
 *Dropped after one test*: 11 faces from solids with 12 faces less one pair plus X. 633 families in 90 s, 54 of them at one missing orbit, no solid (7 to 11 with the same rules: about 2 a minute). So 15 from 16 less one pair is not tried.
 
 *Predictions*: a pattern of the new positions is among the first ten (60 %); one missing orbit with 15 faces in any position (75 %); a solid with 15 faces (12 %). *Budget*: as before.
+
+**8 (2026-12-28, 03:00). Mutations go where a pair is missing.** The best pattern of the new position, 3 5 4 6 4 3 5 rrcrccr with 5 of 7, has 22 families at one missing orbit and none below; in all 22 it is the same pair, X and the sixth. Other walls are as uniform: 2 1 2 6 4 7 6 ccccrrr always lacks the fourth pair with X and with the seventh.
+
+The three patterns with 16 faces that carry solids say what to do. Each of them differs from the nearest wall only in pairs that belong to a missing pair of that wall: 4 3 2 3 6 7 6 5 lacks (2, 8) or (1, 7), and 4 1 2 3 6 7 8 5 differs in the places 2 and 7; 5 3 2 3 6 7 6 4 lacks (1, 6), (2, 8) or (3, 8), and the two solids differ from it in 6 and in 3 and 6. Three cases, found after the fact.
+
+So a child now changes, in 85 of 100 cases, a pair that is short of a neighbour in the lowest states of its parent. *Prediction*: among the children tried from now on the share with at most three missing orbits is at least three times that of the harvested patterns (1.3 %).
