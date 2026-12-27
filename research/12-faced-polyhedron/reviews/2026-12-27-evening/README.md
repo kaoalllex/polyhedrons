@@ -37,8 +37,13 @@ In each of the three solids without a core the two inner solids share four plane
 | the same from three with a core | the same | 3 maps with 3, 6 with 4: no difference that counts |
 | 8 + 4 planes, new `grow.cpp`, from the six solids with 8 faces inside the three without a core | 1 core, 25 s | **2 full solids with 12 faces, both without a core** (read from the cells; no exact check yet) |
 | two more holes for near-solids with 15 faces ([`repair.cpp`](../2026-12-27-day/repair.cpp)); control with 11 faces passed (2 full maps, 5 s) | 3 cores, 2 min | 3,032 more full maps refuted (UNSAT-SOLVER), none left |
-| 12 + 4 planes, 16 faces, new program, from the three without a core | 2 cores, 20:49 to 21:29 | running |
+| 12 + 4 planes, 16 faces, new program, from the three without a core | 51 core-minutes, 20:49 to 21:29 | no solid; 2 maps with 2 missing orbits, 102 with 3. The comparison run from solids with a core was stopped when the night began, so this says nothing about the guess yet |
+| the same in pieces of 4 minutes, from both kinds of solids, whenever the loop below is idle | the same core, `overnight/work/evening-2026-12-27/fill.sh` | running; `grow/fill.log` there |
 | the last step for every new near-solid of the night, `overnight/work/evening-2026-12-27/hand/loop.sh` | 1 core, 21:29 to 07:30 | running; `loop.log` there, a hit would be in `full15.map` |
+
+## Code review for the night program
+
+The faster search of the other session was read here at the request of the owner (snapshot of 21:00, not run). The falling bound inside the recursion is sound: it only gets tighter, and every child checks it again. Two findings, both repaired by the other session before 21:23 (commit 490bc49a): a state in which a full search had found a good solid was closed for later walks, and counting bits of 192-bit words shifted by the full width, harmless so far.
 
 ## Commands
 
