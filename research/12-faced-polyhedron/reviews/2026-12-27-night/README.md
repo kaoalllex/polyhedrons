@@ -44,11 +44,14 @@ So the law, if it is one, needs flat faces. More in [I-261222-03](../../ideas/I-
 
 ## A threefold axis: what the numbers allow (PROVED-1, one AI author)
 
+Read by a second AI system (Codex, gpt-6.3-astra) with the task to refute it: correct after a repair, the crossing at a corner, which is in the text now. No person has read it.
+
 Walks with a threefold axis stop again and again at the same number of missing pairs: two orbits of pairs with 7 faces, three with 9. The complete search says the same: never fewer than two on 200 random sets of 7 planes, always three on 400 sets of 9, all sides. The reason is a count.
 
 **Lemma.** Let a closed polyhedron (one connected surface, simple polygons as faces, three faces at every corner) have n = 3a + k faces and a threefold axis, k = 0 or 1 of them kept. Let v be the number of corners on the axis and e the number of orbits of edges. Then v <= a, v = k (mod 2), e = n (mod 2) and e = 2v (mod 3).
 
-*Proof.* The three planes of an orbit meet the axis in one point, so v <= a. The axis meets the surface only in these corners and in the kept face: an edge that crosses the axis would cross its images there, and the two faces at an edge on the axis would both be kept, which a plane through the axis is not. At each of these points it passes from inside to outside, and this happens an even number of times, so v + k is even.
+*Proof.* At a corner on the axis the rotation r permutes the three faces in a cycle. Their planes do not contain the axis, or the three edges would lie on one line; so each meets it in one point only, an orbit of faces gives at most one such corner, and v <= a. The axis meets the surface only in these corners and in the kept face: an edge that crosses the axis would cross its images there, and the two faces at an edge on the axis would both be kept, which a plane through the axis is not.
+At each of these points the axis passes from inside to outside. For a corner: a small sphere around it cuts the surface in a closed curve that r keeps; r keeps both discs beside the curve, as a map of order three cannot exchange them, so by Brouwer each holds a fixed point, one of the two poles. The kept face is a disc in a plane perpendicular to the axis, r keeps it, so it holds the point on the axis, and not on its boundary. The line starts and ends outside, so v + k is even.
 All edges and all other corners come in threes: E = 3e and V = v + 3w. From 3V = 2E follows v + 3w = 2e, so e = 2v (mod 3). As V = 2e, Euler's formula says 2 - 2g = n - e. QED
 
 | Faces | Orbits of pairs | Numbers e near it that the lemma allows | All pairs adjacent needs | Seen: fewest missing orbits |
