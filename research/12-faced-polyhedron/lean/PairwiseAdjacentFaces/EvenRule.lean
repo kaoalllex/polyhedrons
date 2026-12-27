@@ -109,4 +109,29 @@ noncomputable def face (k : ℕ) (ε δ : ℝ) (A : Pl) : Face where
   size := (contour k A).length
   polygon := ⟨fun m => vertex k ε δ A ((contour k A).get m) ((contour k A).get (m + 1))⟩
 
+/-! ### Points on three planes -/
+
+section Vertex
+
+variable {k : ℕ} {ε δ : ℝ} {A B C : Pl} {p : Space}
+
+theorem On.rot (h : On k ε δ A B C p) : On k ε δ B C A p := ⟨h.2.1, h.2.2, h.1⟩
+theorem On.swap (h : On k ε δ A B C p) : On k ε δ A C B p := ⟨h.1, h.2.2, h.2.1⟩
+
+theorem vertex_swap (A B C : Pl) : vertex k ε δ A B C = vertex k ε δ A C B := by
+  unfold vertex; congr 1; ext p; exact ⟨On.swap, On.swap⟩
+theorem vertex_rot (A B C : Pl) : vertex k ε δ A B C = vertex k ε δ B C A := by
+  unfold vertex; congr 1; ext p; exact ⟨On.rot, fun h => h.rot.rot⟩
+
+theorem vertex_outer (A B C : Pl) : vertex k ε δ A B C = vertex k ε δ C B A := by
+  rw [vertex_rot A, vertex_rot C, vertex_swap B]
+theorem vertex_inner (A B C : Pl) : vertex k ε δ A B C = vertex k ε δ B A C := by
+  rw [vertex_rot B, vertex_swap A]
+
+end Vertex
+
+theorem rotate_eq' {m : ℕ} [NeZero m] (n : Fin m) : finRotate m n = n + 1 := by
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne m)
+  exact finRotate_apply n
+
 end PairwiseAdjacentFaces.EvenRule

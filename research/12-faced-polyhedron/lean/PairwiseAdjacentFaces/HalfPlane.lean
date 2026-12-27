@@ -55,17 +55,27 @@ theorem contour_subset_plane (F : Face) : F.contour ⊆ F.plane := by
 theorem region_subset_plane (F : Face) : F.region ⊆ F.plane :=
   union_subset (contour_subset_plane F) fun _ h => h.1.1
 
+/-- An affine function that is zero on a set is zero on its span. -/
+theorem span_zero (φ : Space →ᵃ[ℝ] ℝ) {S : Set Space} (h : ∀ q ∈ S, φ q = 0) {p : Space} (hp : p ∈ affineSpan ℝ S) :
+    φ p = 0 := by
+  have h1 : affineSpan ℝ S ≤ (affineSpan ℝ {(0 : ℝ)}).comap φ := by
+    rw [affineSpan_le]
+    intro q hq
+    simp only [AffineSubspace.coe_comap, mem_preimage]
+    rw [h q hq]
+    exact subset_affineSpan ℝ _ rfl
+  simpa using h1 hp
+
 /-- An affine function that is zero at the corners is zero on the whole face. -/
 theorem region_zero {F : Face} (φ : Space →ᵃ[ℝ] ℝ) (h : ∀ m, φ (F.polygon m) = 0) {p : Space}
-    (hp : p ∈ F.region) : φ p = 0 := by
-  have h1 : affineSpan ℝ (range F.polygon) ≤ (affineSpan ℝ {(0 : ℝ)}).comap φ := by
-    rw [affineSpan_le]
-    rintro _ ⟨m, rfl⟩
-    simp only [AffineSubspace.coe_comap, mem_preimage]
-    rw [h m]
-    exact subset_affineSpan ℝ _ rfl
-  have h2 := h1 (region_subset_plane F hp)
-  simpa using h2
+    (hp : p ∈ F.region) : φ p = 0 :=
+  span_zero φ (by rintro _ ⟨m, rfl⟩; exact h m) (region_subset_plane F hp)
+
+theorem aff_val (φ : Space →ᵃ[ℝ] ℝ) (c : ℝ) (p q r : Space) : φ (c • (p - q) + r) = c * (φ p - φ q) + φ r := by
+  have h1 := φ.map_vadd r (c • (p - q))
+  have h2 := φ.linear_apply_vsub p q
+  simp only [vadd_eq_add, vsub_eq_sub] at h1 h2
+  rw [h1, map_smul, h2, smul_eq_mul]
 
 /-- **The path is one ray.** A point of the face on the border of the half plane is on the contour. -/
 theorem mem_contour_of_side {F : Face} (φ : Space →ᵃ[ℝ] ℝ) (h : ∀ m, 0 ≤ φ (F.polygon m))
@@ -102,6 +112,15 @@ theorem mem_contour_of_side {F : Face} (φ : Space →ᵃ[ℝ] ℝ) (h : ∀ m, 
         have h2 := hv t
         change 0 ≤ φ (p + t • (p - q)) at h1
         nlinarith
+
+/-- Two different points with `φ = 0` and a third one with `φ ≠ 0` are not on one line. -/
+theorem affineIndependent_of_side {A B C : Space} (φ : Space →ᵃ[ℝ] ℝ) (hne : A ≠ B) (hA : φ A = 0) (hB : φ B = 0)
+    (hC : φ C ≠ 0) : AffineIndependent ℝ ![A, B, C] := by
+  rw [affineIndependent_iff_not_collinear_set]
+  intro hc
+  apply hC
+  have h1 : C ∈ affineSpan ℝ {A, B} := hc.mem_affineSpan_of_mem_of_ne (by simp) (by simp) (by simp) hne
+  exact span_zero φ (by rintro q (rfl | rfl) <;> assumption) h1
 
 /-- On an edge with `φ ≥ 0` at both ends, `φ` is zero on the whole edge or only at an end. -/
 theorem edge_zero {A B p : Space} (φ : Space →ᵃ[ℝ] ℝ) (hA : 0 ≤ φ A) (hB : 0 ≤ φ B)

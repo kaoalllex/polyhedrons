@@ -3,6 +3,8 @@
 Label: PROVED-1 ([what this means](README.md#how-sure-is-this)). Written by an AI session, then read in three rounds by a second AI system (Codex, gpt-6.3-astra), whose objections are repaired here; it knows of no
 remaining gap ([review](../research/12-faced-polyhedron/experiments/E-261222-04-the-rule/REVIEW.md)). No person has reviewed it.
 
+That a solid with n pairwise adjacent faces exists for every even n >= 8 is also proved in Lean, by another chain of steps on the same planes ([page](../research/12-faced-polyhedron/lean/EVEN_RULE.md), 2026-12-28). The numbers of vertices, edges and holes are proved only here.
+
 The programs are in [this folder](../research/12-faced-polyhedron/experiments/E-261222-04-the-rule): `rule.py` builds the objects, `proof_check.py` compares the lists of sections 5 and 6 with the exact arrangement, `local_check.py` enumerates the local
 statements of section 5, `reviewer/referee.py` is the independent program of the second system. Names of other programs below are relative to that folder or, for `witnesses/`, to [the research folder](../research/12-faced-polyhedron).
 
