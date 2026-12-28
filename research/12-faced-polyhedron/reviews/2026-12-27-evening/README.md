@@ -4,10 +4,12 @@ Work of a second session beside the lab session of the week plan, started by que
 
 ## For the strategy review, in short
 
-00. **A pattern on the axis recognises the right valley** ([231 with 7 faces, 23151 with 11, always](#the-axis-pattern)); no near-solid with 15 faces has a pattern that continues it.
+**End of the night (07:30)**: no solid with 15 faces. The last step was tried on 145 different near-solids with one to three missing orbits: 32,527 full maps refuted, none open (UNSAT-SOLVER; [scope](#three-new-full-maps-with-16-faces)). New: a fourth solid with 12 faces without a core (EXACT), and three full maps with 16 faces that have signs but no planes yet. The night of growth is summed up in the [conclusion of E-261227-04](../../experiments/E-261227-04-fifteen-from-eleven/CONCLUSION.md).
+
+00. **A pattern on the axis recognises the right valley** ([231 with 7 faces, 23151 with 11, always](#the-axis-pattern)); until midnight no near-solid with 15 faces had a pattern that continues it.
 0. **The number of missing pairs is a poor guide** ([measured with 11 faces](#how-far-is-a-near-solid-from-a-full-one)): a near-solid with one missing orbit is usually as far from every full solid as one with eight. The number of edges tells more: the near ones have 12 or 24 edges fewer than the full solid. The night was changed because of this.
 1. **A complete solid need not be built around a tetrahedron** (STATUS FD16, EXACT). Three of the 64 solids with 12 faces of E-261226-04 have no [core](../../ideas/I-261223-16-core-tetrahedron.md); one is a [witness](../../witnesses/README.md#s1-with-12-faces-genus-10-without-a-core-provenance-and-scope) and in the viewer.
-2. **What they are instead**: [two solids with 8 faces, each with its own core](#three-wedges). A guess for a rule, with a test that runs tonight.
+2. **What they are instead**: [two solids with 8 faces, each with its own core](#three-wedges). A guess for a rule: the next one has 16 faces. Not decided: the 13 new solids with 16 faces of the night all have exactly one core (EXACT), but none of them was grown for this; the three full maps below were, and wait for planes.
 3. **All 59 near-solids with 15 faces looked at have a core**, and 18 maps with 12 faces were never used as starts ([I-261227-12](../../ideas/I-261227-12-starts-without-a-core.md)). The other session grows from them since 20:25.
 4. **Next to the near-solids with 15 faces the last pair opens only by cutting a face in two**; with 11 faces also by a swap of edges or by two more holes at once ([I-261227-10](../../ideas/I-261227-10-soap-foam.md)).
 5. **The torn solid with all 105 pairs**: within 12 cells no solid has plane 5 whole and three or fewer missing pairs, with or without symmetry (UNSAT-SOLVER, [I-261227-06](../../ideas/I-261227-06-water-on-a-torn-face.md)).
@@ -37,7 +39,7 @@ In each of the three solids without a core the two inner solids share four plane
 |---|---|---|
 | 12 + 3 planes from the three solids without a core, old `grow.cpp` | 1 core, 20:12 to 20:48, cut short when the night began | 3 maps with 3 missing orbits, 1 with 4 |
 | the same from three with a core | the same | 3 maps with 3, 6 with 4: no difference that counts |
-| 8 + 4 planes, new `grow.cpp`, from the six solids with 8 faces inside the three without a core | 1 core, 25 s | **2 full solids with 12 faces, both without a core** (read from the cells; no exact check yet) |
+| 8 + 4 planes, new `grow.cpp`, from the six solids with 8 faces inside the three without a core | 1 core, 25 s | **2 full solids with 12 faces, both without a core**, 10 holes, one and the same face map, not among the 31 maps of the 64 solids ([file](no-core-12-from-8-and-4.json); EXACT: `--all-pairs` and the check from cells) |
 | two more holes for near-solids with 15 faces ([`repair.cpp`](../2026-12-27-day/repair.cpp)); control with 11 faces passed (2 full maps, 5 s) | 3 cores, 2 min | 3,032 more full maps refuted (UNSAT-SOLVER), no full map with signs. Its log was not kept, so the number left open is not known; the same near-solids went first into the loop below |
 | 12 + 4 planes, 16 faces, new program, from the three without a core | 51 core-minutes, 20:49 to 21:29 | no solid; 2 maps with 2 missing orbits, 102 with 3. The comparison run from solids with a core was stopped when the night began, so this says nothing about the guess yet |
 | the same in pieces of 4 minutes, from both kinds of solids, whenever the loop below is idle | the same core, `overnight/work/evening-2026-12-27/fill.sh` | stopped at 00:21 for the 889 undecided maps with 15 faces; no solid, three full maps (below); `grow/fill.log` there |
@@ -95,7 +97,9 @@ The ladder of 12 edges holds here too.
 
 **Three missing orbits**: the three full maps with 16 faces came from near-solids with three, not with one or two. So from 02:21 to 02:47 the same step ran for 97 near-solids with 15 faces and three missing orbits: no full map with signs, 103 full maps open at 20,000 conflicts.
 
-**From 03:00** one loop on two cores takes every new near-solid with 15 faces, one missing orbit first, and in idle time the open maps with 200,000 conflicts. New ones come from a place that the search had left out until 02:55: 5 of the 7 pairs on the solid's side of X instead of 3 (found by the other session). `overnight/work/evening-2026-12-27/hand/all/all.log`; a hit would be in `full15.map` there.
+**From 02:57 to 07:30** one loop on two cores took every new near-solid with 15 faces, one missing orbit first. New ones came from a place that the search had left out until 02:55: 5 of the 7 pairs on the solid's side of X instead of 3 (found by the other session). After 05:10 no new one came. **In all 145 different near-solids** (21 with 1 missing and 141 edges, 23 with 2 missing and 129 edges, 29 with 2 missing and 141 edges, 10 with 3 missing and 117 edges, 50 with 3 missing and 129 edges, 12 with 3 missing and 141 edges): 32,527 full maps refuted (UNSAT-SOLVER), none with signs, none open; the ones open at 20,000 conflicts fell with 200,000. Scope as above: one orbit of handles, forced signs as constants. Lists: `overnight/work/evening-2026-12-27/hand/all`.
+
+**The three maps with 16 faces** are not among the 13 new ones of E-261227-04 either.
 
 **Convex edges on the axis** (a hint for the order of the search, no rule): 2 of 3 with 7 faces, 0 or 2 of 4 with 8, 2 of 5 with 11, 2 to 4 of 6 with 12. So for 15 faces patterns with 4 or 5 convex edges of 7 look less likely than those with 2 or 3; with 7 and 11 faces the only ring has three pairs.
 
