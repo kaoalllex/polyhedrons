@@ -22,4 +22,5 @@ The day part is [amendment 1](PLAN.md#1-day-part-item-1a-2026-12-25-control-pass
 * **Power** (same CONJECTURE): one right gluing among these places is found with probability 0.04 at a rate of 1 %. That is almost nothing.
 * **Two corrections** ([page](../../reviews/2026-12-26-judgement/README.md)): the 494 types are 362 up to mirror images, so 132 of them were visited twice as often. And the search keeps only planes in exact balance; every second known type with 12 faces and whole families found on 2026-12-26 are not balanced. So this experiment tested the shape of the known solids with 11 faces, not beams in general.
 * **Verdict** for the whole experiment: LOW-YIELD@105 core-h.
-* **Next step**: the form is parked. The other 532 units can be resumed with `launch.sh 1225-01 start 8`; not recommended before E-261226-04 has been read.
+* **Closed 2026-12-28**: the rest of night 2 is not to be run. [E-261227-04](../E-261227-04-fifteen-from-eleven/CONCLUSION.md) grows the same three planes on the solids with 12 faces, led by the missing pairs, finds the control solids hundreds of times as fast and got to one missing pair orbit, but to no solid.
+* **Next step** (as written on 2026-12-26): the form is parked. The other 532 units can be resumed with `launch.sh 1225-01 start 8`; not recommended before E-261226-04 has been read.
