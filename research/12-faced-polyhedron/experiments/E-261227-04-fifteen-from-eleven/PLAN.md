@@ -130,7 +130,7 @@ So a child now changes, in 85 of 100 cases, a pair that is short of a neighbour 
 Change: growth without a given pattern in the new positions, 120 s a unit, becomes the source of new patterns (about half of the time); every pattern it finds with at most six missing orbits joins the tournament. Children get 5 %. The control ends; all eight cores work on 15 faces until about 07:15.
 *Prediction*: a pattern with 15 faces whose lowest families lack different pairs at one missing orbit (50 %); a solid with 15 faces (12 %).
 
-**10 (2026-12-28, 04:45, the control of this amendment had been running for two minutes and had shown nothing yet).**
+**10 (2026-12-28, 04:42, the control of this amendment had just started).**
 
 * **Free growth in the new positions repeats itself.** 145 units of 120 s (4.8 core-hours) found 2,100 new patterns, but only one with one missing orbit (3 5 4 6 4 3 5 rrcrccr, in 37 units, always X and the sixth pair) and five with two. All were tried on their own: walls. With 16 faces 1.3 core-hours had given 12 patterns with one missing orbit.
 * **The rule of the axis costs nothing.** In all states with 15 faces and at most three missing orbits, also in the phases without the rule, all seven pairs cross the axis.
