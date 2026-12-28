@@ -10,6 +10,7 @@ import json
 import os
 import sys
 from collections import Counter
+from fractions import Fraction
 
 import numpy as np
 
@@ -36,6 +37,14 @@ def planes_links(d):
     return np.array(d['planes'], float), _links(d)
 
 
+def corner(a, b, c):
+    """the common point of three planes with whole numbers, for solids too thin for floating point"""
+    def det(k):
+        x, y, z = ([p[3] if j == k else p[j] for j in range(3)] for p in (a, b, c))
+        return x[0] * (y[1] * z[2] - y[2] * z[1]) - x[1] * (y[0] * z[2] - y[2] * z[0]) + x[2] * (y[0] * z[1] - y[1] * z[0])
+    return [Fraction(-det(k), det(3)) for k in range(3)]
+
+
 def model(w):
     path = os.path.join(ROOT, w['source'])
     d = json.load(open(path))
@@ -56,8 +65,8 @@ def model(w):
             t = tuple(sorted((X, ring[i], ring[(i + 1) % len(ring)])))
             if t not in idx:
                 idx[t] = len(verts) + 1
-                p = np.linalg.solve(H[list(t), :3], -H[list(t), 3])
-                verts.append([round(float(c), 6) for c in p])
+                p = corner(*(d['planes'][k] for k in t)) if 'digits' in w else np.linalg.solve(H[list(t), :3], -H[list(t), 3])
+                verts.append([round(float(c), w.get('digits', 6)) for c in p])
             cyc.append(idx[t])
         faces.append(cyc)
     uses = Counter(frozenset(e) for f in faces for e in zip(f, f[1:] + f[:1]))
@@ -66,14 +75,13 @@ def model(w):
         assert all(Y in L[X] for X in range(F) for Y in range(X + 1, F)), w['id'] + ': not every pair is adjacent'
     planes, full = ['Planes and map', BLOB + w['source']], lambda path: path if '://' in path else BLOB + path
     if 'credit' in w:
-        group, links = 'Other authors, newest first', [[w['credit'], w['url']], planes]
+        links = [[w['credit'], w['url']], planes]
     else:
-        group = 'This project: every two faces share an edge' if w['target'] == 'S1' else 'This project: partial results'
         links = [planes, ['How it was checked', full(w.get('checked', 'witnesses/README.md'))]]
-        links += [['Proof for every even number', MAIN + w['proof']], ['Formula', full('experiments/E-261222-04-the-rule/README.md')]] if 'proof' in w else []
+        links += [['Proof for every even number', MAIN + w['proof']], ['The same in Lean', full('lean/EVEN_RULE.md')], ['Formula', full('experiments/E-261222-04-the-rule/README.md')]] if 'proof' in w else []
     links += [[text, full(path)] for text, path in w.get('links', [])]
-    return {'label': w['label'], 'group': group, 'title': w['title'], 'text': w['summary'], 'note': w.get('note', ''),
-            'links': links, **{k: w[k] for k in ('view', 'colors') if k in w}, 'vertices': verts, 'faces': faces}
+    return {'title': w['title'], 'text': w['summary'], 'note': w.get('note', ''), 'links': links,
+            **{k: w[k] for k in ('who', 'variant', 'view', 'colors') if k in w}, **({'fine': True} if 'digits' in w else {}), 'vertices': verts, 'faces': faces}
 
 
 def main():

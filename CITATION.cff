@@ -4,8 +4,8 @@ title: "Polyhedrons: solids in which every face shares an edge with every other 
 type: software
 authors:
   - alias: kaoalllex
-version: state-2026-12-26
-date-released: "2026-12-26"
+version: state-2026-12-28
+date-released: "2026-12-28"
 repository-code: "https://github.com/kaoalllex/polyhedrons"
 url: "https://kaoalllex.github.io/polyhedrons/"
 license:
@@ -20,8 +20,8 @@ keywords:
   - DRAT certificates
   - Lean
 abstract: >-
-  Polyhedra in which every two faces share an edge: exact solids with 10, 11, 12, 14 and 16 faces, one formula for
+  Polyhedra in which every two faces share an edge: exact solids with 10, 11, 12, 14, 16 and 32 faces, one formula for
   every even number of faces from 8 on, complete searches that found no solid with 5, 6 or 9 faces, and computer
-  proofs that neither a solid with nine faces nor the strict solid with 12 faces can be symmetric. The solids with
-  10 and 11 faces are also proved in Lean. With exact verifiers and an interactive 3D viewer. An AI system wrote the
-  proofs; no mathematician has reviewed them yet.
+  proofs that neither a solid with nine faces nor the strict solid with 12 faces can be symmetric. That such a solid
+  exists for every even number of faces from 8 on, and for 11, is also proved in Lean. With exact verifiers and an
+  interactive 3D viewer. An AI system wrote the proofs; no mathematician has reviewed them yet.

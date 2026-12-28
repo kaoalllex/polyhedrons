@@ -3,7 +3,7 @@
 The solids are read from the page (index.html) and measured here; only the author is written down by hand.  Which facts count, and for
 how much, is a matter of taste.  The rules are the same for the solids of this project and for those of other authors.
 
-usage: python3 images/scale.py      draws scale-light.svg and scale-dark.svg next to this file and prints the table of links for the README"""
+usage: python3 images/scale.py      draws scale-light.svg and scale-dark.svg next to this file and prints the tables of links for the README"""
 import ast
 import itertools
 import json
@@ -29,10 +29,16 @@ SOLIDS = {
     'lab_s1_12_genus10': US,
     'lab_s1_14_genus15': US,
     'lab_s1_16_genus21': US,
+    'lab_s1_16_genus21_second_kind': US + ', second kind',
+    'lab_s1_32_genus105': US,
+    'lab_s1_12_genus10_no_core': US + ', other shape',
     'fransys_8_torus': 'Fransys, 2026',
     'fransys_8_genus2': 'Fransys, 2026',
     'lab_s6_10_genus2': US,
     'lab_12_genus6_62pairs': US,
+    'lab_15_genus17_103pairs_b': US + ', broad foot',
+    'lab_15_genus17_103pairs_a': US + ', hourglass',
+    'lab_15_genus17_103pairs_c': US + ', T shape',
     'lab_type0_genus3': US,
     'lab_solid_genus3': US + ', dead end',
 }
@@ -178,6 +184,7 @@ if __name__ == '__main__':
     for theme in THEMES:
         with open(os.path.join(HERE, 'scale-%s.svg' % theme), 'w', encoding='utf-8') as f:
             f.write(picture(theme, full, partial))
-    print('| Open in 3D | Papers, pages and files |\n|---|---|')
-    for solid in full + partial:
-        print('| [%s](https://kaoalllex.github.io/polyhedrons/#%s), %s | %s |' % (solid['name'], solid['id'], re.sub(r', \d+$', '', solid['author']), ' · '.join('[%s](%s)' % tuple(link) for link in solid['links'])))
+    for title, group in (('Every two faces touch', full), ('Some faces do not touch', partial)):
+        print('\n**%s**\n\n| Open in 3D | Papers, pages and files |\n|---|---|' % title)
+        for solid in sorted(group, key=lambda solid: ([int(x) for x in re.findall(r'\d+', solid['name'])], re.findall(r'\d+$', solid['author']) or ['9'])):          # by faces, holes, year
+            print('| [%s](https://kaoalllex.github.io/polyhedrons/#%s), %s | %s |' % (solid['name'], solid['id'], re.sub(r', \d+$', '', solid['author']), ' · '.join('[%s](%s)' % tuple(link) for link in solid['links'])))
