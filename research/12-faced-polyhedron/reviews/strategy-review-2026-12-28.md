@@ -24,7 +24,7 @@ The evidence supports the target (for which n is there a solid with n pairwise a
 
 ## Week plan
 
-In force: [`ROADMAP.md`](../ROADMAP.md#week-plan-owner-approved-2026-12-28), in the owner's order: shorter ledger (done), 12 faces with 9 and 7 holes, the note, the second kind with 16 faces, two questions on paper. The table of the draft is in commit 13e98960.
+In force: [`ROADMAP.md`](../ROADMAP.md#week-plan-owner-approved-2026-12-28), in this order: the check of three claims below, 12 faces with 9 and 7 holes, the note, the second kind with 16 faces, two questions on paper. The shorter ledger is done. The table of the draft is in commit 13e98960.
 
 ## Answers to the seven questions
 
