@@ -139,3 +139,12 @@ Change: growth without a given pattern in the new positions, 120 s a unit, becom
 
 New control, the same two stages for 16 faces from the general list of 173 shapes: 8 minutes of free growth on 8 cores, then 12 s for each pattern, the lowest first, 20 minutes.
 *Prediction*: it finds a solid with 16 faces (50 %). If it does, the failure with 15 faces after several times this effort counts against 15 faces with a half-turn that contain a known solid with 11 or 12 faces. If it does not, the failure says little.
+
+**11 (2026-12-28, 05:40).** The control of amendment 10 passed, and more:
+
+* **16 faces from the general list, no hint**: free growth found solids after 425 s on 8 cores (three of eight processes, 8 solids of one valley); 800 patterns with 12 s each gave two more patterns with 6 solids. With the earlier hits 18 solids, all through both exact checks, **13 face maps, none of them known before** ([list](results/solids/16-faces.txt)); axis patterns 5 3 2 3 6 5 6 4 cccrrrcc, 2 3 4 5 4 8 1 7 ccrccrrc, 2 3 4 5 4 5 1 7 ccrccrrc and 2 3 2 5 4 5 1 7 cccccrrc. All have 112 corners, 168 edges, 21 holes.
+* **What sits inside 16 faces**: a complete search on all choices of six pairs in 15 solids with 16 faces (17,024 cases) finds solids with 12 faces in each, 6 to 12 of them, and of three patterns only: 2 1 4 5 4 3 rrrccr, 3 1 4 5 4 2 crrccc and 2 3 2 6 1 5 cccrrc. In the known family these are the three axes of one solid. The list of starts for 15 faces had no solid of the first two patterns and ten shapes of the third.
+* So 15 faces were grown from these inner solids, too: 4 minutes of free growth on 8 cores in each position of X, then 5 minutes of tests. Seen so far: at best 4 (5 of 7), 2 (1 of 7) and 3 missing orbits (3 of 7), no solid.
+
+**Last run, the clean comparison.** For 15 faces exactly what the control did for 16: the same list of 173 shapes with 12 faces, 8 minutes of free growth on 8 cores, 20 minutes of tests with 12 s for each pattern, once for each position of X (5, 1 and 3 of 7), until about 07:15.
+*Prediction*: no solid (92 %). *What it will mean*: with 16 faces one such run gives solids of three patterns; three runs with 15 faces that give none say that solids with 15 faces and a half-turn that contain a known solid with 12 faces are at least several times rarer, or do not exist. It is not an exclusion.
