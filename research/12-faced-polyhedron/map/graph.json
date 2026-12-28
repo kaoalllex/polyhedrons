@@ -2232,16 +2232,16 @@
    "id": "E-261227-04",
    "kind": "experiment",
    "title": "15 faces grown from 11 and from 12, with a search only where the planes changed",
-   "status": "planned",
+   "status": "done",
    "date": "2026-12-27",
-   "concluded": "",
+   "concluded": "2026-12-28",
    "path": "experiments/E-261227-04-fifteen-from-eleven/README.md",
    "direction": [
     "DR20"
    ],
-   "verdict": "",
+   "verdict": "\"LOW-YIELD@60 core-h for 15 faces with a half-turn; 13 new face maps with 16 faces; the axis code FOUNDATION\"",
    "preregistered": "true",
-   "conclusion": ""
+   "conclusion": "Verdict: 15 faces LOW-YIELD@60 core-h, half-turn, grown from known solids with 11 and 12 faces, control with 16 faces valid; the axis code: FOUNDATION for every search with a half-turn."
   },
   {
    "id": "FD11",
@@ -6283,6 +6283,18 @@
    "preregistered": ""
   },
   {
+   "id": "I-261228-01",
+   "kind": "idea",
+   "title": "The pattern on the axis - a short code of a solid with a half-turn that makes the search much faster",
+   "status": "open",
+   "date": "2026-12-28",
+   "concluded": "",
+   "path": "ideas/I-261228-01-pattern-on-the-axis.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "L:abs1996",
    "kind": "source",
    "title": "Altshuler, Bokowski, Schuchert, Neighborly 2-manifolds with 12 vertices, JCTA 75 (1996) 148-162",
@@ -9197,6 +9209,16 @@
    "kind": "tests"
   },
   {
+   "from": "E-261227-04",
+   "to": "H-261222-02",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261227-04",
+   "to": "I-261228-01",
+   "kind": "origin"
+  },
+  {
    "from": "FD15",
    "to": "I-261225-04",
    "kind": "origin"
@@ -11219,6 +11241,11 @@
   {
    "from": "I-261227-12",
    "to": "E-261227-04",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-12",
+   "to": "I-261228-01",
    "kind": "origin"
   },
   {

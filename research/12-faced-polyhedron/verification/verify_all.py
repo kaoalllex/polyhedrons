@@ -37,13 +37,14 @@ def near_misses():
     """Embedded solids in which a few pairs of faces share no edge: genus and the number of adjacent pairs."""
     out, ok = [], True
     for path, genus, pairs in (('reviews/2026-12-27-day/fifteen-103-of-105.json', 17, 103), ('reviews/2026-12-27-day/twelve-62-of-66.json', 6, 62),
+                               ('experiments/E-261227-04-fifteen-from-eleven/results/near/15-faces-103-of-105.json', 17, 103),
                                ('witnesses/near_12_genus6_62pairs.json', 6, 62), ('witnesses/near_12_genus6_62pairs_open.json', 6, 62)):
         good, text = files(True, path, genus=genus)
         with open(os.path.join(ROOT, path), encoding='utf-8') as f:
-            links = json.load(f)['links']
-        got = len({frozenset((int(x), y)) for x, ring in links.items() for y in ring})
-        ok = ok and good and got == pairs
-        out.append('%s, %d pairs adjacent' % (text, got))
+            recs = json.load(f)
+        got = {len({frozenset((int(x), y)) for x, ring in r['links'].items() for y in ring}) for r in (recs if isinstance(recs, list) else [recs])}
+        ok = ok and good and got == {pairs}
+        out.append('%s, %s pairs adjacent' % (text, sorted(got)))
     return ok, '; '.join(out)
 
 
@@ -129,6 +130,17 @@ def s1_own(name, VEF, polished=True):
     cells = [run(['verify_s1_cells.py', f], os.path.join(ROOT, 'witnesses'), 'OK faces %d V E F %s' % (VEF[2], VEF)) for f in names]
     ok = len(reps) == len(names) and all(r['PASS'] and tuple(r['V_E_F_chi'][:3]) == VEF for r in reps) and links[0] == links[-1]
     return ok and all(c for c, _ in cells), 'all-pairs PASS %s; cells: %s; polished copy: %s' % ([r['PASS'] for r in reps], cells[0][1], 'same map' if polished else 'none')
+
+
+def s1_sixteen_new():
+    """13 solids with 16 pairwise adjacent faces from the night of 2026-12-28, each with another face map."""
+    sys.path.insert(0, os.path.join(ROOT, 'reviews', '2026-12-22-joint-annealing'))
+    from classify import canon
+    name = os.path.join(ROOT, 'experiments', 'E-261227-04-fifteen-from-eleven', 'results', 'solids', '16-faces.json')
+    reps = verify_file(name, target='all-pairs')
+    maps = {repr(canon([d['links'][str(i)] for i in range(16)])) for d in json.load(open(name))}
+    ok = len(reps) == len(maps) == 13 and all(r['PASS'] and tuple(r['V_E_F_chi']) == (112, 168, 16, -40) for r in reps)
+    return ok, '%d solids, all-pairs PASS %d, face maps %d' % (len(reps), sum(r['PASS'] for r in reps), len(maps))
 
 
 def s1_no_core():
@@ -258,6 +270,8 @@ CHECKS = [
      s1_no_core),
     ('witness: S1 with 14 pairwise adjacent faces, genus 15 (rule 6, 2, 4, 2), --all-pairs and independent check from cells',
      lambda: s1_own('s1_14_genus15', (84, 126, 14))),
+    ('S1 with 16 pairwise adjacent faces, genus 21: 13 solids with 13 more face maps (E-261227-04), --all-pairs',
+     s1_sixteen_new),
     ('rule: S1 for every even number of faces >= 8 (E-261222-04), sizes with 8 to 14, 20 and 24 faces',
      s1_rule),
     ('external checker (fransys-code): our S1 solids accepted, broken copies rejected; same verdicts on 8-face solids',

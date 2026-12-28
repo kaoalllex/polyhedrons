@@ -9,13 +9,18 @@ Continue the 12-face research in `research/12-faced-polyhedron/`.
 
 Use the handover below and follow `PROTOCOL.md` §8 to choose and carry out the current stage.
 
-## Hand-over (2026-12-27, night: a run on 8 cores, then the strategy review)
+## Hand-over (2026-12-28, morning: the strategy review)
 
-* **First thing in the morning**: `bash research/12-faced-polyhedron/overnight/launch.sh 1227-04 status` ([E-261227-04](experiments/E-261227-04-fifteen-from-eleven/PLAN.md), growth to 15 faces from 11 and from 12, about 8 hours on 8 cores). A line `*** HIT` goes to the skill `candidate-check` before anyone calls it a result. Then `experiment-conclude`: controls first, different maps by the number of missing orbits, hits.
-* **Then the strategy review** (owner, 2026-12-27: both evening sessions are closed in the morning and one new session is opened, strongest model). Its material: the night above, the [page of the day with its evening](reviews/2026-12-27-day/README.md#evening-why-the-best-near-solids-lead-nowhere-and-a-faster-step), the page of the second evening session `reviews/2026-12-27-evening/README.md`, ideas I-261227-06 to -15.
-* **Questions for the review**: (1) does the growth from 11 faces reach one or two missing orbits, and does the control with 16 faces find its solid; if both fail the method is too weak for this size. (2) 13 and 15 faces with an axis of order 3 to 7 by [one formula](ideas/I-261227-14-other-axes-in-one-formula.md): small enough to be decided for good. (3) Programs that evolve a rule (ROADMAP item 13): test on the even rule first, close if it is not found in one session. (4) Item 21, the even rule in Lean, approved, not started; Opus high / Codex gpt-6-astra high.
-* **State**: every item of the week plan is done, stopped or handed on ([ROADMAP](ROADMAP.md), items 12, 13, 20 to 22; STATUS 3cq). No new odd number of faces. Near misses, EXACT: 15 faces with 103 of 105 pairs; 15 planes with all 105 pairs but two faces in two pieces; 12 faces with 6 holes and 62 of 66 pairs.
-* **Published** on 2026-12-27: PR #33, #34, #35 and the release `state-2026-12-27`. Everything after `aa3e7381` is only local on `lab/2026-12-27`; a push, a PR or a merge needs a new word of the owner. The next week starts a new branch from `main`.
-* **For the owner**: the old branch `lab/2026-12-25` may be deleted.
-* **Owner's rules of the day**: no new Codex runs unless really needed; a separate Opus at max effort is welcome for blind sessions.
-* Programs, states and logs of the day and the evening: `overnight/work/day-2026-12-27`, those of the night: `overnight/work/E-261227-04`, both outside git.
+* **Now: the strategy review** (owner, 2026-12-27: both night sessions are closed, one new session is opened, strongest model; skill `strategy-review`). Every item of the week plan is done, stopped or handed on; nothing is running.
+* **Its material**: [conclusion of the night](experiments/E-261227-04-fifteen-from-eleven/CONCLUSION.md), [the code on the axis](ideas/I-261228-01-pattern-on-the-axis.md), [the page of the second session](reviews/2026-12-27-evening/README.md) (its first section is a summary), [the page of the day](reviews/2026-12-27-day/README.md), STATUS 3cq and 3cr, ideas I-261227-06 to -15.
+* **State**: the even rule is a theorem in Lean ([page](lean/EVEN_RULE.md)). 13 new face maps with 16 faces (EXACT). No solid with 15 faces: 60 core-hours of growth with a half-turn (the same procedure needs 4 for 16 faces), none with a fivefold axis on nearly all types (NUMERICAL). Eleven near misses with 103 of 105 pairs (EXACT), all short of one pair at the face on the axis.
+* **Questions for the review**
+  1. Which codes on the axis are possible? Why can X not reach the sixth pair in 3546435 rrcrccr (5 of 7 pairs on its side) nor the second in 2461354 crccrcr (3 of 7)? On paper first. A rule would steer the search or close 15 faces with a half-turn code by code.
+  2. 15 faces with a threefold axis alone, or without symmetry: there is no smaller solid with that axis to grow from. Is it worth a week, or is 15 parked?
+  3. Is the number of missing pairs the right guide? The second session measured with 11 faces that it is a poor one and that the number of edges tells more.
+  4. 12 faces with 7 or 6 holes, the first question of this project: growth from 8 faces gives 39 solids in 2.6 core-hours, 19 with 8 holes and 20 with 10. A growth led by few edges was not tried.
+  5. Do walks connect the 13 new maps with 16 faces with the known family (H-261222-02)? Cheap.
+  6. ROADMAP item 13 (programs that evolve a rule): a small genetic search over codes failed tonight, 0.3 % of 922 mutants came to three missing orbits against 8 % of codes met by growth. Close it or give it another object.
+* **For the owner**: a push, a pull request, a release for the Lean theorem and the 16-face solids; whether they go to the main README and to the viewer; the old branch `lab/2026-12-25` may be deleted. Everything after `aa3e7381` is only local on `lab/2026-12-27`; a new week starts a new branch from `main`.
+* **Owner's rules of these days**: save tokens; Codex only when really needed; at most 10 cores for all sessions together.
+* Programs, states and logs outside git: `overnight/work/E-261227-04` (growth), `overnight/work/lean-verify` (checks of the theorem), `overnight/work/day-2026-12-27` and `overnight/work/evening-2026-12-27`.
