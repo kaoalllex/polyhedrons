@@ -12,7 +12,7 @@ concluded: 2026-12-26
 verdict: LOW-YIELD@8.2 core-h, no solid with 13 or 15 faces, both controls valid
 ---
 
-> Scores T D F G R: 2 2 2 1 2, J 2, exploit | follow-up of item 3 of the [week plan](../../ROADMAP.md#week-plan-15-faces-by-gluing-2026-12-25) | [`PLAN.md`](PLAN.md), runner [`four.py`](four.py), program [`grow.cpp`](../../reviews/2026-12-26-why-the-beam-fits/grow.cpp)
+> Scores T D F G R: 2 2 2 1 2, J 2, exploit | follow-up of item 3 of the [week plan](../../ROADMAP-archive.md#week-plan-15-faces-by-gluing-2026-12-25) | [`PLAN.md`](PLAN.md), runner [`four.py`](four.py), program [`grow.cpp`](../../reviews/2026-12-26-why-the-beam-fits/grow.cpp)
 
 ## Goal
 

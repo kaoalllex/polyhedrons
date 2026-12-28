@@ -14,7 +14,7 @@ review took place. Approval covers the plan. The laptop job needs its own resour
 | Reserve B | Open four new size-four orbit representatives across P1 and P2. Pair each baseline with one enhanced run. No wider search. |
 | One clause per cut | Accept the [conditional argument](strategy-review-2026-12-12.md#a-transferable-cut-from-the-neighbour-requirement), PROVED-1. Retrospective coverage motivates a timing test. Speed and discovery rate remain unknown. |
 | Driver | Require an intentional timeout test, a shared deadline through verification and final transcript hashes in the next runner. Preserve the old run intact. |
-| Budget and comparison | Adopt the [week plan](../ROADMAP.md#week-plan-for-the-paired-pilot-2026-12-12). The previous 60 s pricing suggestion is superseded. |
+| Budget and comparison | Adopt the [week plan](../ROADMAP-archive.md#week-plan-for-the-paired-pilot-2026-12-12). The previous 60 s pricing suggestion is superseded. |
 | Alternatives | Keep reserve A, the graph filter, further masks and offset changes parked. A failed gate returns to the lead. No automatic follow-up. |
 | Forecasts | Hold all scenario weights. No calibrated rate for S1 at g≤10. S0 stays parked. |
 

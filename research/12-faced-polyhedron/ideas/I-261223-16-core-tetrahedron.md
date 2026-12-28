@@ -24,3 +24,10 @@ All other planes cut T, and nearly all of them are **sheets**: they separate the
 **What would kill it**: the gate fails, or 13 faces of this shape are empty.
 
 2026-12-25: the gate is passed (11 faces from nothing, 2026-12-24); all present programs use these coordinates.
+
+**2026-12-27: three complete solids have no core.** The owner saw in the viewer that all complete solids look like two axe heads with crossed blades, that is, a tetrahedron. For the solids on the site this holds: the largest tetrahedron on the corners of the convex hull fills all of it, also for the two near misses of today; for the three older partial solids it fills 0.58 to 0.77. It is no law:
+
+* Of the [64 solids with 12 faces](../experiments/E-261226-04-annealing-without-filters/results/solids-12.txt) found without filters 61 have exactly one core and **three have none**, on any side of the planes and also not through infinity: lines 11, 39 and 42, three face maps, 10 holes each ([`shape.py`](../reviews/2026-12-27-outer-shape/shape.py); the core is read from the cells alone, the solids passed both exact checks in E-261226-04).
+* These three have six hull corners: two axe heads and a third wedge through both.
+* The hull itself is a poor mark: 13 solids with a core have six hull corners too, and when the planes of one solid move, the share of the tetrahedron goes from 0.39 to 0.95. The core does not depend on that.
+* What follows for 15 faces: [I-261227-12](I-261227-12-starts-without-a-core.md).

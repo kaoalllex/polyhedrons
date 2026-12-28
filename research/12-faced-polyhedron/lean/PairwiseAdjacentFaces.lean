@@ -2,3 +2,4 @@ import PairwiseAdjacentFaces.Definition
 import PairwiseAdjacentFaces.Holes
 import PairwiseAdjacentFaces.Solids
 import PairwiseAdjacentFaces.Tests
+import PairwiseAdjacentFaces.EvenRuleTheorem

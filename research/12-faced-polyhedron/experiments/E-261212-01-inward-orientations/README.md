@@ -15,7 +15,7 @@ verdict: UNSAT-SOLVER 8/8 @0.11 core-h, no hit, controls passed (planning only)
 ## Goal
 
 Explore, T/D/F/G/R 2/2/2/2/2, J=2. Find an embedded cubic S1 surface on the original P1 or P2
-planes with F=12, all 66 pairs and genus ≤10. The [approved week plan](../../ROADMAP.md#week-plan-owner-approved-2026-12-12)
+planes with F=12, all 66 pairs and genus ≤10. The [approved week plan](../../ROADMAP-archive.md#week-plan-owner-approved-2026-12-12)
 sets all limits. Pre-registered in [PLAN](PLAN.md) with the
 encoder and driver `orient12.py`, `run.sh` and the eight-shard `matrix.json`. Done: all controls passed, all eight
 cases UNSAT-SOLVER, no model; see [CONCLUSION](CONCLUSION.md).

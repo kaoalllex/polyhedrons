@@ -1,7 +1,6 @@
 [
   {
     "id": "lab_s1_16_genus21",
-    "label": "16 faces, 21 holes",
     "title": "16 faces, every two share an edge",
     "source": "witnesses/s1_16_genus21_rule_polished.json",
     "target": "S1",
@@ -12,8 +11,32 @@
     "note": "103 of the 120 pairs of faces share one edge; the others share two to seven. It is a member of a series with one solid of this kind for every even number of faces from 8 on; the proof was written by an AI system and no mathematician has read it yet. The solid has a half-turn symmetry, and its sixteen planes have integer coefficients of at most 300. Solids with this property and more than 12 faces were not found in the searched literature (2026-12-22). The planes were moved, with the map unchanged, to open its slits; some of them stay very thin. It is not a solution of the strict 12-face problem."
   },
   {
+    "id": "lab_s1_32_genus105",
+    "title": "32 faces, 105 holes",
+    "source": "witnesses/s1_32_genus105.json",
+    "target": "S1",
+    "genus": 105,
+    "digits": 15,
+    "proof": "proofs/even-number-of-faces.md",
+    "checked": "witnesses/README.md#s1-with-32-faces-genus-105-provenance-and-scope",
+    "summary": "There is a solid of this kind for every even number of faces from 8 on, and one formula gives them all. This one took a tenth of a second to build. Every two of its 32 faces share an edge; an exact check confirms it.",
+    "note": "Take a tetrahedron and put eight planes in place of each side. From plane to plane the gap gets six times smaller, so most of the 105 holes are far too small to see: zoom in on an edge to meet the next layers. 462 of the 496 pairs of faces share one edge, the others two to fifteen. The solid has three half-turns."
+  },
+  {
+    "id": "lab_s1_16_genus21_second_kind",
+    "variant": "second kind",
+    "title": "16 faces, every two share an edge, in another way",
+    "source": "witnesses/s1_16_genus21_second_kind.json",
+    "target": "S1",
+    "genus": 21,
+    "digits": 13,
+    "checked": "witnesses/README.md#s1-with-16-faces-genus-21-the-second-kind-provenance-and-scope",
+    "links": [["How it was found", "experiments/E-261227-04-fifteen-from-eleven/CONCLUSION.md"]],
+    "summary": "One of 284 solids with 16 faces found on 28 December 2026, all different, and none like the solids with 16 faces that were known before. Independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.",
+    "note": "A computer grew it from a solid with 12 faces: two pairs of new planes were pushed around until every two faces met. 103 of the 120 pairs of faces share one edge, 2 share two, 6 three, 2 four and 7 five. The solid has one half-turn; the solids of the first kind have three, and no single step leads from them to this one. Its walls are very thin. It is not a solution of the strict 12-face problem."
+  },
+  {
     "id": "lab_s1_14_genus15",
-    "label": "14 faces, 15 holes",
     "title": "14 faces, every two share an edge",
     "source": "witnesses/s1_14_genus15_polished.json",
     "target": "S1",
@@ -25,13 +48,12 @@
   },
   {
     "id": "lab_s1_12_genus8",
-    "label": "12 faces, 8 holes",
     "title": "12 faces, every two share an edge, only 8 holes",
     "source": "witnesses/s1_12_genus8_polished.json",
     "target": "S1",
     "genus": 8,
     "checked": "witnesses/README.md#s1-with-12-faces-genus-8-provenance-and-scope",
-    "links": [["How it was found", "reviews/2026-12-26-judgement/README.md#the-new-solid"]],
+    "links": [["Proof in Lean", "lean/README.md"], ["How it was found", "reviews/2026-12-26-judgement/README.md#the-new-solid"]],
     "view": [-0.9236, 0.3835, 0.0],
     "colors": [4, 0, 13, 8, 14, 1, 6, 3, 9, 2, 5, 7],
     "summary": "Found in this project on 26 December 2026. The other solids of this kind with 12 faces that I know have 10 or 11 holes; this one has 8. Four independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.",
@@ -39,7 +61,6 @@
   },
   {
     "id": "lab_s1_12_genus10",
-    "label": "12 faces, 10 holes",
     "title": "12 faces, every two share an edge",
     "source": "witnesses/s1_12_genus10_polished.json",
     "target": "S1",
@@ -50,14 +71,25 @@
     "note": "53 of the 66 pairs of faces share one edge, 6 share two, 5 share three and 2 share five. It is a member of a series with one solid of this kind for every even number of faces from 8 on; the proof was written by an AI system and no mathematician has read it yet. The solid has a half-turn symmetry, and its twelve planes have integer coefficients of at most 59. The strict 12-face problem asks for 6 holes and exactly one edge per pair, so this solid does not solve it."
   },
   {
+    "id": "lab_s1_12_genus10_no_core",
+    "variant": "another shape",
+    "title": "12 faces, every two share an edge, not built around a tetrahedron",
+    "source": "witnesses/s1_12_genus10_no_core.json",
+    "target": "S1",
+    "genus": 10,
+    "checked": "witnesses/README.md#s1-with-12-faces-genus-10-without-a-core-provenance-and-scope",
+    "summary": "Almost every solid of this kind that I know looks like two axe heads with crossed blades, that is, like a tetrahedron. Here a third wedge goes through both. Found in this project on 26 December 2026; its shape was noticed a day later. Independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.",
+    "note": "In the usual solids four of the face planes form a tetrahedron, and no part of the solid is outside two of them. Here no four planes do that. 53 of the 66 pairs of faces share one edge, 2 share two and 11 share three. The solid has a half-turn symmetry, and its twelve planes have integer coefficients of at most 5200. The strict 12-face problem asks for 6 holes and exactly one edge per pair, so this solid does not solve it.",
+    "links": [["How the shape was noticed", "ideas/I-261223-16-core-tetrahedron.md"]]
+  },
+  {
     "id": "lab_s1_11_genus8",
-    "label": "11 faces, 8 holes",
     "title": "11 faces, every two share an edge",
     "source": "witnesses/s1_11_genus8_polished.json",
     "target": "S1",
     "genus": 8,
     "checked": "witnesses/README.md#s1-with-11-faces-genus-8-provenance-and-scope",
-    "links": [["How it was found", "reviews/2026-12-22-joint-annealing/README.md"]],
+    "links": [["Proof in Lean", "lean/README.md"], ["How it was found", "reviews/2026-12-22-joint-annealing/README.md"]],
     "view": [-0.4316, 0.901, -0.0444],
     "colors": [3, 1, 4, 12, 6, 5, 0, 7, 2, 8, 9],
     "summary": "Found in this project in December 2026. I know of no earlier solid of this kind with 11 faces. Three independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.",
@@ -65,7 +97,6 @@
   },
   {
     "id": "lab_s1_10_genus6",
-    "label": "10 faces, 6 holes",
     "title": "10 faces, every two share an edge",
     "source": "witnesses/s1_10_genus6_compact.json",
     "target": "S1",
@@ -73,48 +104,76 @@
     "proof": "proofs/even-number-of-faces.md",
     "checked": "witnesses/README.md#s1-with-10-and-12-faces-from-the-rule-provenance-and-scope",
     "summary": "Found in this project in December 2026. I know of no earlier solid of this kind with 10 faces. Three independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.",
-    "note": "34 of the 45 pairs of faces share one edge, 8 share two, 2 share three and 1 shares four. A solid of this kind exists for every even number of faces from 8 on; the proof was written by an AI system and no mathematician has read it yet. The solid shown here is a more compact one on planes in the same position. Its ten planes have integer coefficients of at most 300. Solids with this property and exactly 10 faces were not found in the searched literature (2026-12-23). It is not a solution of the strict 12-face problem."
+    "note": "34 of the 45 pairs of faces share one edge, 8 share two, 2 share three and 1 shares four. A solid of this kind exists for every even number of faces from 8 on; the proof was written by an AI system and no mathematician has read it yet. The solid shown here is a more compact one on planes in the same position. Its ten planes have integer coefficients of at most 300. Solids with this property and exactly 10 faces were not found in the searched literature (2026-12-23). It is not a solution of the strict 12-face problem.",
+    "links": [["Proof in Lean", "lean/README.md"]]
   },
   {
     "id": "lab_15_planes_105pairs",
-    "label": "15 planes, 17 holes (near miss)",
+    "variant": "two faces in two pieces",
     "title": "15 planes, all 105 pairs adjacent, but two faces are in two pieces",
     "source": "witnesses/near_15_planes_105pairs.json",
     "target": "near miss",
     "genus": 17,
     "checked": "witnesses/README.md#15-planes-with-two-faces-in-two-pieces-provenance-and-scope",
-    "links": [
-      ["How it was found", "reviews/2026-12-27-day/README.md#sign-tables-with-all-105-pairs"]
-    ],
+    "links": [["How it was found", "reviews/2026-12-27-day/README.md#sign-tables-with-all-105-pairs"]],
     "colors": [0, 1, 2, 3, 4, 4, 5, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
     "summary": "A near miss, found on 27 December 2026. Every two of its 15 planes share an edge of the surface. But a face must be one polygon, and here two planes carry two separate polygons each: 5 and 6 have one colour, and so have 7 and 8. So this is not a solid with 15 faces.",
     "note": "The solid is closed, does not cross itself and has a half-turn symmetry. Bridges between the pieces do not help: on these 15 planes a complete search found no solid with whole faces and this symmetry."
   },
   {
+    "id": "lab_15_genus17_103pairs_b",
+    "variant": "broad foot",
+    "title": "15 faces, 17 holes, 103 of 105 pairs touch",
+    "source": "witnesses/near_15_genus17_103pairs_b.json",
+    "target": "near miss",
+    "genus": 17,
+    "digits": 13,
+    "checked": "witnesses/README.md#near-misses-with-15-faces-and-17-holes-provenance-and-scope",
+    "links": [["How they were found", "experiments/E-261227-04-fifteen-from-eleven/CONCLUSION.md"]],
+    "summary": "Nobody knows whether 15 faces can all touch each other. Here 103 of the 105 pairs do: only face 15 misses two others, faces 5 and 6.",
+    "note": "The first of eleven near misses of this kind, found on 27 December 2026; the others came a night later. In all eleven it is the same: a half-turn maps the solid to itself, and the one face that it keeps in place cannot reach one pair of the others. The solid is closed and does not cross itself, checked in exact arithmetic."
+  },
+  {
+    "id": "lab_15_genus17_103pairs_a",
+    "variant": "hourglass",
+    "title": "15 faces, 17 holes, 103 of 105 pairs touch",
+    "source": "witnesses/near_15_genus17_103pairs_a.json",
+    "target": "near miss",
+    "genus": 17,
+    "digits": 13,
+    "checked": "witnesses/README.md#near-misses-with-15-faces-and-17-holes-provenance-and-scope",
+    "links": [["How they were found", "experiments/E-261227-04-fifteen-from-eleven/CONCLUSION.md"]],
+    "summary": "Nobody knows whether 15 faces can all touch each other. Here 103 of the 105 pairs do: only face 15 misses two others, faces 7 and 8.",
+    "note": "The most compact of eleven near misses of this kind. In all eleven it is the same: a half-turn maps the solid to itself, and the one face that it keeps in place cannot reach one pair of the others. The solid is closed and does not cross itself, checked in exact arithmetic."
+  },
+  {
+    "id": "lab_15_genus17_103pairs_c",
+    "variant": "T shape",
+    "title": "15 faces, 17 holes, 103 of 105 pairs touch",
+    "source": "witnesses/near_15_genus17_103pairs_c.json",
+    "target": "near miss",
+    "genus": 17,
+    "digits": 13,
+    "checked": "witnesses/README.md#near-misses-with-15-faces-and-17-holes-provenance-and-scope",
+    "links": [["How they were found", "experiments/E-261227-04-fifteen-from-eleven/CONCLUSION.md"]],
+    "summary": "Nobody knows whether 15 faces can all touch each other. Here 103 of the 105 pairs do: only face 15 misses two others, faces 3 and 4.",
+    "note": "One of eleven near misses of this kind. In all eleven it is the same: a half-turn maps the solid to itself, and the one face that it keeps in place cannot reach one pair of the others. The solid is closed and does not cross itself, checked in exact arithmetic."
+  },
+  {
     "id": "lab_12_genus6_62pairs",
-    "label": "12 faces, 6 holes (near miss)",
     "title": "12 faces, 6 holes, 62 of 66 pairs adjacent",
     "source": "witnesses/near_12_genus6_62pairs.json",
     "target": "near miss",
     "genus": 6,
     "checked": "witnesses/README.md#near-miss-with-12-faces-and-6-holes-provenance-and-scope",
-    "links": [
-      [
-        "How it was found",
-        "reviews/2026-12-27-day/README.md#12-faces-with-7-holes"
-      ]
-    ],
-    "view": [
-      -0.5366,
-      -0.8439,
-      0.0005
-    ],
+    "links": [["How it was found", "reviews/2026-12-27-day/README.md#12-faces-with-7-holes"]],
+    "view": [-0.5366, -0.8439, 0.0005],
     "summary": "A near miss, found on 27 December 2026. It has all the numbers that a solution of the strict 12-face problem must have: 12 faces with 11 edges each, 66 edges, 44 corners, 6 holes. But 4 of the 66 pairs of faces do not touch.",
     "note": "58 pairs of faces share one edge, 4 pairs share two, 4 pairs none. The solid is closed, does not cross itself and has a half-turn symmetry. A solution cannot have this symmetry, so it would have to look different."
   },
   {
     "id": "lab_type0_genus3",
-    "label": "12 faces, 3 holes (type 0)",
+    "variant": "type 0",
     "title": "12 faces, 48 of 66 pairs adjacent",
     "source": "experiments/E-261030-03-genus-ladder-type0-genus3/results/type0_genus3_extendable_polished.json",
     "target": "S3",
@@ -125,7 +184,7 @@
   },
   {
     "id": "lab_solid_genus3",
-    "label": "12 faces, 3 holes (dead end)",
+    "variant": "dead end",
     "title": "12 faces, 48 of 66 pairs adjacent, another type",
     "source": "experiments/E-261030-02-solid-first-exact-inner-n12/results/genus3_12faces_48pairs_polished.json",
     "target": "S3",
@@ -135,7 +194,6 @@
   },
   {
     "id": "lab_s6_10_genus2",
-    "label": "10 faces, 2 holes",
     "title": "10 faces, no two share more than one edge",
     "source": "witnesses/s6_10_2_polished.json",
     "target": "S6",
@@ -146,7 +204,7 @@
   },
   {
     "id": "fransys_p1",
-    "label": "12 faces, 11 holes · Fransys P1",
+    "who": "Fransys P1",
     "title": "Fransys P1: 12 faces, every two share an edge",
     "credit": "fransys-code on GitHub, November 2026 (CC BY 4.0)",
     "url": "https://github.com/fransys-code/math-computations/tree/main/face-neighborly-polyhedra",
@@ -159,7 +217,7 @@
   },
   {
     "id": "fransys_p2",
-    "label": "12 faces, 11 holes · Fransys P2",
+    "who": "Fransys P2",
     "title": "Fransys P2: 12 faces, every two share an edge",
     "credit": "fransys-code on GitHub, November 2026 (CC BY 4.0)",
     "url": "https://github.com/fransys-code/math-computations/tree/main/face-neighborly-polyhedra",
@@ -172,7 +230,7 @@
   },
   {
     "id": "fransys_8_genus2",
-    "label": "8 faces, 2 holes · Fransys",
+    "who": "Fransys",
     "title": "Eight faces and two holes",
     "credit": "fransys-code on GitHub, December 2026 (CC BY 4.0)",
     "url": "https://github.com/fransys-code/math-computations/tree/main/eight-face-polyhedra",
@@ -185,7 +243,7 @@
   },
   {
     "id": "fransys_8_torus",
-    "label": "8 hexagons, 1 hole · Fransys",
+    "who": "Fransys",
     "title": "A ring of eight hexagons",
     "credit": "fransys-code on GitHub, December 2026 (CC BY 4.0)",
     "url": "https://github.com/fransys-code/math-computations/tree/main/eight-face-polyhedra",

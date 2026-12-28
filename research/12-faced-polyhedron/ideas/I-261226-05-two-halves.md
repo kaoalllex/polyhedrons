@@ -2,7 +2,7 @@
 id: I-261226-05
 title: Two halves - the even rule is two sets of planes that do not know of each other, and one cell
 date: 2026-12-26
-status: open
+status: parked
 origin: [L:mizhaev2026c, E-261222-04, I-261223-16]
 ---
 
@@ -15,3 +15,5 @@ The known solids with 11 faces split best as 4 + 7 planes, but 7 to 13 cells do 
 
 **Cheapest test**: keep the half of 2 + 2 planes and its place, and search the other half with 7, then 9 planes, with one free cell. No search over all cells, so each trial is cheap.
 **What would kill it**: a proof that a half has an even number of planes. The words of the core edges ([I-261224-01](I-261224-01-words-on-the-core-edges.md)) may give one.
+
+2026-12-28: parked, its test was not run: the first open case, 9 + 4 = 13 faces, is parked with 13 faces ([strategy review](../reviews/strategy-review-2026-12-28.md)).

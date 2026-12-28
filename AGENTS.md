@@ -3,9 +3,10 @@
 This repository has two parts:
 - the public 3D viewer: `index.html`, published by GitHub Pages from `main`, so every commit on `main` is live;
 - the research: `research/12-faced-polyhedron/`. Does a 12-face Szilassi-type polyhedron exist? Current focus
-  (`STRATEGY.md`, owner-approved 2026-12-22 and 2026-12-25): the spectrum problem, for which n a closed polyhedron with n
+  (`STRATEGY.md`, owner-approved 2026-12-22 and 2026-12-28): the spectrum problem, for which n a closed polyhedron with n
   pairwise adjacent faces exists (SPEC S1 at any n, genus free). Known: 4, 7, 11 and every even n >= 8; none for 5, 6 and
-  (complete search, no theorem) 9; open: odd n >= 13. The week plan is in `ROADMAP.md`: 15 faces first, then 13.
+  (complete search, no theorem) 9; open: odd n >= 13. The week plan is in `ROADMAP.md`. Odd n wait
+  for a reason on paper; the second target is the least number of holes of a solid with 12 faces (8 known, 7 open).
   The search at twelve faces and genus at most ten has ended (231 of 236 orientation orbits UNSAT-SOLVER, five UNKNOWN).
   Pure patches and the imported cut library are parked.
   The tested (8, 4) slices remain parked. Nine mutually adjacent faces (SPEC S1, genus free) parked by the owner on
@@ -15,7 +16,8 @@ This repository has two parts:
   formulas; P3-sym parked; (11, 5) closed for the laptop; S6 parked after (10, 3) (all 20 formulas UNSAT-SOLVER,
   replay deferred with the note); the S0 price probe withdrawn. (8, 2) and (9, 3) are decided (conditional negative;
   Mizhaev's Theorem 1 agrees and pre-empts the note); all admissible (10, 4) maps are UNSAT-SOLVER (planning only,
-  replay parked); the note is deferred; the strict 12-face problem is parked, not abandoned.
+  replay parked); the note on these small cases is deferred, the note on the even rule is written now; the strict
+  12-face problem is parked, not abandoned.
 
 ## Implementation preferences
 

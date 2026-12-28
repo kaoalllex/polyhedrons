@@ -2229,6 +2229,21 @@
    "conclusion": "Verdict: FOUNDATION for the symmetry classes of 12 faces (NUMERICAL, list nearly complete); 13 faces underpowered@2.25 core-hours."
   },
   {
+   "id": "E-261227-04",
+   "kind": "experiment",
+   "title": "15 faces grown from 11 and from 12, with a search only where the planes changed",
+   "status": "done",
+   "date": "2026-12-27",
+   "concluded": "2026-12-28",
+   "path": "experiments/E-261227-04-fifteen-from-eleven/README.md",
+   "direction": [
+    "DR20"
+   ],
+   "verdict": "\"LOW-YIELD@60 core-h for 15 faces with a half-turn; 253 new face maps with 16 faces (284 after the strategy review); the axis code FOUNDATION\"",
+   "preregistered": "true",
+   "conclusion": "Verdict: 15 faces LOW-YIELD@60 core-h, half-turn, grown from known solids with 11 and 12 faces, control with 16 faces valid; the axis code: FOUNDATION for every search with a half-turn; 16 faces: a second kind of solids, 253 face maps (EXACT)."
+  },
+  {
    "id": "FD11",
    "kind": "foundation",
    "title": "All 1005 known near-misses (HackerPoet) fail the Gauss class (wrong degree, or failed covering for the 12 seeds with degree -5) and none is an immersion (every seed has >= 4 vertices with two reflex corners; min 4, median 14, max 22)",
@@ -2268,6 +2283,18 @@
    "id": "FD15",
    "kind": "foundation",
    "title": "If an S1 solid with n faces has a rotation of order k >= 4 as a symmetry, n is a multiple of k and n >= 2k. For odd n >= 5 every symmetry is a rotation, and the group is trivial, C2, or C_k or D_k with odd k. With order 3 the numbers of edges, vertices on the axis and faces are tied by a [count](../../proofs/rotations.md#order-3-what-the-numbers-allow): 13 faces never with 10 or 13 holes, 7 faces only with 3 or more",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "STATUS.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "FD16",
+   "kind": "foundation",
+   "title": "Not every S1 solid is built around a core tetrahedron. There are S1 solids with 12 faces and genus 10 such that, for any four face planes and any choice of their sides, some part of the solid is outside two of them",
    "status": "",
    "date": "",
    "concluded": "",
@@ -2964,7 +2991,7 @@
    "id": "H-261222-02",
    "kind": "hypothesis",
    "title": "There are 16-face solids outside the known family",
-   "status": "open",
+   "status": "supported",
    "date": "2026-12-22",
    "concluded": "",
    "path": "hypotheses/H-261222-02-second-sixteen-face-family.md",
@@ -3024,7 +3051,7 @@
    "id": "H-261223-02",
    "kind": "hypothesis",
    "title": "A closed polyhedron with 13 pairwise adjacent faces exists",
-   "status": "open",
+   "status": "parked",
    "date": "2026-12-23",
    "concluded": "",
    "path": "hypotheses/H-261223-02-thirteen-faces.md",
@@ -3036,10 +3063,34 @@
    "id": "H-261223-03",
    "kind": "hypothesis",
    "title": "There is a solid with an odd number of pairwise adjacent faces near a tetrahedron",
-   "status": "open",
+   "status": "parked",
    "date": "2026-12-23",
    "concluded": "",
    "path": "hypotheses/H-261223-03-odd-bundle-near-a-tetrahedron.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261228-01",
+   "kind": "hypothesis",
+   "title": "A solid with pairwise adjacent faces has no corner at which all three edges are concave",
+   "status": "open",
+   "date": "2026-12-28",
+   "concluded": "",
+   "path": "hypotheses/H-261228-01-no-corner-with-three-concave-edges.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261228-02",
+   "kind": "hypothesis",
+   "title": "There is a solid with 12 pairwise adjacent faces and 7 holes",
+   "status": "open",
+   "date": "2026-12-28",
+   "concluded": "",
+   "path": "hypotheses/H-261228-02-twelve-faces-fewer-than-eight-holes.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -3110,7 +3161,7 @@
    "id": "I-261029-06",
    "kind": "idea",
    "title": "LLM-guided search for plane-set generators (FunSearch style)",
-   "status": "open",
+   "status": "parked",
    "date": "2026-10-29",
    "concluded": "",
    "path": "ideas/I-261029-06-llm-guided-plane-generator-search.md",
@@ -5719,7 +5770,7 @@
    "id": "I-261223-02",
    "kind": "idea",
    "title": "From n to n + 1 faces by dividing a face with 2n - 4 edges",
-   "status": "open",
+   "status": "parked",
    "date": "2026-12-23",
    "concluded": "",
    "path": "ideas/I-261223-02-divide-a-large-face.md",
@@ -5911,7 +5962,7 @@
    "id": "I-261223-18",
    "kind": "idea",
    "title": "Planes instead of faces - closed solids on 9, 13 and 15 planes in which every two planes share an edge",
-   "status": "open",
+   "status": "parked",
    "date": "2026-12-23",
    "concluded": "",
    "path": "ideas/I-261223-18-planes-instead-of-faces.md",
@@ -5971,7 +6022,7 @@
    "id": "I-261225-01",
    "kind": "idea",
    "title": "Growth by gluing - the known solids with 11, 12 and 16 faces are smaller solids laid over solids with 7 or 8 faces, with four common planes",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-25",
    "concluded": "",
    "path": "ideas/I-261225-01-growth-by-four.md",
@@ -5983,7 +6034,7 @@
    "id": "I-261225-02",
    "kind": "idea",
    "title": "Thirteen faces as a solid with ten faces and a beam of three planes",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-25",
    "concluded": "",
    "path": "ideas/I-261225-02-beam-on-ten-faces.md",
@@ -5995,7 +6046,7 @@
    "id": "I-261225-03",
    "kind": "idea",
    "title": "Sides first - choose the inner side of every face, then fill the cells by the monotone rule",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-25",
    "concluded": "",
    "path": "ideas/I-261225-03-sides-first.md",
@@ -6007,7 +6058,7 @@
    "id": "I-261225-04",
    "kind": "idea",
    "title": "Symmetry as a filter for odd n - only one half-turn or an axis of odd order is left, and the half-turn fixes a parity",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-25",
    "concluded": "",
    "path": "ideas/I-261225-04-symmetry-as-a-filter.md",
@@ -6019,7 +6070,7 @@
    "id": "I-261226-01",
    "kind": "idea",
    "title": "The beam makes the tetrahedron of the even rule into the Szilassi polyhedron, and all known solids with 11 faces are one shape",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-26",
    "concluded": "",
    "path": "ideas/I-261226-01-one-sheet-of-every-plate.md",
@@ -6031,7 +6082,7 @@
    "id": "I-261226-02",
    "kind": "idea",
    "title": "Warmer or colder - walk over arrangements of planes, led by the least number of missing pairs",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-26",
    "concluded": "",
    "path": "ideas/I-261226-02-missing-pairs-as-temperature.md",
@@ -6043,7 +6094,7 @@
    "id": "I-261226-03",
    "kind": "idea",
    "title": "The hub - solids with 11 faces grow from a point through which one plane of every pair almost passes",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-26",
    "concluded": "",
    "path": "ideas/I-261226-03-hub.md",
@@ -6055,7 +6106,7 @@
    "id": "I-261226-04",
    "kind": "idea",
    "title": "Search without filters - known solids are one family of many",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-26",
    "concluded": "",
    "path": "ideas/I-261226-04-search-without-filters.md",
@@ -6067,7 +6118,7 @@
    "id": "I-261226-05",
    "kind": "idea",
    "title": "Two halves - the even rule is two sets of planes that do not know of each other, and one cell",
-   "status": "open",
+   "status": "parked",
    "date": "2026-12-26",
    "concluded": "",
    "path": "ideas/I-261226-05-two-halves.md",
@@ -6127,10 +6178,166 @@
    "id": "I-261227-05",
    "kind": "idea",
    "title": "Guess the outlines of a third of the faces, the formula finds the rest in a minute",
-   "status": "open",
+   "status": "parked",
    "date": "2026-12-27",
    "concluded": "",
    "path": "ideas/I-261227-05-guess-a-third-of-the-outlines.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261227-06",
+   "kind": "idea",
+   "title": "Water on a torn face - look for the cheapest bridge between its pieces, and drop the half-turn for the repair",
+   "status": "parked",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-06-water-on-a-torn-face.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261227-07",
+   "kind": "idea",
+   "title": "Electric current - measure how far two planes are from touching, not only whether they touch",
+   "status": "tried",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-07-electric-current.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261227-08",
+   "kind": "idea",
+   "title": "Balance of forces - when a sign table gets no planes, ask which planes press on each other",
+   "status": "open",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-08-balance-of-forces.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261227-09",
+   "kind": "idea",
+   "title": "Hot and cold copies - walks at different temperatures that trade their states",
+   "status": "parked",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-09-hot-and-cold-copies.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261227-10",
+   "kind": "idea",
+   "title": "Soap foam - close an edge that a pair can spare, so that a missing pair may open one",
+   "status": "tried",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-10-soap-foam.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261227-11",
+   "kind": "idea",
+   "title": "Rising water level - build the solid slice by slice from the bottom",
+   "status": "parked",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-11-rising-water-level.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261227-12",
+   "kind": "idea",
+   "title": "Starts without a core - look for 15 faces next to the solids that are not built around a tetrahedron",
+   "status": "tried",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-12-starts-without-a-core.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261227-13",
+   "kind": "idea",
+   "title": "From 7 to 11 faces by one local rule, and how much of a small face map stays in the next one",
+   "status": "tried",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-13-surgery-from-seven-to-eleven.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261227-14",
+   "kind": "idea",
+   "title": "The one formula for other axes - 13 and 15 faces with an axis of order 3 to 7",
+   "status": "open",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-14-other-axes-in-one-formula.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261227-15",
+   "kind": "idea",
+   "title": "The missing solid with 11 faces - near-solids with 15 faces hold 7, 8 and 12 faces, never 11",
+   "status": "tried",
+   "date": "2026-12-27",
+   "concluded": "",
+   "path": "ideas/I-261227-15-the-missing-eleven.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261228-01",
+   "kind": "idea",
+   "title": "The pattern on the axis - a short code of a solid with a half-turn that makes the search much faster",
+   "status": "open",
+   "date": "2026-12-28",
+   "concluded": "",
+   "path": "ideas/I-261228-01-pattern-on-the-axis.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261228-02",
+   "kind": "idea",
+   "title": "Two silent pairs - solids with 12 faces and an odd number of holes need two pairs of faces that do not meet on the axis",
+   "status": "open",
+   "date": "2026-12-28",
+   "concluded": "",
+   "path": "ideas/I-261228-02-two-silent-pairs.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261228-03",
+   "kind": "idea",
+   "title": "Torn faces refused inside the solver - the one formula for other axes",
+   "status": "open",
+   "date": "2026-12-28",
+   "concluded": "",
+   "path": "ideas/I-261228-03-torn-faces-inside-the-solver.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -6424,6 +6631,42 @@
    "preregistered": ""
   },
   {
+   "id": "W:lab_15_genus17_103pairs_a",
+   "kind": "witness",
+   "title": "15 faces, 17 holes, 103 of 105 pairs touch",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/near_15_genus17_103pairs_a.json",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "W:lab_15_genus17_103pairs_b",
+   "kind": "witness",
+   "title": "15 faces, 17 holes, 103 of 105 pairs touch",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/near_15_genus17_103pairs_b.json",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "W:lab_15_genus17_103pairs_c",
+   "kind": "witness",
+   "title": "15 faces, 17 holes, 103 of 105 pairs touch",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/near_15_genus17_103pairs_c.json",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "W:lab_15_planes_105pairs",
    "kind": "witness",
    "title": "15 planes, all 105 pairs adjacent, but two faces are in two pieces",
@@ -6472,6 +6715,18 @@
    "preregistered": ""
   },
   {
+   "id": "W:lab_s1_12_genus10_no_core",
+   "kind": "witness",
+   "title": "12 faces, every two share an edge, not built around a tetrahedron",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/s1_12_genus10_no_core.json",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "W:lab_s1_12_genus8",
    "kind": "witness",
    "title": "12 faces, every two share an edge, only 8 holes",
@@ -6503,6 +6758,30 @@
    "date": "",
    "concluded": "",
    "path": "witnesses/s1_16_genus21_rule_polished.json",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "W:lab_s1_16_genus21_second_kind",
+   "kind": "witness",
+   "title": "16 faces, every two share an edge, in another way",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/s1_16_genus21_second_kind.json",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "W:lab_s1_32_genus105",
+   "kind": "witness",
+   "title": "32 faces, 105 holes",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/s1_32_genus105.json",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -8944,6 +9223,11 @@
   },
   {
    "from": "E-261226-04",
+   "to": "FD16",
+   "kind": "produces"
+  },
+  {
+   "from": "E-261226-04",
    "to": "H-261222-01",
    "kind": "tests"
   },
@@ -8951,6 +9235,11 @@
    "from": "E-261226-04",
    "to": "H-261223-02",
    "kind": "tests"
+  },
+  {
+   "from": "E-261226-04",
+   "to": "W:lab_s1_12_genus10_no_core",
+   "kind": "produces"
   },
   {
    "from": "E-261226-05",
@@ -8970,6 +9259,11 @@
   {
    "from": "E-261227-01",
    "to": "I-261227-01",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261227-02",
+   "to": "E-261227-04",
    "kind": "origin"
   },
   {
@@ -9003,13 +9297,48 @@
    "kind": "origin"
   },
   {
+   "from": "E-261227-02",
+   "to": "I-261227-15",
+   "kind": "origin"
+  },
+  {
    "from": "E-261227-03",
    "to": "H-261223-02",
    "kind": "tests"
   },
   {
+   "from": "E-261227-03",
+   "to": "I-261227-14",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261227-04",
+   "to": "H-261222-01",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261227-04",
+   "to": "H-261222-02",
+   "kind": "tests"
+  },
+  {
+   "from": "E-261227-04",
+   "to": "I-261228-01",
+   "kind": "origin"
+  },
+  {
+   "from": "E-261227-04",
+   "to": "I-261228-02",
+   "kind": "origin"
+  },
+  {
    "from": "FD15",
    "to": "I-261225-04",
+   "kind": "origin"
+  },
+  {
+   "from": "FD16",
+   "to": "I-261227-12",
    "kind": "origin"
   },
   {
@@ -9265,6 +9594,11 @@
   {
    "from": "I-261029-07",
    "to": "E-261029-19",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261029-09",
+   "to": "I-261227-09",
    "kind": "origin"
   },
   {
@@ -9985,6 +10319,11 @@
   {
    "from": "I-261101-19",
    "to": "H-261101-16",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261101-19",
+   "to": "I-261227-08",
    "kind": "origin"
   },
   {
@@ -10798,6 +11137,11 @@
    "kind": "origin"
   },
   {
+   "from": "I-261223-16",
+   "to": "I-261227-12",
+   "kind": "origin"
+  },
+  {
    "from": "I-261223-17",
    "to": "I-261223-18",
    "kind": "origin"
@@ -10863,6 +11207,11 @@
    "kind": "origin"
   },
   {
+   "from": "I-261225-01",
+   "to": "I-261227-15",
+   "kind": "origin"
+  },
+  {
    "from": "I-261226-01",
    "to": "E-261226-01",
    "kind": "origin"
@@ -10888,6 +11237,11 @@
    "kind": "origin"
   },
   {
+   "from": "I-261226-02",
+   "to": "I-261227-07",
+   "kind": "origin"
+  },
+  {
    "from": "I-261226-03",
    "to": "E-261226-04",
    "kind": "origin"
@@ -10908,6 +11262,16 @@
    "kind": "origin"
   },
   {
+   "from": "I-261226-04",
+   "to": "I-261227-12",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-02",
+   "to": "E-261227-04",
+   "kind": "origin"
+  },
+  {
    "from": "I-261227-02",
    "to": "I-261227-03",
    "kind": "origin"
@@ -10918,8 +11282,113 @@
    "kind": "origin"
   },
   {
+   "from": "I-261227-02",
+   "to": "I-261227-15",
+   "kind": "origin"
+  },
+  {
    "from": "I-261227-03",
    "to": "I-261227-05",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-03",
+   "to": "I-261227-13",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-03",
+   "to": "I-261227-14",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-03",
+   "to": "I-261228-03",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-04",
+   "to": "I-261227-06",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-04",
+   "to": "I-261227-08",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-04",
+   "to": "I-261227-09",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-04",
+   "to": "I-261227-10",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-05",
+   "to": "I-261227-13",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-06",
+   "to": "I-261227-07",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-06",
+   "to": "I-261227-08",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-06",
+   "to": "I-261227-09",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-06",
+   "to": "I-261227-10",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-06",
+   "to": "I-261227-11",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-12",
+   "to": "E-261227-04",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-12",
+   "to": "I-261228-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-14",
+   "to": "I-261228-03",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261227-15",
+   "to": "E-261227-04",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261228-01",
+   "to": "H-261228-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261228-01",
+   "to": "I-261228-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261228-02",
+   "to": "H-261228-02",
    "kind": "origin"
   },
   {
@@ -11815,6 +12284,16 @@
   {
    "from": "owner",
    "to": "I-261226-03",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "I-261227-06",
+   "kind": "origin"
+  },
+  {
+   "from": "owner",
+   "to": "I-261227-12",
    "kind": "origin"
   }
  ],

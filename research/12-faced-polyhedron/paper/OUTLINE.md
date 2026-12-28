@@ -2,7 +2,8 @@
 
 A living plan, not a draft (owner, 2026-11-16). It lists what the paper would contain, where the evidence lives, the
 evidence level of each claim (`SPEC.md` §5) and what is missing before a claim may be written as a theorem. Numbers
-stay in `STATUS.md`; this file points to them. Writing the paper itself stays deferred (`STRATEGY.md`, side track).
+stay in `STATUS.md`; this file points to them. The note on C5 to C8 is written first (owner, 2026-12-28); the rest of the
+paper stays deferred (`STRATEGY.md`, side track).
 
 **Update rule.** `experiment-conclude` updates this file when a conclusion adds, strengthens, weakens or removes an
 item below (one line in the item and one in the change log). The lead review checks it once a week. Nothing here
@@ -37,7 +38,7 @@ is a claim on its own: a line may state only what its source says at its label.
 | C2 | Realized (10, 2) face-minimal objects from the SAT-to-coordinates bridge (16 objects, then 5 more maps) | EXACT per object | E-261113-02, E-261114-02 | decide whether a dataset table belongs in the paper |
 | C3 | 12-face genus-3 objects with 48 of 66 pairs adjacent; one map completable to a target map by 3 handles | EXACT witnesses + certificate | `witnesses/` `lab_type0_genus3`, `lab_solid_genus3`; E-261101-03 | dossier (I-261031-04): second verifier, canonical map form, novelty search |
 | C4 | Any S6 (10, 3), S5 (11, 5) or nine-face object found later | - | E-261116-02, -04, -01 | `candidate-check`; would become the headline |
-| C5 | Pairwise adjacent faces for every even n >= 8, genus (n - 2)(n - 4)/8, by one explicit formula; solids with 11 faces (genus 8), 12 faces (genus 8, lower than the formula) and with 10, 12, 16 and 24 faces | PROVED-1 (family); EXACT (objects) | FD13, STATUS 3bv, 3bx, 3by; [proof](../../../proofs/even-number-of-faces.md), `witnesses/` | human review of the proof; a novelty check by a specialist; would become the headline of the paper |
+| C5 | Pairwise adjacent faces for every even n >= 8, genus (n - 2)(n - 4)/8, by one explicit formula; solids with 11 faces (genus 8), 12 faces (genus 8, lower than the formula) and with 10, 12, 16 and 24 faces | PROVED-1 (family), existence for every even n >= 8 also in Lean ([page](../lean/EVEN_RULE.md), without the genus); EXACT (objects) | FD13, STATUS 3bv, 3bx, 3by; [proof](../../../proofs/even-number-of-faces.md), `witnesses/` | human review of the proof; a novelty check by a specialist; would become the headline of the paper |
 | C6 | A polyhedron with nine pairwise adjacent faces has no symmetry, at any genus; no mirror symmetry for five or more faces | computation CERTIFIED (two SAT formulas, verified checker); argument PROVED-1 | FD14, STATUS 3ca; [text](../../../proofs/nine-faces-have-no-symmetry.md) | human review of the argument; proofs were deleted, so make and archive them again |
 | C7 | All solids with seven and eight pairwise adjacent faces, every genus: one (Szilassi) and two (genus 3) | EXACT (the solids); completeness UNSAT-SOLVER, argument PROVED-1 | STATUS 3cg; E-261223-08 | checked proofs for about 2,640 small formulas; second generator; human review of the argument |
 | C8 | No polyhedron with nine pairwise adjacent faces, any genus: none of the 9,276,595 simple arrangements of nine planes carries one. It contains C6 for nine faces | UNSAT-SOLVER (two independent searches, complete list); argument PROVED-1 | STATUS 3ci; E-261223-10, E-261223-11 | human review of the [text](../../../proofs/nine-faces.md); a certificate for every arrangement or a verified search program |
@@ -114,3 +115,5 @@ is a claim on its own: a line may state only what its source says at its label.
 * 2026-12-24: E-261223-10 adds C8, no solid with nine faces in the complete list (UNSAT-SOLVER, one program).
 * 2026-12-24: E-261223-11 strengthens C8: the second program gives the same answer, the shared list and cells are checked independently, the text is in `proofs/`.
 * 2026-12-26: C5 gains a solid with 12 faces and genus 8 (EXACT, STATUS 3co); the formula gives genus 10 there. Novelty not searched.
+* 2026-12-28: C5: existence for every even n >= 8 is proved in Lean (kernel-checked; the genus is not part of it). 284 more face maps with 16 faces (EXACT, STATUS 3cr, 3cs), a second kind beside the known family; novelty not searched.
+* 2026-12-28: the owner wants the note on the even rule written now (week plan, item 2): C5 to C8 and what they need, before the rest of this paper. "STATUS 3c" to "3bu" are now in `STATUS-archive.md`.

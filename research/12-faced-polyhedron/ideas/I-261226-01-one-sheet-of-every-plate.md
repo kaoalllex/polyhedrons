@@ -2,7 +2,7 @@
 id: I-261226-01
 title: The beam makes the tetrahedron of the even rule into the Szilassi polyhedron, and all known solids with 11 faces are one shape
 date: 2026-12-26
-status: open
+status: tried
 origin: [I-261225-01]
 ---
 
@@ -20,3 +20,5 @@ Two plates can be as thin as one likes, the other two cannot. One example has co
 **What would kill it** as a way to 15: a complete search over the positions of the new sheets for all 30 solids without a solution.
 
 **2026-12-26, tried**: the thin plates took no further sheets, neither one to 13 faces nor both to 15 ([E-261226-01](../experiments/E-261226-01-thin-plates-with-four-sheets/CONCLUSION.md), NUMERICAL). The search over the positions was random, so the idea is weaker, not dead.
+
+2026-12-28: tried: done, STATUS 3ck ([strategy review](../reviews/strategy-review-2026-12-28.md)).

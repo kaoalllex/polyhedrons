@@ -1308,3 +1308,17 @@ Also: [50 planted errors](reviews/2026-12-25-planted-errors/README.md) in the tw
 2026-12-27 — Day session, by the word of the owner: repeat what helped when solids were found. Trials under an hour each, about 30 core-hours (estimate), no solid with 13 or 15 faces. 15 faces with 103 of 105 pairs (genus 17) and 12 faces with 62 of 66 pairs (genus 6), both EXACT, not solutions. New: an oracle for one face map in seconds, growth with shared states, one formula for all face maps with a half-turn. A list of 2,629 maps with 13 faces, 8 holes and a threefold axis: all UNSAT-SOLVER. [Page](reviews/2026-12-27-day/README.md), STATUS 3cq.
 
 2026-12-27 — Review of the night's pages by Codex: the pattern at 10 faces was chance (7 of 123 further states break it), shares of undecided searches added to E-261227-02, a data race in `scan.cpp` closed, claims in STATUS 3cp made weaker.
+
+2026-12-27 — PR #33 (near misses, one formula, the solid with 12 faces and 8 holes in Lean), release `state-2026-12-27`, PR #34 (a count of guesses corrected) and PR #35 (15 planes with all 105 pairs adjacent and two faces in two pieces, in the viewer), each at the word of the owner.
+
+2026-12-27 — Evening session, about 12 core-hours (estimate): guesses of outlines, the rule from 7 to 11 faces and other axes in the one formula, no solid with 13 or 15 faces. The near-solids of the day hold no solid with 11 faces and their region is nearly used up ([page](reviews/2026-12-27-day/README.md#evening-why-the-best-near-solids-lead-nowhere-and-a-faster-step)). New step for the growth; [E-261227-04](experiments/E-261227-04-fifteen-from-eleven/PLAN.md) prepared for the night.
+
+2026-12-28 — E-261227-04 concluded ([conclusion](experiments/E-261227-04-fifteen-from-eleven/CONCLUSION.md)): no solid with 15 faces in 60 core-hours; 13 new face maps with 16 faces (EXACT); the code on the axis ([I-261228-01](ideas/I-261228-01-pattern-on-the-axis.md)).
+
+2026-12-28 — The even rule proved in Lean ([page](lean/EVEN_RULE.md)): a closed polyhedron with n pairwise adjacent faces for every even n >= 8; built twice from nothing, accepted by con-leche and con-ron.
+
+2026-12-28 — E-261227-04, amendments 12 and 13: walks from the new solids give 253 face maps with 16 faces (EXACT), none of the known family (H-261222-02 supported); 12 faces with 7 holes: the control failed, no statement.
+
+2026-12-28 — Strategy review ([report](reviews/strategy-review-2026-12-28.md), [checks](reviews/strategy-review-2026-12-28-checks/README.md), about four core-hours), approved by the owner: odd n wait for a reason on paper, 12 faces with 9 and 7 holes next. Two laws without an exception in 751 solids (NUMERICAL), three codes with 16 faces foretold and found (31 face maps, EXACT), the search for 7 holes of the night void by parity. STATUS and ROADMAP split into a short current part and archives.
+
+2026-12-28 — A second AI system with its own programs checked three claims of the strategy review: the parity of holes with silent pairs (PROVED-1), the two laws (NUMERICAL, 1,117 records, no exception), the 31 maps of the foretold codes (EXACT). All hold ([page](reviews/2026-12-28-three-claims/README.md)).

@@ -1,6 +1,6 @@
 # E-261225-01: fifteen pairwise adjacent faces as a solid with 12 faces and a beam
 
-Pre-registration for items 1a and 1b of the [week plan](../../ROADMAP.md#week-plan-15-faces-by-gluing-2026-12-25). Settings, prices and words (*place*, *walk*, *right* place): [final checks](../../reviews/2026-12-25-final-checks/README.md).
+Pre-registration for items 1a and 1b of the [week plan](../../ROADMAP-archive.md#week-plan-15-faces-by-gluing-2026-12-25). Settings, prices and words (*place*, *walk*, *right* place): [final checks](../../reviews/2026-12-25-final-checks/README.md).
 Before this commit the price runs of that page were made (22 core-minutes at 15 planes), and software tests: 11 faces at the known right places, and under 3 core-minutes of walks with 15 planes without any search.
 
 * **ROADMAP row / scores**: T 2 D 2 F 2 G 2 R 2 (T + D = 4), J 2, exploit.

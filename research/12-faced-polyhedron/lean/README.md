@@ -1,8 +1,8 @@
-# Pilot in Lean
+# Proofs in Lean
 
-The question "is there a closed polyhedron with n faces, every two of which share an edge?" written in Lean 4 with Mathlib, and a checked proof for n = 4, 7, 10, 11 and 12. A second statement counts corners and edges and so the holes: 12 faces with 8 holes, 11 with 8, 10 with 6.
+The question "is there a closed polyhedron with n faces, every two of which share an edge?" written in Lean 4 with Mathlib, and a checked proof for n = 4, 7, 11 and **every even n >= 8** ([the even rule](EVEN_RULE.md), 2026-12-28); for 10, 11 and 12 faces also with a solid given by numbers. A second statement counts corners and edges and so the holes: 12 faces with 8 holes, 11 with 8, 10 with 6.
 
-**What a person has to read:** [`Definition.lean`](PairwiseAdjacentFaces/Definition.lean), about 100 lines, [`Holes.lean`](PairwiseAdjacentFaces/Holes.lean), 25 lines, and the statements in [`Solids.lean`](PairwiseAdjacentFaces/Solids.lean).
+**What a person has to read:** [`Definition.lean`](PairwiseAdjacentFaces/Definition.lean), about 100 lines, [`Holes.lean`](PairwiseAdjacentFaces/Holes.lean), 25 lines, and the statements in [`Solids.lean`](PairwiseAdjacentFaces/Solids.lean) and at the end of [`EvenRuleTheorem.lean`](PairwiseAdjacentFaces/EvenRuleTheorem.lean).
 Lean checks the rest. The proofs use only the three standard axioms of Lean, no `native_decide` and no `sorry`. The definition uses these notions of Mathlib: `Polygon` with `edgeSet`, `boundary` and
 `HasNondegenerateVertices`, `affineSpan`, `Coplanar`, `connectedComponentIn`, `Bornology.IsBounded`.
 
@@ -16,18 +16,19 @@ Lean checks the rest. The proofs use only the three standard axioms of Lean, no 
 | `Tests.lean` | does the definition mean what it should? See below |
 | `Geometry.lean`, `Checker.lean`, `Counting.lean` | a finite check on integers, and the proof that it is sufficient |
 | `Data.lean`, `WrongData.lean` | certificates, written by `generate.py`; nothing in them has to be trusted |
-| [`EVEN_RULE.md`](EVEN_RULE.md), `even_rule.py` | what a proof for every even n >= 8 would need |
+| `EvenRuleTheorem.lean` and the 16 files it rests on | for every even n >= 8 there is a solid with n faces, by one formula: [the proof in five steps](EVEN_RULE.md) |
+| `even_rule.py` | the contours of the formula against exact solids for n = 8 to 20; nothing rests on it |
 
     cd research/12-faced-polyhedron/lean
     lake exe cache get
     lake build
 
-This needs [elan](https://github.com/leanprover/elan) and about 8 GB of disk space; the build itself takes two minutes.
+This needs [elan](https://github.com/leanprover/elan) and about 8 GB of disk space; the build itself takes about seven minutes on one core, half of them for `EvenRuleSmall.lean`.
 
 ## Two verified kernels
 
 Lean's own kernel is a large program that nobody has proved right. Two smaller ones are proved never to accept a proof of a contradiction: [con-leche](https://github.com/leanprover/con-leche), written in Lean, and [con-ron](https://github.com/leanprover/con-ron), its port to Rust. Both come with Lean 4.37.1 and accept the three theorems with holes
-and everything they rest on, 26,649 declarations (2026-12-27; 25 and 45 seconds). They must report this number: a file without declarations is accepted too. All ten theorems of `Solids.lean` are accepted as well, 26,722 declarations.
+and everything they rest on, 26,649 declarations (2026-12-27; 25 and 45 seconds). They must report this number: a file without declarations is accepted too. All ten theorems of `Solids.lean` are accepted as well, 26,722 declarations. Both accept the even rule, 26,820 declarations (2026-12-28; the export of `EvenRuleTheorem` with the theorem `even_rule` has 192 MB).
 
     export PATH="$HOME/.elan/toolchains/leanprover--lean4---v4.37.1/bin:$PATH"
     export P=PairwiseAdjacentFaces

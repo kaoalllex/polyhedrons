@@ -15,7 +15,7 @@
 
 ## What changed
 
-[The conclusion](../experiments/E-261212-01-inward-orientations/CONCLUSION.md) agrees with [STATUS §3bs](../STATUS.md#3bs-e-261212-01-eight-inward-orientations-2026-12-12).
+[The conclusion](../experiments/E-261212-01-inward-orientations/CONCLUSION.md) agrees with [STATUS §3bs](../STATUS-archive.md#3bs-e-261212-01-eight-inward-orientations-2026-12-12).
 [The prior decision](strategy-review-2026-12-10-final.md) stopped at this point. Only E-261212-01 has concluded since.
 The pilot fixed q on each P1/P2 arrangement, with no parent hint, patch radius or cell symmetry. For cubic F=12,
 V=20+4g, E=30+6g (PROVED-1). The bound V≤60 includes every possible g from 6 to 10 with 66 pairs.
@@ -135,11 +135,11 @@ I-261209-01 and I-261212-01 are tried. The two parked reserves are ranked separa
 | Parked S0 geometry and ladders / dossier | 1 0 1 1 1 / 1 0 2 1 2 | 0 | One calibration / scope check |
 | Overrides I-261101-08 and E-261101-16 in S0 form / I-261116-06 | 1 1 1 2 2 / 2 1 1 1 2 | 2 / 0 | Reopening / one (8,3) control batch |
 
-Keep [ROADMAP scenario weights](../ROADMAP.md#decision-point). No strict-type or oriented-matroid evidence moved S0.
+Keep [ROADMAP scenario weights](../ROADMAP-archive.md#decision-point). No strict-type or oriented-matroid evidence moved S0.
 No data on the other face counts or S6. Genus ≤10 stays unquantified. Only a verified target and predeclared transfer warrant sustained work.
 First three actions are owner discussion, a fresh Claude cross-review of the separator argument and budget, then reconciliation before adoption.
 
 ## Owner decisions
 
 2026-12-12. The owner accepted the paired pilot directly. See the [decision](strategy-review-2026-12-12-final.md).
-[The current week plan](../ROADMAP.md#week-plan-for-the-paired-pilot-2026-12-12) governs the lab.
+[The current week plan](../ROADMAP-archive.md#week-plan-for-the-paired-pilot-2026-12-12) governs the lab.

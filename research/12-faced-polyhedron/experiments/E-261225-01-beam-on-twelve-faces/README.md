@@ -12,7 +12,7 @@ concluded: 2026-12-26
 verdict: LOW-YIELD@105 core-h, valid controls, no solid with 15 faces; night 2 stopped by the owner after a quarter
 ---
 
-> Scores T D F G R: 2 2 2 2 2, J 2, exploit | items 1a and 1b of the [week plan](../../ROADMAP.md#week-plan-15-faces-by-gluing-2026-12-25) | [`PLAN.md`](PLAN.md), runner [`beam.py`](beam.py). **Item 1a done 2026-12-25**: control passed (24 walks with a solid with 11 faces), no solid with 15 faces over the solid of the even rule ([amendment 1](PLAN.md#1-day-part-item-1a-2026-12-25-control-passed-no-solid-with-15-faces)). **Night 1 done 2026-12-26**: valid control, no solid with 15 faces ([conclusion](CONCLUSION.md)). Night 2 was stopped after 188 of 720 units, no solid.
+> Scores T D F G R: 2 2 2 2 2, J 2, exploit | items 1a and 1b of the [week plan](../../ROADMAP-archive.md#week-plan-15-faces-by-gluing-2026-12-25) | [`PLAN.md`](PLAN.md), runner [`beam.py`](beam.py). **Item 1a done 2026-12-25**: control passed (24 walks with a solid with 11 faces), no solid with 15 faces over the solid of the even rule ([amendment 1](PLAN.md#1-day-part-item-1a-2026-12-25-control-passed-no-solid-with-15-faces)). **Night 1 done 2026-12-26**: valid control, no solid with 15 faces ([conclusion](CONCLUSION.md)). Night 2 was stopped after 188 of 720 units, no solid.
 
 ## Goal
 

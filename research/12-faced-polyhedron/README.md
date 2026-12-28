@@ -4,12 +4,13 @@ Does a polyhedron embedded in R^3 exist with 12 planar simple faces, every two s
 faces per vertex (V = 44, E = 66, genus 6)? Open since Szilassi (1977) found the 7-face one. Exact statement:
 `SPEC.md`.
 
-**State (2026-12-23):** no solution and no impossibility proof of our own; a preprint claims that there is none (`STATUS.md` 3bw). Certified: no
-symmetric solution. Checked by DRAT proofs, write-up pending: no polyhedral immersion with a rotational symmetry. Best exact object: genus 3 (48 of
-66 adjacent pairs) on a map that is combinatorially completable to a target map. Genus 4 was never reached.
+**State (2026-12-28):** parked, no solution and no impossibility proof of our own; a preprint claims that there is none (`STATUS-archive.md` 3bw).
+Certified: no symmetric solution. Checked by DRAT proofs, write-up pending: no polyhedral immersion with a rotational symmetry. Nearest objects:
+12 faces and 6 holes with 62 of the 66 pairs adjacent (`STATUS.md` 3cq); 3 holes and 48 pairs on a map that can be completed to a target map.
 
 **Focus since 2026-12-22: the spectrum problem.** For which n is there a polyhedron with n pairwise adjacent faces, if two faces may share several edges?
-There is one for every even n >= 8 (proof not reviewed by a human) and for 4, 7 and 11, none for 5 and 6; for 9 a complete search found none (no proof yet); the odd n from 13 on are open. All
+There is one for every even n >= 8 (proof not reviewed by a human) and for 4, 7 and 11, none for 5 and 6; for 9 a complete search found none (no proof yet); the odd n from 13 on are open.
+Second question since 2026-12-28: how few holes can a solid with 12 pairwise adjacent faces have (8 known, 7 open)? All
 findings in plain words: [main README](../../README.md#which-numbers-of-faces-are-possible). The proofs: [`/proofs`](../../proofs/README.md). Details and verdicts: `STATUS.md`.
 
 ## Read in this order
@@ -18,8 +19,8 @@ New here? Start with `GLOSSARY.md` (the key terms in plain words), then the inte
 (every idea, hypothesis and experiment and how they connect; live at
 https://kaoalllex.github.io/polyhedrons/research/12-faced-polyhedron/map/).
 
-1. `STATUS.md` - foundations, exact witnesses, every direction with its verdict, what may be claimed.
-2. `ROADMAP.md` - the scored, pre-registered experiment queue and the parked methods.
+1. `STATUS.md` - what is known about the current question, foundations, verdicts, what may be claimed.
+2. `ROADMAP.md` - the week plan and what is parked. Older parts of both are in `STATUS-archive.md` and `ROADMAP-archive.md`.
 3. `PROTOCOL.md` - how experiments are run, verified, recorded; branches; laptop and GitHub Actions.
 4. `SPEC.md` - target, relaxed targets, degeneracies, counters, evidence labels.
 5. `experiments/E-YYMMDD-NN-*/CONCLUSION.md` (evidence), `experiment-log.md` (append-only chronology), `results.md` (frozen
@@ -30,6 +31,7 @@ https://kaoalllex.github.io/polyhedrons/research/12-faced-polyhedron/map/).
 | Path | Content |
 |---|---|
 | `SPEC.md`, `STATUS.md`, `ROADMAP.md`, `PROTOCOL.md` | the four living control documents |
+| `STATUS-archive.md`, `ROADMAP-archive.md` | parked targets, replaced searches, old week plans, unchanged |
 | `GLOSSARY.md` | the key terms in plain words |
 | `results.md`, `experiment-log.md` | evidence up to 2026-11-01 (frozen); chronology (append-only) |
 | `CONTINUE_PROMPT.md` | hand-over prompt for a new AI session |

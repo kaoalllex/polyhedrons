@@ -16,7 +16,7 @@ verdict: 219/224 cases UNSAT-SOLVER, 5 UNKNOWN @0.327 core-h, no hit (planning o
 
 Exploit, T/D/F/G/R 2/2/2/2/2, J=2. Look for an embedded cubic S1 surface with twelve
 faces, all 66 pairs and V≤60. This tests the remaining D2 orbits of inward masks,
-including size-two orbits for the first time. The [week plan](../../ROADMAP.md#week-plan-for-the-orbit-sweep-2026-12-12)
+including size-two orbits for the first time. The [week plan](../../ROADMAP-archive.md#week-plan-for-the-orbit-sweep-2026-12-12)
 governs the run. The old pilots and their controls stay immutable.
 Pre-registered in [PLAN](PLAN.md) with `sweep.py`, `allocation.py`, `run.sh`, `matrix.json` and `inputs.json`.
 Done: controls passed, all 224 cases attempted, no model, five local timeouts; see [CONCLUSION](CONCLUSION.md).

@@ -2,7 +2,7 @@
 id: I-261227-05
 title: Guess the outlines of a third of the faces, the formula finds the rest in a minute
 date: 2026-12-27
-status: open
+status: parked
 origin: [I-261227-03, E-261227-02]
 ---
 
@@ -19,3 +19,5 @@ origin: [I-261227-03, E-261227-02]
 5. The long faces of the beam. In all known solids with 11 faces they have one outline; for 15 a short list of patterns could be tried with all names of the old planes. Not tried.
 
 **Rule for a run**: short tries, no long ones. With 11 faces nothing right took longer than 17 s.
+
+2026-12-28: parked: about 1,350 guesses for 15 faces, none right ([strategy review](../reviews/strategy-review-2026-12-28.md)).

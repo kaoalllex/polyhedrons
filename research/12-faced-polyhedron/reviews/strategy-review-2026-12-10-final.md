@@ -22,7 +22,7 @@ timings NUMERICAL, solver decisions without checked proofs for planning only.
 
 ## Approved week of 12 December
 
-Use branch `lab/2026-12-12`. The [week plan](../ROADMAP.md#week-plan-owner-approved-2026-12-12)
+Use branch `lab/2026-12-12`. The [week plan](../ROADMAP-archive.md#week-plan-owner-approved-2026-12-12)
 governs the lab. One experiment, [E-261212-01](../experiments/E-261212-01-inward-orientations/),
 scores 2/2/2/2/2, J=2, explore.
 
@@ -39,5 +39,5 @@ scores 2/2/2/2/2, J=2, explore.
 Keep S1 at twelve faces and genus ≤10. Replace the completed pure-patch search with one search over
 D2-invariant inward orientations with free chamber choices. Keep all 66 pairs, exact verification, the
 extra S0 check at genus six and the predeclared transfer requirement for sustained work.
-The registered genus-11 examples retire the relaxed 0.40 forecast (EXACT, [STATUS §3br](../STATUS.md#3br-e-261209-01-pure-connected-patches-2026-12-10)).
+The registered genus-11 examples retire the relaxed 0.40 forecast (EXACT, [STATUS §3br](../STATUS-archive.md#3br-e-261209-01-pure-connected-patches-2026-12-10)).
 Leave the current target unquantified. Other weights and parked targets stay unchanged.

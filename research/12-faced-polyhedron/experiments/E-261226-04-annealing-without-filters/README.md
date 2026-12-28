@@ -6,7 +6,7 @@ status: done
 direction: [DR20]
 origin: [I-261226-04, I-261226-03, E-261222-02]
 tests: [H-261222-01, H-261223-02]
-produces: []
+produces: [FD16, W:lab_s1_12_genus10_no_core]
 preregistered: true
 concluded: 2026-12-27
 verdict: PROMISING for 12 faces (64 solids, genus 8, 10 and 11), no use for 11, 13 and 15 faces
