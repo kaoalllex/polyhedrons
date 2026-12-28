@@ -119,3 +119,13 @@ Checked: without parents the program walks as before (103 of 103 states equal), 
 The three patterns with 16 faces that carry solids say what to do. Each of them differs from the nearest wall only in pairs that belong to a missing pair of that wall: 4 3 2 3 6 7 6 5 lacks (2, 8) or (1, 7), and 4 1 2 3 6 7 8 5 differs in the places 2 and 7; 5 3 2 3 6 7 6 4 lacks (1, 6), (2, 8) or (3, 8), and the two solids differ from it in 6 and in 3 and 6. Three cases, found after the fact.
 
 So a child now changes, in 85 of 100 cases, a pair that is short of a neighbour in the lowest states of its parent. *Prediction*: among the children tried from now on the share with at most three missing orbits is at least three times that of the harvested patterns (1.3 %).
+
+**9 (2026-12-28, 03:35).** What the half hour of amendment 8 showed, and what follows.
+
+* **The aimed mutations failed.** Of 922 children 553 have no start at all, and 0.3 % come to at most three missing orbits; the harvested patterns tried in the same time 8.1 %. The prediction (three times the share of the harvested ones) is wrong by a factor of 80. Single entries of a pattern cannot be changed at will.
+* **A pattern that works keeps working.** 5 3 2 3 6 5 6 4 cccrrrcc gave three more solids with 16 faces in 10 minutes of one core. The two other known patterns gave none in 15 and 10 minutes.
+* **A sign that tells a wall from a right pattern.** The families at one missing orbit of the working pattern lack four different pairs (24, 10, 3 and 3 of 40). Every wall with 15 faces lacks the same pairs in all its lowest families. So a pattern stops when its 12 lowest families lack the same pairs.
+* **The working pattern came from free growth**, with one family at two missing orbits in 80 core-minutes. The new positions of X have had 48 (5 of 7) and 16 core-minutes (1 of 7).
+
+Change: growth without a given pattern in the new positions, 120 s a unit, becomes the source of new patterns (about half of the time); every pattern it finds with at most six missing orbits joins the tournament. Children get 5 %. The control ends; all eight cores work on 15 faces until about 07:15.
+*Prediction*: a pattern with 15 faces whose lowest families lack different pairs at one missing orbit (50 %); a solid with 15 faces (12 %).

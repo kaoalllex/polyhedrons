@@ -154,20 +154,22 @@ def corners(N, H, C):
 MISSING = {}
 
 
-def missing(k):
-    """how often each pair (by its place on the axis) belongs to a missing pair of faces in the lowest states of the pattern"""
-    if k not in MISSING:
-        N, low, cnt = k[0], {}, collections.Counter()
+def missing(k, r=0):
+    """how often each pair (by its place on the axis) belongs to a missing pair of faces in the lowest states of the pattern; and: do at least 12 families at the lowest level all lack the same pairs?"""
+    if (k, r) not in MISSING:
+        N, low, cnt, sets = k[0], {}, collections.Counter(), []
         for f in glob.glob(os.path.join(folder(k), 's-*.txt')):
             for v, fam, na, H, C, x in read(f, N):
                 if v and (fam not in low or v < low[fam][0]):
                     low[fam] = (v, H, C)
-        for v, H, C in sorted(low.values(), key=lambda y: y[0])[:12]:
+        for v, H, C in sorted(low.values(), key=lambda y: y[0])[:24]:
             place = {i: j + 1 for j, i in enumerate(numbers(N, H)[:N // 2])}
             met = {p for t in corners(N, H, C) for p in itertools.combinations(t, 2)}
-            cnt.update(place[a // 2] for p in itertools.combinations(range(N), 2) if p not in met for a in p if a // 2 in place)
-        MISSING[k] = cnt
-    return MISSING[k]
+            lack = [tuple(sorted(place.get(a // 2, 0) for a in p)) for p in itertools.combinations(range(N), 2) if p not in met]
+            cnt.update(a for p in lack for a in p if a)
+            sets.append((v, tuple(sorted(lack))))
+        MISSING[k, r] = cnt, len(sets) > 11 and len(set(sets[:12])) == 1
+    return MISSING[k, r]
 
 
 def folder(k):
@@ -215,12 +217,12 @@ class Table:
     def promotions(self):
         for r in range(len(SEC) - 2, -1, -1):
             for k in sorted(self.round[r], key=lambda k: -self.value[k, r]):
-                if (k, r + 1) not in self.value and self.low[k, r] <= GOAL[r] and self.value[k, r] > 0 and k not in self.wall:
+                if (k, r + 1) not in self.value and self.low[k, r] <= GOAL[r] and self.value[k, r] > 0 and k not in self.wall and not missing(k, r)[1]:
                     yield r + 1, k
 
     def harvested(self):
         for k in sorted(self.first, key=lambda k: (int(self.first[k][0].split(' ', 1)[0]), k)):
-            if (k, 0) not in self.value:
+            if (k, 0) not in self.value and int(self.first[k][0].split(' ', 1)[0]) <= 6:
                 yield 0, k
 
     def children(self):
@@ -228,7 +230,7 @@ class Table:
         for _ in range(1000):
             parent = self.best[int(min(300, len(self.best)) ** random.random()) - 1]
             N, na, ring, types = parent
-            K, ring, types, lack = N // 2, list(ring), list(types), missing(parent)
+            K, ring, types, lack = N // 2, list(ring), list(types), missing(parent)[0]
             for _ in range(1 + (random.random() < .2)):
                 p = random.choices(list(lack), list(lack.values()))[0] - 1 if lack and random.random() < .85 else random.randrange(K)
                 ring[p], types[p] = str(random.choice([e for e in range(1, K + 1) if e != p + 1])), random.choice('cr')
@@ -255,21 +257,53 @@ def claim(name):
 
 
 def choose(T):
-    """a promotion (60 %), else a new pattern: a child (70 %) or a harvested one"""
+    """a promotion (35 %), a harvested pattern with at most six missing orbits (35 %), a child (5 %); else, or when there is none, free growth"""
     u = random.random()
-    order = [T.promotions, T.children, T.harvested] if u < .6 else [T.children, T.harvested] if u < .88 else [T.harvested, T.children]
+    order = [T.promotions, T.harvested] if u < .35 else [T.harvested, T.promotions] if u < .7 else [T.children] if u < .75 else []
     for f in order:
         for r, k in f() if T.best or f == T.harvested else []:
             if claim(name(r, k)):
                 return r, k, f.__name__
+    return None
+
+
+FREE = [(5, 11), (5, 12), (1, 12)]                               # pairs on the side of X where the solid is, faces of the old solid
+
+
+def free(shard):
+    """growth with 15 faces inside one position of X but with any pattern; its patterns join the tournament"""
+    side, na = random.choice(FREE)
+    seed = random.randrange(10 ** 6, 10 ** 9)
+    unit, pool = 'free-%d-%d-%d' % (side, na, seed), os.path.join(night.WORK, 'pool-side%d-%d' % (side, na))
+    raw, t = os.path.join(pool, 'hits-%d.txt' % seed), time.time()
+    os.makedirs(pool, exist_ok=True)
+    env = {**os.environ, **FIXED, 'SIDE': str(side), 'SPAN': '9', 'MAPS': os.path.join(night.WORK, 'pattern-15-%d.txt.maps' % shard), 'ALL': '2'}
+    p = subprocess.run(['nice', '-n', '5', night.binary(15), str(seed), '120', '60', '40', '.4', '2500', raw, os.path.join(night.HERE, BASES[15, na]), pool], env=env, capture_output=True, text=True, timeout=900)
+    new = collect((os.path.join(pool, 's-%d.txt' % seed), 15))
+    with open(os.path.join(OUT, unit + '.tmp'), 'wb') as f:
+        pickle.dump({k: [x for _, x in sorted(d.values())[:30]] for k, d in new.items()}, f)
+    os.replace(os.path.join(OUT, unit + '.tmp'), os.path.join(OUT, unit + '.pkl'))
+    low = collections.Counter(min(v for v, _ in d.values()) for d in new.values())
+    m = night.LINE.search(p.stdout)
+    return write(shard, raw, {'unit': unit, 'phase': 'free', 'faces': 15, 'program': night.binary(15)[-8:], 'seconds': round(time.time() - t), 'patterns': {str(v): n for v, n in sorted(low.items())}, 'scores': int(m[3]) if m else 0, 'walks': int(m[2]) if m else 0, 'lost': not m, 'lowest': {}})
+
+
+def join(first, seen):
+    """the patterns of free growth that nobody has met before"""
+    for f in sorted(glob.glob(os.path.join(OUT, 'free-*.pkl'))):
+        if f not in seen:
+            seen.add(f)
+            for k, L in pickle.load(open(f, 'rb')).items():
+                first.setdefault(k, L)
 
 
 def run(shard, shards):
     first = {N: pickle.load(open(os.path.join(OUT, 'harvest%d.pkl' % N), 'rb')) for N in (15, 16)}
     N = 16 if shard == shards - 1 and shards > 2 else 15             # one shard for the control with 16 faces
+    seen = set()
     while N == 16 and not os.path.exists(night.STOP):             # the control: how long do the right patterns need?
         done = [x for x in night.records() if x['phase'] == 'known']
-        if len(done) >= 13:
+        if len(done) >= 7:
             N = 15
             break
         k, parent = CONTROL[len(done) % 3]
@@ -278,8 +312,14 @@ def run(shard, shards):
             start(k, parent)
         job(shard, k, 'known-%d-%s' % (len(done), k[2]), 0, 'known', [300])
     while not os.path.exists(night.STOP):
+        join(first[15], seen)
         T = Table(N, first[N])
-        r, k, how = choose(T)
+        what = choose(T)
+        if not what:
+            if free(shard)['hits']:
+                open(night.STOP, 'w').close()
+            continue
+        r, k, how = what
         unit, d = name(r, k), folder(k)
         if not os.path.isdir(d):
             os.makedirs(d)
@@ -316,17 +356,23 @@ def job(shard, k, unit, r, how, seconds):
             walks, scores = walks + int(m[2]), scores + int(m[3])
         else:
             lost = (p.stderr + p.stdout)[-200:] or 'no output'
-    checks = []
+    w, low = weight(k)
+    rec = {'unit': unit, 'phase': 'known' if how == 'known' else 'pattern', 'faces': N, 'round': r, 'how': how, 'program': night.binary(N)[-8:], 'seconds': round(time.time() - t), 'weight': w, 'levels': {str(a): b for a, b in sorted(low.items())[:4]}, 'scores': scores,
+           'lost': bool(lost), 'walks': walks, 'lowest': {}}
+    if lost:
+        rec['error'] = lost
+    return write(shard, raw, rec)
+
+
+def write(shard, raw, rec):
+    """the exact checks of all hits, then the record"""
+    checks, N, unit = [], rec['faces'], rec['unit']
     for i, x in enumerate(open(raw).read().splitlines()[:20] if os.path.exists(raw) else []):
         try:
             checks.append(night.exact_check(x, os.path.join(night.WORK, '%s-%d.json' % (unit, i))))
         except Exception as err:
             checks.append({'pass': False, 'error': repr(err)[:200]})
-    w, low = weight(k)
-    rec = {'unit': unit, 'phase': 'known' if how == 'known' else 'pattern', 'faces': N, 'round': r, 'how': how, 'program': night.binary(N)[-8:], 'seconds': round(time.time() - t), 'weight': w, 'levels': {str(a): b for a, b in sorted(low.items())[:4]}, 'scores': scores,
-           'hits': len(checks), 'exact': checks, 'lost': bool(lost), 'walks': walks, 'lowest': {}}
-    if lost:
-        rec['error'] = lost
+    rec.update(hits=len(checks), exact=checks)
     with open(os.path.join(night.HERE, 'results', str(shard), 'results.jsonl'), 'a') as f:
         f.write(json.dumps(rec) + '\n')
     if checks:
@@ -340,7 +386,12 @@ KNOWN = [(16, 12, '41236785', 'rrcrrcrr'), (16, 12, '53436564', 'ccrrrrcc'), (16
 
 def status():
     for N in (15, 16):
-        T = Table(N, pickle.load(open(os.path.join(OUT, 'harvest%d.pkl' % N), 'rb')))
+        first = pickle.load(open(os.path.join(OUT, 'harvest%d.pkl' % N), 'rb'))
+        if N == 15:
+            join(first, set())
+            g = [x for x in night.records() if x['phase'] == 'free']
+            print('free growth: %d units, patterns by lowest level' % len(g), sorted(sum((collections.Counter({int(v): n for v, n in x['patterns'].items()}) for x in g), collections.Counter()).items())[:6], 'hits', sum(x['hits'] for x in g))
+        T = Table(N, first)
         mine = [x for x in records() if x['faces'] == N]
         print('%d faces: %d jobs, patterns by round %s of %d harvested and %d children; hits %d, that pass %d, lost %d' % (N, len(mine), [len(T.round[r]) for r in range(len(SEC)) if T.round[r]], len(T.first), sum(x.get('how') == 'children' and x['round'] == 0 for x in mine),
               sum(x['hits'] for x in mine), sum(c['pass'] for x in mine for c in x['exact']), sum(x['lost'] for x in mine)), '; walls %d' % len(T.wall))
