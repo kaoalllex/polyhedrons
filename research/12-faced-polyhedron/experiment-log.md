@@ -1320,3 +1320,5 @@ Also: [50 planted errors](reviews/2026-12-25-planted-errors/README.md) in the tw
 2026-12-28 — E-261227-04, amendments 12 and 13: walks from the new solids give 253 face maps with 16 faces (EXACT), none of the known family (H-261222-02 supported); 12 faces with 7 holes: the control failed, no statement.
 
 2026-12-28 — Strategy review ([report](reviews/strategy-review-2026-12-28.md), [checks](reviews/strategy-review-2026-12-28-checks/README.md), about four core-hours), approved by the owner: odd n wait for a reason on paper, 12 faces with 9 and 7 holes next. Two laws without an exception in 751 solids (NUMERICAL), three codes with 16 faces foretold and found (31 face maps, EXACT), the search for 7 holes of the night void by parity. STATUS and ROADMAP split into a short current part and archives.
+
+2026-12-28 — A second AI system with its own programs checked three claims of the strategy review: the parity of holes with silent pairs (PROVED-1), the two laws (NUMERICAL, 1,117 records, no exception), the 31 maps of the foretold codes (EXACT). All hold ([page](reviews/2026-12-28-three-claims/README.md)).

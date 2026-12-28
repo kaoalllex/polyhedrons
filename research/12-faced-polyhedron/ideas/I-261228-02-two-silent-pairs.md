@@ -12,6 +12,8 @@ origin: [I-261228-01, E-261227-04]
 
 **Ready** ([page](../reviews/strategy-review-2026-12-28-checks/README.md#12-faces-with-an-odd-number-of-holes)): `silent.patch` for `grow.cpp` (`SILENT=2`, limit of holes `GMAX`). 11 holes come within minutes. With at most 9 holes one orbit of pairs is missing after 32 core-minutes, with at most 7 two; no solid.
 
-**Next**: the code on the axis with silent pairs (`RING`, `TYPES`), which made the other searches hundreds of times as fast. Codes of the known solids with 11 holes: 2-43-5, 45--22, 55--22, 45--23, 2-5-34, 4-5-33.
+**Not covered**: all six pairs silent (the patch refuses it), solids without symmetry. The control with 11 holes shows that the program works, not how likely it is to find 9 or 7.
+
+**Next**: the code on the axis with silent pairs (`RING`, `TYPES`; the patch ignores both), which made the other searches hundreds of times as fast. Codes of the known solids with 11 holes: 2-43-5, 45--22, 55--22, 45--23, 2-5-34, 4-5-33.
 
 **What would kill it**: no solid with 9 or 7 holes in one night whose control finds 11 again and again.
