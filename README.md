@@ -32,6 +32,8 @@ The solid must not pass through itself, three faces meet at every vertex, and ev
 | 14, 16, 18, … | **yes, every even number** | 15, 21, 28, … | **this project**: [one formula for all of them](proofs/even-number-of-faces.md). See the solids with [14](https://kaoalllex.github.io/polyhedrons/#lab_s1_14_genus15), [16](https://kaoalllex.github.io/polyhedrons/#lab_s1_16_genus21) and [32 faces, 105 holes](https://kaoalllex.github.io/polyhedrons/#lab_s1_32_genus105) | [yes](research/12-faced-polyhedron/lean/EVEN_RULE.md) |
 | 13, 15, 17, … | open | | the nearest so far: 15 faces, [103 of the 105 pairs touch](https://kaoalllex.github.io/polyhedrons/#lab_15_genus17_103pairs_b) | |
 
+This project has also proved that there is no *symmetric* solid with nine faces. This and the other proofs are in the folder [`proofs`](proofs/README.md).
+
 ### What exactly is proved for even numbers
 
 > For every even number n from 8 on there is a closed polyhedron with exactly n flat faces, every two of which share an edge.
@@ -39,8 +41,6 @@ The solid must not pass through itself, three faces meet at every vertex, and ev
 * **This statement is [proved in Lean](research/12-faced-polyhedron/lean/EVEN_RULE.md)**, a [program](https://lean-lang.org) that checks every step of a proof.
 * **An example** is [this solid with 32 faces](https://kaoalllex.github.io/polyhedrons/#lab_s1_32_genus105): all 496 pairs of its faces share an edge.
 * **The number of holes** is (n − 2)(n − 4)/8, so 105 for 32 faces. This is [proved in the text](proofs/even-number-of-faces.md), but not yet in Lean. For 4, 7, 10, 11 and 12 faces Lean has checked the numbers of corners and edges too, and they give the number of holes.
-
-This project has also proved that there is no *symmetric* solid with nine faces. This and the other proofs are in the folder [`proofs`](proofs/README.md).
 
 ## How close to perfect is each solid?
 
