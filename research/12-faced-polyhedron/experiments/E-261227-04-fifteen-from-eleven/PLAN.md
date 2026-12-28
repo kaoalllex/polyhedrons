@@ -156,3 +156,13 @@ The first question of this project, with the two stages of amendment 10 and noth
 * **Control**, `GMAX=8`: 2 min of growth, 5 min of tests. Fewer than 3 solids: no statement about 7 holes.
 * **Run**, `GMAX=7`: 6 min of growth, 12 min of tests. 8 cores, 3.3 core-hours in all.
 * **Predictions**: the control passes, 85 %. At most 7 holes: one missing orbit is reached, 60 %; a solid, 4 %. A hit goes to `candidate-check` first.
+
+*Seen (07:16)*: the control failed, no solid in 2 min of growth and 200 of the 4,941 codes that the limit leaves; the run at 7 holes was stopped. **No statement about 7 holes.**
+
+## Amendment 13 (2026-12-28, 07:30): are the new solids with 16 faces a family of their own?
+
+H-261222-02 names the test: a verified solid whose face map is not in the known family and whose own walk does not reach it. The walk: `grow.cpp` with two lines changed (it goes on after a full solid is reached, and a step may be as small as 1e-7), one half-turn, every accepted state a full solid. First looks of a minute: from the new solids 45 face maps, none of the known 128; from the 112 known solids, along each of their three half-turns, not one step in about a million keeps all pairs adjacent, also when up to three pair orbits may be missing on the way.
+
+* **Run**: 5 minutes on 8 cores from the new solids, in rounds of 30 s that start from the solids of the round before; one solid of every map goes through both exact checks.
+* **Prediction**: 60 to 150 maps, 80 %; one of the known family among them, 5 %.
+* **What it cannot say**: the known solids are a hundred times thinner, and with one half-turn the walk does not even lead from one of them to the next (that needs two changes at once). So "not reached" is evidence for a second family, no proof.
