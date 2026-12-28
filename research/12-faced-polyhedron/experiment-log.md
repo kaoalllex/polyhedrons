@@ -1316,3 +1316,5 @@ Also: [50 planted errors](reviews/2026-12-25-planted-errors/README.md) in the tw
 2026-12-28 — E-261227-04 concluded ([conclusion](experiments/E-261227-04-fifteen-from-eleven/CONCLUSION.md)): no solid with 15 faces in 60 core-hours; 13 new face maps with 16 faces (EXACT); the code on the axis ([I-261228-01](ideas/I-261228-01-pattern-on-the-axis.md)).
 
 2026-12-28 — The even rule proved in Lean ([page](lean/EVEN_RULE.md)): a closed polyhedron with n pairwise adjacent faces for every even n >= 8; built twice from nothing, accepted by con-leche and con-ron.
+
+2026-12-28 — E-261227-04, amendments 12 and 13: walks from the new solids give 253 face maps with 16 faces (EXACT), none of the known family (H-261222-02 supported); 12 faces with 7 holes: the control failed, no statement.

@@ -143,6 +143,22 @@ def s1_sixteen_new():
     return ok, '%d solids, all-pairs PASS %d, face maps %d' % (len(reps), sum(r['PASS'] for r in reps), len(maps))
 
 
+def s1_sixteen_walk():
+    """More solids with 16 pairwise adjacent faces, reached by walks from those 13; no face map twice, also not among the 13."""
+    from multiprocessing import Pool
+
+    from verify_candidate import _verify
+    sys.path.insert(0, os.path.join(ROOT, 'reviews', '2026-12-22-joint-annealing'))
+    from classify import canon
+    folder = os.path.join(ROOT, 'experiments', 'E-261227-04-fifteen-from-eleven', 'results', 'solids')
+    first, more = (json.load(open(os.path.join(folder, f))) for f in ('16-faces.json', '16-faces-walk.json'))
+    with Pool(min(8, os.cpu_count())) as pool:
+        reps = pool.map(_verify, more)
+        maps = {repr(m) for m in pool.map(canon, [[d['links'][str(i)] for i in range(16)] for d in first + more])}
+    good = sum(passes(r, 'all-pairs') and tuple(r['V_E_F_chi']) == (112, 168, 16, -40) for r in reps)
+    return good == len(more) == 240 and len(maps) == len(first) + len(more), '%d solids, all-pairs PASS %d, face maps with the first 13: %d' % (len(more), good, len(maps))
+
+
 def s1_no_core():
     """A solid with 12 faces that is not built around a tetrahedron of its planes (reviews/2026-12-27-outer-shape)."""
     sys.path.insert(0, os.path.join(ROOT, 'reviews', '2026-12-27-outer-shape'))
@@ -272,6 +288,8 @@ CHECKS = [
      lambda: s1_own('s1_14_genus15', (84, 126, 14))),
     ('S1 with 16 pairwise adjacent faces, genus 21: 13 solids with 13 more face maps (E-261227-04), --all-pairs',
      s1_sixteen_new),
+    ('archive: S1 with 16 pairwise adjacent faces, genus 21: 240 more face maps, walks from those 13 (E-261227-04), --all-pairs',
+     s1_sixteen_walk),
     ('rule: S1 for every even number of faces >= 8 (E-261222-04), sizes with 8 to 14, 20 and 24 faces',
      s1_rule),
     ('external checker (fransys-code): our S1 solids accepted, broken copies rejected; same verdicts on 8-face solids',

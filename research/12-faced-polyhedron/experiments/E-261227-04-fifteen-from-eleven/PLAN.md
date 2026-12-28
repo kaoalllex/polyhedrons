@@ -166,3 +166,5 @@ H-261222-02 names the test: a verified solid whose face map is not in the known 
 * **Run**: 5 minutes on 8 cores from the new solids, in rounds of 30 s that start from the solids of the round before; one solid of every map goes through both exact checks.
 * **Prediction**: 60 to 150 maps, 80 %; one of the known family among them, 5 %.
 * **What it cannot say**: the known solids are a hundred times thinner, and with one half-turn the walk does not even lead from one of them to the next (that needs two changes at once). So "not reached" is evidence for a second family, no proof.
+
+*Seen (08:09)*: 253 face maps, all solids pass both exact checks, none of the known family; 8 families of maps joined by single steps (123, 48, 37, 35, 7 maps, and 3 single maps). The first runs always started from the same solids and seemed to close at 54 maps; with the same number of walks from every map the list went on growing. An earlier sentence is corrected: the known family has 16 codes on its axes, not three, all of them the same from both ends.

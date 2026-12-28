@@ -114,4 +114,4 @@ is a claim on its own: a line may state only what its source says at its label.
 * 2026-12-24: E-261223-10 adds C8, no solid with nine faces in the complete list (UNSAT-SOLVER, one program).
 * 2026-12-24: E-261223-11 strengthens C8: the second program gives the same answer, the shared list and cells are checked independently, the text is in `proofs/`.
 * 2026-12-26: C5 gains a solid with 12 faces and genus 8 (EXACT, STATUS 3co); the formula gives genus 10 there. Novelty not searched.
-* 2026-12-28: C5: existence for every even n >= 8 is proved in Lean (kernel-checked; the genus is not part of it). 13 more face maps with 16 faces (EXACT, STATUS 3cr); novelty not searched.
+* 2026-12-28: C5: existence for every even n >= 8 is proved in Lean (kernel-checked; the genus is not part of it). 253 more face maps with 16 faces (EXACT, STATUS 3cr), a second kind beside the known family; novelty not searched.

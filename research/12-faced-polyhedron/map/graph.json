@@ -2239,9 +2239,9 @@
    "direction": [
     "DR20"
    ],
-   "verdict": "\"LOW-YIELD@60 core-h for 15 faces with a half-turn; 13 new face maps with 16 faces; the axis code FOUNDATION\"",
+   "verdict": "\"LOW-YIELD@60 core-h for 15 faces with a half-turn; 253 new face maps with 16 faces; the axis code FOUNDATION\"",
    "preregistered": "true",
-   "conclusion": "Verdict: 15 faces LOW-YIELD@60 core-h, half-turn, grown from known solids with 11 and 12 faces, control with 16 faces valid; the axis code: FOUNDATION for every search with a half-turn."
+   "conclusion": "Verdict: 15 faces LOW-YIELD@60 core-h, half-turn, grown from known solids with 11 and 12 faces, control with 16 faces valid; the axis code: FOUNDATION for every search with a half-turn; 16 faces: a second kind of solids, 253 face maps (EXACT)."
   },
   {
    "id": "FD11",
@@ -2991,7 +2991,7 @@
    "id": "H-261222-02",
    "kind": "hypothesis",
    "title": "There are 16-face solids outside the known family",
-   "status": "open",
+   "status": "supported",
    "date": "2026-12-22",
    "concluded": "",
    "path": "hypotheses/H-261222-02-second-sixteen-face-family.md",

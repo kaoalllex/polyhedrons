@@ -16,7 +16,7 @@ origin: [E-261227-04, I-261227-12]
 | 8 | 2413 crrc, 3142 crrc, 2143 rrrr |
 | 11 | 23151 crcrr |
 | 12 | 16 classes in 37 known face maps; the common ones 262113 crcrrc (8 holes), 261515 crrcrc, 241515 crrcrc, 232615 cccrrc (10 holes) |
-| 16 | 41236785 rrcrrcrr, 53436564 ccrrrrcc, 23281767 cccrrccc (the known family along its three axes); new: 53236564 cccrrrcc, 23454817 ccrccrrc, 23454517 ccrccrrc, 23254517 cccccrrc |
+| 16 | the known family has 16 codes along its three axes, each the same from both ends, for example 53236764 cccrrccc, 53436564 ccrrrrcc, 41236785 rrcrrcrr; new, not the same from both ends: 53236564 cccrrrcc (half of the first and half of the second), 23454817 ccrccrrc, 23454517 ccrccrrc, 23254517 cccccrrc, 23456517 ccrcrrrc, 23456817 ccrcrrrc |
 
 **What it does** (solids per minute of one core): 11 faces from 7: 0.2 without rules, 2 when the axis has to cross every pair, 187 with the code. 12 faces from 8: 0.1 against about 50. 16 faces from 12: one valley in 64 minutes against one solid in three to five minutes.
 

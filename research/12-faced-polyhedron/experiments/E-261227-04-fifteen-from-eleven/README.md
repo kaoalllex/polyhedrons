@@ -4,7 +4,7 @@ title: 15 faces grown from 11 and from 12, with a search only where the planes c
 date: 2026-12-27
 status: done
 concluded: 2026-12-28
-verdict: "LOW-YIELD@60 core-h for 15 faces with a half-turn; 13 new face maps with 16 faces; the axis code FOUNDATION"
+verdict: "LOW-YIELD@60 core-h for 15 faces with a half-turn; 253 new face maps with 16 faces; the axis code FOUNDATION"
 direction: [DR20]
 origin: [I-261227-15, I-261227-02, I-261227-12, E-261227-02]
 tests: [H-261222-01, H-261222-02]
