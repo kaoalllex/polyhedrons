@@ -23,7 +23,7 @@ The 16 codes of the known family with 16 faces read the same from both ends, so 
 | 23256517 ccccrrrc | 6 | 108 s | 6 of 6, 6 maps |
 | 23256817 ccccrrrc | 7 | 78 s | 7 of 7, 7 maps |
 
-All 31 face maps are new to us, neither in the known family nor among the 253 of the night ([solids](16-faces-three-codes.json); each passed both exact checks, `--all-pairs` and the one from the cells; not in `verify_all.py` yet, so below the label EXACT). None of the three had been tried in the night; growth without a given code had met one of them once, with ten missing orbits. The sixth new code of the night, 53236564, is half of one code of the known family and half of another.
+All 31 face maps are new to us, neither in the known family nor among the 253 of the night ([solids](16-faces-three-codes.json); each passed both exact checks, `--all-pairs` and the one from the cells; EXACT, in `verify_all.py`). None of the three had been tried in the night; growth without a given code had met one of them once, with ten missing orbits. The sixth new code of the night, 53236564, is half of one code of the known family and half of another.
 
 **The halves of the two kinds do not mix**: eight codes with one half of each, 80 s each, stop at 5 to 18 missing orbits, one has no start; a right code shows three or fewer within seconds.
 

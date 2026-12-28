@@ -33,3 +33,10 @@ origin: [E-261227-04, I-261227-12]
 1. Which codes are possible at all? A rule that forbids X and the sixth pair in 3546435 would be a first step to a proof that 15 faces with a half-turn do not exist, or show the way around.
 2. The three codes with 12 faces that go on to 16: do they go on to 20, 24, ... like the even rule? Is there a chain 7, 11, 15, ... of the same kind?
 3. The code for solids with other symmetries, for example three corners on a threefold axis.
+
+**2026-12-28, [strategy review](../reviews/strategy-review-2026-12-28-checks/README.md)** (NUMERICAL unless marked):
+
+* **The type follows from the end**: convex exactly if the line enters the inner side of the end plane, except at the two outermost pairs ([H-261228-01](../hypotheses/H-261228-01-no-corner-with-three-concave-edges.md)). 2.7 of 143 million codes with 15 faces obey this.
+* **Codes are switches.** The second kind with 16 faces has eight: pair 3 ends at 4 or 2, pair 5 at 4 or 6, pair 6 at 8 or 5, the rest is fixed. The three not in the table above, 23254817 cccccrrc, 23256517 ccccrrrc and 23256817 ccccrrrc, were foretold and carry solids (EXACT). Together with 53236564 these are nine codes and 284 face maps.
+* **Question 1**: with 15 faces 112 codes put together from such ends and halves give nothing. In both dead ends X touches the second pair above it or the second pair below it, never both; with 11 faces it touches both.
+* **Question 2** is open: does the second kind go on to 20 or 24 faces? No sign of odd numbers in it.

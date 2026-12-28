@@ -2,7 +2,7 @@
 id: H-261223-02
 title: A closed polyhedron with 13 pairwise adjacent faces exists
 date: 2026-12-23
-status: open
+status: parked
 origin: [I-261223-06]
 ---
 
@@ -33,3 +33,5 @@ A verified solid proves it. Misses and UNSAT results for single frames never ref
 2026-12-27 ([E-261227-01](../experiments/E-261227-01-twelve-faces-three-half-turns/CONCLUSION.md), [E-261226-05](../experiments/E-261226-05-walks-in-the-hub/CONCLUSION.md)): with 10 faces no type of planes with a half-turn carries a solid (3.29 million types, nearly all), with 5, 6 and 9 none either. 13 is of the same class (n = 1 or 2 mod 4), where at least one swapped pair of faces must share an even number of edges. So 13 faces with a half-turn are less likely than before (CONJECTURE, [I-261222-03](../ideas/I-261222-03-second-parity-invariant.md)); against that, solids with 12 faces and genus 11 have two such pairs, so such a pair is possible. About 3,600 walks with 13 planes and a half-turn stopped at one or more missing pair orbits. Left for 13: a threefold axis ([E-261227-03](../experiments/E-261227-03-threefold-axis-all-types/PLAN.md) looks at 12 faces first) or no symmetry, where every search is far more expensive.
 
 2026-12-27 ([E-261227-03](../experiments/E-261227-03-threefold-axis-all-types/CONCLUSION.md)): no solid with 12 faces has a threefold axis on a nearly complete list (6.45 million types), as for 7, 9 and 10 faces. With 13 faces 1,523 walks ended at one missing orbit of pairs or more, without a valid control. A [count](../../../proofs/rotations.md#order-3-what-the-numbers-allow) says that 13 faces with this axis never have 10 or 13 holes (PROVED-1). So both symmetries that 13 faces could have look unlikely; a solid would probably have none, where searches are far more expensive.
+
+2026-12-28: parked: both symmetries that 13 faces could have look empty, and there is no control without symmetry ([strategy review](../reviews/strategy-review-2026-12-28.md)).

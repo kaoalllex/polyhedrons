@@ -2,7 +2,7 @@
 id: I-261227-11
 title: Rising water level - build the solid slice by slice from the bottom
 date: 2026-12-27
-status: open
+status: parked
 origin: [I-261227-06]
 ---
 
@@ -17,3 +17,5 @@ origin: [I-261227-06]
 **What would kill it**: more than some ten million states with 11 planes.
 
 **Expectation**: low; the list of touched pairs alone may make too many states.
+
+2026-12-28: parked: low expectation by its own page ([strategy review](../reviews/strategy-review-2026-12-28.md)).

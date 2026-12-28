@@ -2,7 +2,7 @@
 id: I-261226-02
 title: Warmer or colder - walk over arrangements of planes, led by the least number of missing pairs
 date: 2026-12-26
-status: open
+status: tried
 origin: [owner, I-261223-15, I-261225-01]
 ---
 
@@ -22,3 +22,5 @@ With 15 planes random starts have more than 14 missing orbits, so they would hav
 **2026-12-26, evening** ([E-261226-03](../experiments/E-261226-03-descent-from-glued-solids/CONCLUSION.md)): from glued starts 11 faces come five times faster. With 15 planes the best of 171 walks stop at 4 missing orbits, and more than half of the searches hit their limit. Still open: a finer temperature.
 
 **2026-12-26, night** ([page](../reviews/2026-12-26-judgement/README.md)): "stop at 4" was the limit of 300 nodes, not the landscape. Around six states with 15 planes it cut 1,042 of 1,716 neighbours and hid 99 of 104 better ones; with 30,000 nodes half of the cut ones are still undecided. So 15 planes need another way to compute this temperature, not more nodes.
+
+2026-12-28: tried: the growth is led by this number; as a guide it is poor, edges and convex corners tell more ([strategy review](../reviews/strategy-review-2026-12-28.md)).

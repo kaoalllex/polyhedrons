@@ -2239,7 +2239,7 @@ window.GRAPH = {
    "direction": [
     "DR20"
    ],
-   "verdict": "\"LOW-YIELD@60 core-h for 15 faces with a half-turn; 253 new face maps with 16 faces; the axis code FOUNDATION\"",
+   "verdict": "\"LOW-YIELD@60 core-h for 15 faces with a half-turn; 253 new face maps with 16 faces (284 after the strategy review); the axis code FOUNDATION\"",
    "preregistered": "true",
    "conclusion": "Verdict: 15 faces LOW-YIELD@60 core-h, half-turn, grown from known solids with 11 and 12 faces, control with 16 faces valid; the axis code: FOUNDATION for every search with a half-turn; 16 faces: a second kind of solids, 253 face maps (EXACT)."
   },
@@ -3051,7 +3051,7 @@ window.GRAPH = {
    "id": "H-261223-02",
    "kind": "hypothesis",
    "title": "A closed polyhedron with 13 pairwise adjacent faces exists",
-   "status": "open",
+   "status": "parked",
    "date": "2026-12-23",
    "concluded": "",
    "path": "hypotheses/H-261223-02-thirteen-faces.md",
@@ -3063,10 +3063,34 @@ window.GRAPH = {
    "id": "H-261223-03",
    "kind": "hypothesis",
    "title": "There is a solid with an odd number of pairwise adjacent faces near a tetrahedron",
-   "status": "open",
+   "status": "parked",
    "date": "2026-12-23",
    "concluded": "",
    "path": "hypotheses/H-261223-03-odd-bundle-near-a-tetrahedron.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261228-01",
+   "kind": "hypothesis",
+   "title": "A solid with pairwise adjacent faces has no corner at which all three edges are concave",
+   "status": "open",
+   "date": "2026-12-28",
+   "concluded": "",
+   "path": "hypotheses/H-261228-01-no-corner-with-three-concave-edges.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "H-261228-02",
+   "kind": "hypothesis",
+   "title": "There is a solid with 12 pairwise adjacent faces and 7 holes",
+   "status": "open",
+   "date": "2026-12-28",
+   "concluded": "",
+   "path": "hypotheses/H-261228-02-twelve-faces-fewer-than-eight-holes.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -3137,7 +3161,7 @@ window.GRAPH = {
    "id": "I-261029-06",
    "kind": "idea",
    "title": "LLM-guided search for plane-set generators (FunSearch style)",
-   "status": "open",
+   "status": "parked",
    "date": "2026-10-29",
    "concluded": "",
    "path": "ideas/I-261029-06-llm-guided-plane-generator-search.md",
@@ -5746,7 +5770,7 @@ window.GRAPH = {
    "id": "I-261223-02",
    "kind": "idea",
    "title": "From n to n + 1 faces by dividing a face with 2n - 4 edges",
-   "status": "open",
+   "status": "parked",
    "date": "2026-12-23",
    "concluded": "",
    "path": "ideas/I-261223-02-divide-a-large-face.md",
@@ -5938,7 +5962,7 @@ window.GRAPH = {
    "id": "I-261223-18",
    "kind": "idea",
    "title": "Planes instead of faces - closed solids on 9, 13 and 15 planes in which every two planes share an edge",
-   "status": "open",
+   "status": "parked",
    "date": "2026-12-23",
    "concluded": "",
    "path": "ideas/I-261223-18-planes-instead-of-faces.md",
@@ -5998,7 +6022,7 @@ window.GRAPH = {
    "id": "I-261225-01",
    "kind": "idea",
    "title": "Growth by gluing - the known solids with 11, 12 and 16 faces are smaller solids laid over solids with 7 or 8 faces, with four common planes",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-25",
    "concluded": "",
    "path": "ideas/I-261225-01-growth-by-four.md",
@@ -6010,7 +6034,7 @@ window.GRAPH = {
    "id": "I-261225-02",
    "kind": "idea",
    "title": "Thirteen faces as a solid with ten faces and a beam of three planes",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-25",
    "concluded": "",
    "path": "ideas/I-261225-02-beam-on-ten-faces.md",
@@ -6022,7 +6046,7 @@ window.GRAPH = {
    "id": "I-261225-03",
    "kind": "idea",
    "title": "Sides first - choose the inner side of every face, then fill the cells by the monotone rule",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-25",
    "concluded": "",
    "path": "ideas/I-261225-03-sides-first.md",
@@ -6034,7 +6058,7 @@ window.GRAPH = {
    "id": "I-261225-04",
    "kind": "idea",
    "title": "Symmetry as a filter for odd n - only one half-turn or an axis of odd order is left, and the half-turn fixes a parity",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-25",
    "concluded": "",
    "path": "ideas/I-261225-04-symmetry-as-a-filter.md",
@@ -6046,7 +6070,7 @@ window.GRAPH = {
    "id": "I-261226-01",
    "kind": "idea",
    "title": "The beam makes the tetrahedron of the even rule into the Szilassi polyhedron, and all known solids with 11 faces are one shape",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-26",
    "concluded": "",
    "path": "ideas/I-261226-01-one-sheet-of-every-plate.md",
@@ -6058,7 +6082,7 @@ window.GRAPH = {
    "id": "I-261226-02",
    "kind": "idea",
    "title": "Warmer or colder - walk over arrangements of planes, led by the least number of missing pairs",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-26",
    "concluded": "",
    "path": "ideas/I-261226-02-missing-pairs-as-temperature.md",
@@ -6070,7 +6094,7 @@ window.GRAPH = {
    "id": "I-261226-03",
    "kind": "idea",
    "title": "The hub - solids with 11 faces grow from a point through which one plane of every pair almost passes",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-26",
    "concluded": "",
    "path": "ideas/I-261226-03-hub.md",
@@ -6082,7 +6106,7 @@ window.GRAPH = {
    "id": "I-261226-04",
    "kind": "idea",
    "title": "Search without filters - known solids are one family of many",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-26",
    "concluded": "",
    "path": "ideas/I-261226-04-search-without-filters.md",
@@ -6094,7 +6118,7 @@ window.GRAPH = {
    "id": "I-261226-05",
    "kind": "idea",
    "title": "Two halves - the even rule is two sets of planes that do not know of each other, and one cell",
-   "status": "open",
+   "status": "parked",
    "date": "2026-12-26",
    "concluded": "",
    "path": "ideas/I-261226-05-two-halves.md",
@@ -6154,7 +6178,7 @@ window.GRAPH = {
    "id": "I-261227-05",
    "kind": "idea",
    "title": "Guess the outlines of a third of the faces, the formula finds the rest in a minute",
-   "status": "open",
+   "status": "parked",
    "date": "2026-12-27",
    "concluded": "",
    "path": "ideas/I-261227-05-guess-a-third-of-the-outlines.md",
@@ -6166,7 +6190,7 @@ window.GRAPH = {
    "id": "I-261227-06",
    "kind": "idea",
    "title": "Water on a torn face - look for the cheapest bridge between its pieces, and drop the half-turn for the repair",
-   "status": "open",
+   "status": "parked",
    "date": "2026-12-27",
    "concluded": "",
    "path": "ideas/I-261227-06-water-on-a-torn-face.md",
@@ -6202,7 +6226,7 @@ window.GRAPH = {
    "id": "I-261227-09",
    "kind": "idea",
    "title": "Hot and cold copies - walks at different temperatures that trade their states",
-   "status": "open",
+   "status": "parked",
    "date": "2026-12-27",
    "concluded": "",
    "path": "ideas/I-261227-09-hot-and-cold-copies.md",
@@ -6226,7 +6250,7 @@ window.GRAPH = {
    "id": "I-261227-11",
    "kind": "idea",
    "title": "Rising water level - build the solid slice by slice from the bottom",
-   "status": "open",
+   "status": "parked",
    "date": "2026-12-27",
    "concluded": "",
    "path": "ideas/I-261227-11-rising-water-level.md",
@@ -6238,7 +6262,7 @@ window.GRAPH = {
    "id": "I-261227-12",
    "kind": "idea",
    "title": "Starts without a core - look for 15 faces next to the solids that are not built around a tetrahedron",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-27",
    "concluded": "",
    "path": "ideas/I-261227-12-starts-without-a-core.md",
@@ -6274,7 +6298,7 @@ window.GRAPH = {
    "id": "I-261227-15",
    "kind": "idea",
    "title": "The missing solid with 11 faces - near-solids with 15 faces hold 7, 8 and 12 faces, never 11",
-   "status": "open",
+   "status": "tried",
    "date": "2026-12-27",
    "concluded": "",
    "path": "ideas/I-261227-15-the-missing-eleven.md",
@@ -6290,6 +6314,30 @@ window.GRAPH = {
    "date": "2026-12-28",
    "concluded": "",
    "path": "ideas/I-261228-01-pattern-on-the-axis.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261228-02",
+   "kind": "idea",
+   "title": "Two silent pairs - solids with 12 faces and an odd number of holes need two pairs of faces that do not meet on the axis",
+   "status": "open",
+   "date": "2026-12-28",
+   "concluded": "",
+   "path": "ideas/I-261228-02-two-silent-pairs.md",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "I-261228-03",
+   "kind": "idea",
+   "title": "Torn faces refused inside the solver - the one formula for other axes",
+   "status": "open",
+   "date": "2026-12-28",
+   "concluded": "",
+   "path": "ideas/I-261228-03-torn-faces-inside-the-solver.md",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -6583,6 +6631,42 @@ window.GRAPH = {
    "preregistered": ""
   },
   {
+   "id": "W:lab_15_genus17_103pairs_a",
+   "kind": "witness",
+   "title": "15 faces, 17 holes, 103 of 105 pairs touch",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/near_15_genus17_103pairs_a.json",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "W:lab_15_genus17_103pairs_b",
+   "kind": "witness",
+   "title": "15 faces, 17 holes, 103 of 105 pairs touch",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/near_15_genus17_103pairs_b.json",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "W:lab_15_genus17_103pairs_c",
+   "kind": "witness",
+   "title": "15 faces, 17 holes, 103 of 105 pairs touch",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/near_15_genus17_103pairs_c.json",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
    "id": "W:lab_15_planes_105pairs",
    "kind": "witness",
    "title": "15 planes, all 105 pairs adjacent, but two faces are in two pieces",
@@ -6674,6 +6758,30 @@ window.GRAPH = {
    "date": "",
    "concluded": "",
    "path": "witnesses/s1_16_genus21_rule_polished.json",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "W:lab_s1_16_genus21_second_kind",
+   "kind": "witness",
+   "title": "16 faces, every two share an edge, in another way",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/s1_16_genus21_second_kind.json",
+   "direction": [],
+   "verdict": "",
+   "preregistered": ""
+  },
+  {
+   "id": "W:lab_s1_32_genus105",
+   "kind": "witness",
+   "title": "32 faces, 105 holes",
+   "status": "",
+   "date": "",
+   "concluded": "",
+   "path": "witnesses/s1_32_genus105.json",
    "direction": [],
    "verdict": "",
    "preregistered": ""
@@ -9219,6 +9327,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "E-261227-04",
+   "to": "I-261228-02",
+   "kind": "origin"
+  },
+  {
    "from": "FD15",
    "to": "I-261225-04",
    "kind": "origin"
@@ -11189,6 +11302,11 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261227-03",
+   "to": "I-261228-03",
+   "kind": "origin"
+  },
+  {
    "from": "I-261227-04",
    "to": "I-261227-06",
    "kind": "origin"
@@ -11249,8 +11367,28 @@ window.GRAPH = {
    "kind": "origin"
   },
   {
+   "from": "I-261227-14",
+   "to": "I-261228-03",
+   "kind": "origin"
+  },
+  {
    "from": "I-261227-15",
    "to": "E-261227-04",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261228-01",
+   "to": "H-261228-01",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261228-01",
+   "to": "I-261228-02",
+   "kind": "origin"
+  },
+  {
+   "from": "I-261228-02",
+   "to": "H-261228-02",
    "kind": "origin"
   },
   {

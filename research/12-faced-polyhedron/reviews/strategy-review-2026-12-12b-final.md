@@ -19,5 +19,5 @@ The approval covers this week plan. The laptop computation requires its own one-
 
 ## Handover
 
-Use [E-261212-03](../experiments/E-261212-03-orbit-sweep/) and the [week plan](../ROADMAP.md#week-plan-for-the-orbit-sweep-2026-12-12)
+Use [E-261212-03](../experiments/E-261212-03-orbit-sweep/) and the [week plan](../ROADMAP-archive.md#week-plan-for-the-orbit-sweep-2026-12-12)
 on `lab/2026-12-12`. Register the full runner and plan on the laptop before controls.

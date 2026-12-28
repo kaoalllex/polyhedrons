@@ -16,7 +16,7 @@
 ## Evidence since the previous decision
 
 Only [E-261212-02](../experiments/E-261212-02-paired-orientations/CONCLUSION.md) concluded after
-[the prior decision](strategy-review-2026-12-12-final.md). Review base 64ef5279. The [week plan](../ROADMAP.md#week-plan-for-the-paired-pilot-2026-12-12)
+[the prior decision](strategy-review-2026-12-12-final.md). Review base 64ef5279. The [week plan](../ROADMAP-archive.md#week-plan-for-the-paired-pilot-2026-12-12)
 is complete. The [handover](../CONTINUE_PROMPT.md#L12) predates the owner's push.
 Diagnostics here are PROVED-1 conditional on the archives, timing observations NUMERICAL. No SAT call or new target case.
 Reproduce the three checks from [this folder](strategy-review-2026-12-12b-checks/) using the activated research environment.
@@ -122,11 +122,11 @@ Reapply every [12 December group score, jump and first-decision cost](strategy-r
 including the parked-target groups separately as listed there. Compared with 7a2cb1c7, the only addition to the open inventory is H-261212-03,
 scored 2 0 1 1 2 / 2 with no replay absent a named claim. Its four observations do not recalibrate unrelated approaches.
 H-261212-02 is weakened. I-261212-03 and I-261212-04 were tried. A failed gate stops the current implementation.
-Keep all [scenario weights](../ROADMAP.md#decision-point). No new evidence on strict map types, the other face counts or S6.
+Keep all [scenario weights](../ROADMAP-archive.md#decision-point). No new evidence on strict map types, the other face counts or S6.
 The present S1 target remains unquantified. At adoption mark E-261212-02 complete in STRATEGY §1 and AGENTS / CLAUDE lines 5–8.
 First three actions are owner discussion, fresh cross-review of the count and caps, then agreement on the week plan.
 
 ## Owner decisions
 
 2026-12-12. The owner accepted the bounded baseline sweep. See the [decision](strategy-review-2026-12-12b-final.md)
-and [week plan](../ROADMAP.md#week-plan-for-the-orbit-sweep-2026-12-12). Laptop registration and execution follow separately.
+and [week plan](../ROADMAP-archive.md#week-plan-for-the-orbit-sweep-2026-12-12). Laptop registration and execution follow separately.

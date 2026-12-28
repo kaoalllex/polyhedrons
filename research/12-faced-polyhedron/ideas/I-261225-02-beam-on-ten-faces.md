@@ -2,7 +2,7 @@
 id: I-261225-02
 title: Thirteen faces as a solid with ten faces and a beam of three planes
 date: 2026-12-25
-status: open
+status: tried
 origin: [I-261225-01, H-261223-02]
 ---
 
@@ -19,3 +19,5 @@ origin: [I-261225-01, H-261223-02]
 **2026-12-26, control**: 8 + 3 = 11 without the half-turn found no solid in 41,133 balanced types of planes at the right place, worth about 4 blind core-hours; the limit was one core-hour for a hit ([page](../reviews/2026-12-26-why-the-beam-fits/README.md#a-beam-without-the-half-turn-item-2-for-13--10--3)). This search is parked, not the idea: [E-261226-01](../experiments/E-261226-01-thin-plates-with-four-sheets/PLAN.md) reaches (4, 2, 2, 2) and a beam from the other side.
 
 **2026-12-26, later**: E-261226-01 found no solid with 13 faces either ([conclusion](../experiments/E-261226-01-thin-plates-with-four-sheets/CONCLUSION.md)).
+
+2026-12-28: tried: its control without the half-turn failed ([strategy review](../reviews/strategy-review-2026-12-28.md)).

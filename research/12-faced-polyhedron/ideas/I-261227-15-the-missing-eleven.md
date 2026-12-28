@@ -2,7 +2,7 @@
 id: I-261227-15
 title: The missing solid with 11 faces - near-solids with 15 faces hold 7, 8 and 12 faces, never 11
 date: 2026-12-27
-status: open
+status: tried
 origin: [I-261225-01, I-261227-02, E-261227-02]
 ---
 
@@ -25,3 +25,5 @@ The solids with 11 faces themselves always hold one with 7 and one with 8 faces.
 **Runs in**: [E-261227-04](../experiments/E-261227-04-fifteen-from-eleven/PLAN.md).
 
 **A caution**: in the step from 7 to 11 faces the seven planes that carry the smaller solid are not the seven faces that keep its map. So a solid with 15 faces need not hold one with 11 on its own planes.
+
+2026-12-28: tried: done in E-261227-04, no solid with 15 faces ([strategy review](../reviews/strategy-review-2026-12-28.md)).

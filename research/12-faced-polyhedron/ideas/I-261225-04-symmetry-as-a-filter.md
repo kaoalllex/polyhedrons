@@ -2,7 +2,7 @@
 id: I-261225-04
 title: Symmetry as a filter for odd n - only one half-turn or an axis of odd order is left, and the half-turn fixes a parity
 date: 2026-12-25
-status: open
+status: tried
 origin: [FD15]
 ---
 
@@ -16,3 +16,5 @@ origin: [FD15]
 
 **Cheapest test**: no run. Compare the list of groups of every planned search with rule 1. For rule 2 count how many balanced types of 13 planes allow two edges on a swapped pair.
 **What would kill it**: an error in one of the two proofs. No human has read them.
+
+2026-12-28: tried: done by the theorem on rotations and the lists of E-261227-01 and -03 ([strategy review](../reviews/strategy-review-2026-12-28.md)).

@@ -11,8 +11,9 @@ Keller / Schur / Pythagorean-triples SAT campaigns, The Turing Way, the Kempner 
 |---|---|---|
 | `README.md` | entry point, folder map | update when the layout changes |
 | `SPEC.md` | target, relaxations, counters, evidence labels | frozen; changes only via its change log |
-| `STATUS.md` | ledger: foundations, witnesses, directions with verdicts, claims | update in the same commit as any result that changes a row |
+| `STATUS.md` | ledger: foundations, witnesses, directions with verdicts, claims | the current target and the foundations only; update in the same commit as any result that changes a row |
 | `ROADMAP.md` | the scored experiment queue | an experiment starts only from here |
+| `STATUS-archive.md`, `ROADMAP-archive.md` | parked targets, replaced searches, old week plans | read only when a task names a part; a finished week plan and the sections of a parked target move there unchanged (owner, 2026-12-28) |
 | `results.md` | evidence up to 2026-11-01 (old labels) | frozen: correct errors only; new evidence goes to `CONCLUSION.md` |
 | `experiment-log.md` | chronology | append-only |
 | `CONTINUE_PROMPT.md` | hand-over to the next session | short; points to the files above |
@@ -203,7 +204,7 @@ Cloud CPU is spent only on items that passed the scoring rule; it does not repla
 * **Launches** (owner, 2026-11-22). A lab session runs any job of at most 50 min wall itself (<= 10 cores, 8-10 shards),
   after a one-line permission from the owner (cores, minutes), instead of asking the owner to launch it; longer jobs are
   owner launches (`launch.sh`). A night queue is sized to fill about 8 h at the price, the main item first.
-* **Week plan** = the "Week plan" block at the top of the `ROADMAP.md` S5 queue: at most five items, each with its
+* **Week plan** = the "Week plan" block of `ROADMAP.md`: at most five items, each with its
   question, budget, kill rule, **follow-up tree** (the conditional next steps allowed without the lead) and the lab
   model and effort it needs, with the Codex alternative model and effort always named next to the Claude one (owner,
   2026-11-16). A lab session works only on week-plan items, in order.
@@ -215,7 +216,8 @@ Cloud CPU is spent only on items that passed the scoring rule; it does not repla
   control twice, stop that item: write one line under "For the lead" in `CONTINUE_PROMPT.md` and take the next
   item. A lab session never designs a new audit chain on its own.
 * **Amendments.** A registered follow-up branch needs no new amendment; record its outcome in `CONCLUSION.md`. At
-  most two new amendments per experiment between lead reviews; a third need is an escalation.
+  most two new amendments per experiment between lead reviews; a third need is an escalation. In a night that the
+  owner hands over there is no limit, if every amendment is committed before its runs (owner, 2026-12-28).
 * **Batch cheap steps.** Steps with less than ~5 minutes of compute and no target claim run back to back in one
   session and are concluded together (one CONCLUSION section, one ledger commit), not one commit cycle each.
 * **Text budgets.** PLAN <= 80 lines; amendment <= 15 lines; CONCLUSION section <= 25 lines; STATUS section <= 8

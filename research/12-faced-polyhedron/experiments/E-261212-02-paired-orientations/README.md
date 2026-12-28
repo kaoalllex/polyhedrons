@@ -17,7 +17,7 @@ verdict: 4/4 cases UNSAT-SOLVER @0.023 core-h, no hit (planning only); cut libra
 Explore, T/D/F/G/R 2/2/2/2/2, J=2. Look for an embedded cubic S1 surface with F=12,
 all 66 pairs and genus ≤10. Separately test the effect of importing strengthened connectivity
 cuts on decision cost. Four new geometric cases, eight single-worker target units.
-The [week plan](../../ROADMAP.md#week-plan-for-the-paired-pilot-2026-12-12) governs both stages.
+The [week plan](../../ROADMAP-archive.md#week-plan-for-the-paired-pilot-2026-12-12) governs both stages.
 Pre-registered in [PLAN](PLAN.md) with `paired.py`, `run.sh`, `matrix.json` and `inputs.json`.
 Done: controls passed, no model in any of the four cases, cost gate missed on very easy cases; see [CONCLUSION](CONCLUSION.md).
 

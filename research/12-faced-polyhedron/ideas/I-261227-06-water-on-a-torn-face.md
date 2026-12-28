@@ -2,7 +2,7 @@
 id: I-261227-06
 title: Water on a torn face - look for the cheapest bridge between its pieces, and drop the half-turn for the repair
 date: 2026-12-27
-status: open
+status: parked
 origin: [owner, I-261227-04]
 ---
 
@@ -24,3 +24,5 @@ origin: [owner, I-261227-04]
 **Expectation**: low. The symmetric searches around three torn tables with 11 faces found no full solid. Not worth a run: all solids on these 15 planes without symmetry; it will hardly end, and a "no" holds for these planes only.
 
 **A by-product**: the price of the cheapest bridge is a number finer than the count of missing pairs. [Warmer or colder](I-261226-02-missing-pairs-as-temperature.md) asks for such a number. Two cheap stand-ins, the resistance and the number of cells on the way, foresee nothing ([test](I-261227-07-electric-current.md)).
+
+2026-12-28: parked: low expectation by its own page ([strategy review](../reviews/strategy-review-2026-12-28.md)).

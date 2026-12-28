@@ -61,7 +61,7 @@ So of the 102 types next to the 12 none has a solid and planes: 96 carry no soli
 
 ## Corrected order
 
-Written into [`ROADMAP.md`](../../ROADMAP.md#week-plan-15-faces-by-gluing-2026-12-25), items 7 to 13: publish at the owner's word; 12 faces with 7 holes; the night for 15 and 13 faces in the hub; the new solid in Lean; a near-solid and one plane; 15 = 11 + 8 - 4; programs that evolve a rule. Parked: complete lists for the hub.
+Written into [`ROADMAP.md`](../../ROADMAP-archive.md#week-plan-15-faces-by-gluing-2026-12-25), items 7 to 13: publish at the owner's word; 12 faces with 7 holes; the night for 15 and 13 faces in the hub; the new solid in Lean; a near-solid and one plane; 15 = 11 + 8 - 4; programs that evolve a rule. Parked: complete lists for the hub.
 
 ## How to repeat
 

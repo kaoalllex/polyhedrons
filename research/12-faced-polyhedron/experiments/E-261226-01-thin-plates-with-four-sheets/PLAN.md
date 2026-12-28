@@ -1,6 +1,6 @@
 # E-261226-01: four sheets in the thin plates of the solids with 11 faces
 
-Follow-up of item 3 of the [week plan](../../ROADMAP.md#week-plan-15-faces-by-gluing-2026-12-25). Words, planes and measured rates: [why the beam fits](../../reviews/2026-12-26-why-the-beam-fits/README.md).
+Follow-up of item 3 of the [week plan](../../ROADMAP-archive.md#week-plan-15-faces-by-gluing-2026-12-25). Words, planes and measured rates: [why the beam fits](../../reviews/2026-12-26-why-the-beam-fits/README.md).
 Before this commit, with other seeds: 4,387 types of planes to 15 faces without a solid (price runs), and the control rates of that page.
 
 * **ROADMAP row / scores**: T 2 D 2 F 2 G 1 R 2 (T + D = 4), J 2, exploit.

@@ -1,6 +1,6 @@
 # E-261212-01: eight invariant inward orientations on P1 and P2
 
-Pre-registration of week items 2a and 2b ([week plan](../../ROADMAP.md#week-plan-owner-approved-2026-12-12)), written before any compute.
+Pre-registration of week items 2a and 2b ([week plan](../../ROADMAP-archive.md#week-plan-owner-approved-2026-12-12)), written before any compute.
 
 * **ROADMAP row / scores**: T 2 D 2 F 2 G 2 R 2 (T + D = 4), J 2, explore.
 * **Question**: does one of eight cases {P1, P2} x {mask 0, 15, 240, 255} contain an embedded cubic 12-face surface with all 66 pairs adjacent and genus at most 10?

@@ -1,6 +1,6 @@
 # E-261212-03: one bounded baseline attempt per remaining inward orientation orbit on P1 and P2
 
-Pre-registration of both stages of the [week plan](../../ROADMAP.md#week-plan-for-the-orbit-sweep-2026-12-12), written before any compute on the inputs. Design and limits come from [README](README.md).
+Pre-registration of both stages of the [week plan](../../ROADMAP-archive.md#week-plan-for-the-orbit-sweep-2026-12-12), written before any compute on the inputs. Design and limits come from [README](README.md).
 
 * **ROADMAP row / scores**: T 2 D 2 F 2 G 2 R 2 (T + D = 4), J 2, exploit.
 * **Question**: does one of the 224 remaining (planes, D2 orbit of inward masks) classes contain an embedded cubic 12-face surface with all 66 pairs adjacent and V <= 60 (genus <= 10)?

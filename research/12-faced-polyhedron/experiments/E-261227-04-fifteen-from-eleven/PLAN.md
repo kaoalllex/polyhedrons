@@ -168,3 +168,5 @@ H-261222-02 names the test: a verified solid whose face map is not in the known 
 * **What it cannot say**: the known solids are a hundred times thinner, and with one half-turn the walk does not even lead from one of them to the next (that needs two changes at once). So "not reached" is evidence for a second family, no proof.
 
 *Seen (08:09)*: 253 face maps, all solids pass both exact checks, none of the known family; 8 families of maps joined by single steps (123, 48, 37, 35, 7 maps, and 3 single maps). The first runs always started from the same solids and seemed to close at 54 maps; with the same number of walks from every map the list went on growing. An earlier sentence is corrected: the known family has 16 codes on its axes, not three, all of them the same from both ends.
+
+*Seen later (strategy review, 2026-12-28)*: amendment 12 was void by design. Under the rule of the axis the number of holes with 12 faces is even, so a limit of 7 meant 6. See [I-261228-02](../../ideas/I-261228-02-two-silent-pairs.md).

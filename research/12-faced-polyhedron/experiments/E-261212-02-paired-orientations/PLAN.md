@@ -1,6 +1,6 @@
 # E-261212-02: four new inward orientations on P1 and P2, with and without the eleven-line cuts
 
-Pre-registration of both stages of the [week plan](../../ROADMAP.md#week-plan-for-the-paired-pilot-2026-12-12), written before any compute on the inputs.
+Pre-registration of both stages of the [week plan](../../ROADMAP-archive.md#week-plan-for-the-paired-pilot-2026-12-12), written before any compute on the inputs.
 
 * **ROADMAP row / scores**: T 2 D 2 F 2 G 2 R 2 (T + D = 4), J 2, explore.
 * **Questions**, answered separately:

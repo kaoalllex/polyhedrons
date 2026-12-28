@@ -1,6 +1,6 @@
 # Why the beam fits: the solids with 11 faces over the even rule, 2026-12-26
 
-Items 3 and 2 of the [week plan](../../ROADMAP.md#week-plan-15-faces-by-gluing-2026-12-25); one session. NUMERICAL unless a label says otherwise. **No solid with a new number of faces.**
+Items 3 and 2 of the [week plan](../../ROADMAP-archive.md#week-plan-15-faces-by-gluing-2026-12-25); one session. NUMERICAL unless a label says otherwise. **No solid with a new number of faces.**
 
 **In short.**
 
