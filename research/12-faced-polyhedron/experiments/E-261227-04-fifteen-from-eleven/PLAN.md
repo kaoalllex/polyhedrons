@@ -129,3 +129,13 @@ So a child now changes, in 85 of 100 cases, a pair that is short of a neighbour 
 
 Change: growth without a given pattern in the new positions, 120 s a unit, becomes the source of new patterns (about half of the time); every pattern it finds with at most six missing orbits joins the tournament. Children get 5 %. The control ends; all eight cores work on 15 faces until about 07:15.
 *Prediction*: a pattern with 15 faces whose lowest families lack different pairs at one missing orbit (50 %); a solid with 15 faces (12 %).
+
+**10 (2026-12-28, 04:45, the control of this amendment had been running for two minutes and had shown nothing yet).**
+
+* **Free growth in the new positions repeats itself.** 145 units of 120 s (4.8 core-hours) found 2,100 new patterns, but only one with one missing orbit (3 5 4 6 4 3 5 rrcrccr, in 37 units, always X and the sixth pair) and five with two. All were tried on their own: walls. With 16 faces 1.3 core-hours had given 12 patterns with one missing orbit.
+* **The rule of the axis costs nothing.** In all states with 15 faces and at most three missing orbits, also in the phases without the rule, all seven pairs cross the axis.
+* **12 faces, the same two stages from 8 faces** ([`stage.py`](stage.py)): 688 patterns with 8 s each, five of them carry solids, 32 solids in 40 core-seconds: 2 6 2 6 3 5, 4 6 6 5 1 5, 2 6 2 1 1 3, 2 6 1 5 1 5, 2 6 2 6 1 5 (three classes, two read in both directions). All were known. A right pattern with 12 faces shows itself within seconds, as with 11.
+* **What the control had left open**: the new solid with 16 faces grew from 12-face solids that sit inside known solids with 16. For 15 faces there is no such hint; the starts are all known solids with 12 (173 shapes, 24 patterns) and with 11 faces.
+
+New control, the same two stages for 16 faces from the general list of 173 shapes: 8 minutes of free growth on 8 cores, then 12 s for each pattern, the lowest first, 20 minutes.
+*Prediction*: it finds a solid with 16 faces (50 %). If it does, the failure with 15 faces after several times this effort counts against 15 faces with a half-turn that contain a known solid with 11 or 12 faces. If it does not, the failure says little.
