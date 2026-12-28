@@ -23,16 +23,16 @@ The solid must not pass through itself, three faces meet at every vertex, and ev
 | 4 | yes | 0 | the tetrahedron | [yes](research/12-faced-polyhedron/lean/README.md) |
 | 5, 6 | no | | known before, [checked again](proofs/five-and-six-faces.md) in this project | |
 | 7 | yes | 1 | Szilassi, 1977 | [yes](research/12-faced-polyhedron/lean/README.md) |
-| 8 | yes | 3 | [Mizhaev, 2020](https://doi.org/10.31219/osf.io/hvtey), with whole numbers in [2026](https://arxiv.org/abs/2609.17700); [Röst and Vígh, 2026](https://arxiv.org/abs/2609.32998) | [yes, without the holes](research/12-faced-polyhedron/lean/EVEN_RULE.md) |
+| 8 | yes | 3 | [Mizhaev, 2020](https://doi.org/10.31219/osf.io/hvtey), with whole numbers in [2026](https://arxiv.org/abs/2609.17700); [Röst and Vígh, 2026](https://arxiv.org/abs/2609.32998) | [yes](research/12-faced-polyhedron/lean/EVEN_RULE.md) |
 | 9 | **probably not** | | **this project**: a complete computer search [found none](proofs/nine-faces.md). It is not a proof yet, because nobody can check it without trusting the programs | |
 | 10 | **yes** | 6 | **this project**: [see it](https://kaoalllex.github.io/polyhedrons/#lab_s1_10_genus6) | [yes](research/12-faced-polyhedron/lean/README.md) |
 | 11 | **yes** | 8 | **this project**: [see it](https://kaoalllex.github.io/polyhedrons/#lab_s1_11_genus8) | [yes](research/12-faced-polyhedron/lean/README.md) |
 | 12 | **yes** | 8 | **this project**: [see it](https://kaoalllex.github.io/polyhedrons/#lab_s1_12_genus8) | [yes](research/12-faced-polyhedron/lean/README.md) |
 | 12 | yes | 11 | [fransys-code](https://github.com/fransys-code/math-computations), 2026 | |
-| 14, 16, 18, … | **yes, every even number** | 15, 21, 28, … | **this project**: [one formula for all of them](proofs/even-number-of-faces.md). See the solids with [14](https://kaoalllex.github.io/polyhedrons/#lab_s1_14_genus15), [16](https://kaoalllex.github.io/polyhedrons/#lab_s1_16_genus21) and [32 faces, 105 holes](https://kaoalllex.github.io/polyhedrons/#lab_s1_32_genus105) | [yes, without the holes](research/12-faced-polyhedron/lean/EVEN_RULE.md) |
+| 14, 16, 18, … | **yes, every even number** | 15, 21, 28, … | **this project**: [one formula for all of them](proofs/even-number-of-faces.md). See the solids with [14](https://kaoalllex.github.io/polyhedrons/#lab_s1_14_genus15), [16](https://kaoalllex.github.io/polyhedrons/#lab_s1_16_genus21) and [32 faces, 105 holes](https://kaoalllex.github.io/polyhedrons/#lab_s1_32_genus105) | [yes](research/12-faced-polyhedron/lean/EVEN_RULE.md) |
 | 13, 15, 17, … | open | | the nearest so far: 15 faces, [103 of the 105 pairs touch](https://kaoalllex.github.io/polyhedrons/#lab_15_genus17_103pairs_b) | |
 
-[Lean](https://lean-lang.org) is a program that checks every step of a proof.
+[Lean](https://lean-lang.org) is a program that checks every step of a proof. For 8 and for 14, 16, 18, … faces it has checked that such a solid exists, but not yet how many holes it has.
 
 This project has also proved that there is no *symmetric* solid with nine faces. This and the other proofs are in the folder [`proofs`](proofs/README.md).
 
@@ -43,13 +43,13 @@ This is a subjective rating: which facts count, and for how much, is a matter of
 * **no touch**: 30 points at once if some faces do not touch, because this is the main condition, and 1 point more for every percent of the pairs that do not touch.
 * **edges**: 1 point for every percent of the edges that are extra, because two faces need only one common edge. This is also the distance from Euler's formula: when all faces touch, every hole too many means exactly 6 extra edges.
 * **no symmetry**: 10 points when all faces have different shapes. In all the other solids here a symmetry exchanges the faces that are equal.
-* **thin walls**: the thinnest wall or gap when the solid is 20 cm across. Below 1 mm: 5 points. Below 0.1 mm, thinner than a hair: 10 points. The same solid can be thin or thick: its planes can move a little while every face keeps its neighbours. So four solids by other authors are measured [in a thicker shape](images/shaped.json) than the one shown here, found by the program that also shaped the solids of this project.
+* **thin walls**: the thinnest wall or gap when the solid is 20 cm across. Below 1 mm, too thin for a 3D printer: 10 points. Below 0.1 mm, thinner than a hair: 15 points. The same solid can be thin or thick: its planes can move a little while every face keeps its neighbours. So four solids by other authors are measured [in a thicker shape](images/shaped.json) than the one shown here, found by the program that also shaped the solids of this project.
 
 The column **shapes** takes nothing off. It says how many different shapes the faces have: "6 of 11" means 6 shapes for 11 faces. The Pieces button of the viewer shows them as stacks.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/scale-dark.svg">
-  <img alt="Subjective rating: 100 points minus what is not perfect. Tetrahedron, Császár and Szilassi 100, Röst and Vígh 78, Mizhaev 78, Fransys P1 and P2 69. From this project: 12 faces with 8 holes 80, 11 faces 68, 12 faces with 10 holes 68 (two shapes), 16 faces 61 (two kinds), 10 faces 60, 32 faces with 105 holes 59, 14 faces 52. Nine partial solids 31 to 53, the best one with 12 faces and 6 holes" src="images/scale-light.svg">
+  <img alt="Subjective rating: 100 points minus what is not perfect. Tetrahedron, Császár and Szilassi 100, Röst and Vígh 78, Mizhaev 78, Fransys P1 and P2 69. From this project: 12 faces with 8 holes 75, 11 faces 63, 12 faces with 10 holes 63 (two shapes), 16 faces 56 (two kinds), 10 faces 55, 32 faces with 105 holes 54, 14 faces 47. Nine partial solids 26 to 48, the best one with 12 faces and 6 holes" src="images/scale-light.svg">
 </picture>
 
 The same solids to open in 3D, by the number of faces and holes. The Császár polyhedron is the mirror case: every two of its *vertices* share an edge.
