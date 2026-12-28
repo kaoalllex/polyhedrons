@@ -11,7 +11,8 @@ Use the handover below and follow `PROTOCOL.md` §8 to choose and carry out the 
 
 ## Hand-over (2026-12-28, morning: the strategy review)
 
-* **Now: the strategy review** (owner, 2026-12-27: both night sessions are closed, one new session is opened, strongest model; skill `strategy-review`). Every item of the week plan is done, stopped or handed on; nothing is running.
+* **Now: the strategy review** (owner, 2026-12-28: in a session of its own, strongest model; skill `strategy-review`). Every item of the week plan is done, stopped or handed on; no search is running.
+* **Beside it another session publishes the night** in the same checkout (viewer, README, witnesses, then the pull request and the release). Until it is done the review does not touch `index.html`, `README.md`, `images/`, `witnesses/` and `verification/`, does not switch the branch, does not push, and commits only its own files by name.
 * **Its material**: [conclusion of the night](experiments/E-261227-04-fifteen-from-eleven/CONCLUSION.md), [the code on the axis](ideas/I-261228-01-pattern-on-the-axis.md), [the page of the second session](reviews/2026-12-27-evening/README.md) (its first section is a summary), [the page of the day](reviews/2026-12-27-day/README.md), STATUS 3cq and 3cr, ideas I-261227-06 to -15.
 * **State**: the even rule is a theorem in Lean ([page](lean/EVEN_RULE.md)). A second kind of solids with 16 faces: 253 face maps (EXACT), none of the known family. No solid with 15 faces: 60 core-hours of growth with a half-turn (the same procedure needs 4 for 16 faces), none with a fivefold axis on nearly all types (NUMERICAL). Eleven near misses with 103 of 105 pairs (EXACT), all short of one pair at the face on the axis.
 * **Questions for the review**
