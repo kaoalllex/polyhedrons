@@ -148,3 +148,11 @@ New control, the same two stages for 16 faces from the general list of 173 shape
 
 **Last run, the clean comparison.** For 15 faces exactly what the control did for 16: the same list of 173 shapes with 12 faces, 8 minutes of free growth on 8 cores, 20 minutes of tests with 12 s for each pattern, once for each position of X (5, 1 and 3 of 7), until about 07:15.
 *Prediction*: no solid (92 %). *What it will mean*: with 16 faces one such run gives solids of three patterns; three runs with 15 faces that give none say that solids with 15 faces and a half-turn that contain a known solid with 12 faces are at least several times rarer, or do not exist. It is not an exclusion.
+
+## Amendment 12 (2026-12-28, 07:10, after the conclusion): 12 faces with at most 7 holes
+
+The first question of this project, with the two stages of amendment 10 and nothing new in the program: growth from the 70 solids with 8 faces under the rule of the axis, then every code on its own; the search for cells takes only solids with at most `GMAX` holes. On 2026-12-27 the control with 8 holes failed, so nothing could be said about 7. Tonight 19 of 39 solids with 12 faces have 8 holes without any limit, so the control should pass now.
+
+* **Control**, `GMAX=8`: 2 min of growth, 5 min of tests. Fewer than 3 solids: no statement about 7 holes.
+* **Run**, `GMAX=7`: 6 min of growth, 12 min of tests. 8 cores, 3.3 core-hours in all.
+* **Predictions**: the control passes, 85 %. At most 7 holes: one missing orbit is reached, 60 %; a solid, 4 %. A hit goes to `candidate-check` first.
