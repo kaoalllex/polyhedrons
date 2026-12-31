@@ -1,11 +1,11 @@
 """Text input for shape.cpp from a solid with symmetry, and back with an exact check.
-usage: shape_io.py to SOLID.json IN.txt D2|C2|C2x|C2y|C1      shape_io.py back SOLID.json OUT.txt RESULT.json"""
+usage: shape_io.py to SOLID.json IN.txt D2|C2|C2x|C2y|S4|C1      shape_io.py back SOLID.json OUT.txt RESULT.json"""
 import sys, os, json, numpy as np
 mode, src = sys.argv[1:3]; d = json.load(open(src)); H = np.array(d['planes'], float); L = {int(k): v for k, v in d['links'].items()}; n = len(H)
 if mode == 'to':
-    H /= np.linalg.norm(H[:, :3], axis=1)[:, None]; G = [(1, 1, 1, 1)] + {'D2': [(-1, -1, 1, 1), (1, -1, -1, 1), (-1, 1, -1, 1)], 'C2': [(-1, -1, 1, 1)], 'C2x': [(1, -1, -1, 1)], 'C2y': [(-1, 1, -1, 1)], 'C1': []}[sys.argv[4]]
+    H /= np.linalg.norm(H[:, :3], axis=1)[:, None]; G = [(1, 1, 1, 1)] + {'D2': [(-1, -1, 1, 1), (1, -1, -1, 1), (-1, 1, -1, 1)], 'C2': [(-1, -1, 1, 1)], 'C2x': [(1, -1, -1, 1)], 'C2y': [(-1, 1, -1, 1)], 'S4': [(-1, -1, 1, 1), (-2, 2, -1, 1), (2, -2, -1, 1)], 'C1': []}[sys.argv[4]]          # S4: the quarter turn (x, y, z) -> (-y, x, -z); 2 means that x and y change places
     def im(i, g):
-        a = H[i] * g; c = min((np.abs(H[k] - s * a).sum(), k, s) for k in range(n) for s in (1, -1)); assert c[0] < 1e-6, (i, g, c); return c[1], c[2]
+        a = np.array([x // 2 * H[i][c ^ 1] if abs(x) == 2 else x * H[i][c] for c, x in enumerate(g)]); c = min((np.abs(H[k] - s * a).sum(), k, s) for k in range(n) for s in (1, -1)); assert c[0] < 1e-6, (i, g, c); return c[1], c[2]
     base = {}; reps = []
     for i in range(n):
         if i in base: continue
