@@ -1,0 +1,12 @@
+# The walk that keeps a group (2026-12-31)
+
+[`gwalk.cpp`](gwalk.cpp): a walk on real planes that keeps a group of turns, led by the fewest missing orbits of pairs; the complete search over the cells is in [`fast.hpp`](fast.hpp). One program for no symmetry, a half-turn, a third of a turn, three half-turns, the quarter turn with a reflection (S4), the group of the triangular prism and the turns of the tetrahedron, 7 to 24 planes, from nothing or from given starts. The options are in its first lines. Several processes with different first numbers share their states through `DIR`. What came out: [16 faces with 17 holes](../2026-12-31-sixteen-faces-seventeen-holes/README.md), then [18 faces with 25](../2026-12-31-eighteen-faces-twenty-five-holes/README.md) and [20 with 34](../2026-12-31-twenty-faces-thirty-four-holes/README.md).
+
+    D=../2026-12-27-day; P=../2026-12-24-balanced-planes; mkdir -p t
+    bash $P/cc.sh g16 gwalk.cpp 16 -I . -I $D -I $P
+    GROUP=S4 DIR=t ./g16 1 100 18 t/hits.txt
+
+* **The solid stays away from infinity**: every element of the group keeps one plane, which is put at infinity, and no corner may lie behind it. Before this rule 9 of 18 reported solids were none; the exact check refused them.
+* **Controls, from nothing**: 7 faces (half-turn), 8 (S4; three half-turns), 12 with 11 holes (three half-turns, 54 solids in a core-minute), 16 with 17 holes (S4, one of two trials with two processes and 75 to 80 s found it). 11 and 12 faces with one half-turn were not found in 80 to 150 core-seconds, so with a small group a short "none" says nothing.
+* **24 faces, S4** ([`sheets.py`](sheets.py): the solid with 16 faces plus a pair of sheets in one gap of every bundle, along the arc of the old ones, sides in turn): three solids with 55 holes, the number of the even rule, three face maps, EXACT ([planes and cells](24-faces-55-holes.txt)). With at most 54 holes the best state has 51 holes and 272 of 276 pairs ([state](24-faces-51-holes-272-of-276.txt), NUMERICAL).
+* **Files**: [`chart.py`](chart.py) puts solids into the right chart, [`heights.py`](heights.py) and [`squeeze.py`](squeeze.py) give the coordinates of the sheets in the bundles, [`arcs.py`](arcs.py) makes starts with a half-turn, [`more.py`](more.py) starts from any solid (bundles by [`groups_lib.py`](groups_lib.py)), [`ones.py`](ones.py) and [`odd.py`](odd.py) starts with an odd number of faces, [`prep.py`](prep.py) prepares solids for `sheets.py` and `odd.py`.

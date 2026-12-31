@@ -36,6 +36,66 @@
     "note": "A computer grew it from a solid with 12 faces: two pairs of new planes were pushed around until every two faces met. 103 of the 120 pairs of faces share one edge, 2 share two, 6 three, 2 four and 7 five. The solid has one half-turn; the solids of the first kind have three, and no single step leads from them to this one. Its walls are very thin. It is not a solution of the strict 12-face problem."
   },
   {
+    "id": "lab_s1_20_genus34",
+    "title": "20 faces, every two share an edge, only 34 holes",
+    "source": "witnesses/s1_20_genus34_polished.json",
+    "target": "S1",
+    "genus": 34,
+    "digits": 12,
+    "checked": "witnesses/README.md#s1-with-20-faces-genus-34-provenance-and-scope",
+    "links": [["How it was found", "reviews/2026-12-31-twenty-faces-thirty-four-holes/README.md"]],
+    "summary": "Found in this project on 31 December 2026. The formula for even numbers gives 36 holes with 20 faces; this solid has 34. Three independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.",
+    "note": "160 of the 190 pairs of faces share one edge, the others two to eight. It grew from the solid with 16 faces and 17 holes by two new planes and their images under a half-turn, which the solid still has. Its twenty planes have whole numbers of at most 1000. It is not a solution of the strict 12-face problem."
+  },
+  {
+    "id": "lab_s1_18_genus25",
+    "title": "18 faces, every two share an edge, only 25 holes",
+    "source": "witnesses/s1_18_genus25_polished.json",
+    "target": "S1",
+    "genus": 25,
+    "digits": 12,
+    "checked": "witnesses/README.md#s1-with-18-faces-genus-25-provenance-and-scope",
+    "links": [["How it was found", "reviews/2026-12-31-eighteen-faces-twenty-five-holes/README.md"]],
+    "summary": "Found in this project on 31 December 2026. The formula for even numbers gives 28 holes with 18 faces; this solid has 25. Three independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.",
+    "note": "131 of the 153 pairs of faces share one edge, the others two to five. It grew from the solid with 16 faces and 17 holes: two new planes were laid between two old ones, and then all planes moved until every two faces met. It has no symmetry. Its eighteen planes have whole numbers of at most 300. It is not a solution of the strict 12-face problem."
+  },
+  {
+    "id": "lab_s1_16_genus17",
+    "title": "16 faces, every two share an edge, only 17 holes",
+    "source": "witnesses/s1_16_genus17_polished.json",
+    "target": "S1",
+    "genus": 17,
+    "digits": 12,
+    "checked": "witnesses/README.md#s1-with-16-faces-genus-17-provenance-and-scope",
+    "links": [["How it was found", "reviews/2026-12-31-sixteen-faces-seventeen-holes/README.md"]],
+    "summary": "Found in this project on 31 December 2026. The formula for even numbers gives 21 holes with 16 faces; this solid has 17. It looks the same after a quarter turn together with a reflection, like the solid with 8 faces by Mizhaev. Three independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.",
+    "note": "104 of the 120 pairs of faces share one edge, 12 share two and 4 share four. Four planes with whole numbers of at most 53 are enough, the turns give the other twelve. So there are only four different shapes of faces, and the walls are much thicker than in the other solids with 16 faces. It is not a solution of the strict 12-face problem."
+  },
+  {
+    "id": "lab_s1_16_genus19",
+    "title": "16 faces, every two share an edge, only 19 holes",
+    "source": "witnesses/s1_16_genus19_polished.json",
+    "target": "S1",
+    "genus": 19,
+    "digits": 12,
+    "checked": "witnesses/README.md#s1-with-16-faces-genus-19-provenance-and-scope",
+    "links": [["How it was found", "reviews/2026-12-31-sixteen-faces-nineteen-holes/README.md"]],
+    "summary": "Found in this project on 31 December 2026. All solids of this kind with 16 faces known before have 21 holes; this one has 19. Three independent programs accept solids of its family in exact arithmetic; no mathematician has reviewed it yet.",
+    "note": "98 of the 120 pairs of faces share one edge, 8 share two and 14 share three. The solid has a half-turn symmetry. It grew from a solid with 12 faces and 8 holes by two thin plates, each parallel to one that was there. Its sixteen planes have integer coefficients of at most 300. It is not a solution of the strict 12-face problem."
+  },
+  {
+    "id": "lab_s1_14_genus13",
+    "title": "14 faces, every two share an edge, only 13 holes",
+    "source": "witnesses/s1_14_genus13_polished.json",
+    "target": "S1",
+    "genus": 13,
+    "digits": 12,
+    "checked": "witnesses/README.md#s1-with-14-faces-genus-13-provenance-and-scope",
+    "links": [["How it was found", "reviews/2026-12-31-fourteen-faces-thirteen-holes/README.md"]],
+    "summary": "Found in this project on 31 December 2026. The formula for every even number of faces gives 15 holes with 14 faces; this solid has 13. Two independent programs accept it in exact arithmetic; no mathematician has reviewed it yet.",
+    "note": "74 of the 91 pairs of faces share one edge, 11 share two and 6 share three. It has no symmetry. It grew from a solid with 12 faces and 8 holes by a second thin plate, parallel to one that was there. Its fourteen planes have integer coefficients of at most 194. It is not a solution of the strict 12-face problem."
+  },
+  {
     "id": "lab_s1_14_genus15",
     "title": "14 faces, every two share an edge",
     "source": "witnesses/s1_14_genus15_polished.json",
